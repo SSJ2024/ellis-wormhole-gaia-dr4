@@ -1,0 +1,292 @@
+[
+  {
+    "field": "F10",
+    "group": "stable",
+    "target": 16,
+    "prefix": 50000000,
+    "query": "SELECT TOP 16 gs.source_id, gs.ra, gs.dec, gs.phot_g_mean_mag, gs.ruwe, gs.astrometric_matched_transits, gs.phot_variable_flag, gs.phot_variable_best_class, gs.random_index FROM gaiadr4.gaia_source AS gs JOIN gaiadr4.all_source_flags AS sf ON gs.source_id=sf.source_id WHERE 1=CONTAINS(POINT('ICRS',gs.ra,gs.dec),CIRCLE('ICRS',135.0,-45.0,2.0)) AND gs.phot_g_mean_mag BETWEEN 15 AND 19 AND gs.astrometric_matched_transits>=45 AND gs.ruwe<1.4 AND gs.phot_variable_flag='NON_VARIABLE' AND sf.has_epoch_photometry='true' AND sf.has_epoch_astrometry='true' AND gs.random_index < 50000000 ORDER BY gs.random_index",
+    "url": "https://gea.esac.esa.int/tap-server/tap/async",
+    "phases": [
+      "EXECUTING",
+      "EXECUTING",
+      "COMPLETED"
+    ],
+    "status": "ok",
+    "submission_http": 303,
+    "job_url": "https://gea.esac.esa.int/tap-server/tap/async/6850261d-0199-11f2-97d3-bc97e148b76b-O",
+    "n": 16,
+    "file": "01_data/phase11/catalogue/F10_stable_50000000.csv",
+    "sha256": "17407928c7d0e2cb76d3b72888cc284740d66bdadef69998a3e81f7d1e80cf91"
+  },
+  {
+    "field": "F9",
+    "group": "stable",
+    "target": 16,
+    "prefix": 50000000,
+    "query": "SELECT TOP 16 gs.source_id, gs.ra, gs.dec, gs.phot_g_mean_mag, gs.ruwe, gs.astrometric_matched_transits, gs.phot_variable_flag, gs.phot_variable_best_class, gs.random_index FROM gaiadr4.gaia_source AS gs JOIN gaiadr4.all_source_flags AS sf ON gs.source_id=sf.source_id WHERE 1=CONTAINS(POINT('ICRS',gs.ra,gs.dec),CIRCLE('ICRS',15.0,-35.0,2.0)) AND gs.phot_g_mean_mag BETWEEN 15 AND 19 AND gs.astrometric_matched_transits>=45 AND gs.ruwe<1.4 AND gs.phot_variable_flag='NON_VARIABLE' AND sf.has_epoch_photometry='true' AND sf.has_epoch_astrometry='true' AND gs.random_index < 50000000 ORDER BY gs.random_index",
+    "url": "https://gea.esac.esa.int/tap-server/tap/async",
+    "phases": [
+      "EXECUTING",
+      "EXECUTING",
+      "COMPLETED"
+    ],
+    "status": "ok",
+    "submission_http": 303,
+    "job_url": "https://gea.esac.esa.int/tap-server/tap/async/684cf1cc-0199-11f2-97d3-bc97e148b76b-O",
+    "n": 16,
+    "file": "01_data/phase11/catalogue/F9_stable_50000000.csv",
+    "sha256": "26444bbdcb562323b2d010e76a44b18620e91001a92918967120124513a919ae"
+  },
+  {
+    "field": "F9",
+    "group": "classified",
+    "target": 9,
+    "prefix": 50000000,
+    "query": "SELECT TOP 9 gs.source_id, gs.ra, gs.dec, gs.phot_g_mean_mag, gs.ruwe, gs.astrometric_matched_transits, gs.phot_variable_flag, gs.phot_variable_best_class, gs.random_index FROM gaiadr4.gaia_source AS gs JOIN gaiadr4.all_source_flags AS sf ON gs.source_id=sf.source_id WHERE 1=CONTAINS(POINT('ICRS',gs.ra,gs.dec),CIRCLE('ICRS',15.0,-35.0,2.0)) AND gs.phot_g_mean_mag BETWEEN 15 AND 19 AND gs.astrometric_matched_transits>=30 AND gs.ruwe<2.0 AND gs.phot_variable_flag='VARIABLE' AND gs.phot_variable_best_class IS NOT NULL AND gs.phot_variable_best_class NOT IN ('MICROLENSING') AND sf.has_epoch_photometry='true' AND sf.has_epoch_astrometry='true' AND gs.random_index < 50000000 ORDER BY gs.random_index",
+    "url": "https://gea.esac.esa.int/tap-server/tap/async",
+    "phases": [
+      "EXECUTING",
+      "EXECUTING",
+      "COMPLETED",
+      "COMPLETED"
+    ],
+    "status": "ok",
+    "submission_http": 303,
+    "job_url": "https://gea.esac.esa.int/tap-server/tap/async/67d32dd7-0199-11f2-97d3-bc97e148b76b-O",
+    "poll_errors": [
+      "<HTTPError 503: 'Service Unavailable'>"
+    ],
+    "n": 9,
+    "file": "01_data/phase11/catalogue/F9_classified_50000000.csv",
+    "sha256": "f4c994c4b40ea057dcfc3f712cf631d50e9bd31c32bcb36a1e6c6fc2e35c5056"
+  },
+  {
+    "field": "F10",
+    "group": "classified",
+    "target": 9,
+    "prefix": 50000000,
+    "query": "SELECT TOP 9 gs.source_id, gs.ra, gs.dec, gs.phot_g_mean_mag, gs.ruwe, gs.astrometric_matched_transits, gs.phot_variable_flag, gs.phot_variable_best_class, gs.random_index FROM gaiadr4.gaia_source AS gs JOIN gaiadr4.all_source_flags AS sf ON gs.source_id=sf.source_id WHERE 1=CONTAINS(POINT('ICRS',gs.ra,gs.dec),CIRCLE('ICRS',135.0,-45.0,2.0)) AND gs.phot_g_mean_mag BETWEEN 15 AND 19 AND gs.astrometric_matched_transits>=30 AND gs.ruwe<2.0 AND gs.phot_variable_flag='VARIABLE' AND gs.phot_variable_best_class IS NOT NULL AND gs.phot_variable_best_class NOT IN ('MICROLENSING') AND sf.has_epoch_photometry='true' AND sf.has_epoch_astrometry='true' AND gs.random_index < 50000000 ORDER BY gs.random_index",
+    "url": "https://gea.esac.esa.int/tap-server/tap/async",
+    "phases": [
+      "EXECUTING",
+      "EXECUTING",
+      "EXECUTING",
+      "EXECUTING",
+      "ABORTED"
+    ],
+    "status": "terminal_error",
+    "submission_http": 303,
+    "job_url": "https://gea.esac.esa.int/tap-server/tap/async/84942e98-0199-11f2-97d3-bc97e148b76b-O"
+  },
+  {
+    "field": "F9",
+    "group": "unclassified",
+    "target": 24,
+    "prefix": 50000000,
+    "query": "SELECT TOP 24 gs.source_id, gs.ra, gs.dec, gs.phot_g_mean_mag, gs.ruwe, gs.astrometric_matched_transits, gs.phot_variable_flag, gs.phot_variable_best_class, gs.random_index FROM gaiadr4.gaia_source AS gs JOIN gaiadr4.all_source_flags AS sf ON gs.source_id=sf.source_id WHERE 1=CONTAINS(POINT('ICRS',gs.ra,gs.dec),CIRCLE('ICRS',15.0,-35.0,2.0)) AND gs.phot_g_mean_mag BETWEEN 15 AND 19 AND gs.astrometric_matched_transits>=30 AND gs.ruwe<2.0 AND gs.phot_variable_flag IN ('VARIABLE','POSSIBLE') AND gs.phot_variable_best_class IS NULL AND sf.has_epoch_photometry='true' AND sf.has_epoch_astrometry='true' AND gs.random_index < 50000000 ORDER BY gs.random_index",
+    "url": "https://gea.esac.esa.int/tap-server/tap/async",
+    "phases": [
+      "EXECUTING",
+      "EXECUTING",
+      "COMPLETED"
+    ],
+    "status": "short_prefix",
+    "submission_http": 303,
+    "job_url": "https://gea.esac.esa.int/tap-server/tap/async/67ca2d26-0199-11f2-97d3-bc97e148b76b-O",
+    "n": 18,
+    "file": "01_data/phase11/catalogue/F9_unclassified_50000000.csv",
+    "sha256": "f5e8c65a293807c9b4cd49cbde40d3bc3b37671c60be0950dd25f4b62b8312d5"
+  },
+  {
+    "field": "F9",
+    "group": "unclassified",
+    "target": 24,
+    "prefix": 500000000,
+    "query": "SELECT TOP 24 gs.source_id, gs.ra, gs.dec, gs.phot_g_mean_mag, gs.ruwe, gs.astrometric_matched_transits, gs.phot_variable_flag, gs.phot_variable_best_class, gs.random_index FROM gaiadr4.gaia_source AS gs JOIN gaiadr4.all_source_flags AS sf ON gs.source_id=sf.source_id WHERE 1=CONTAINS(POINT('ICRS',gs.ra,gs.dec),CIRCLE('ICRS',15.0,-35.0,2.0)) AND gs.phot_g_mean_mag BETWEEN 15 AND 19 AND gs.astrometric_matched_transits>=30 AND gs.ruwe<2.0 AND gs.phot_variable_flag IN ('VARIABLE','POSSIBLE') AND gs.phot_variable_best_class IS NULL AND sf.has_epoch_photometry='true' AND sf.has_epoch_astrometry='true' AND gs.random_index < 500000000 ORDER BY gs.random_index",
+    "url": "https://gea.esac.esa.int/tap-server/tap/async",
+    "phases": [
+      "EXECUTING",
+      "EXECUTING",
+      "EXECUTING",
+      "COMPLETED"
+    ],
+    "status": "ok",
+    "submission_http": 303,
+    "job_url": "https://gea.esac.esa.int/tap-server/tap/async/8491e4a7-0199-11f2-97d3-bc97e148b76b-O",
+    "poll_errors": [
+      "<HTTPError 503: 'Service Unavailable'>"
+    ],
+    "n": 24,
+    "file": "01_data/phase11/catalogue/F9_unclassified_500000000.csv",
+    "sha256": "ac8b71720f14555aac8d19208ace6206bb57dcd594374cc95bb5a7dbcd3659c0"
+  },
+  {
+    "field": "F10",
+    "group": "unclassified",
+    "target": 24,
+    "prefix": 50000000,
+    "query": "SELECT TOP 24 gs.source_id, gs.ra, gs.dec, gs.phot_g_mean_mag, gs.ruwe, gs.astrometric_matched_transits, gs.phot_variable_flag, gs.phot_variable_best_class, gs.random_index FROM gaiadr4.gaia_source AS gs JOIN gaiadr4.all_source_flags AS sf ON gs.source_id=sf.source_id WHERE 1=CONTAINS(POINT('ICRS',gs.ra,gs.dec),CIRCLE('ICRS',135.0,-45.0,2.0)) AND gs.phot_g_mean_mag BETWEEN 15 AND 19 AND gs.astrometric_matched_transits>=30 AND gs.ruwe<2.0 AND gs.phot_variable_flag IN ('VARIABLE','POSSIBLE') AND gs.phot_variable_best_class IS NULL AND sf.has_epoch_photometry='true' AND sf.has_epoch_astrometry='true' AND gs.random_index < 50000000 ORDER BY gs.random_index",
+    "url": "https://gea.esac.esa.int/tap-server/tap/async",
+    "phases": [
+      "EXECUTING",
+      "EXECUTING",
+      "EXECUTING",
+      "EXECUTING",
+      "COMPLETED"
+    ],
+    "status": "ok",
+    "submission_http": 303,
+    "job_url": "https://gea.esac.esa.int/tap-server/tap/async/8a1220b2-0199-11f2-97d3-bc97e148b76b-O",
+    "n": 24,
+    "file": "01_data/phase11/catalogue/F10_unclassified_50000000.csv",
+    "sha256": "af9e3f8a4e1e2e0bc6a1a44d4f7f9586c8e028ae751b96f6d1540ef6f7badbef"
+  },
+  {
+    "field": "F11",
+    "group": "stable",
+    "target": 16,
+    "prefix": 50000000,
+    "query": "SELECT TOP 16 gs.source_id, gs.ra, gs.dec, gs.phot_g_mean_mag, gs.ruwe, gs.astrometric_matched_transits, gs.phot_variable_flag, gs.phot_variable_best_class, gs.random_index FROM gaiadr4.gaia_source AS gs JOIN gaiadr4.all_source_flags AS sf ON gs.source_id=sf.source_id WHERE 1=CONTAINS(POINT('ICRS',gs.ra,gs.dec),CIRCLE('ICRS',190.0,35.0,2.0)) AND gs.phot_g_mean_mag BETWEEN 15 AND 19 AND gs.astrometric_matched_transits>=45 AND gs.ruwe<1.4 AND gs.phot_variable_flag='NON_VARIABLE' AND sf.has_epoch_photometry='true' AND sf.has_epoch_astrometry='true' AND gs.random_index < 50000000 ORDER BY gs.random_index",
+    "url": "https://gea.esac.esa.int/tap-server/tap/async",
+    "phases": [
+      "EXECUTING",
+      "EXECUTING",
+      "EXECUTING",
+      "COMPLETED",
+      "COMPLETED"
+    ],
+    "status": "ok",
+    "submission_http": 303,
+    "job_url": "https://gea.esac.esa.int/tap-server/tap/async/94948f44-0199-11f2-97d3-bc97e148b76b-O",
+    "poll_errors": [
+      "<HTTPError 503: 'Service Unavailable'>"
+    ],
+    "n": 16,
+    "file": "01_data/phase11/catalogue/F11_stable_50000000.csv",
+    "sha256": "7b77d199c281e67a1cc4d43ae94bf70eba896b2fca2dd3fca2437ced9f48e74a"
+  },
+  {
+    "field": "F11",
+    "group": "classified",
+    "target": 9,
+    "prefix": 50000000,
+    "query": "SELECT TOP 9 gs.source_id, gs.ra, gs.dec, gs.phot_g_mean_mag, gs.ruwe, gs.astrometric_matched_transits, gs.phot_variable_flag, gs.phot_variable_best_class, gs.random_index FROM gaiadr4.gaia_source AS gs JOIN gaiadr4.all_source_flags AS sf ON gs.source_id=sf.source_id WHERE 1=CONTAINS(POINT('ICRS',gs.ra,gs.dec),CIRCLE('ICRS',190.0,35.0,2.0)) AND gs.phot_g_mean_mag BETWEEN 15 AND 19 AND gs.astrometric_matched_transits>=30 AND gs.ruwe<2.0 AND gs.phot_variable_flag='VARIABLE' AND gs.phot_variable_best_class IS NOT NULL AND gs.phot_variable_best_class NOT IN ('MICROLENSING') AND sf.has_epoch_photometry='true' AND sf.has_epoch_astrometry='true' AND gs.random_index < 50000000 ORDER BY gs.random_index",
+    "url": "https://gea.esac.esa.int/tap-server/tap/async",
+    "phases": [
+      "EXECUTING",
+      "EXECUTING",
+      "EXECUTING",
+      "COMPLETED"
+    ],
+    "status": "ok",
+    "submission_http": 303,
+    "job_url": "https://gea.esac.esa.int/tap-server/tap/async/b1e76eca-0199-11f2-97d3-bc97e148b76b-O",
+    "n": 9,
+    "file": "01_data/phase11/catalogue/F11_classified_50000000.csv",
+    "sha256": "e28dbb9456dffbccbfa6c68ab2339f8fad5acc13cabfc02b657a67c0e0950bfa"
+  },
+  {
+    "field": "F12",
+    "group": "unclassified",
+    "target": 24,
+    "prefix": 50000000,
+    "query": "SELECT TOP 24 gs.source_id, gs.ra, gs.dec, gs.phot_g_mean_mag, gs.ruwe, gs.astrometric_matched_transits, gs.phot_variable_flag, gs.phot_variable_best_class, gs.random_index FROM gaiadr4.gaia_source AS gs JOIN gaiadr4.all_source_flags AS sf ON gs.source_id=sf.source_id WHERE 1=CONTAINS(POINT('ICRS',gs.ra,gs.dec),CIRCLE('ICRS',330.0,-10.0,2.0)) AND gs.phot_g_mean_mag BETWEEN 15 AND 19 AND gs.astrometric_matched_transits>=30 AND gs.ruwe<2.0 AND gs.phot_variable_flag IN ('VARIABLE','POSSIBLE') AND gs.phot_variable_best_class IS NULL AND sf.has_epoch_photometry='true' AND sf.has_epoch_astrometry='true' AND gs.random_index < 50000000 ORDER BY gs.random_index",
+    "url": "https://gea.esac.esa.int/tap-server/tap/async",
+    "phases": [
+      "EXECUTING",
+      "EXECUTING",
+      "COMPLETED"
+    ],
+    "status": "ok",
+    "submission_http": 303,
+    "job_url": "https://gea.esac.esa.int/tap-server/tap/async/cac4cc3d-0199-11f2-97d3-bc97e148b76b-O",
+    "n": 24,
+    "file": "01_data/phase11/catalogue/F12_unclassified_50000000.csv",
+    "sha256": "9dfc30dce0b84b21851f52fd7b484044110812d8efbeb73911bbb557f98be329"
+  },
+  {
+    "field": "F12",
+    "group": "stable",
+    "target": 16,
+    "prefix": 50000000,
+    "query": "SELECT TOP 16 gs.source_id, gs.ra, gs.dec, gs.phot_g_mean_mag, gs.ruwe, gs.astrometric_matched_transits, gs.phot_variable_flag, gs.phot_variable_best_class, gs.random_index FROM gaiadr4.gaia_source AS gs JOIN gaiadr4.all_source_flags AS sf ON gs.source_id=sf.source_id WHERE 1=CONTAINS(POINT('ICRS',gs.ra,gs.dec),CIRCLE('ICRS',330.0,-10.0,2.0)) AND gs.phot_g_mean_mag BETWEEN 15 AND 19 AND gs.astrometric_matched_transits>=45 AND gs.ruwe<1.4 AND gs.phot_variable_flag='NON_VARIABLE' AND sf.has_epoch_photometry='true' AND sf.has_epoch_astrometry='true' AND gs.random_index < 50000000 ORDER BY gs.random_index",
+    "url": "https://gea.esac.esa.int/tap-server/tap/async",
+    "phases": [
+      "EXECUTING",
+      "EXECUTING",
+      "EXECUTING",
+      "COMPLETED"
+    ],
+    "status": "ok",
+    "submission_http": 303,
+    "job_url": "https://gea.esac.esa.int/tap-server/tap/async/b4a6b615-0199-11f2-97d3-bc97e148b76b-O",
+    "poll_errors": [
+      "<HTTPError 503: 'Service Unavailable'>",
+      "<HTTPError 503: 'Service Unavailable'>"
+    ],
+    "n": 16,
+    "file": "01_data/phase11/catalogue/F12_stable_50000000.csv",
+    "sha256": "f618d9f73127eb2850e92ab9202dc47f5a25bccc61229fc2663d4561718dda6a"
+  },
+  {
+    "field": "F11",
+    "group": "unclassified",
+    "target": 24,
+    "prefix": 50000000,
+    "query": "SELECT TOP 24 gs.source_id, gs.ra, gs.dec, gs.phot_g_mean_mag, gs.ruwe, gs.astrometric_matched_transits, gs.phot_variable_flag, gs.phot_variable_best_class, gs.random_index FROM gaiadr4.gaia_source AS gs JOIN gaiadr4.all_source_flags AS sf ON gs.source_id=sf.source_id WHERE 1=CONTAINS(POINT('ICRS',gs.ra,gs.dec),CIRCLE('ICRS',190.0,35.0,2.0)) AND gs.phot_g_mean_mag BETWEEN 15 AND 19 AND gs.astrometric_matched_transits>=30 AND gs.ruwe<2.0 AND gs.phot_variable_flag IN ('VARIABLE','POSSIBLE') AND gs.phot_variable_best_class IS NULL AND sf.has_epoch_photometry='true' AND sf.has_epoch_astrometry='true' AND gs.random_index < 50000000 ORDER BY gs.random_index",
+    "url": "https://gea.esac.esa.int/tap-server/tap/async",
+    "phases": [
+      "EXECUTING",
+      "EXECUTING",
+      "EXECUTING",
+      "COMPLETED"
+    ],
+    "status": "short_prefix",
+    "submission_http": 303,
+    "job_url": "https://gea.esac.esa.int/tap-server/tap/async/af61ae1e-0199-11f2-97d3-bc97e148b76b-O",
+    "n": 16,
+    "file": "01_data/phase11/catalogue/F11_unclassified_50000000.csv",
+    "sha256": "5413f7eec9e46e69dcbbe8607a1f6025c28a10ff111366fda3659986c1e7a339"
+  },
+  {
+    "field": "F11",
+    "group": "unclassified",
+    "target": 24,
+    "prefix": 500000000,
+    "query": "SELECT TOP 24 gs.source_id, gs.ra, gs.dec, gs.phot_g_mean_mag, gs.ruwe, gs.astrometric_matched_transits, gs.phot_variable_flag, gs.phot_variable_best_class, gs.random_index FROM gaiadr4.gaia_source AS gs JOIN gaiadr4.all_source_flags AS sf ON gs.source_id=sf.source_id WHERE 1=CONTAINS(POINT('ICRS',gs.ra,gs.dec),CIRCLE('ICRS',190.0,35.0,2.0)) AND gs.phot_g_mean_mag BETWEEN 15 AND 19 AND gs.astrometric_matched_transits>=30 AND gs.ruwe<2.0 AND gs.phot_variable_flag IN ('VARIABLE','POSSIBLE') AND gs.phot_variable_best_class IS NULL AND sf.has_epoch_photometry='true' AND sf.has_epoch_astrometry='true' AND gs.random_index < 500000000 ORDER BY gs.random_index",
+    "url": "https://gea.esac.esa.int/tap-server/tap/async",
+    "phases": [
+      "EXECUTING",
+      "EXECUTING",
+      "COMPLETED"
+    ],
+    "status": "ok",
+    "submission_http": 303,
+    "job_url": "https://gea.esac.esa.int/tap-server/tap/async/d868788e-0199-11f2-97d3-bc97e148b76b-O",
+    "n": 24,
+    "file": "01_data/phase11/catalogue/F11_unclassified_500000000.csv",
+    "sha256": "e9c3220a0985e67507ab268c74e1e3bb45217c6610ca4919b3d9c6d1c9690d41"
+  },
+  {
+    "field": "F12",
+    "group": "classified",
+    "target": 9,
+    "prefix": 50000000,
+    "query": "SELECT TOP 9 gs.source_id, gs.ra, gs.dec, gs.phot_g_mean_mag, gs.ruwe, gs.astrometric_matched_transits, gs.phot_variable_flag, gs.phot_variable_best_class, gs.random_index FROM gaiadr4.gaia_source AS gs JOIN gaiadr4.all_source_flags AS sf ON gs.source_id=sf.source_id WHERE 1=CONTAINS(POINT('ICRS',gs.ra,gs.dec),CIRCLE('ICRS',330.0,-10.0,2.0)) AND gs.phot_g_mean_mag BETWEEN 15 AND 19 AND gs.astrometric_matched_transits>=30 AND gs.ruwe<2.0 AND gs.phot_variable_flag='VARIABLE' AND gs.phot_variable_best_class IS NOT NULL AND gs.phot_variable_best_class NOT IN ('MICROLENSING') AND sf.has_epoch_photometry='true' AND sf.has_epoch_astrometry='true' AND gs.random_index < 50000000 ORDER BY gs.random_index",
+    "url": "https://gea.esac.esa.int/tap-server/tap/async",
+    "phases": [
+      "EXECUTING",
+      "EXECUTING",
+      "COMPLETED"
+    ],
+    "status": "ok",
+    "submission_http": 303,
+    "job_url": "https://gea.esac.esa.int/tap-server/tap/async/e039f7c6-0199-11f2-97d3-bc97e148b76b-O",
+    "poll_errors": [
+      "<HTTPError 503: 'Service Unavailable'>"
+    ],
+    "n": 9,
+    "file": "01_data/phase11/catalogue/F12_classified_50000000.csv",
+    "sha256": "73f986aecc4064df79549cfbd50eea1a8b5c749b0c96da245488a6709d1b208b"
+  }
+]

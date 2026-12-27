@@ -1,0 +1,7 @@
+cohort,truth,conditional_flags,ablation_pass,refit_pass,influence_unevaluable,retained
+calibration,ellis,19,17,19,0,17
+calibration,multivisit_confound,6,6,6,0,6
+calibration,scan_correlated,2,1,2,0,1
+calibration,visit_artifact,6,6,3,0,3
+transfer,ellis,17,16,17,0,16
+transfer,scan_correlated,2,1,2,0,1

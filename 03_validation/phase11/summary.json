@@ -1,0 +1,32 @@
+{
+  "cohorts": {
+    "calibration": {
+      "planned": 2048,
+      "scored": 1193,
+      "source_clusters": 41,
+      "status": "incomplete"
+    },
+    "transfer": {
+      "planned": 448,
+      "scored": 448,
+      "source_clusters": 56,
+      "status": "complete"
+    }
+  },
+  "real": {
+    "requested": 196,
+    "selected": 187,
+    "both": 165,
+    "ingested": 165,
+    "scored": 165,
+    "old_final_flag": 2,
+    "wide_after_orbit": 0,
+    "predictive_screened": 0,
+    "conditional_predictive": 0,
+    "influence_screened": 0
+  },
+  "tiers": {
+    "0": 163,
+    "1": 2
+  }
+}

@@ -1,0 +1,13 @@
+cohort,origin,log10_radius_lower,truth,N,source_clusters,old_final_flag,wide_after_orbit,predictive_screened,conditional_predictive,influence_screened
+calibration,archive_transfer,5,ellis,24,12,8,7,0,0,0
+calibration,archive_transfer,5,point,24,12,0,0,0,0,0
+calibration,archive_transfer,6,ellis,23,12,3,3,0,0,0
+calibration,archive_transfer,6,point,23,12,0,0,0,0,0
+calibration,fresh,5,ellis,58,29,23,28,2,4,2
+calibration,fresh,5,point,58,29,1,2,0,0,0
+calibration,fresh,6,ellis,58,29,17,20,10,15,15
+calibration,fresh,6,point,58,29,1,1,0,0,0
+transfer,fresh_prospective,5,ellis,56,56,18,24,6,8,7
+transfer,fresh_prospective,5,point,56,56,0,0,0,0,0
+transfer,fresh_prospective,6,ellis,56,56,12,18,7,9,9
+transfer,fresh_prospective,6,point,56,56,0,1,0,0,0

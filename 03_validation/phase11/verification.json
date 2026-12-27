@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "protocol_sha256": "3650f872b0eed621da3a3b69dc1db1df6b76336b078b1b559d5ae45aac01a367",
+  "inherited_files_verified": 8243,
+  "frozen_modules_verified": 20,
+  "simulation_events_verified": 1641,
+  "injection_arrays_verified": 1641,
+  "conditional_sim_evidence": 87,
+  "real_sources_checked": 165,
+  "conditional_real_evidence": 0,
+  "acquisition_evidence_files_hashed": 1730,
+  "cohorts": {
+    "calibration": {
+      "planned": 2048,
+      "scored": 1193,
+      "source_clusters": 41,
+      "status": "incomplete"
+    },
+    "transfer": {
+      "planned": 448,
+      "scored": 448,
+      "source_clusters": 56,
+      "status": "complete"
+    }
+  },
+  "scope": "recreated every completed synthetic input and verified score membership, nested boolean rules, saved conditional residuals and influence arithmetic; not a full independent refit"
+}

@@ -1,0 +1,27 @@
+{
+  "archive": "Ellis_Wormhole_Week11_Large_Scale_Calibration_Checkpoint.zip",
+  "sha256": "edbe537719f41fd542caec0690d96dd30873f41c8a974f4e856f71b3a858bfbd",
+  "bytes": 173134501,
+  "scientific_files": 11823,
+  "uncompressed_bytes": 440062294,
+  "previous_release": "v0.10.0",
+  "previous_files_byte_crc_preserved": 8243,
+  "new_files": 3579,
+  "simulation_events_verified": 1641,
+  "real_sources_scored": 165,
+  "protocol_sha256": "3650f872b0eed621da3a3b69dc1db1df6b76336b078b1b559d5ae45aac01a367",
+  "completion": {
+    "calibration": {
+      "planned": 2048,
+      "scored": 1193,
+      "source_clusters": 41,
+      "status": "incomplete"
+    },
+    "transfer": {
+      "planned": 448,
+      "scored": 448,
+      "source_clusters": 56,
+      "status": "complete"
+    }
+  }
+}

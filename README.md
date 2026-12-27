@@ -1,7 +1,11 @@
-# Ellis Wormhole — Gaia DR4 lensing research (phases 1–10)
+# Ellis Wormhole — Gaia DR4 lensing research (phases 1–11)
 
-**Research status (27 December 2026):** Preliminary observational and simulation work, including locked Phase 10 Track A pilot: 832 newly simulated cases and 66 independently selected fresh Gaia controls scored. No astrophysical wormhole is confirmed and no calibrated population exclusion is claimed. Phases 11–14 remain future work.
+**Research status (27 December 2026):** Unreviewed exploratory research. Phase 11 tests 1,641 new injections and 165 newly scored Gaia sources under the previously locked detector. No confirmed astrophysical wormhole or calibrated survey-level exclusion. Phases 12–14 remain future work.
 
+- [Phase 11 scientific supplement (PDF)](04_results/Ellis_Wormhole_Phase11_Scientific_Supplement.pdf)
+- [Phase 11 report](04_results/Week11_Large_Scale_Calibration_Report.md)
+- [Phase 11 full archive manifest](PHASE11_ARCHIVE_MANIFEST.json)
+- [Phase 11 prospective candidate ranking](03_validation/phase11/real/candidate_ranking.csv)
 - [Phase 10 scientific supplement (PDF)](04_results/Ellis_Wormhole_Phase10_Scientific_Supplement.pdf)
 - [Phase 10 report](04_results/Week10_Predictive_Influence_Validation_Report.md)
 - [Phase 10 full reproducibility archive and checksums](PHASE10_ARCHIVE_MANIFEST.json)
@@ -182,7 +186,7 @@ python 05_manuscript/make_manuscript_figures.py
 python 05_manuscript/build_pdf.py
 ```
 
-Data credit: ESA/Gaia/DPAC. See the manuscript references and Gaia DR4 credit instructions: https://gea.esac.esa.int/archive/documentation/GDR4/Miscellaneous/sec_credit_and_citation_instructions/ . Authorship, affiliations, contributor statements and source-code licensing must be confirmed by the project owner before external submission. The original manuscript describes Phases 1–9 and its original roadmap; see the independent Phase 10 supplement below. Phases 11–14 remain proposals.
+Data credit: ESA/Gaia/DPAC. See the manuscript references and Gaia DR4 credit instructions: https://gea.esac.esa.int/archive/documentation/GDR4/Miscellaneous/sec_credit_and_citation_instructions/ . Authorship, affiliations, contributor statements and source-code licensing must be confirmed by the project owner before external submission. The original manuscript describes Phases 1–9 and its original roadmap; see the independent Phase 10 supplement below. Phase 11 is documented below; Phases 12–14 remain proposals.
 
 ## Phase 10: locked independent predictive visit-influence validation
 
@@ -207,3 +211,17 @@ python 02_code/phase10_report.py
 python 02_code/phase10_pdf.py
 ```
 To repeat expensive fits, run `phase10_simulate.py --cohort archive_transfer --workers 6`, then `--cohort fresh`, and `phase10_real.py --workers 2`. The scripts resume existing tables; preserve recorded scores before forcing a new fit. Catalogue and DataLink retrieval code documents historical requests, not a requirement to reproduce the archived experiment. Do not silently replace missing sources. Download raw and derived data, draw records, injected arrays, full score and prediction tables, hashes and previous outputs from the full release archive. Install ReportLab and Pillow to build the PDF.
+
+## Phase 11: large-scale nuisance calibration and prospective candidate search
+
+See the [scientific supplement](04_results/Ellis_Wormhole_Phase11_Scientific_Supplement.pdf), [full report](04_results/Week11_Large_Scale_Calibration_Report.md), [locked protocol](03_validation/phase11/PROTOCOL.md), [audit](03_validation/phase11/verification.json), and [ranked observations](03_validation/phase11/real/candidate_ranking.csv). All Phase 10 gates remain unchanged; the Phase 11 new signals comprise eight nuisance families and matched finite-source lens events.
+
+- **Calibration:** 1193/2048 planned simulations; Ellis recovery P8/P9/P10 = 12/163, 19/163, 17/163; non-Ellis flags P8/P9/P10 = 7/1030, 14/1030, 10/1030.
+- **Transfer:** 448/448 planned simulations; Ellis recovery P8/P9/P10 = 13/112, 17/112, 16/112; non-Ellis flags P8/P9/P10 = 2/336, 2/336, 1/336.
+- **Prospective selection:** 187/196 targets selected, 165 paired, 165 ingested, 165 scored. Original/reference/P9/P10 flags 2/0/0/0. Catalogue classes are noisy and unscored sources are not negatives.
+
+**Provisional resource-limited checkpoint:** some locked events remain unscored. The source/trial processing order is not a randomized stopping sample; no unscored draw counts as a negative. Resume with the same manifests, code and thresholds.
+
+Calibration draws on prior cadences are not independent observations. Confidence limits are conditional/descriptive, not the all-sky false-positive rate. Any surviving non-Ellis signal demonstrates a failure mode; any ranked real anomaly requires more conventional modelling and independent follow-up. No population exclusion is claimed.
+
+Reproduction: extract the full v0.11.0 checkpoint into a clean directory, keep the verified v0.10.0 checkpoint ZIP in its parent directory, and run the Phase 11 verification, report, caseplot and PDF scripts. Source code for exact archive retrieval and costly simulations is included; existing score shards resume rather than force a refit. The archived previous phases are unchanged.

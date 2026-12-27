@@ -1,0 +1,15 @@
+cohort,origin,quality_stratum,truth,N,source_clusters,old_final_flag,wide_after_orbit,predictive_screened,conditional_predictive,influence_screened
+calibration,archive_transfer,AGIS CCD fraction <0.98,Ellis,31,8,8,7,0,0,0
+calibration,archive_transfer,AGIS CCD fraction <0.98,Non-Ellis,156,8,23,22,0,2,2
+calibration,archive_transfer,AGIS CCD fraction >=0.98,Ellis,16,4,3,3,0,0,0
+calibration,archive_transfer,AGIS CCD fraction >=0.98,Non-Ellis,74,4,15,9,0,1,1
+calibration,fresh,AGIS <25 matched,Ellis,8,2,0,1,0,0,0
+calibration,fresh,AGIS <25 matched,Non-Ellis,56,2,5,5,0,0,0
+calibration,fresh,AGIS CCD fraction <0.98,Ellis,28,7,9,10,0,3,3
+calibration,fresh,AGIS CCD fraction <0.98,Non-Ellis,196,7,22,27,1,0,0
+calibration,fresh,AGIS CCD fraction >=0.98,Ellis,80,20,31,37,12,16,14
+calibration,fresh,AGIS CCD fraction >=0.98,Non-Ellis,548,20,122,120,6,11,7
+transfer,fresh_prospective,AGIS CCD fraction <0.98,Ellis,46,23,12,16,6,7,7
+transfer,fresh_prospective,AGIS CCD fraction <0.98,Non-Ellis,138,23,23,23,0,0,0
+transfer,fresh_prospective,AGIS CCD fraction >=0.98,Ellis,66,33,18,26,7,10,9
+transfer,fresh_prospective,AGIS CCD fraction >=0.98,Non-Ellis,198,33,35,31,2,2,1

@@ -1,0 +1,7 @@
+source_id,cohort,trial,truth,nominated_visit,simulated_corrupted_visits,nominated_matches_corruption,known_corruption_gain,total_gain,gain_after_nominated,P10_flag,oracle_refit_status,oracle_wide_delta,oracle_wide_improvement,oracle_wide_initial_flag
+2967991764985559808,calibration,visit_artifact_1,visit_artifact,1,6,False,0.0,511.5660315187701,240.99699770107213,True,evaluated,7.96023662541603,22.968350387220028,False
+2967991764985559808,calibration,visit_artifact_2,visit_artifact,2,2,True,1780.4898474650365,4202.299116939348,2421.809269474312,False,evaluated,6.104576277664563,24.04087550551739,False
+2969217308132908928,calibration,visit_artifact_1,visit_artifact,0,7,False,71.5831473896742,1421.2729071579424,344.0820009657696,True,evaluated,3.2514824987723756,7.90187401911453,False
+2969217308132908928,calibration,visit_artifact_2,visit_artifact,37,37,True,151.42629136765402,299.82516189017076,148.3988705225168,False,evaluated,3.3028893259065484,7.831210028318523,False
+2969582242912996992,calibration,visit_artifact_0,visit_artifact,3,12,False,0.0,169.66121428865313,139.88894923974752,True,evaluated,3.7826487328078144,14.954211800703064,False
+2975388763821074432,calibration,visit_artifact_2,visit_artifact,25,25,True,711.798306494482,753.239783639091,41.441477144609166,False,evaluated,1.4252521516648073,8.004514380688335,False
