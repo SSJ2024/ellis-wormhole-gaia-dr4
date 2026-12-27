@@ -1,0 +1,13 @@
+{
+  "archive": "Ellis_Wormhole_Week10_Predictive_Influence_Checkpoint.zip",
+  "sha256": "126359d47d9e4fdce2c56df23508cf539422d3b7f910a09b6c073a40d50be051",
+  "bytes": 109344771,
+  "scientific_files": 8244,
+  "uncompressed_bytes": 293876770,
+  "previous_release": "v0.9.0",
+  "previous_files_byte_crc_preserved": 4857,
+  "new_files": 3386,
+  "simulation_events": 832,
+  "real_sources_scored": 66,
+  "protocol_sha256": "870067a64916fb58558520788559f1232e04eab5d0c0a9a69884bf094b0de95c"
+}

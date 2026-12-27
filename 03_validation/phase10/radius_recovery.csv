@@ -1,0 +1,5 @@
+cohort,radius_lower,N,old_final_flag,wide_after_orbit,quality_screened,predictive_screened,joint_supported,conditional_predictive,influence_screened
+archive_transfer,5,48,16,22,2,1,5,4,4
+archive_transfer,6,48,10,10,3,3,6,6,6
+fresh,5,80,34,40,12,9,18,16,13
+fresh,6,80,18,26,16,16,21,19,19

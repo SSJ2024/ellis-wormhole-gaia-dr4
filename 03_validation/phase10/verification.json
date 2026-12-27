@@ -1,0 +1,31 @@
+{
+  "protocol_sha256": "870067a64916fb58558520788559f1232e04eab5d0c0a9a69884bf094b0de95c",
+  "frozen_code_files": 14,
+  "prospective_selected": 78,
+  "prospective_raw_pairs": 68,
+  "prospective_scored": 66,
+  "real_conditional_evidence": 0,
+  "verified_raw_products": 145,
+  "cohorts": {
+    "archive_transfer": {
+      "cadences": 24,
+      "planned": 312,
+      "scored": 312,
+      "conditional_evidence": 13,
+      "status": "complete"
+    },
+    "fresh": {
+      "cadences": 40,
+      "planned": 520,
+      "scored": 520,
+      "conditional_evidence": 48,
+      "status": "complete"
+    }
+  },
+  "simulation_events_verified": 832,
+  "simulation_conditional_evidence_verified": 61,
+  "injection_files_hashed": 2496,
+  "new_data_files_hashed": 397,
+  "evidence_files_hashed": 415,
+  "status": "passed"
+}

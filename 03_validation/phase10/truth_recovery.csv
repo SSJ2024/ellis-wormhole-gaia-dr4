@@ -1,0 +1,15 @@
+cohort,truth,N,old_final_flag,wide_after_orbit,quality_screened,predictive_screened,joint_supported,conditional_predictive,influence_screened
+archive_transfer,ellis,96,26,32,5,4,11,10,10
+archive_transfer,point,96,0,0,0,0,0,0,0
+archive_transfer,visit_artifact,24,6,4,0,0,0,0,0
+archive_transfer,aperiodic_blend,24,3,4,0,0,0,0,0
+archive_transfer,multivisit_confound,24,5,4,0,0,1,1,0
+archive_transfer,double_visit_artifact,24,10,9,1,0,1,0,0
+archive_transfer,eclipse_blend,24,0,0,0,0,0,0,0
+fresh,ellis,160,52,66,28,25,39,35,32
+fresh,point,160,0,3,0,0,0,0,0
+fresh,visit_artifact,40,17,14,5,3,5,0,0
+fresh,aperiodic_blend,40,6,6,0,0,0,0,0
+fresh,multivisit_confound,40,17,20,2,0,3,1,0
+fresh,double_visit_artifact,40,17,14,1,1,1,0,0
+fresh,eclipse_blend,40,0,0,0,0,0,0,0

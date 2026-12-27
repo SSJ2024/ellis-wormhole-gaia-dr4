@@ -1,0 +1,9 @@
+cohort,truth,contrast,rate_difference,cluster_lo,cluster_hi,source_clusters,events
+archive_transfer,Ellis,P10 − P9,0.0,0.0,0.0,24,96
+archive_transfer,Ellis,P9 − P8,0.0625,0.020833333333333332,0.125,24,96
+archive_transfer,Non-Ellis,P10 − P9,-0.004629629629629629,-0.013888888888888888,0.0,24,216
+archive_transfer,Non-Ellis,P9 − P8,0.004629629629629629,0.0,0.013888888888888888,24,216
+fresh,Ellis,P10 − P9,-0.01875,-0.04375,0.0,40,160
+fresh,Ellis,P9 − P8,0.0625,0.025,0.1,40,160
+fresh,Non-Ellis,P10 − P9,-0.002777777777777778,-0.008333333333333333,0.0,40,360
+fresh,Non-Ellis,P9 − P8,-0.008333333333333333,-0.025,0.002777777777777778,40,360

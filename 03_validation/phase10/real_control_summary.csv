@@ -1,0 +1,7 @@
+field,group,selected,photometry,astrometry,both,ingested,N,Original,Reference,P8 quality,P8 predictive,P9 joint,P9 predictive,P10 influence
+F7,stable_standard,12,12,12,12,12,12,0,0,0,0,0,0,0
+F7,stable_challenge,12,10,12,10,9,9,1,0,0,0,0,0,0
+F8,stable_standard,12,12,12,12,12,12,0,0,0,0,0,0,0
+F8,stable_challenge,12,11,8,7,7,7,0,0,0,0,0,0,0
+F7,eclipsing,15,15,15,15,15,15,0,0,0,0,0,0,0
+F8,other_variable,15,13,13,12,11,11,0,0,0,0,0,0,0

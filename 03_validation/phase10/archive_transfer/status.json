@@ -1,0 +1,8 @@
+{
+  "cohort": "archive_transfer",
+  "eligible_cadences": 24,
+  "planned_events": 312,
+  "scored_events": 312,
+  "failed_source_ids": [],
+  "status": "complete"
+}

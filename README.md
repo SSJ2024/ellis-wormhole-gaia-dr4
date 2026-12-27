@@ -1,15 +1,18 @@
-# Ellis Wormhole — Gaia DR4 lensing research (phases 1–9)
+# Ellis Wormhole — Gaia DR4 lensing research (phases 1–10)
 
-**Research status (26 December 2026):** Preliminary observational and simulation work. No credible Ellis wormhole candidate or calibrated population exclusion was found. The proposed phases 10–14 are future work.
+**Research status (27 December 2026):** Preliminary observational and simulation work, including locked Phase 10 Track A pilot: 832 newly simulated cases and 66 independently selected fresh Gaia controls scored. No astrophysical wormhole is confirmed and no calibrated population exclusion is claimed. Phases 11–14 remain future work.
 
-- [Scientific manuscript (PDF)](05_manuscript/Ellis_Wormhole_Gaia_DR4_Scientific_Manuscript.pdf)
+- [Phase 10 scientific supplement (PDF)](04_results/Ellis_Wormhole_Phase10_Scientific_Supplement.pdf)
+- [Phase 10 report](04_results/Week10_Predictive_Influence_Validation_Report.md)
+- [Phase 10 full reproducibility archive and checksums](PHASE10_ARCHIVE_MANIFEST.json)
+- [Scientific manuscript (Phases 1–9 PDF)](05_manuscript/Ellis_Wormhole_Gaia_DR4_Scientific_Manuscript.pdf)
 - [Editable manuscript](05_manuscript/manuscript.md)
 - [Phase reports and figures](04_results/)
 - [Analysis code](02_code/)
 - [Complete reproducibility archive and historical checkpoints](https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/releases)
 - [Archive verification details](ARCHIVE_MANIFEST.json)
 
-The repository tree provides the principal sources, reports, figures and summary tables for browsing. The complete release archive preserves all 4,858 scientific files with their original paths, including the raw Gaia observations, synthetic injection files, logs and complete derived tables. Extract into a fresh directory before running full offline reproduction. The original cumulative checkpoint README is retained below.
+The repository tree provides the principal sources, reports, figures and summary tables for browsing. The v0.9.0 release preserves its original 4,858 scientific files. The versioned v0.10.0 cumulative archive additionally preserves Phase 10 raw observations, injected measurements, logs, full score tables and evidence with their original paths. Extract into a fresh directory before running full offline reproduction. The original cumulative checkpoint README is retained below.
 
 ---
 
@@ -179,4 +182,28 @@ python 05_manuscript/make_manuscript_figures.py
 python 05_manuscript/build_pdf.py
 ```
 
-Data credit: ESA/Gaia/DPAC. See the manuscript references and Gaia DR4 credit instructions: https://gea.esac.esa.int/archive/documentation/GDR4/Miscellaneous/sec_credit_and_citation_instructions/ . Authorship, affiliations, contributor statements and source-code licensing must be confirmed by the project owner before external submission. All Phase 10–14 activities are proposals, not completed results.
+Data credit: ESA/Gaia/DPAC. See the manuscript references and Gaia DR4 credit instructions: https://gea.esac.esa.int/archive/documentation/GDR4/Miscellaneous/sec_credit_and_citation_instructions/ . Authorship, affiliations, contributor statements and source-code licensing must be confirmed by the project owner before external submission. The original manuscript describes Phases 1–9 and its original roadmap; see the independent Phase 10 supplement below. Phases 11–14 remain proposals.
+
+## Phase 10: locked independent predictive visit-influence validation
+
+Read [the Phase 10 scientific supplement](04_results/Ellis_Wormhole_Phase10_Scientific_Supplement.pdf), [the full report](04_results/Week10_Predictive_Influence_Validation_Report.md), and the [pre-acquisition protocol](03_validation/phase10/PROTOCOL.md). All fourteen inherited detector modules match the Week 9 checkpoint byte-for-byte.
+
+The new conditional predictive influence tier requires a held-out null-minus-Ellis gain ≥9 after subtracting the greatest signed visit contribution without refitting, and a separate full joint-model fit on the remaining visits with ≥25 matched observations, rank 5, point-minus-Ellis Δχ²≥15 and null-minus-Ellis Δχ²≥25. All prior tiers remain unchanged.
+
+- **Archival injection transfer:** 312 events, 96 Ellis cases; Phase8/P9/P10 recover 4/96, 10/96, 10/96; non-Ellis flags P9 1/216 → P10 0/216. These cadences were previously observed, but had not been used for injections.
+- **Fresh independent injection cohort:** 520 events, 160 Ellis cases; Phase8/P9/P10 recover 25/160, 35/160, 32/160; non-Ellis flags P9 1/360 → P10 0/360. The inputs are synthetic signals on real Gaia cadences, not wormhole observations.
+- **Fresh observational controls:** 78/78 selected, 68 paired acquisitions, 66 scored. Original/reference/P9/P10 flags 1/0/0/0. The sole original-only flag is rejected by the broader lens comparison and a periodic orbital-motion competitor; it is not a credible wormhole candidate. This sample is additional to the original 360-target programme (178 selected, 169 scored through Phase 9). Missing data and unscored targets are not negatives.
+
+This bounded experiment does not establish all-sky sensitivity or specificity. Phase 10 is an additional prioritization label, not a replacement for Phase 9 or a discovery claim. The scientific supplement and full Markdown report explain the marginal nuisance rejection and any sensitivity losses, and include supplementary figures, stratified counts and source-cluster bootstrap intervals.
+
+Full offline reproduce (extract the cumulative v0.10.0 archive into a clean directory, and place the exact Week 9 ZIP in the parent directory for frozen-code checks):
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python 02_code/phase10_tests.py
+python 02_code/phase10_verify.py
+python 02_code/phase10_real_diagnostic.py
+python 02_code/phase10_caseplot.py
+python 02_code/phase10_report.py
+python 02_code/phase10_pdf.py
+```
+To repeat expensive fits, run `phase10_simulate.py --cohort archive_transfer --workers 6`, then `--cohort fresh`, and `phase10_real.py --workers 2`. The scripts resume existing tables; preserve recorded scores before forcing a new fit. Catalogue and DataLink retrieval code documents historical requests, not a requirement to reproduce the archived experiment. Do not silently replace missing sources. Download raw and derived data, draw records, injected arrays, full score and prediction tables, hashes and previous outputs from the full release archive. Install ReportLab and Pillow to build the PDF.

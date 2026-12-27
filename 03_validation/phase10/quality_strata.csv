@@ -1,0 +1,9 @@
+cohort,stratum,truth,sources,N,old_final_flag,wide_after_orbit,quality_screened,predictive_screened,joint_supported,conditional_predictive,influence_screened
+archive_transfer,CCD fraction < 0.98,Ellis,14,56,16,19,3,2,6,5,5
+archive_transfer,CCD fraction < 0.98,Non-Ellis,14,126,14,14,1,0,2,1,0
+archive_transfer,CCD fraction ≥ 0.98,Ellis,10,40,10,13,2,2,5,5,5
+archive_transfer,CCD fraction ≥ 0.98,Non-Ellis,10,90,10,7,0,0,0,0,0
+fresh,CCD fraction < 0.98,Ellis,13,52,12,19,6,6,7,7,6
+fresh,CCD fraction < 0.98,Non-Ellis,13,117,13,17,2,2,2,0,0
+fresh,CCD fraction ≥ 0.98,Ellis,27,108,40,47,22,19,32,28,26
+fresh,CCD fraction ≥ 0.98,Non-Ellis,27,243,44,40,6,2,7,1,0

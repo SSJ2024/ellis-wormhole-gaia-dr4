@@ -1,0 +1,17 @@
+cohort,truth,gate,flags,n,rate,event_exact_lo,event_exact_hi
+archive_transfer,Ellis,predictive_screened,4,96,0.041666666666666664,0.011467689166132269,0.10325744444981882
+archive_transfer,Ellis,conditional_predictive,10,96,0.10416666666666667,0.051094201455050586,0.18323316939738932
+archive_transfer,Ellis,influence_screened,10,96,0.10416666666666667,0.051094201455050586,0.18323316939738932
+archive_transfer,Ellis,P10 retention given P9,10,10,1.0,0.6915028921812392,1.0
+archive_transfer,Non-Ellis,predictive_screened,0,216,0.0,0.0,0.01693314073693567
+archive_transfer,Non-Ellis,conditional_predictive,1,216,0.004629629629629629,0.00011720520493457797,0.025523321937980025
+archive_transfer,Non-Ellis,influence_screened,0,216,0.0,0.0,0.01693314073693567
+archive_transfer,Non-Ellis,P10 retention given P9,0,1,0.0,0.0,0.975
+fresh,Ellis,predictive_screened,25,160,0.15625,0.10374175499609095,0.22195622635932022
+fresh,Ellis,conditional_predictive,35,160,0.21875,0.15734677020408241,0.2908683038156805
+fresh,Ellis,influence_screened,32,160,0.2,0.14100442679828862,0.2704465699849481
+fresh,Ellis,P10 retention given P9,32,35,0.9142857142857143,0.7694249813411228,0.9819623601857825
+fresh,Non-Ellis,predictive_screened,4,360,0.011111111111111112,0.003035472393008082,0.02820304836195017
+fresh,Non-Ellis,conditional_predictive,1,360,0.002777777777777778,7.032477149812385e-05,0.015378874001262689
+fresh,Non-Ellis,influence_screened,0,360,0.0,0.0,0.010194566882012404
+fresh,Non-Ellis,P10 retention given P9,0,1,0.0,0.0,0.975

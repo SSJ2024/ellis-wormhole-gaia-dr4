@@ -1,0 +1,5 @@
+cohort,truth,conditional_flags,ablation_pass,refit_pass,unevaluable,both_pass
+archive_transfer,Ellis,10,10,10,0,10
+archive_transfer,Non-Ellis,1,0,1,0,0
+fresh,Ellis,35,32,35,0,32
+fresh,Non-Ellis,1,0,1,0,0
