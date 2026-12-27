@@ -1,0 +1,54 @@
+{
+  "archive": "Ellis_Wormhole_GitHub_Repository.zip",
+  "sha256": "f4fd2911cfb7eb7c8693fc9ff700a7b2045186d8e9ed29851c33945ccdce4687",
+  "bytes": 65644297,
+  "scientific_files": 4858,
+  "uncompressed_bytes": 169598463,
+  "historical_checkpoints": [
+    {
+      "file": "Ellis_Wormhole_Week1_Checkpoint.zip",
+      "sha256": "9513a1f83f40ebb3a5bda854cf9935fd530ef1cc8be1896480d962020848dcdf",
+      "bytes": 902601
+    },
+    {
+      "file": "Ellis_Wormhole_Week2_Development_Checkpoint.zip",
+      "sha256": "b8c72a7ebb17437359473953260b11067622cd6644685da7c7a750613f7f2d38",
+      "bytes": 4864458
+    },
+    {
+      "file": "Ellis_Wormhole_Week3_Validation_Checkpoint.zip",
+      "sha256": "41234c858d09560d3b58465717140958f49af8ffdb82017451a838afdecccb98",
+      "bytes": 10038763
+    },
+    {
+      "file": "Ellis_Wormhole_Week4_Physical_Reach_Checkpoint.zip",
+      "sha256": "af87cf048c6ff5be34d8770972c1693bf05a8143d335b01af870ba2535c78ff7",
+      "bytes": 19797241
+    },
+    {
+      "file": "Ellis_Wormhole_Week5_Search_Calibration_Checkpoint.zip",
+      "sha256": "d73c8f47dc706e24c63a919728fe9aa05954f35f46caa0c45500a69f1f9f8fdf",
+      "bytes": 22241933
+    },
+    {
+      "file": "Ellis_Wormhole_Week6_Discovery_Pilot_Checkpoint.zip",
+      "sha256": "46810f1d2dc0ccc20d390d7dd11d336fa721c03765e26f66666de26467348976",
+      "bytes": 32096650
+    },
+    {
+      "file": "Ellis_Wormhole_Week7_Prospective_Transfer_Checkpoint.zip",
+      "sha256": "0e189b0c5631763ee3e21d5ae053c8aad409df39ed0455f1f450c37e4aaee500",
+      "bytes": 45272220
+    },
+    {
+      "file": "Ellis_Wormhole_Week8_Quality_Aware_Detector_Checkpoint.zip",
+      "sha256": "5e5e8d736bb59b28ec4ea1f00c4fd59e757d1753e032954609e104c03afa6550",
+      "bytes": 52331037
+    },
+    {
+      "file": "Ellis_Wormhole_Week9_Conditional_Prediction_Checkpoint.zip",
+      "sha256": "d8dec2016952be49578af447873cc9c90d3058b8006c8fdc0cf2f95a18beb4b5",
+      "bytes": 63205307
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+gate,ellis,non_ellis
+Reference expanded + orbit,15,4
+Full channel support,8,2
+Full absolute fit,7,1
+Conventional spline,7,1
+AGIS re-fit,7,1
+AGIS channel support,7,1
+AGIS absolute fit,7,1
+Delete whole visit,7,0
+Held-out AL prediction,4,0

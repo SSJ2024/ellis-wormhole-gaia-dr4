@@ -1,0 +1,17 @@
+phase,method,truth,flagged,total,frac
+8,Reference,Ellis,15,42,0.35714285714285715
+8,Reference,Non-Ellis,4,84,0.047619047619047616
+8,P8 quality,Ellis,7,42,0.16666666666666666
+8,P8 quality,Non-Ellis,0,84,0.0
+8,P8 predicted AL,Ellis,4,42,0.09523809523809523
+8,P8 predicted AL,Non-Ellis,0,84,0.0
+9,Reference,Ellis,20,60,0.3333333333333333
+9,Reference,Non-Ellis,14,150,0.09333333333333334
+9,P8 quality,Ellis,4,60,0.06666666666666667
+9,P8 quality,Non-Ellis,1,150,0.006666666666666667
+9,P8 predicted AL,Ellis,3,60,0.05
+9,P8 predicted AL,Non-Ellis,1,150,0.006666666666666667
+9,P9 joint support,Ellis,11,60,0.18333333333333332
+9,P9 joint support,Non-Ellis,2,150,0.013333333333333334
+9,P9 predicted AL,Ellis,8,60,0.13333333333333333
+9,P9 predicted AL,Non-Ellis,1,150,0.006666666666666667

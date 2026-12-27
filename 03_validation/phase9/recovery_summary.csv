@@ -1,0 +1,6 @@
+truth,N,Original,Reference,P8 quality,P8 predictive,P9 joint,P9 predictive
+Ellis lens,60,12,20,4,3,11,8
+Ordinary lens,60,1,0,0,0,0,0
+Visit artefact,30,6,1,1,1,1,1
+Variable blend,30,1,1,0,0,0,0
+Multi-visit confound,30,12,12,0,0,1,0

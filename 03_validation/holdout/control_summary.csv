@@ -1,0 +1,7 @@
+mode,class,n,initial,robust,robust_rate_95CI
+joint,stable,1,0/1,0/1,"0.0% [0.0, 97.5]"
+joint,eclipsing,14,10/14,8/14,"57.1% [28.9, 82.3]"
+joint,other_variable,15,2/15,2/15,"13.3% [1.7, 40.5]"
+g,stable,1,0/1,0/1,"0.0% [0.0, 97.5]"
+g,eclipsing,14,10/14,9/14,"64.3% [35.1, 87.2]"
+g,other_variable,15,2/15,2/15,"13.3% [1.7, 40.5]"

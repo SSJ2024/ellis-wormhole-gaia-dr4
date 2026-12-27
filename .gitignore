@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.tmp
+*.download
+.DS_Store
+.env
+*.key
+*.pem

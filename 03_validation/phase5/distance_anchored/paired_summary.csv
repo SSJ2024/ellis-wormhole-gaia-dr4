@@ -1,0 +1,5 @@
+log10_radius_lower,truth,n,generic_in_bounds,anchored_in_bounds,generic_final,anchored_final,lost,gained
+4,ellis,16,15,10,1,2,0,1
+4,point,16,15,10,0,0,0,0
+5,ellis,16,14,10,7,5,4,2
+5,point,16,14,10,0,0,0,0
