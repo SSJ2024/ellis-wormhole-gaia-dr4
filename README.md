@@ -3,13 +3,16 @@
 **Research status (27 December 2026):** Unreviewed exploratory research. **No confirmed astrophysical wormhole or survey-level exclusion is claimed.**
 
 - **Phase 11 (COMPLETE — `2,048/2,048` calibration + `448/448` transfer + `165` scored Gaia DR4 sources):** Locked Phase 10 detector evaluated unchanged across 8 nuisance families and 4 new sky cones (F9–F12).
-- **Phase 12 (LOCKED — holdout not yet executed):** `LOVO + L2VO + Scan BIC≥0 + Smooth BIC≥0` rules frozen and SHA-256 hashed prior to disjoint Gaia DR4 holdout (`F13–F18`). Development check on Phase 11 P10 flags: **55/56 (98.2%)** Ellis retained, **18 → 3 (−83.3%)** non-Ellis (`visit=0`, `double_visit=0`, `scan=0`, `multivisit=3`).
-- **Phases 13–14:** Staged real-sky search, external candidate adjudication, and abundance inference remain future work.
+- **Phase 12 & Phase 12b (COMPLETE — blind disjoint `F13–F18` holdout + Galactic selection function):** Locked `P12` (22 modules) and scaled-smooth addendum `P12b` (24 modules) were hashed prior to querying `F13–F18` (`170` scored real Gaia DR4 sources; `1,022/1,022` Galactic-prior holdout events across `73` new stable cadences with `100%` `gaiadr4.ap_xp` `distance_gspphot` and `radius_gspphot` posteriors):
+  - **Holdout Ellis:** P10 `39` → P12 `36` → **P12b `36 / 219` (16.44%)** (`−1.37 pp` vs P10; `0.00 pp` extra loss vs P12; `10⁴–10⁵`: 0.0%, `10⁵–10⁶`: **30.1%**, `10⁶–10⁷`: 19.2% / **54.5% in-bounds**).
+  - **Holdout Non-Ellis:** P8 `5` → P9 `2` → P10 `1` → P12 `1` → **P12b `0 / 803` (0.00%)**, including **`0/73`** on out-of-distribution DPAC-like 3rd-AL-harmonic `scan_correlated_h3` (descriptive 95% upper bound `0.37%`/event, `4.02%`/cluster).
+  - **Real Gaia DR4 (`F13–F18`, `170` scored of `188` selected):** Orig `4`, Expanded+orbit `1`, P8/P9/P10/**P12**/**P12b**: **`0 / 170`**.
+- **Phases 13–14:** Staged survey-scale search (`≥2,995` independent zero-flag trials needed for `<0.1%` at 95%), external candidate adjudication, and abundance inference remain future work.
 
 ## Key Documents
-- [Phase 11 scientific supplement (PDF)](04_results/Ellis_Wormhole_Phase11_Scientific_Supplement.pdf) | [Markdown report](04_results/Week11_Large_Scale_Calibration_Report.md) | [Locked protocol](03_validation/phase11/PROTOCOL.md) | [Verification audit](03_validation/phase11/verification.json)
-- [Phase 11 completion note](03_validation/phase11/RESOURCE_CHECKPOINT.md) | [Prospective candidate ranking](03_validation/phase11/real/candidate_ranking.csv) | [Archive manifest (`v0.11.0`)](PHASE11_ARCHIVE_MANIFEST.json)
-- [Phase 12 locked protocol](03_validation/phase12/PROTOCOL.md) | [Dev eval report](03_validation/phase12/DEV_EVAL_REPORT.md) | [Detector](02_code/phase12_detector.py) | [Competitors](02_code/phase12_competitors.py) | [Frozen hashes](03_validation/phase12/frozen_code.json) | [Unit tests](02_code/phase12_tests.py)
+- [Phase 12 holdout & Galactic selection function report](04_results/Week12_Holdout_And_Selection_Function_Report.md) | [Holdout audit](03_validation/phase12/verification.json) | [Holdout CSVs](03_validation/phase12/holdout/)
+- [Phase 12 locked protocol](03_validation/phase12/PROTOCOL.md) | [Phase 12b addendum](03_validation/phase12/ADDENDUM_P12B.md) | [Dev eval report](03_validation/phase12/DEV_EVAL_REPORT.md) | [Frozen hashes](03_validation/phase12/p12b_frozen_code.json)
+- [Phase 11 scientific supplement (PDF)](04_results/Ellis_Wormhole_Phase11_Scientific_Supplement.pdf) | [Markdown report](04_results/Week11_Large_Scale_Calibration_Report.md) | [Verification audit](03_validation/phase11/verification.json) | [Completion note](03_validation/phase11/RESOURCE_CHECKPOINT.md)
 - [Phase 10 scientific supplement (PDF)](04_results/Ellis_Wormhole_Phase10_Scientific_Supplement.pdf) | [Report](04_results/Week10_Predictive_Influence_Validation_Report.md) | [Archive manifest (`v0.10.0`)](PHASE10_ARCHIVE_MANIFEST.json)
 - [Scientific working manuscript (Phases 1–9 PDF)](05_manuscript/Ellis_Wormhole_Gaia_DR4_Scientific_Manuscript.pdf) | [Editable source](05_manuscript/manuscript.md)
 - [Historical Phases 1–10 checkpoint & reproduction guide](docs/CHECKPOINT_HISTORY.md)

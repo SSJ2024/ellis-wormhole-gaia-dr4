@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "p12_modules_verified": 22,
+  "p12b_modules_verified": 24,
+  "p12_protocol_sha256": "9fbf9f67a08f41b9a57d593ce8fed89bc746f30f3a87079a1d87a6711e2ed7ff",
+  "p12b_addendum_sha256": "beedf02926b7a555f04a121a1022ab7668b53152c1e4bb8ad5ea96110271f2aa",
+  "f13_f18_disjoint_from_prior": true,
+  "real_selected": 188,
+  "real_pairs": 172,
+  "real_ingested": 170,
+  "real_scored": 170,
+  "sim_status": {
+    "planned": 1022,
+    "scored": 1022,
+    "source_clusters": 73,
+    "status": "complete"
+  },
+  "sim_arrays_sha256_verified": 1022,
+  "ds_gspphot_fraction": 1.0,
+  "rstar_gspphot_fraction": 1.0,
+  "rstar_flame_fraction": 0.0
+}

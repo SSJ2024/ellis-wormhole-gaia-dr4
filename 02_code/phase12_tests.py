@@ -123,5 +123,33 @@ class Phase12DetectorGateTests(unittest.TestCase):
         self.assertEqual(uneval['p12_status'], 'unevaluable')
 
 
+class Phase12bAndGalacticTests(unittest.TestCase):
+    def test_gal_lb_cardinal_points(self):
+        from phase12_galactic_sim import gal_lb
+        # North Galactic Pole (ICRS 192.85948, +27.12825) -> b = +90 deg
+        _, b_ngp = gal_lb(192.85948, 27.12825)
+        self.assertAlmostEqual(b_ngp, 90.0, places=3)
+        # Galactic Center (~266.4168, -29.0078) -> l ~ 0, b ~ 0
+        l_gc, b_gc = gal_lb(266.4168, -29.0078)
+        self.assertTrue(l_gc < 1.0 or l_gc > 359.0)
+        self.assertLess(abs(b_gc), 1.0)
+
+    def test_gal_density_and_split_normal(self):
+        from phase12_galactic_sim import gal_density, sample_split_normal
+        # Galactic plane denser than high latitude at same heliocentric distance
+        self.assertGreater(gal_density(2.0, 0.0, 0.0), gal_density(2.0, 0.0, 60.0))
+        rng = np.random.default_rng(42)
+        draws = [sample_split_normal(rng, 1.5, 1.2, 2.0, 0.2, 15.0) for _ in range(200)]
+        self.assertTrue(all(0.2 <= x <= 15.0 for x in draws))
+        self.assertGreater(float(np.mean(draws)), 1.4)
+        self.assertLess(float(np.mean(draws)), 1.75)
+
+    def test_p12b_reuses_non_p10_short_circuit(self):
+        from phase12b_detector import screen_from_p12
+        out = screen_from_p12(None, None, None, dict(influence_screened=False), {})
+        self.assertFalse(out['p12b_screened'])
+        self.assertEqual(out['p12b_status'], 'not_p10_flag')
+
+
 if __name__ == '__main__':
     unittest.main()
