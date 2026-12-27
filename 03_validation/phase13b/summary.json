@@ -12,6 +12,6 @@
   "n_nonellis_clusters": 121,
   "event_zero_upper95_pct": 0.2248206985132173,
   "cluster_zero_upper95_pct": 2.445414949019953,
-  "new_transfer_n": 0,
-  "new_fresh_n": 0
+  "new_transfer_n": 224,
+  "new_fresh_n": 140
 }

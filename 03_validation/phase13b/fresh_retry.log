@@ -1,0 +1,26 @@
+CONES DISJOINT OK (holdout: 4 cones, all >=14 deg)
+SUBMITTED F33_stable 50000000
+SUBMITTED F35_stable 50000000
+CAT PHASE F35_stable EXECUTING
+CAT PHASE F33_stable EXECUTING
+CAT PHASE F33_stable EXECUTING
+CAT PHASE F35_stable EXECUTING
+CAT PHASE F33_stable EXECUTING
+CAT PHASE F35_stable EXECUTING
+CAT PHASE F33_stable EXECUTING
+CAT PHASE F35_stable EXECUTING
+CAT PHASE F33_stable COMPLETED
+CAT PHASE F35_stable COMPLETED
+CAT F35 stable ok 8 
+CAT F33 stable ok 8 
+SELECTED 32 / 32 (overlap=0, cells=4/4)
+DATALINK pass batch_size=5, workers=2, jobs=10
+PILOT BATCH epoch_photometry ok 5
+PILOT BATCH epoch_photometry ok 5
+PILOT BATCH epoch_photometry ok 5
+PILOT BATCH epoch_photometry ok 5
+PILOT BATCH epoch_astrometry failed 0
+PILOT BATCH epoch_photometry ok 1
+PILOT BATCH epoch_astrometry failed 0
+  pairs so far: 10/32
+ACQUISITION_STATE 32 pairs=10

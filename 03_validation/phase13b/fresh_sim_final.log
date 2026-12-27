@@ -1,0 +1,12 @@
+DRAWS READY: 10 cadences, 140 events (Ellis=30, NE=110)
+PROGRESS BEFORE: 98/140 (sources remaining: 3)
+  4810741229860295808: +14 (14/14), errors=0
+  4810150173640728448: +14 (14/14), errors=0
+  4810379142640511360: +14 (14/14), errors=0
+DONE in 152.3s: 140/140 events, errors=0
+  Wide+Orbit : Ellis= 15/30 (50.00%) | NE= 22/110 (20.00%)
+  P9         : Ellis= 10/30 (33.33%) | NE=  5/110 (4.55%)
+  P10        : Ellis= 10/30 (33.33%) | NE=  2/110 (1.82%)
+  P12        : Ellis=  9/30 (30.00%) | NE=  0/110 (0.00%)
+  P12b       : Ellis=  9/30 (30.00%) | NE=  0/110 (0.00%)
+  P13b       : Ellis= 13/30 (43.33%) | NE=  0/110 (0.00%)

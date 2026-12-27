@@ -2,12 +2,14 @@
 
 ## Phase 13b — corrective cross-validation (28 December 2026)
 
-**Retrospective correction complete; independent prospective validation in progress.** The full-data AGIS warm start used by Phase 13 leaked excluded AL values into its conditional predictive fits. P13b uses only training AL and all allowed quality G photometry for fold fitting and sign selection. The published v0.13.0 release and original frozen modules remain unchanged.
+**Retrospective correction complete; independent prospective pilot partially completed (10/32 complete epoch pairs).** The full-data AGIS warm start used by Phase 13 leaked excluded AL values into its conditional predictive fits. P13b uses only training AL and all allowed quality G photometry for fold fitting and sign selection. The published v0.13.0 release and original frozen modules remain unchanged.
 
 - Corrected replay: **88/363 Ellis recoveries (24.24%), 0/1,331 non-Ellis flags**; previous P13 also 88/363 and P12b 56/363. Paired cluster-bootstrap improvement vs P12b +8.82 pp (95% CI +5.79 to +12.12 pp). One recovery lost, one gained; all 88 pass strict complete-ablation coverage.
 - All 189 CV-eligible records refitted; 2,559 unchanged upstream failures carried from immutable scores. 0 errors/unevaluable; 0/1,054 real-source flags. All 1,694 injections independently regenerated and all 9,205 archived file checksums matched.
 - [Corrective report (PDF)](04_results/Phase13b_Corrective_Audit.pdf) · [Detailed methods and findings](04_results/Phase13b_Corrective_Audit.md) · [Phase 13b evidence archive](archives/v0.13.1/Phase13b_Retrospective_Evidence.zip) · [Locked protocol](03_validation/phase13b/PROTOCOL.md)
-- This is a retrospective audit, not a fresh blind prediction, astrophysical discovery, or population exclusion. The new independent-cohort acquisition is separately tracked.
+- Genuinely new F33–F36: 32/32 catalogue targets and photometry, 10/32 complete astrometry/photometry pairs, 140/140 simulations on completed cadences, **13/30 Ellis vs 9/30 P12b, 0/110 non-Ellis**, 0/10 real flags. Paired cluster bootstrap +13.33 pp (95% CI +3.33 to +23.33 pp). 22 missing astrometry products are untested. A separate transfer on 16 earlier real-hunt cadences with new injections completed 224/224, 5/48 Ellis vs 4/48 P12b, 0/176 non-Ellis. All 364 new injection arrays independently reconstructed.
+- [Prospective and archived transfer report (PDF)](04_results/Phase13b_Independent_Transfer_Report.pdf) · [Transfer findings (Markdown)](04_results/Phase13b_Independent_Transfer_Report.md) · [Complete Phase 13b archives and SHA-256 manifests](archives/v0.13.1/).
+- **NO-GO for survey scale-up:** complete the 22 missing epoch astrometry products under the frozen design. Retrospective replay is not blind validation; transfer is a partial prospective pilot, not astrophysical discovery or survey-wide exclusion.
 
 
 **Research status (27 December 2026):** Unreviewed exploratory research. **No confirmed astrophysical wormhole or survey-level exclusion is claimed.**

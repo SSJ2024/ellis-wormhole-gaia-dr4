@@ -1,0 +1,16 @@
+{
+  "fresh": {
+    "source_clusters": 10,
+    "verified_injections": 140,
+    "checked_fold_evidence_events": 25,
+    "sample_disjoint_from_earlier_injections": true,
+    "source_id_disjoint_from_all_previous_samples": true
+  },
+  "transfer": {
+    "source_clusters": 16,
+    "verified_injections": 224,
+    "checked_fold_evidence_events": 25,
+    "sample_disjoint_from_earlier_injections": true,
+    "source_id_disjoint_from_all_previous_samples": false
+  }
+}

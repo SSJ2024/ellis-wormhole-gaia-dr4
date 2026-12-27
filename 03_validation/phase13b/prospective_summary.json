@@ -1,0 +1,45 @@
+{
+  "fresh_new_fields": {
+    "sources": 10,
+    "events": 140,
+    "ellis": 30,
+    "nonellis": 110,
+    "p12b_e": 9,
+    "p13b_e": 13,
+    "p13b_strict_e": 13,
+    "p12b_ne": 0,
+    "p13b_ne": 0,
+    "errors": 0,
+    "unevaluable": 0
+  },
+  "archived_cadence_transfer": {
+    "sources": 16,
+    "events": 224,
+    "ellis": 48,
+    "nonellis": 176,
+    "p12b_e": 4,
+    "p13b_e": 5,
+    "p13b_strict_e": 5,
+    "p12b_ne": 0,
+    "p13b_ne": 0,
+    "errors": 0,
+    "unevaluable": 0
+  },
+  "catalogue_planned": 32,
+  "catalogue_selected": 32,
+  "paired": 10,
+  "ingested_ok": 10,
+  "real_scored": 10,
+  "real_flags": 0,
+  "real_errors": 0,
+  "real_unevaluable": 0,
+  "fresh_ci_pp": [
+    3.333333333333333,
+    23.33333333333333
+  ],
+  "transfer_ci_pp": [
+    0.0,
+    6.25
+  ],
+  "decision": "NO-GO for scale-up"
+}

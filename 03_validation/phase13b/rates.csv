@@ -11,3 +11,9 @@ F19-F24,p12b_screened,144,20,528,0,48
 F19-F24,p13_screened,144,29,528,0,48
 F19-F24,p13b_screened,144,29,528,0,48
 F19-F24,p13b_strict_screened,144,29,528,0,48
+F25-F32-new-injections,p12b_screened,48,4,176,0,16
+F25-F32-new-injections,p13b_screened,48,5,176,0,16
+F25-F32-new-injections,p13b_strict_screened,48,5,176,0,16
+F33-F36-new-fields,p12b_screened,30,9,110,0,10
+F33-F36-new-fields,p13b_screened,30,13,110,0,10
+F33-F36-new-fields,p13b_strict_screened,30,13,110,0,10

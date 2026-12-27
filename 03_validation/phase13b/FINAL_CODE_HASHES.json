@@ -1,0 +1,19 @@
+{
+  "02_code/phase13b_acquire.py": "40aec91266322ae57dc00755e5b9177d1c1a43a99f036d801ea7fb8c4103a3a6",
+  "02_code/phase13b_detector.py": "87a6c9d53261706e7171f5f062cf0d878667c6d293537af31ede66ed539dbbc1",
+  "02_code/phase13b_extend_fresh.py": "630c5d36a36fe541fbf7caefbcb1badbc6945437383444cc41f71025d0d290f3",
+  "02_code/phase13b_fresh_ingest.py": "8feb8025759783056fa4246deab036bfc5cd677f3eb52007cd87f69e79ea781b",
+  "02_code/phase13b_fresh_real.py": "1c3508280b7bba8d6f361eb1ad9c33e5f510d86e5527b09ca68bc0dd871bba43",
+  "02_code/phase13b_fresh_sim.py": "ed618639669ab54b28cd12038dc4a1ebaaeaee95022685dd0d43b3a60c80d8ac",
+  "02_code/phase13b_ingest_from_manifest.py": "bb15b75014cd5e2260d143c729db0b274872c8234c6967de33220bbc6f2f3f78",
+  "02_code/phase13b_make_pdf.py": "38c07cacfb78d0ddade9aae82b90916aa7d09861c90fac2cf7666d6e698e8d7e",
+  "02_code/phase13b_make_prospective_pdf.py": "f39b161aaeef838d48706884209ef9b4aac2ff56b09ecc7aedafe7b9b5d3419d",
+  "02_code/phase13b_prospective_report.py": "7ca963ebd74cdeac5e01dd0eebbee68187764ed934420c7d314e0ce14ce89566",
+  "02_code/phase13b_replay.py": "17748c8b939bd915f3a2dc99e28806dda7d2471f9cb01028c6273c6970bf989c",
+  "02_code/phase13b_report.py": "9e1309376cf8f14e9d98b653885cb6fe72a9e0899cfb1ef13a4df7cf3d6a9754",
+  "02_code/phase13b_resume_fresh.sh": "a9c1b6494c36a81b4dc19fa6a82fc629e885ce7b50e8bf1cc6fd86360aabf3aa",
+  "02_code/phase13b_tests.py": "711ece304ef2c44b0adbcf0d134537ab453cab8f2d8fbedc25b50231f6985928",
+  "02_code/phase13b_transfer_sim.py": "c9ab92274ffcd5de28b16c6fa6feb27412593b1f59f16eb7c0949fa490cb896b",
+  "02_code/phase13b_verify_archive.py": "d42bd476f546dea57c4af4b76e195ab9122aa412c57b7bbde91fbbc0b881d5dd",
+  "02_code/phase13b_verify_new.py": "948caaebaf62bc9b715a40f8d4f62bae8d177d01e3ed2d216830b6a871b5531b"
+}
