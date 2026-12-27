@@ -1,0 +1,10 @@
+CONES DISJOINT OK (holdout: 4 cones, all >=14 deg)
+SELECTED 32 / 32 (overlap=0, cells=4/4)
+DATALINK pass batch_size=5, workers=2, jobs=5
+PILOT BATCH epoch_astrometry ok 5
+PILOT BATCH epoch_astrometry ok 5
+PILOT BATCH epoch_astrometry ok 5
+PILOT BATCH epoch_astrometry ok 5
+PILOT BATCH epoch_astrometry ok 2
+  pairs so far: 32/32
+ACQUISITION_STATE 32 pairs=32
