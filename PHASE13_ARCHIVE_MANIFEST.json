@@ -1,0 +1,149 @@
+{
+  "release_tag": "v0.13.0",
+  "previous_release": "v0.11.0",
+  "previous_release_sha256": "edbe537719f41fd542caec0690d96dd30873f41c8a974f4e856f71b3a858bfbd",
+  "previous_release_files_verified_present": 11823,
+  "previous_release_files_missing_locally": 0,
+  "phase11_completion_modified_files": 51,
+  "phase11_completion_new_files": 1260,
+  "total_zip_assets": 5,
+  "total_archived_entries": 9205,
+  "total_compressed_bytes": 166380727,
+  "total_uncompressed_bytes": 436988172,
+  "total_npz_files": 2548,
+  "protocol_sha256": {
+    "phase12": "9fbf9f67a08f41b9a57d593ce8fed89bc746f30f3a87079a1d87a6711e2ed7ff",
+    "phase12b": "beedf02926b7a555f04a121a1022ab7668b53152c1e4bb8ad5ea96110271f2aa",
+    "phase13": "923a7ccadfecb9594e3bffbb3c604f532e4a367afd0703d41374d96dec29ec9e"
+  },
+  "key_score_tables": {
+    "phase11_calibration_scores": {
+      "path": "Ellis_Wormhole/03_validation/phase11/calibration/injection_scores.csv",
+      "rows": 2048,
+      "cols": 264
+    },
+    "phase12_holdout_sim_scores": {
+      "path": "Ellis_Wormhole/03_validation/phase12_holdout/sim/injection_scores.csv",
+      "rows": 1022
+    },
+    "phase12_holdout_real_scores": {
+      "path": "Ellis_Wormhole/03_validation/phase12_holdout/real/scores.csv",
+      "rows": 170
+    },
+    "phase13_holdout_sim_scores": {
+      "path": "Ellis_Wormhole/03_validation/phase13_holdout/sim/injection_scores.csv",
+      "rows": 672
+    },
+    "phase13_holdout_real_scores": {
+      "path": "Ellis_Wormhole/03_validation/phase13_holdout/real/scores.csv",
+      "rows": 133
+    },
+    "phase13_on_p12_scores": {
+      "path": "Ellis_Wormhole/03_validation/phase13_on_p12/scores.csv",
+      "rows": 1022
+    },
+    "phase13_hunt_real_scores": {
+      "path": "Ellis_Wormhole/03_validation/phase13_hunt/real/scores.csv",
+      "rows": 268
+    },
+    "phase13_on_existing_real_shards": {
+      "path": "Ellis_Wormhole/03_validation/phase13_on_existing_real/shards/*.json",
+      "json_files": 654,
+      "valid_scored_excluding_3095656369325529600": 653
+    }
+  },
+  "known_caveats": [
+    "03_validation/phase13_on_existing_real/scores.csv (318 rows) only holds the second batch run; shards/*.json (654 files, 653 valid excluding too_few_transits source 3095656369325529600) is the complete authoritative record used by phase13_verify_and_report.py.",
+    "01_data/phase13_hunt/sample.csv (F25-F32) omits ap_xp columns because they were not needed for real Gaia scoring.",
+    "6 Phase 11 calibration .npz arrays in 03_validation/phase11/injections/calibration/ differ from v0.11.0 because those clusters were completed/resumed when finishing calibration from 1,193/2,048 to 2,048/2,048; Phase11_Completion_Delta_v0.13.0.zip contains the final versions matching injection_scores.csv."
+  ],
+  "assets": [
+    {
+      "name": "Phase11_Completion_Delta_v0.13.0.zip",
+      "description": "Phase 11 completion delta over v0.11.0 (1,193 -> 2,048/2,048 calibration): all new and updated Phase 11 .npz arrays, evidence, calibration shards, scores, diagnostics, figures, report, and PDF.",
+      "bytes": 13487700,
+      "uncompressed_bytes": 21001638,
+      "file_count": 1311,
+      "sha256": "d868353966666d493c074f10356e46d8a2d9ecc02dcd5c6654fdaf3e66dccaba",
+      "npz_count": 854,
+      "csv_count": 439,
+      "json_count": 3,
+      "kinds": {
+        "modified": 51,
+        "new": 1260
+      }
+    },
+    {
+      "name": "Phase12_12b_Raw_And_Holdout_v0.13.0.zip",
+      "description": "Phase 12/12b (F13-F18) raw Gaia DR4 epoch pairs, DataLink batches, catalogue queries, derived tables, 1,022 Galactic-prior holdout simulations (.npz arrays, evidence, scores, shards), real scoring, protocols, dev CSVs, and figures.",
+      "bytes": 56906432,
+      "uncompressed_bytes": 146447303,
+      "file_count": 2690,
+      "sha256": "bef0c0750dd0a776dafcc3b04eaedd7b9796f791880bcbce73b64355289af96a",
+      "npz_count": 1022,
+      "csv_count": 1630,
+      "json_count": 30,
+      "kinds": {
+        "new": 2663,
+        "repo_mirror": 27
+      }
+    },
+    {
+      "name": "Phase13_Blind_Holdout_F19_F24_v0.13.0.zip",
+      "description": "Phase 13 blind holdout (F19-F24) raw Gaia DR4 epoch pairs, batches, catalogue queries, derived tables, 672 Galactic-prior simulations (.npz arrays, evidence, scores, shards), real scoring, and full P13 re-evaluation on F13-F18 (1,022 events, shards, evidence).",
+      "bytes": 35355119,
+      "uncompressed_bytes": 93200975,
+      "file_count": 2282,
+      "sha256": "b77257728a56e9db91b4b14d2bfc2b4147033738171d0a0809817051572d6208",
+      "npz_count": 672,
+      "csv_count": 1456,
+      "json_count": 154,
+      "kinds": {
+        "new": 2282
+      }
+    },
+    {
+      "name": "Phase13_Real_Gaia_Hunt_F25_F32_v0.13.0.zip",
+      "description": "Phase 13 real Gaia DR4 hunt (F25-F32) raw epoch pairs, batches, catalogue queries, derived tables, real scoring (268 sources, shards, evidence), plus P13 re-scoring of all 653 prior real sources (654 shard JSONs incl. excluded 3095656369325529600).",
+      "bytes": 59655224,
+      "uncompressed_bytes": 174234480,
+      "file_count": 2452,
+      "sha256": "aaddfe07cd4c91e8da6dfa4777bf04519083c08f571d88d435a548489581b0bc",
+      "npz_count": 0,
+      "csv_count": 1507,
+      "json_count": 945,
+      "kinds": {
+        "new": 2452
+      }
+    },
+    {
+      "name": "Phase12_13_Dev_Prototypes_And_Scripts_v0.13.0.zip",
+      "description": "Phase 12/13 development prototypes (phase12_dev, phase12_l2vo, p13_dev), workspace runner/acquisition/verification scripts, Phase 13 frozen protocol/hashes/summary CSVs, reports, figures, and 02_code snapshot.",
+      "bytes": 976252,
+      "uncompressed_bytes": 2103776,
+      "file_count": 470,
+      "sha256": "8b0d25095da1eb4e6001d749ad1a24097a143c73374bb08f86dd02b2ab5696d4",
+      "npz_count": 0,
+      "csv_count": 173,
+      "json_count": 167,
+      "kinds": {
+        "dev": 331,
+        "helper": 12,
+        "repo_mirror": 127
+      }
+    }
+  ],
+  "auxiliary_assets": [
+    {
+      "name": "v0.13.0_file_manifest.csv.gz",
+      "bytes": 457061,
+      "sha256": "dd44a96a0f4fd3d6225867a93cab53665fa5d5a199c7706f4fa2af03fdd95f14",
+      "rows": 9205
+    },
+    {
+      "name": "Phase13_Archive_Reconstruction.txt",
+      "bytes": 4191,
+      "sha256": "3f5b1972cb4f1f8d8199f7f9704a1db9891672177c4d11c3f3a69d75fffef93f"
+    }
+  ]
+}

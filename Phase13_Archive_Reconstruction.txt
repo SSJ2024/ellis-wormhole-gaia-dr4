@@ -1,0 +1,65 @@
+Ellis Wormhole — Gaia DR4 Reproducibility Archive v0.13.0
+==========================================================
+Release tag: v0.13.0
+Previous prerequisite release: v0.11.0 (https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/releases/tag/v0.11.0)
+Parent archive of v0.11.0: v0.10.0 (https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/releases/tag/v0.10.0)
+
+1. Download all assets from release v0.13.0 (plus v0.11.0 .part01/.part02 if starting fresh):
+   - Phase11_Completion_Delta_v0.13.0.zip
+   - Phase12_12b_Raw_And_Holdout_v0.13.0.zip
+   - Phase13_Blind_Holdout_F19_F24_v0.13.0.zip
+   - Phase13_Real_Gaia_Hunt_F25_F32_v0.13.0.zip
+   - Phase12_13_Dev_Prototypes_And_Scripts_v0.13.0.zip
+   - v0.13.0_file_manifest.csv.gz
+   - PHASE13_ARCHIVE_MANIFEST.json
+   - SHA256SUMS_v0.13.0.txt
+
+2. Verify SHA-256 checksums of all downloaded assets:
+   sha256sum -c SHA256SUMS_v0.13.0.txt
+
+3. Reconstruct the complete Ellis_Wormhole workspace (Phases 1-13):
+   a) First reconstruct and extract v0.11.0 per Phase11_Archive_Reconstruction.txt
+      (creates Ellis_Wormhole/ with the 11,823 baseline files through Phase 11 checkpoint).
+   b) Extract the v0.13.0 ZIPs into the same parent directory in this order
+      (use -o so Phase11_Completion_Delta_v0.13.0.zip overwrites the 51 files updated
+      when Phase 11 calibration completed from 1,193/2,048 to 2,048/2,048):
+        unzip -o Phase11_Completion_Delta_v0.13.0.zip
+        unzip -o Phase12_12b_Raw_And_Holdout_v0.13.0.zip
+        unzip -o Phase13_Blind_Holdout_F19_F24_v0.13.0.zip
+        unzip -o Phase13_Real_Gaia_Hunt_F25_F32_v0.13.0.zip
+        unzip -o Phase12_13_Dev_Prototypes_And_Scripts_v0.13.0.zip
+
+4. Key individual score tables & injection arrays after extraction:
+   - Phase 11 (2,048/2,048 calibration + 448/448 transfer):
+       Ellis_Wormhole/03_validation/phase11/calibration/injection_scores.csv
+       Ellis_Wormhole/03_validation/phase11/injections/  (.npz arrays)
+       Ellis_Wormhole/03_validation/phase11/evidence/    (.npz conditional evidence)
+   - Phase 12/12b (F13-F18 raw + 1,022 holdout events + 170 real):
+       Ellis_Wormhole/01_data/phase12/{raw,derived,batches,catalogue,sample.csv}
+       Ellis_Wormhole/03_validation/phase12_holdout/sim/injection_scores.csv
+       Ellis_Wormhole/03_validation/phase12_holdout/sim/injections/  (.npz arrays)
+       Ellis_Wormhole/03_validation/phase12_holdout/sim/evidence/    (.npz evidence)
+       Ellis_Wormhole/03_validation/phase12_holdout/real/scores.csv
+   - Phase 13 blind holdout (F19-F24 raw + 672 events + 133 real + P13 on F13-F18):
+       Ellis_Wormhole/01_data/phase13_holdout/{raw,derived,batches,catalogue,sample.csv}
+       Ellis_Wormhole/03_validation/phase13_holdout/sim/injection_scores.csv
+       Ellis_Wormhole/03_validation/phase13_holdout/sim/injections/  (.npz arrays)
+       Ellis_Wormhole/03_validation/phase13_holdout/sim/evidence/    (.npz evidence)
+       Ellis_Wormhole/03_validation/phase13_holdout/real/scores.csv
+       Ellis_Wormhole/03_validation/phase13_on_p12/scores.csv  (1,022 rows)
+   - Phase 13 real Gaia DR4 hunt (F25-F32 raw + 268 real + 653 prior real re-scored):
+       Ellis_Wormhole/01_data/phase13_hunt/{raw,derived,batches,catalogue,sample.csv}
+       Ellis_Wormhole/03_validation/phase13_hunt/real/scores.csv  (268 rows)
+       Ellis_Wormhole/03_validation/phase13_on_existing_real/shards/*.json  (654 JSONs: 653 valid + excluded too_few_transits 3095656369325529600)
+
+   Note: Ellis_Wormhole/03_validation/phase13_on_existing_real/scores.csv only contains
+   the second invocation batch (318 rows). The authoritative record for all 653 re-scored
+   real sources is shards/*.json (used directly by 02_code/phase13_verify_and_report.py).
+   All 654 shard JSONs are preserved in Phase13_Real_Gaia_Hunt_F25_F32_v0.13.0.zip.
+
+5. Verify per-file checksums inside the extracted tree using v0.13.0_file_manifest.csv.gz,
+   and run the locked verification/report scripts from the cloned GitHub repo root:
+   - python 02_code/phase10_tests.py
+   - python 02_code/phase12_tests.py
+   - python 02_code/phase13_tests.py
+   - python 02_code/phase13_verify_and_report.py  (with ELLIS_WORK pointing to parent of Ellis_Wormhole/)
