@@ -1,0 +1,3 @@
+source_id,field,trial,truth,influence_screened,p12_screened,p12b_screened,p12_status,p12_lovo_pass,p12_l2vo_pass,p12_scan_pass,p12_smooth_pass,p12b_smooth_pass,lovo_min_delta,l2vo_min_delta,p12_scan_best_bic_minus_ellis,p12_smooth_bic_minus_ellis,p12b_smooth_bic_minus_ellis
+1063070273378746368,F15,multivisit_confound_0,multivisit_confound,True,True,False,evaluated,True,True,True,True,False,276.0390525995172,237.94791948809308,983.5738176906914,39.3048633766478,-111.9083900096918
+3144108926182973568,F14,multivisit_confound_0,multivisit_confound,False,False,False,not_p10_flag,False,False,False,False,False,,,,,

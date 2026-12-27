@@ -1,0 +1,7 @@
+truth,contrast,N,source_clusters,rate_difference,lo,hi
+Ellis,p12_screened - influence_screened,219,73,-0.0136986301369863,-0.0319634703196347,0.0
+Ellis,p12b_screened - influence_screened,219,73,-0.0136986301369863,-0.0319634703196347,0.0
+Ellis,p12b_screened - p12_screened,219,73,0.0,0.0,0.0
+Non-Ellis,p12_screened - influence_screened,803,73,0.0,0.0,0.0
+Non-Ellis,p12b_screened - influence_screened,803,73,-0.0012453300124533001,-0.0037359900373599006,0.0
+Non-Ellis,p12b_screened - p12_screened,803,73,-0.0012453300124533001,-0.0037359900373599006,0.0

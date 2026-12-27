@@ -1,6 +1,6 @@
 {
   "planned": 2048,
-  "scored": 1193,
-  "source_clusters": 41,
-  "status": "incomplete"
+  "scored": 2048,
+  "source_clusters": 64,
+  "status": "complete"
 }

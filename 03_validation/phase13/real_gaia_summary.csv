@@ -1,0 +1,17 @@
+cohort,group,n,orig,wide_ao,p9,p10,p12,p12b,p13_uw_ao,p13,p13_errors,p13_uneval
+F25-F32 Hunt,ALL,268,6.0,6.0,0.0,0.0,0.0,0.0,7,0,0,0
+F25-F32 Hunt,classified,50,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0
+F25-F32 Hunt,stable,64,2.0,1.0,0.0,0.0,0.0,0.0,2,0,0,0
+F25-F32 Hunt,unclassified,154,4.0,5.0,0.0,0.0,0.0,0.0,5,0,0,0
+F20-F24 Holdout,ALL,133,4.0,1.0,0.0,0.0,0.0,0.0,3,0,0,0
+F20-F24 Holdout,classified,39,1.0,1.0,0.0,0.0,0.0,0.0,1,0,0,0
+F20-F24 Holdout,stable,48,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0
+F20-F24 Holdout,unclassified,46,3.0,0.0,0.0,0.0,0.0,0.0,2,0,0,0
+holdout (Re-scored),ALL,88,,,,,,,0,0,0,0
+phase10 (Re-scored),ALL,68,,,,,,,0,0,0,0
+phase11 (Re-scored),ALL,165,,,,,,,1,0,0,0
+phase12 (Re-scored),ALL,170,,,,,,,3,0,0,0
+phase7 (Re-scored),ALL,60,,,,,,,3,0,0,0
+phase8 (Re-scored),ALL,30,,,,,,,0,0,0,0
+phase9 (Re-scored),ALL,27,,,,,,,0,0,0,0
+pilot (Re-scored),ALL,45,,,,,,,1,0,0,0
