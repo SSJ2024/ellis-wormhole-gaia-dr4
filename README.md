@@ -1,5 +1,15 @@
 # Ellis Wormhole — Gaia DR4 Lensing Research
 
+## Phase 14 — Complete prospective transfer (`F33–F36`) & source-disjoint nuisance / compound stress calibration (`F25–F32`) (28 December 2026)
+
+**Status: Complete; `NO-GO for scale-up` per locked [`PROTOCOL.md`](03_validation/phase14/PROTOCOL.md) §C.** Unreviewed exploratory research — **no confirmed astrophysical wormhole or survey-wide exclusion is claimed.**
+
+- **Independent verification of Phase 13b leakage fix:** Witness test (`5330615371426028416/scan_correlated_0`) confirmed old Phase 13 leaked held-out AL (`2.954 mas` point / `4.261 mas` Ellis max shift), while training-only `P13b` shifted by **`0.0 mas`** across all three models (`phase10/12/13/13b` tests all passed).
+- **Part A — Prospective `F33–F36` complete (`32/32` sky-disjoint cadences, `448/448` events, `0` errors):** `P13b` Ellis **`37/96` (`38.54%`, `strict = 37/96`)** vs. `P12b` **`24/96` (`25.00%`)** (**`+13.54 pp`**, `10,000`-draw paired cluster-bootstrap 95% CI **`[+8.33, +19.79] pp`**, `P(Δ>0) = 1.0000`), **`0/352` non-Ellis** (`95%` UB: `0.85%`/event, `8.94%`/cluster), **`0/32` real unlabeled flags**.
+- **Part B — Source-disjoint `F25–F32` calibration (`68` cadences, `884/884` events, `884/884` `.npz` reconstructed `max_abs_err = 0.0`):** Canonical **`0/528` stable** (`95%` UB: `0.57%`/event, `6.05%`/cluster) and **`0/220` variable stress** (`1.35%`/event); compound stress **`0/40` variable stress** and **`1/96` stable flag** (`6870374826518906240`, `F28`, `point_plus_scan`, where Ellis inflated `tE` `178.9 → 417.4 d` and `θE` `16.0 → 68.6 mas` to soak up a `0.904 mas` 3rd-AL-harmonic systematic).
+- **Gate (`4/6` passed):** `NO-GO for scale-up` due to `1/96` stable compound `point_plus_scan` false flag and `< 0.1%` iid FP bound requiring `≥ 2,995` independent zero-flag units.
+- [Phase 14 report](04_results/Phase14_Prospective_And_Nuisance_Report.md) · [Verification JSON](03_validation/phase14/verification.json) · [Locked protocol](03_validation/phase14/PROTOCOL.md) · [Phase 14 archives & SHA-256 sums](archives/v0.14.0/)
+
 ## Phase 13b — corrective cross-validation (28 December 2026)
 
 **Retrospective correction complete; independent prospective pilot partially completed (10/32 complete epoch pairs).** The full-data AGIS warm start used by Phase 13 leaked excluded AL values into its conditional predictive fits. P13b uses only training AL and all allowed quality G photometry for fold fitting and sign selection. The published v0.13.0 release and original frozen modules remain unchanged.
@@ -23,9 +33,10 @@
   - **Holdout Non-Ellis:** P8 `5` → P9 `2` → P10 `1` → P12 `1` → **P12b `0 / 803` (0.00%)**, including **`0/73`** on out-of-distribution DPAC-like 3rd-AL-harmonic `scan_correlated_h3` (descriptive 95% upper bound `0.37%`/event, `4.02%`/cluster).
   - **Real Gaia DR4 (`F13–F18`, `170` scored of `188` selected):** Orig `4`, Expanded+orbit `1`, P8/P9/P10/**P12**/**P12b**: **`0 / 170`**.
 - **Phase 11 (COMPLETE — `2,048/2,048` calibration + `448/448` transfer + `165` scored Gaia DR4 sources):** Locked Phase 10 detector evaluated unchanged across 8 nuisance families and 4 new sky cones (F9–F12).
-- **Phase 14 (Future Work):** Authenticated ESA Gaia archive access for dense Galactic bulge/plane (`|b| < 5°`, `10⁴+` sources), `≥2,995` independent zero-flag simulation trials (`<0.1%` at 95%), external candidate adjudication, and abundance inference.
+- **Phase 15 (Next Step):** Add a locked joint `point + scan_harmonic` (`k=2,3`) competitor to eliminate `point_plus_scan` compound false flags, validate blind (`≥2,995` independent zero-flag units for `<0.1%` at 95%), and scale with authenticated ESA Gaia archive access for dense Galactic bulge/plane fields (`|b| < 5°`).
 
 ## Key Documents
+- [Phase 14 prospective completion & nuisance calibration report](04_results/Phase14_Prospective_And_Nuisance_Report.md) | [Phase 14 verification](03_validation/phase14/verification.json) | [Phase 14 protocol](03_validation/phase14/PROTOCOL.md) | [Phase 14 archives](archives/v0.14.0/)
 - [Phase 13 sensitivity upgrade & Gaia hunt report](04_results/Week13_Sensitivity_And_Gaia_Hunt_Report.md) | [Phase 13 audit](03_validation/phase13/verification.json) | [Phase 13 protocol](03_validation/phase13/PROTOCOL.md) | [Frozen hashes](03_validation/phase13/frozen_code.json) | [Summary CSVs](03_validation/phase13/)
 - [Phase 12 holdout & Galactic selection function report](04_results/Week12_Holdout_And_Selection_Function_Report.md) | [Holdout audit](03_validation/phase12/verification.json) | [Holdout CSVs](03_validation/phase12/holdout/)
 - [Phase 12 locked protocol](03_validation/phase12/PROTOCOL.md) | [Phase 12b addendum](03_validation/phase12/ADDENDUM_P12B.md) | [Dev eval report](03_validation/phase12/DEV_EVAL_REPORT.md) | [Frozen hashes](03_validation/phase12/p12b_frozen_code.json)

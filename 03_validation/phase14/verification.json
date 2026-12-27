@@ -1,0 +1,101 @@
+{
+  "decision": "NO-GO for scale-up",
+  "gate_criteria": {
+    "all_32_prospective_acquired_ingested_scored": true,
+    "full_locked_sim_zero_errors_unevaluable": true,
+    "positive_paired_recovery_ci_low_gt_zero": true,
+    "zero_non_ellis_flags_prospective": true,
+    "zero_flags_stable_canonical_and_compound": false,
+    "representative_fpr_below_0p1pct_justified": false
+  },
+  "prospective_f33_f36": {
+    "planned": 32,
+    "selected": 32,
+    "paired": 32,
+    "ingested_ok": 32,
+    "real_scored": 32,
+    "real_flags": 0,
+    "real_errors": 0,
+    "sim_events": 448,
+    "ellis_n": 96,
+    "non_ellis_n": 352,
+    "p12b_ellis": 24,
+    "p13b_ellis": 37,
+    "p13b_strict_ellis": 37,
+    "p12b_ne": 0,
+    "p13b_ne": 0,
+    "ne_upper95_event": 0.0084744903871945,
+    "ne_upper95_cluster": 0.0893681989862648,
+    "bootstrap_p13b_minus_p12b": {
+      "delta_pp": 13.541666666666668,
+      "ci_low_pp": 8.333333333333332,
+      "ci_high_pp": 19.791666666666664,
+      "p_gt_zero": 1.0
+    },
+    "cv_evidence_verified": 69,
+    "sim_errors": 0,
+    "sim_unevaluable": 0
+  },
+  "calibration_f25_f32": {
+    "n_sources": 68,
+    "n_stable": 48,
+    "n_variable_stress": 20,
+    "n_events": 884,
+    "stable_canonical": {
+      "n_events": 528,
+      "k": 0,
+      "sources_flagged": 0,
+      "upper95_event": 0.005657670127739323,
+      "upper95_cluster": 0.06050340934889431
+    },
+    "stable_compound": {
+      "n_events": 96,
+      "k": 1,
+      "sources_flagged": 1,
+      "upper95_event": 0.048462071705057154,
+      "upper95_cluster": 0.09505862462413558
+    },
+    "variable_canonical": {
+      "n_events": 220,
+      "k": 0,
+      "sources_flagged": 0,
+      "upper95_event": 0.013524673398400577,
+      "upper95_cluster": 0.13910834066826516
+    },
+    "variable_compound": {
+      "n_events": 40,
+      "k": 0,
+      "sources_flagged": 0,
+      "upper95_event": 0.0721575245055146,
+      "upper95_cluster": 0.13910834066826516
+    },
+    "npz_reconstructed": 884,
+    "max_abs_recon_error": {
+      "max_abs_ratio": 0.0,
+      "max_abs_ccd_shift": 0.0,
+      "max_abs_G_flux": 0.0,
+      "max_abs_AL": 0.0,
+      "max_abs_al_shift": 0.0
+    },
+    "cv_evidence_verified": 42,
+    "errors": 0,
+    "unevaluable": 0
+  },
+  "prior_new_verification_check": {
+    "fresh": {
+      "source_clusters": 32,
+      "verified_injections": 448,
+      "checked_fold_evidence_events": 69,
+      "sample_disjoint_from_earlier_injections": true,
+      "source_id_disjoint_from_all_previous_samples": true
+    },
+    "transfer": {
+      "source_clusters": 16,
+      "verified_injections": 224,
+      "checked_fold_evidence_events": 25,
+      "sample_disjoint_from_earlier_injections": true,
+      "source_id_disjoint_from_all_previous_samples": false
+    }
+  },
+  "verification_seconds": 38.97
+}

@@ -1,0 +1,2 @@
+source_id,field,group,cohort_class,suite,trial,truth,p13b_status,p13b_screened,p13b_strict_screened,p13b_cv_null_gap,p13b_cv_point_gap,p13b_smooth_bic_minus_ellis,p13b_lovo_min_delta,p13b_l2vo_min_delta
+6870374826518906240,F28,stable,stable,compound,point_plus_scan,point_plus_scan,evaluated,True,True,6420.127027720644,107.57244395453384,1391.4029883020328,32.808534720222724,30.8630271676806

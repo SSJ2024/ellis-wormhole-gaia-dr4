@@ -1,0 +1,10 @@
+family,n_events,n_sources,p12b_k,p13b_k,p13b_strict_k,n_errors
+double_visit_artifact,32,32,0,0,0,0
+eccentric_binary,32,32,0,0,0,0
+eclipse_blend,32,32,0,0,0,0
+multivisit_confound,32,32,0,0,0,0
+point,96,32,0,0,0,0
+scan_correlated,32,32,0,0,0,0
+scan_correlated_h3,32,32,0,0,0,0
+variable_blend_point,32,32,0,0,0,0
+visit_artifact,32,32,0,0,0,0
