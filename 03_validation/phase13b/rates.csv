@@ -1,0 +1,13 @@
+cohort,detector,n_ellis,ellis_flags,n_non_ellis,non_ellis_flags,n_clusters
+combined,p12b_screened,363,56,1331,0,121
+combined,p13_screened,363,88,1331,0,121
+combined,p13b_screened,363,88,1331,0,121
+combined,p13b_strict_screened,363,88,1331,0,121
+F13-F18,p12b_screened,219,36,803,0,73
+F13-F18,p13_screened,219,59,803,0,73
+F13-F18,p13b_screened,219,59,803,0,73
+F13-F18,p13b_strict_screened,219,59,803,0,73
+F19-F24,p12b_screened,144,20,528,0,48
+F19-F24,p13_screened,144,29,528,0,48
+F19-F24,p13b_screened,144,29,528,0,48
+F19-F24,p13b_strict_screened,144,29,528,0,48

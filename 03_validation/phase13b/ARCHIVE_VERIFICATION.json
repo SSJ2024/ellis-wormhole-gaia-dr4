@@ -1,0 +1,17 @@
+{
+  "baseline_tag": "v0.13.0",
+  "baseline_commit": "2994852c343170d364314553705138e15400f387",
+  "v0.11.0_baseline_sha256": "edbe537719f41fd542caec0690d96dd30873f41c8a974f4e856f71b3a858bfbd",
+  "archive_sha256_matches": 5,
+  "manifest_gzip_sha256_match": true,
+  "manifest_entries_verified": 9205,
+  "manifest_mismatches": 0,
+  "original_frozen_P13_modules_verified": 27,
+  "P12_modules_verified": 22,
+  "P11_modules_verified": 20,
+  "P10_modules_verified": 14,
+  "injection_npz_sha256_matches": 1694,
+  "injection_arrays_independently_reconstructed": 1694,
+  "reconstruction_failures": 0,
+  "note": "Archive file manifest was checked before overlay of repository tracked files. Phase11 RESOURCE_CHECKPOINT.md differs between archived and tracked version. The earlier real-shard exclusion follows original report code: 3089372935251242752 present (9 transits), 3095656369325529600 absent."
+}

@@ -1,0 +1,17 @@
+{
+  "n_archival_replay": 2748,
+  "n_sim": 1694,
+  "n_real": 1054,
+  "n_eligible": 189,
+  "n_carried": 2559,
+  "n_errors": 0,
+  "n_unevaluable": 0,
+  "n_changed_flags": 2,
+  "n_recovered": 1,
+  "n_lost": 1,
+  "n_nonellis_clusters": 121,
+  "event_zero_upper95_pct": 0.2248206985132173,
+  "cluster_zero_upper95_pct": 2.445414949019953,
+  "new_transfer_n": 0,
+  "new_fresh_n": 0
+}

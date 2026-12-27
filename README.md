@@ -1,5 +1,15 @@
 # Ellis Wormhole — Gaia DR4 Lensing Research
 
+## Phase 13b — corrective cross-validation (28 December 2026)
+
+**Retrospective correction complete; independent prospective validation in progress.** The full-data AGIS warm start used by Phase 13 leaked excluded AL values into its conditional predictive fits. P13b uses only training AL and all allowed quality G photometry for fold fitting and sign selection. The published v0.13.0 release and original frozen modules remain unchanged.
+
+- Corrected replay: **88/363 Ellis recoveries (24.24%), 0/1,331 non-Ellis flags**; previous P13 also 88/363 and P12b 56/363. Paired cluster-bootstrap improvement vs P12b +8.82 pp (95% CI +5.79 to +12.12 pp). One recovery lost, one gained; all 88 pass strict complete-ablation coverage.
+- All 189 CV-eligible records refitted; 2,559 unchanged upstream failures carried from immutable scores. 0 errors/unevaluable; 0/1,054 real-source flags. All 1,694 injections independently regenerated and all 9,205 archived file checksums matched.
+- [Corrective report (PDF)](04_results/Phase13b_Corrective_Audit.pdf) · [Detailed methods and findings](04_results/Phase13b_Corrective_Audit.md) · [Phase 13b evidence archive](archives/v0.13.1/Phase13b_Retrospective_Evidence.zip) · [Locked protocol](03_validation/phase13b/PROTOCOL.md)
+- This is a retrospective audit, not a fresh blind prediction, astrophysical discovery, or population exclusion. The new independent-cohort acquisition is separately tracked.
+
+
 **Research status (27 December 2026):** Unreviewed exploratory research. **No confirmed astrophysical wormhole or survey-level exclusion is claimed.**
 
 - **Phase 13 (COMPLETE — sensitivity upgrade, blind `F13–F24` validation, and `F25–F32` Gaia DR4 hunt):** Locked `P13` (27 frozen modules, `PROTOCOL.md` SHA-256 `923a7ccadfecb9594e3bffbb3c604f532e4a367afd0703d41374d96dec29ec9e`) adds the `UltraWide` fitter (`tE ≤ 3000 d`, `θE ≤ 100 mas`), AGIS-only `quality_absolute_pass`, `g_imp ≥ 9`, warm-started 5-fold visit CV, and scaled `scan_harmonic` / vectorized `smooth` competitors — hashed strictly before `F19–F24` holdout and `F25–F32` hunt scoring:
