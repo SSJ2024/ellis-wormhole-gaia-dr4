@@ -43,3 +43,23 @@
 ## Dropped True Ellis P10 Cases (If Any Under Combined Rule: LOVO + Scan BIC>=0 + Smooth BIC>=0)
 
 _No true Ellis P10 cases dropped under LOVO + Scan BIC>=0 + Smooth BIC>=0._
+
+## Leave-Two-Visits-Out (L2VO) Prototype Evaluation (`n_P10=74`)
+
+Evaluated across all 74 Phase 11 P10 flags (56 Ellis + 18 non-Ellis; `max_visits=4`, up to `C(4,2)=6` pairs, same refit thresholds `delta >= 15.0` and `ellis_improvement >= 25.0`). Raw batch results are saved in [`l2vo_eval_scores.csv`](l2vo_eval_scores.csv).
+
+| Rule (nested within Phase 10) | Ellis retained | Non-Ellis surviving | `multivisit_confound` | `visit_artifact` | `scan_correlated` | `double_visit_artifact` |
+| --- | --- | --- | --- | --- | --- | --- |
+| P10 baseline | 56/56 (100.0%) | 18/18 (100.0%) | 8 | 4 | 5 | 1 |
+| LOVO only | 56/56 (100.0%) | 14/18 (77.8%) | 8 | 0 | 5 | 1 |
+| L2VO only (raw; unanimous `pairs=0/0` fails) | 54/56 (96.4%) | 11/18 (61.1%) | 8 | 0 | 3 | 0 |
+| L2VO only (with runner-up fallback) | 55/56 (98.2%) | 11/18 (61.1%) | 8 | 0 | 3 | 0 |
+| LOVO + L2VO(raw) + Scan BIC≥0 + Smooth BIC≥0 | 54/56 (96.4%) | 3/18 (16.7%) | 3 | 0 | 0 | 0 |
+| **Locked Phase 12 (LOVO + L2VO fallback + Scan BIC≥0 + Smooth BIC≥0)** | **55/56 (98.2%)** | **3/18 (16.7%)** | **3** | **0** | **0** | **0** |
+
+### Key L2VO Cases
+- **Caught `double_visit_artifact` survivor:** `calibration 4533354924589336448 double_visit_artifact_0` failed on exact corrupted pair **`40;51`** (`l2vo_min_delta = 0.35`, `l2vo_min_improvement = 2.8`).
+- **Additional `scan_correlated` rejections by L2VO alone:** `4534263086833871744/scan_correlated_2` (`minD = −29.74`) and `2969217308132908928/scan_correlated_2` (`minD = 11.37`).
+- **Dropped true Ellis P10 case (1/56):** `transfer 1518562314012995328 r5_0_ellis` (`l2vo_min_delta = 11.60`, `l2vo_min_improvement = 146.8`, worst pair `35;37`). Recall delta: `−1.79%` relative to P10 (`−0.27 pp` across all 368 Ellis trials).
+- **Post-batch unanimous-visit fallback check:** `calibration 2975388763821074432 r6_1_ellis` returned `pairs=0/0` in the raw batch because all 6 nomination criteria unanimously selected visit `0`. Adding the deterministic `cf_runnerup_ellis_pull` fallback formed pair **`(0;1)`**, which **passed** (`delta = 16.41`, `ellis_improvement = 204.4`).
+

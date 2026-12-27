@@ -3,13 +3,13 @@
 **Research status (27 December 2026):** Unreviewed exploratory research. **No confirmed astrophysical wormhole or survey-level exclusion is claimed.**
 
 - **Phase 11 (COMPLETE — `2,048/2,048` calibration + `448/448` transfer + `165` scored Gaia DR4 sources):** Locked Phase 10 detector evaluated unchanged across 8 nuisance families and 4 new sky cones (F9–F12).
-- **Phase 12 (IN PREPARATION — draft protocol & dev competitors):** Multi-criterion leave-one-visit-out leverage refit, scan-angle harmonic competitor (2nd/3rd AL + 2nd G), smooth decoupled morphology competitor, and Galactic physical selection function plan.
+- **Phase 12 (LOCKED — holdout not yet executed):** `LOVO + L2VO + Scan BIC≥0 + Smooth BIC≥0` rules frozen and SHA-256 hashed prior to disjoint Gaia DR4 holdout (`F13–F18`). Development check on Phase 11 P10 flags: **55/56 (98.2%)** Ellis retained, **18 → 3 (−83.3%)** non-Ellis (`visit=0`, `double_visit=0`, `scan=0`, `multivisit=3`).
 - **Phases 13–14:** Staged real-sky search, external candidate adjudication, and abundance inference remain future work.
 
 ## Key Documents
 - [Phase 11 scientific supplement (PDF)](04_results/Ellis_Wormhole_Phase11_Scientific_Supplement.pdf) | [Markdown report](04_results/Week11_Large_Scale_Calibration_Report.md) | [Locked protocol](03_validation/phase11/PROTOCOL.md) | [Verification audit](03_validation/phase11/verification.json)
 - [Phase 11 completion note](03_validation/phase11/RESOURCE_CHECKPOINT.md) | [Prospective candidate ranking](03_validation/phase11/real/candidate_ranking.csv) | [Archive manifest (`v0.11.0`)](PHASE11_ARCHIVE_MANIFEST.json)
-- [Phase 12 draft protocol (NOT YET LOCKED)](03_validation/phase12/PROTOCOL.md) | [Competitor module](02_code/phase12_competitors.py) | [Unit tests](02_code/phase12_tests.py)
+- [Phase 12 locked protocol](03_validation/phase12/PROTOCOL.md) | [Dev eval report](03_validation/phase12/DEV_EVAL_REPORT.md) | [Detector](02_code/phase12_detector.py) | [Competitors](02_code/phase12_competitors.py) | [Frozen hashes](03_validation/phase12/frozen_code.json) | [Unit tests](02_code/phase12_tests.py)
 - [Phase 10 scientific supplement (PDF)](04_results/Ellis_Wormhole_Phase10_Scientific_Supplement.pdf) | [Report](04_results/Week10_Predictive_Influence_Validation_Report.md) | [Archive manifest (`v0.10.0`)](PHASE10_ARCHIVE_MANIFEST.json)
 - [Scientific working manuscript (Phases 1–9 PDF)](05_manuscript/Ellis_Wormhole_Gaia_DR4_Scientific_Manuscript.pdf) | [Editable source](05_manuscript/manuscript.md)
 - [Historical Phases 1–10 checkpoint & reproduction guide](docs/CHECKPOINT_HISTORY.md)

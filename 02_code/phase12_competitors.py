@@ -349,3 +349,123 @@ def lovo_leverage_screen(s, sid, f, c, shift, dat, cond_pred, agis_ev=None, max_
         lovo_worst_reasons=str(worst_d['reasons']),
         details=details,
     )
+
+
+def nominate_l2vo_pairs(cond_pred, agis_ev=None, max_visits=4):
+    """Build deterministic visit pairs from top nominated high-leverage visits.
+
+    Selects up to `max_visits` distinct visits from `nominate_leverage_visits` (so
+    `max_visits=4` produces at most 6 unordered pairs). If all criteria unanimously
+    nominate a single visit and at least two visits exist in `cond_pred`, appends
+    the runner-up visit ranked by descending cross-fit `ellis_sq_pull` (ties broken
+    by ascending visit ID) tagged `cf_runnerup_ellis_pull`, avoiding silent L2VO bypass.
+    Returns `(pairs, reasons_dict)` where each pair is `(min_visit, max_visit)`.
+    """
+    from itertools import combinations
+    visits, reasons = nominate_leverage_visits(cond_pred, agis_ev=agis_ev, max_candidates=max_visits)
+    if len(visits) == 1:
+        by_pull = cond_pred.groupby('visit', sort=True)['ellis_sq_pull'].sum()
+        candidates = [( -float(val), int(v)) for v, val in by_pull.items() if int(v) != visits[0]]
+        if candidates:
+            candidates.sort()
+            runner_up = candidates[0][1]
+            visits.append(runner_up)
+            reasons[runner_up] = ['cf_runnerup_ellis_pull']
+    pairs = []
+    seen = set()
+    for v1, v2 in combinations(visits, 2):
+        key = (min(int(v1), int(v2)), max(int(v1), int(v2)))
+        if key not in seen:
+            seen.add(key)
+            pairs.append(key)
+    return pairs, reasons
+
+
+def l2vo_leverage_screen(
+    s, sid, f, c, shift, dat, cond_pred, agis_ev=None,
+    max_visits=4, delta_min=15.0, imp_min=25.0,
+):
+    """Run full AGIS-subset refits removing each nominated pair of high-leverage visits.
+
+    Passes (`l2vo_pass=True`) only if at least one pair refit is evaluable and EVERY
+    evaluable pair removal preserves `delta >= delta_min` and `ellis_improvement >= imp_min`.
+    Unevaluable subsets (<25 matched transits or rank <5) are counted separately and
+    never silently treated as negatives.
+    """
+    pairs, reasons = nominate_l2vo_pairs(cond_pred, agis_ev=agis_ev, max_visits=max_visits)
+    p, a = P8.quality_tables(s, c)
+    group = P8.visits(a)
+    fq = P8.match(f, s.p.transit_id, p.transit_id)
+    wq = a.w.to_numpy() + P8.convert_shift(c, shift, a.transit_id, agis=True)
+
+    details = []
+    try:
+        with tempfile.TemporaryDirectory(prefix='phase12-l2vo-') as tmp:
+            for v1, v2 in pairs:
+                keep = (group != v1) & (group != v2)
+                ids = set(a.transit_id[keep])
+                pair_reasons = f"{v1}:{'+'.join(reasons[v1])}|{v2}:{'+'.join(reasons[v2])}"
+                ss = P8.create_subset(
+                    tmp, f'drop_v{v1}_{v2}', sid,
+                    p[p.transit_id.isin(ids)], a[keep], 25,
+                )
+                if ss is None:
+                    details.append(dict(
+                        visit1=int(v1), visit2=int(v2), reasons=pair_reasons,
+                        status='subset_unavailable', removed_n=int((~keep).sum()),
+                        remaining_n=int(keep.sum()), delta=np.nan, ellis_improvement=np.nan,
+                        passed=False,
+                    ))
+                    continue
+                q = P8.fit_subset(
+                    ss,
+                    P8.match(fq, p.transit_id, ss.p.transit_id),
+                    P8.match(wq, a.transit_id, ss.a.transit_id),
+                )
+                dval = float(q['delta'])
+                ival = float(q['ellis_improvement'])
+                ok = bool(np.isfinite(dval) and np.isfinite(ival) and dval >= delta_min and ival >= imp_min)
+                details.append(dict(
+                    visit1=int(v1), visit2=int(v2), reasons=pair_reasons,
+                    status='evaluated', removed_n=int((~keep).sum()),
+                    remaining_n=int(keep.sum()), delta=dval, ellis_improvement=ival,
+                    passed=ok,
+                ))
+    finally:
+        F.D = dat
+
+    eval_rows = [
+        r for r in details
+        if r['status'] == 'evaluated' and np.isfinite(r['delta']) and np.isfinite(r['ellis_improvement'])
+    ]
+    unavail = sum(1 for r in details if r['status'] != 'evaluated')
+    if not eval_rows:
+        return dict(
+            l2vo_status='unevaluable',
+            l2vo_pass=False,
+            l2vo_n_pairs=len(pairs),
+            l2vo_n_evaluated=0,
+            l2vo_n_unavailable=unavail,
+            l2vo_min_delta=np.nan,
+            l2vo_min_improvement=np.nan,
+            l2vo_worst_pair='',
+            l2vo_worst_reasons='',
+            details=details,
+        )
+
+    worst_d = min(eval_rows, key=lambda r: (r['delta'], r['ellis_improvement']))
+    worst_i = min(eval_rows, key=lambda r: (r['ellis_improvement'], r['delta']))
+    l2vo_pass = all(r['passed'] for r in eval_rows)
+    return dict(
+        l2vo_status='evaluated',
+        l2vo_pass=bool(l2vo_pass),
+        l2vo_n_pairs=len(pairs),
+        l2vo_n_evaluated=len(eval_rows),
+        l2vo_n_unavailable=unavail,
+        l2vo_min_delta=float(worst_d['delta']),
+        l2vo_min_improvement=float(worst_i['ellis_improvement']),
+        l2vo_worst_pair=f"{worst_d['visit1']};{worst_d['visit2']}",
+        l2vo_worst_reasons=str(worst_d['reasons']),
+        details=details,
+    )
+
