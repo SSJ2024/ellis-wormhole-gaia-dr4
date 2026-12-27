@@ -71,7 +71,9 @@
       "kinds": {
         "modified": 51,
         "new": 1260
-      }
+      },
+      "repo_path": "archives/v0.13.0/Phase11_Completion_Delta_v0.13.0.zip",
+      "download_url": "https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/raw/v0.13.0/archives/v0.13.0/Phase11_Completion_Delta_v0.13.0.zip"
     },
     {
       "name": "Phase12_12b_Raw_And_Holdout_v0.13.0.zip",
@@ -86,7 +88,9 @@
       "kinds": {
         "new": 2663,
         "repo_mirror": 27
-      }
+      },
+      "repo_path": "archives/v0.13.0/Phase12_12b_Raw_And_Holdout_v0.13.0.zip",
+      "download_url": "https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/raw/v0.13.0/archives/v0.13.0/Phase12_12b_Raw_And_Holdout_v0.13.0.zip"
     },
     {
       "name": "Phase13_Blind_Holdout_F19_F24_v0.13.0.zip",
@@ -100,7 +104,9 @@
       "json_count": 154,
       "kinds": {
         "new": 2282
-      }
+      },
+      "repo_path": "archives/v0.13.0/Phase13_Blind_Holdout_F19_F24_v0.13.0.zip",
+      "download_url": "https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/raw/v0.13.0/archives/v0.13.0/Phase13_Blind_Holdout_F19_F24_v0.13.0.zip"
     },
     {
       "name": "Phase13_Real_Gaia_Hunt_F25_F32_v0.13.0.zip",
@@ -114,7 +120,9 @@
       "json_count": 945,
       "kinds": {
         "new": 2452
-      }
+      },
+      "repo_path": "archives/v0.13.0/Phase13_Real_Gaia_Hunt_F25_F32_v0.13.0.zip",
+      "download_url": "https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/raw/v0.13.0/archives/v0.13.0/Phase13_Real_Gaia_Hunt_F25_F32_v0.13.0.zip"
     },
     {
       "name": "Phase12_13_Dev_Prototypes_And_Scripts_v0.13.0.zip",
@@ -130,7 +138,9 @@
         "dev": 331,
         "helper": 12,
         "repo_mirror": 127
-      }
+      },
+      "repo_path": "archives/v0.13.0/Phase12_13_Dev_Prototypes_And_Scripts_v0.13.0.zip",
+      "download_url": "https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/raw/v0.13.0/archives/v0.13.0/Phase12_13_Dev_Prototypes_And_Scripts_v0.13.0.zip"
     }
   ],
   "auxiliary_assets": [
@@ -138,12 +148,18 @@
       "name": "v0.13.0_file_manifest.csv.gz",
       "bytes": 457061,
       "sha256": "dd44a96a0f4fd3d6225867a93cab53665fa5d5a199c7706f4fa2af03fdd95f14",
-      "rows": 9205
+      "rows": 9205,
+      "repo_path": "archives/v0.13.0/v0.13.0_file_manifest.csv.gz",
+      "download_url": "https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/raw/v0.13.0/archives/v0.13.0/v0.13.0_file_manifest.csv.gz"
     },
     {
       "name": "Phase13_Archive_Reconstruction.txt",
-      "bytes": 4191,
-      "sha256": "3f5b1972cb4f1f8d8199f7f9704a1db9891672177c4d11c3f3a69d75fffef93f"
+      "bytes": 5123,
+      "sha256": "eceefed6c54399449ffa393ce7397f5cb026485c327434a76e5fcb28af114d24",
+      "repo_path": "Phase13_Archive_Reconstruction.txt",
+      "download_url": "https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/raw/v0.13.0/Phase13_Archive_Reconstruction.txt"
     }
-  ]
+  ],
+  "storage_location": "archives/v0.13.0/ (tag v0.13.0)",
+  "storage_note": "uploads.github.com returned HTTP 401 (Bad credentials) via the remote environment proxy while github.com and api.github.com succeeded. All 5 ZIPs (max 59.66 MB) and v0.13.0_file_manifest.csv.gz are stored directly in archives/v0.13.0/ at tag v0.13.0 (and automatically bundled in the v0.13.0 release source archive)."
 }
