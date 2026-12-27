@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "locks": {
+    "phase12": {
+      "n_modules": 22,
+      "protocol_sha256": "9fbf9f67a08f41b9a57d593ce8fed89bc746f30f3a87079a1d87a6711e2ed7ff",
+      "status": "passed"
+    },
+    "phase12b": {
+      "n_modules": 24,
+      "protocol_sha256": "beedf02926b7a555f04a121a1022ab7668b53152c1e4bb8ad5ea96110271f2aa",
+      "status": "passed"
+    },
+    "phase13": {
+      "n_modules": 27,
+      "protocol_sha256": "923a7ccadfecb9594e3bffbb3c604f532e4a367afd0703d41374d96dec29ec9e",
+      "status": "passed"
+    }
+  },
+  "disjointness": "passed",
+  "f13_f18_events": 1022,
+  "f19_f24_events": 672,
+  "combined_events": 1694,
+  "combined_cadences": 121,
+  "p13_sim_errors": 0,
+  "p13_sim_unevaluable": 0,
+  "pre_registered_go_f19_24": true,
+  "combined_ellis_p12b": 56,
+  "combined_ellis_p13": 88,
+  "combined_ellis_n": 363,
+  "combined_ne_p12b": 0,
+  "combined_ne_p13": 0,
+  "combined_ne_n": 1331,
+  "combined_ne_upper95_event": 0.002248206985132173,
+  "combined_ne_upper95_cluster": 0.024454149490199528
+}

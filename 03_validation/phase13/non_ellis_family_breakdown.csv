@@ -1,0 +1,10 @@
+family,n,Wide+Orbit,P9,P10,P12,P12b,P13_UW+Orbit,P13
+double_visit_artifact,121,24,0,0,0,0,23,0
+eccentric_binary,121,0,0,0,0,0,0,0
+eclipse_blend,121,0,0,0,0,0,0,0
+multivisit_confound,121,52,2,1,1,0,52,0
+point,363,0,0,0,0,0,0,0
+scan_correlated,121,39,2,2,0,0,41,0
+scan_correlated_h3,121,31,0,0,0,0,34,0
+variable_blend_point,121,8,0,0,0,0,15,0
+visit_artifact,121,21,0,0,0,0,21,0
