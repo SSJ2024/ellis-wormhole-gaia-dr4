@@ -3,18 +3,27 @@ Ellis Wormhole — Gaia DR4 Reproducibility Archive v0.13.0
 Release tag: v0.13.0
 Previous prerequisite release: v0.11.0 (https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/releases/tag/v0.11.0)
 Parent archive of v0.11.0: v0.10.0 (https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/releases/tag/v0.10.0)
+Archive directory on GitHub: https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/tree/v0.13.0/archives/v0.13.0
 
-1. Download all assets from release v0.13.0 (plus v0.11.0 .part01/.part02 if starting fresh):
-   - Phase11_Completion_Delta_v0.13.0.zip
-   - Phase12_12b_Raw_And_Holdout_v0.13.0.zip
-   - Phase13_Blind_Holdout_F19_F24_v0.13.0.zip
-   - Phase13_Real_Gaia_Hunt_F25_F32_v0.13.0.zip
-   - Phase12_13_Dev_Prototypes_And_Scripts_v0.13.0.zip
-   - v0.13.0_file_manifest.csv.gz
-   - PHASE13_ARCHIVE_MANIFEST.json
-   - SHA256SUMS_v0.13.0.txt
+Storage note:
+  During publishing from the remote VM, uploads.github.com returned HTTP 401
+  ("Bad credentials") on the GitHub plugin proxy while github.com and api.github.com
+  worked normally. Because every archive file is below GitHub's 100 MB per-file limit
+  (largest: 59.66 MB), all 5 data ZIPs and v0.13.0_file_manifest.csv.gz are stored
+  directly in the repository under archives/v0.13.0/ at tag v0.13.0 (and therefore
+  also inside the v0.13.0 release's automatic source archive).
 
-2. Verify SHA-256 checksums of all downloaded assets:
+1. Download or clone tag v0.13.0 (or fetch individual files from https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/raw/v0.13.0/archives/v0.13.0/<filename>):
+   - archives/v0.13.0/Phase11_Completion_Delta_v0.13.0.zip
+   - archives/v0.13.0/Phase12_12b_Raw_And_Holdout_v0.13.0.zip
+   - archives/v0.13.0/Phase13_Blind_Holdout_F19_F24_v0.13.0.zip
+   - archives/v0.13.0/Phase13_Real_Gaia_Hunt_F25_F32_v0.13.0.zip
+   - archives/v0.13.0/Phase12_13_Dev_Prototypes_And_Scripts_v0.13.0.zip
+   - archives/v0.13.0/v0.13.0_file_manifest.csv.gz
+   - PHASE13_ARCHIVE_MANIFEST.json  (repo root)
+   - SHA256SUMS_v0.13.0.txt         (repo root)
+
+2. Verify SHA-256 checksums from the repo root:
    sha256sum -c SHA256SUMS_v0.13.0.txt
 
 3. Reconstruct the complete Ellis_Wormhole workspace (Phases 1-13):
@@ -23,11 +32,11 @@ Parent archive of v0.11.0: v0.10.0 (https://github.com/SSJ2024/ellis-wormhole-ga
    b) Extract the v0.13.0 ZIPs into the same parent directory in this order
       (use -o so Phase11_Completion_Delta_v0.13.0.zip overwrites the 51 files updated
       when Phase 11 calibration completed from 1,193/2,048 to 2,048/2,048):
-        unzip -o Phase11_Completion_Delta_v0.13.0.zip
-        unzip -o Phase12_12b_Raw_And_Holdout_v0.13.0.zip
-        unzip -o Phase13_Blind_Holdout_F19_F24_v0.13.0.zip
-        unzip -o Phase13_Real_Gaia_Hunt_F25_F32_v0.13.0.zip
-        unzip -o Phase12_13_Dev_Prototypes_And_Scripts_v0.13.0.zip
+        unzip -o <repo>/archives/v0.13.0/Phase11_Completion_Delta_v0.13.0.zip
+        unzip -o <repo>/archives/v0.13.0/Phase12_12b_Raw_And_Holdout_v0.13.0.zip
+        unzip -o <repo>/archives/v0.13.0/Phase13_Blind_Holdout_F19_F24_v0.13.0.zip
+        unzip -o <repo>/archives/v0.13.0/Phase13_Real_Gaia_Hunt_F25_F32_v0.13.0.zip
+        unzip -o <repo>/archives/v0.13.0/Phase12_13_Dev_Prototypes_And_Scripts_v0.13.0.zip
 
 4. Key individual score tables & injection arrays after extraction:
    - Phase 11 (2,048/2,048 calibration + 448/448 transfer):
@@ -57,7 +66,7 @@ Parent archive of v0.11.0: v0.10.0 (https://github.com/SSJ2024/ellis-wormhole-ga
    real sources is shards/*.json (used directly by 02_code/phase13_verify_and_report.py).
    All 654 shard JSONs are preserved in Phase13_Real_Gaia_Hunt_F25_F32_v0.13.0.zip.
 
-5. Verify per-file checksums inside the extracted tree using v0.13.0_file_manifest.csv.gz,
+5. Verify per-file checksums inside the extracted tree using archives/v0.13.0/v0.13.0_file_manifest.csv.gz,
    and run the locked verification/report scripts from the cloned GitHub repo root:
    - python 02_code/phase10_tests.py
    - python 02_code/phase12_tests.py
