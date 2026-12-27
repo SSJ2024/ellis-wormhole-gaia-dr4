@@ -1,8 +1,8 @@
 cohort,field,truth,N,source_clusters,old_final_flag,wide_after_orbit,predictive_screened,conditional_predictive,influence_screened
 calibration,F7,Ellis,84,21,30,35,10,15,14
-calibration,F7,Non-Ellis,576,21,120,116,7,9,5
-calibration,F8,Ellis,32,8,10,13,2,4,3
-calibration,F8,Non-Ellis,224,8,29,36,0,2,2
+calibration,F7,Non-Ellis,588,21,123,118,8,10,6
+calibration,F8,Ellis,76,19,28,38,14,20,19
+calibration,F8,Non-Ellis,532,19,94,100,6,12,7
 transfer,F10,Ellis,26,13,7,12,3,5,4
 transfer,F10,Non-Ellis,78,13,14,16,0,1,1
 transfer,F11,Ellis,32,16,8,8,3,3,3
