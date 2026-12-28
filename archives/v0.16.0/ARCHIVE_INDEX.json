@@ -1,0 +1,378 @@
+{
+  "archives": [
+    {
+      "path": "archives/v0.16.0/Phase16_Acquisition_01.zip",
+      "sha256": "fab7663fc67e538fb62aeca0f1ced1f3d0c0f7eda40e697c19a0c8d4acb18ec8",
+      "bytes": 2264205,
+      "files": 14,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Acquisition_02.zip",
+      "sha256": "76affe0e508c2ee9f118f8062100173134dc255c9f156e0794cad2af4eb0e753",
+      "bytes": 2258214,
+      "files": 16,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Acquisition_03.zip",
+      "sha256": "a6442635de51c29ebd5e3510248973a7fbd2dc3d6dd326f2a6ff7ff149010c9f",
+      "bytes": 2355682,
+      "files": 100,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Acquisition_04.zip",
+      "sha256": "316ca25e2d5ea783c8f39b0ae0143fc55627974d2b5453e114efaa420283a207",
+      "bytes": 2347663,
+      "files": 109,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Acquisition_05.zip",
+      "sha256": "573ea318178abcab5560b25ba25d20acc213a261063b616bb48fa370165b10cd",
+      "bytes": 2357048,
+      "files": 82,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Acquisition_06.zip",
+      "sha256": "a06def66d06fa531dcaef352e614fc589ad61a70d395e5afa50ac943c86eb1f8",
+      "bytes": 2335057,
+      "files": 81,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Acquisition_07.zip",
+      "sha256": "9795ea49b6d35084405d2323087ad13a6c500b8770f33fa21679a46cccdcfae2",
+      "bytes": 2002277,
+      "files": 136,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Audit_01.zip",
+      "sha256": "aca00d5bc3002b6184c9720da900068a3bbfe45c599163bb40ad1f1f3e727b0c",
+      "bytes": 52920,
+      "files": 120,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block01_01.zip",
+      "sha256": "6c8deecb609e2a033d9b930dffbe3d4e1459c79e45edb7d0aa04dfb5e7643e8d",
+      "bytes": 2245680,
+      "files": 364,
+      "npz": 285
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block01_02.zip",
+      "sha256": "8e1a149ca19a5047cc1ddafdd1ec52c174605b301c857a67ca10f87362a3bff6",
+      "bytes": 346598,
+      "files": 25,
+      "npz": 15
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block02_01.zip",
+      "sha256": "99fdb04c7bac71072da4beb104673d1df87f784238d211cb6d0a495fa3d869f1",
+      "bytes": 2269960,
+      "files": 330,
+      "npz": 216
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block02_02.zip",
+      "sha256": "fae4f63fbf2e34c880d0a237e859afbe88e87fad5c9a6a9aac9a00d2cb5905e5",
+      "bytes": 887787,
+      "files": 94,
+      "npz": 84
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block03_01.zip",
+      "sha256": "2287240149778992fda7674ca4676010c55b1ef2b24ffd8ed9ce7fd89a9b603c",
+      "bytes": 2233332,
+      "files": 410,
+      "npz": 282
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block03_02.zip",
+      "sha256": "f6948aec9499c81051a9666d30e19e385c252a9b55d085671549dd9a9ac2a510",
+      "bytes": 259389,
+      "files": 28,
+      "npz": 18
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block04_01.zip",
+      "sha256": "2fcf527cb4111ef1fd140dbc4e5e4851257eaa8a811b43ba18e86dab9ea971b2",
+      "bytes": 2254888,
+      "files": 357,
+      "npz": 206
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block04_02.zip",
+      "sha256": "7678dfc54645af3581c7d0282ed06ba3e90938fa3705a5f6e00e23e19b840d3d",
+      "bytes": 1034261,
+      "files": 104,
+      "npz": 94
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block05_01.zip",
+      "sha256": "5c4efbeaed2a0b2e92689b0780f88b8f36d67238145eb6bc739dac5ec1363b14",
+      "bytes": 2287338,
+      "files": 282,
+      "npz": 208
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block05_02.zip",
+      "sha256": "6c743e6bba16ce035f08c88d762c59d630a068e92aeca8358c734f4fd0b249bb",
+      "bytes": 723142,
+      "files": 102,
+      "npz": 92
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block06_01.zip",
+      "sha256": "4d7cc721d8a52737fa3c212341400d13b64f43bfc3d6186c2e092aeb6fbf03b3",
+      "bytes": 2262019,
+      "files": 349,
+      "npz": 200
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block06_02.zip",
+      "sha256": "751d178ab09314d8d9b961350c1ff92dbfcedf2984949cfd2e6312ab43eb0aa1",
+      "bytes": 862487,
+      "files": 110,
+      "npz": 100
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block07_01.zip",
+      "sha256": "e62835b59c57f6c0cd99c411390e60bd9a5f6c4759505e147da3e05a96b1ce9f",
+      "bytes": 2262173,
+      "files": 317,
+      "npz": 231
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block07_02.zip",
+      "sha256": "593ac66b2d75220558b3f737e2224c0b16e4d34e93fe3724d45eba5e3a18aa77",
+      "bytes": 650008,
+      "files": 79,
+      "npz": 69
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block08_01.zip",
+      "sha256": "227b2abee6f66d0b9d19c437228b9532b7631dd4c03d6029c0c61a98c7b60c27",
+      "bytes": 2267616,
+      "files": 327,
+      "npz": 248
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block08_02.zip",
+      "sha256": "9ae76fd1b79cea82b60c1b26c1dd1ab9f36472118b7f15a929412b143a6532bb",
+      "bytes": 478396,
+      "files": 62,
+      "npz": 52
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block09_01.zip",
+      "sha256": "53b059c77b0a12c9d98bc8bc8495cf37056318232026ac39ae122b2e02ece068",
+      "bytes": 2245697,
+      "files": 387,
+      "npz": 212
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block09_02.zip",
+      "sha256": "f198aaab2f53ef5c9c83ebae16224af6220086c967ed8ebc083c10155ab74a5b",
+      "bytes": 853343,
+      "files": 98,
+      "npz": 88
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block10_01.zip",
+      "sha256": "d3efd7eb121495df1de827044d86e8558b61e84c1fc1c6a37c385a1f423ba02e",
+      "bytes": 2255738,
+      "files": 363,
+      "npz": 173
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block10_02.zip",
+      "sha256": "bac0cb3ca2f5e6ff0a85d45fe728748991400f19a5ac331bf7f19a5fafa30831",
+      "bytes": 979102,
+      "files": 137,
+      "npz": 127
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block11_01.zip",
+      "sha256": "6c81d4aa16009a0635ac2659d393e9ed79b539445d2f2230ec02213ae86fb7cb",
+      "bytes": 2255220,
+      "files": 343,
+      "npz": 207
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block11_02.zip",
+      "sha256": "ca04161615a733ea9e8e418e8876ab7f52f27887ffd7d7acc6f7a6d7de363556",
+      "bytes": 758418,
+      "files": 103,
+      "npz": 93
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block12_01.zip",
+      "sha256": "e4b76565d73500296ae6abf91a19803e81bc781fc6f15ee682c80d193280989a",
+      "bytes": 2247420,
+      "files": 367,
+      "npz": 245
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Block12_02.zip",
+      "sha256": "5857e89517114733b9e0b1a051bd0da4a01afca11ef3a90529fc09026e17f3d6",
+      "bytes": 629034,
+      "files": 65,
+      "npz": 55
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_BoundaryDevelopment_01.zip",
+      "sha256": "c20b5c2648205aec2ade930bb81b2f30c7cf9ce62d3fa604f6b33e51380b6941",
+      "bytes": 28208,
+      "files": 10,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Development_01.zip",
+      "sha256": "672b4b8991e4720abc70c103d92695bcff09c6c95601dc8763fe2af5081f3c9a",
+      "bytes": 728596,
+      "files": 161,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Diagnostics_01.zip",
+      "sha256": "c6023a5dc1a4990ace8dc77be617a2c5974a687de82d5af041f659b0d5c4c219",
+      "bytes": 189738,
+      "files": 9,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Fresh_R01_R05_01.zip",
+      "sha256": "5fd7931f228f05cd47ee79bdf913267fbf3fcaa9fc3232e10166867ee8732389",
+      "bytes": 2103809,
+      "files": 739,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Fresh_R01_R05_02.zip",
+      "sha256": "be444f1a18cabda98f31c02ec501cf69ff866ac20f5e2e33115af0f40ba06dd7",
+      "bytes": 2246459,
+      "files": 388,
+      "npz": 253
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Fresh_R01_R05_03.zip",
+      "sha256": "8f681ef7292ae706bf492a72bd19edfd06fba8f9948f783bd85aaf6fb4ee2dcf",
+      "bytes": 2242490,
+      "files": 395,
+      "npz": 395
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Fresh_R01_R05_04.zip",
+      "sha256": "931c350253d17b5935df2d4b8a77be5da60ef0ba252f50fe6cc31967be1033b5",
+      "bytes": 2048753,
+      "files": 263,
+      "npz": 262
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Fresh_R01_R05_05.zip",
+      "sha256": "5204cbb8cb556b2ed8389b77ee765ed769c6cd40b162b59775c7e1395e8428de",
+      "bytes": 969574,
+      "files": 66,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Fresh_R06_01.zip",
+      "sha256": "9ab16f6cfe4b5bbc4ed2956484efb182bba21d6d293143ec4a10c2d82fee19b0",
+      "bytes": 2254110,
+      "files": 362,
+      "npz": 186
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Fresh_R06_02.zip",
+      "sha256": "b4f7fa3694841bcf3c2eca30074626a083d652c4226e838cf4d8d00855ae41ba",
+      "bytes": 502302,
+      "files": 41,
+      "npz": 24
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Fresh_Summary_01.zip",
+      "sha256": "077e31257579ac47ba8baa6c9556cc5870bb503f615f33c657cc3f77d659ccdf",
+      "bytes": 734903,
+      "files": 12,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Gaia_Cadences_01.zip",
+      "sha256": "84e622bb1bfd2c7fbe046bd4a5c8a5733b84345f8fb61506a96a38ba8f5859bb",
+      "bytes": 2361080,
+      "files": 75,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Gaia_Cadences_02.zip",
+      "sha256": "a72c11c032c2b80b6f66182e7cfd0ea74d3a0d0561e9dfb2c378c4aa385cf7e3",
+      "bytes": 2354149,
+      "files": 87,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Gaia_Cadences_03.zip",
+      "sha256": "0854e162fd3ad249cb19be7a3f5be6bf8cf6e625c734fc9c958bf001209dd28a",
+      "bytes": 2373527,
+      "files": 57,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Gaia_Cadences_04.zip",
+      "sha256": "778d217654595638d459776c1c3c42a3547fd397f0829663d73aa1aca1ce1880",
+      "bytes": 2335991,
+      "files": 70,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Gaia_Cadences_05.zip",
+      "sha256": "b66da3ae5a8a6bab3c8a2560d3c9ce2389be47739f5ee9add427499f707f76e8",
+      "bytes": 2363491,
+      "files": 91,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Gaia_Cadences_06.zip",
+      "sha256": "a4f8cf95cc7e0aec0fed37daa3f65f77492fdf7aacc71de4094eb31189c34a09",
+      "bytes": 2316324,
+      "files": 68,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Gaia_Cadences_07.zip",
+      "sha256": "4f473f74ea6120aba03f87bc91c2bf643d3317eadf86b45d4fd731a933f01f0f",
+      "bytes": 2322373,
+      "files": 94,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Gaia_Cadences_08.zip",
+      "sha256": "4acbe61d5a39f9134e70de49d9f2116396b4a48a00e15c3e1668d4cf6805a134",
+      "bytes": 2069715,
+      "files": 59,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Summary_01.zip",
+      "sha256": "fe7c9ac0954dbef1249503732b029e64cd598a75357769430e95ce4727ac1b4b",
+      "bytes": 977695,
+      "files": 16,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.16.0/Phase16_Summary_02.zip",
+      "sha256": "16ebcaf5f6531b0f82c7c707216e0075a54a8e4b6a180a1d23b8678cdfa17b00",
+      "bytes": 1949402,
+      "files": 14,
+      "npz": 0
+    }
+  ],
+  "n_archives": 53,
+  "n_unique_files": 8937,
+  "n_npz": 4720
+}

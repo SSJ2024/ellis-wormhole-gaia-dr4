@@ -1,5 +1,16 @@
 # Ellis Wormhole — Gaia DR4 Lensing Research
 
+## Phase 16 — conditional predictive identifiability and abstention (28 December 2026)
+
+**Status: 3,600/3,600 locked archive trials completed; technical gate NO-GO (6/7), survey NO-GO.** Both known Phase 15R multivisit failures abstain on retrospective replay (46/50 earlier Ellis recoveries retained). This is a new frozen draw experiment, not a fresh all-sky hunt. No discovery claim.
+
+- **120 archived cadence backgrounds** (40 stable transfers and 80 variables with no prior draw ID in the locally available archives); independent new draws. No overlap with Phase 14/15R cohort IDs. No threshold tuning after scoring.
+- **Ellis recovery:** P13b 71/360 → P15R 68/360 → Phase 16 **63/360 (17.50%)**. **Conventional flags:** P13b 5/3240 → P15R 2/3240 → Phase 16 **1/3240 (0.03%)**. 0 errors/unevaluable; 3,600 exact injection arrays independently reconstructed. Conditional visit-balanced point and tied conventional morphology; require positive predictive gap both with and without the most supportive visit.
+- **Separate fresh pilot:** 90 selected disjoint catalogue targets; 80 paired/ingested (50 stable, 30 variable); 1,120/1,260 originally intended trials (1,120/1,120 eligible) scored; Ellis **45/240 (18.75%)**, conventional **0/880**. Unpaired selected sources are missing, not negatives; never pool with archive transfer.
+- **Residual failure:** canonical point injection on SOLARLIKE variable source `3096079956177547008/r4_point`, all five fitted point comparators at boundaries; oracle true point displacement predicts held-out AL better than Ellis. A 65,536-sample truth-independent training search did not remove the candidate. See post-lock failure analysis.
+- **Separate Phase 17 development candidate (not the Phase 16 detector):** boundary-identifiability abstention, frozen before inspecting R01–R05 outcomes (underlying P16 computation had started). Retrospective archive Ellis **41/360**, conventional **0/3240**; R06 **6/45** and **0/165**. Secondary fresh R01–R05 exploratory gate **PASS**: Ellis **24/195**, conventional **0/715**. These are developmental and secondary transfer results, not a newly blinded validation, and do not revise Phase 16 NO-GO. Original Antigravity A/B evidence remains missing and independent representative source-level specificity is not established. No 10,000-source hunt.
+- [Scientific report (PDF)](03_validation/phase16/Phase16_Validation_Report.pdf) · [Phase 16 report](03_validation/phase16/REPORT.md) · [Protocol](03_validation/phase16/PROTOCOL.md) · [Results JSON](03_validation/phase16/RESULTS.json) · [Fresh pilot](03_validation/phase16/fresh/REPORT.md) · [Failure diagnosis](03_validation/phase16/diagnostics/REPORT.md) · [Phase 17 development report](03_validation/phase16/boundary_development/REPORT.md) · [Survey readiness and next steps](03_validation/phase16/NEXT_FIX.md) · [Raw data, scores, arrays and archive hashes](archives/v0.16.0/)
+
 ## Phase 15R — reconstructed composite-veto stress replication (28 December 2026)
 
 **Status: 3,120/3,120 locked events scored; NO-GO for scale-up.** Independent replacement, not the inaccessible Antigravity Phase 15 A/B. No discovery or survey-wide exclusion claim.
