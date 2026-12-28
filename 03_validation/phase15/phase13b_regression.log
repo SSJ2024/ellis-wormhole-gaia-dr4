@@ -1,0 +1,9 @@
+test_fold_geometry_rank (__main__.TestNoLeakage.test_fold_geometry_rank) ... ok
+test_gate_boundaries (__main__.TestNoLeakage.test_gate_boundaries) ... ok
+test_witness (__main__.TestNoLeakage.test_witness) ... {"source_id": "5330615371426028416", "trial": "scan_correlated_0", "n_train": 62, "n_test": 18, "old_max_change_mas": {"point": 2.953209364742497, "ellis": 4.260680349903348}, "new_max_change_mas": {"null": 0.0, "point": 0.0, "ellis": 0.0}, "train_perturbation_max_change_mas": {"null": 0.4588600518294683, "point": 6.8225252474644265, "ellis": 0.5567758961416125}}
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 6.613s
+
+OK

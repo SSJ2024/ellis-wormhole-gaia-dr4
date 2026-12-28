@@ -27,3 +27,4 @@ jobs:
           python 02_code/phase10_tests.py
           python 02_code/phase12_tests.py
           python 02_code/phase13_tests.py
+          python 02_code/phase15_tests.py
