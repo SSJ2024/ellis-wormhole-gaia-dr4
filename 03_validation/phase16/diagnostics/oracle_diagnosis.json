@@ -1,0 +1,18 @@
+[
+  {
+    "source_id": "3096079956177547008",
+    "trial": "r4_point",
+    "truth": "point",
+    "true_tE": 10.296427669714358,
+    "true_thetaE": 9.816456074835832,
+    "true_u0": -1.8540608875671505,
+    "true_piE": 1.820208213884608,
+    "true_fraction": 0.7144985625119844,
+    "point_folds_at_bound": 5,
+    "point_folds": 5,
+    "fitted_point_visit_gap": 20.84694548455275,
+    "oracle_point_visit_gap": -10.871215375081551,
+    "oracle_delete_best_gap": -11.519626847496616,
+    "oracle_better_than_fitted_point": true
+  }
+]
