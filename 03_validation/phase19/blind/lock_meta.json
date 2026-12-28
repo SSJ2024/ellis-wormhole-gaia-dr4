@@ -1,0 +1,29 @@
+{
+  "namespace": "phase19-multisurvey-draws-20261228-v1",
+  "blind_bwsb_sources": 60,
+  "blind_bwsb_with_kmtnet": 32,
+  "blind_ocvs_sources": 219,
+  "blind_fresh_ocvs_sources": 175,
+  "discovery_bwsb_g18_sources": 613,
+  "discovery_bwsb_g185_sources": 884,
+  "fwer_alpha": 0.01,
+  "delta_chi2_fwer_bwsb_g18": 25.0,
+  "delta_chi2_fwer_bwsb_g185": 25.0,
+  "delta_chi2_min_locked": 25.0,
+  "trials_total": 1942,
+  "draws_by_suite": {
+    "adversarial": 480,
+    "sensitivity_grid": 384,
+    "signal_all_prior": 180,
+    "canonical_in_overlap": 180,
+    "canonical_all_prior": 180,
+    "signal_in_overlap": 180,
+    "real_fresh_ocvs": 175,
+    "sensitivity_benchmark": 64,
+    "compound": 60,
+    "real_ocvs": 44,
+    "real_gd": 15
+  },
+  "draws_sha256": "7d1a4485b681ad865f2a027229d344f58c8d1fa06c501bea3fa049f38e87951a",
+  "config_sha256": "ab77925207fce10e2a6022010944d76d92b09fa689c9084537a237d799376c62"
+}

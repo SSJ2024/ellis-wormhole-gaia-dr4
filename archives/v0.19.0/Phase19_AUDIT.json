@@ -1,0 +1,9 @@
+{
+  "lock_verified": true,
+  "draws": 1942,
+  "arrays_reconstructed": 1942,
+  "missing_arrays": 0,
+  "max_abs_err": 0.0,
+  "cv_tables_verified": 36,
+  "cv_mode": "bimodal"
+}

@@ -1,0 +1,161 @@
+{
+  "survey": "Vera C. Rubin Observatory LSST (public HATS collections on data.lsdb.io)",
+  "checked_utc": "2026-12-28T22:51:37.445493+00:00",
+  "public_collections": [
+    "https://data.lsdb.io/hats/rubin_ppdb/",
+    "https://data.lsdb.io/hats/rubin_alert_archive/"
+  ],
+  "private_dp1_dp2_status": "Core DP1/DP2 imaging & forced-photometry databases require Rubin Science Platform (RSP) data-rights credentials; NOT accessed here.",
+  "temporal_overlap_with_gaia_dr4": false,
+  "gaia_dr4_window_mjd": [
+    56898.0,
+    58868.0
+  ],
+  "rubin_public_sample_stats": {
+    "sample_rows": 10000,
+    "mjd_min": 61187.381737150106,
+    "mjd_max": 61234.2194401017,
+    "bands": {
+      "z": 6226,
+      "r": 3774
+    },
+    "abs_psfFlux_nJy_q10_50_90": {
+      "0.1": 3325.434228515625,
+      "0.5": 7241.240966796875,
+      "0.9": 34701.64609375001
+    },
+    "psfFluxErr_nJy_q10_50_90": {
+      "0.1": 327.70482177734374,
+      "0.5": 728.3427734375,
+      "0.9": 1243.9386596679688
+    },
+    "snr_q10_50_90": {
+      "0.1": 5.493069171905518,
+      "0.5": 9.079341411590576,
+      "0.9": 20.875413894653327
+    },
+    "note": "Rubin public LSSTCam Year-1 DIA alerts (2025-12 to 2026-11) are temporally disjoint by ~6 years from Gaia DR4 epoch astrometry/photometry (2014-08 to 2020-01)."
+  },
+  "total_targets_checked": 2005,
+  "total_matches_2arcsec": 1,
+  "microlensing_matches_2arcsec": 0,
+  "matches": [
+    {
+      "catalog": "rubin_ppdb",
+      "partition": "Norder=2/Npix=113",
+      "source_id": "4102586536765005952",
+      "event": "OGLE-BLG-CEP-168",
+      "cohort": "OCVS_BLG_CEP_FRESH",
+      "rubin_ra": 282.89741554424097,
+      "rubin_dec": -13.308823952262918
+    }
+  ],
+  "partitions_checked": [
+    {
+      "catalog": "rubin_ppdb",
+      "partition": "Norder=3/Npix=456",
+      "url": "https://data.lsdb.io/hats/rubin_ppdb/dia_object_lc/dataset/Norder=3/Dir=0/Npix=456.parquet",
+      "checked_utc": "2026-12-28T22:51:37.445493+00:00",
+      "bytes": 32136664,
+      "sha256": "42c1ad71f22328a8c9b3c5ffad0c4b5ee2496d6a0962a0ae21100c7b68839464",
+      "rows": 116001,
+      "ra_min": 253.6702205150061,
+      "ra_max": 260.34526916515676,
+      "dec_min": -25.385943437010535,
+      "dec_max": -19.49026944393539,
+      "rows_in_ogle_bulge_box": 6249,
+      "matches_2arcsec": 0
+    },
+    {
+      "catalog": "rubin_ppdb",
+      "partition": "Norder=3/Npix=457",
+      "url": "https://data.lsdb.io/hats/rubin_ppdb/dia_object_lc/dataset/Norder=3/Dir=0/Npix=457.parquet",
+      "checked_utc": "2026-12-28T22:51:37.445493+00:00",
+      "bytes": 10732572,
+      "sha256": "ab8ffbd42ec969bc24ec312697a87720de7f8af8b51d4a3e4f74424a871eda11",
+      "rows": 37641,
+      "ra_min": 258.76511476763585,
+      "ra_max": 262.4143498275189,
+      "dec_min": -20.922988515556668,
+      "dec_max": -16.225777571026793,
+      "rows_in_ogle_bulge_box": 0,
+      "matches_2arcsec": 0
+    },
+    {
+      "catalog": "rubin_ppdb",
+      "partition": "Norder=2/Npix=113",
+      "url": "https://data.lsdb.io/hats/rubin_ppdb/dia_object_lc/dataset/Norder=2/Dir=0/Npix=113.parquet",
+      "checked_utc": "2026-12-28T22:51:37.445493+00:00",
+      "bytes": 86897270,
+      "sha256": "056b5d7ae8ac1f31645b388eef1925e5dfcd670a6636ae96b3f89b9a271a8790",
+      "rows": 321549,
+      "ra_min": 279.7971979339927,
+      "ra_max": 292.4894276777218,
+      "dec_min": -25.385334227702106,
+      "dec_max": -13.290484660395004,
+      "rows_in_ogle_bulge_box": 0,
+      "matches_2arcsec": 1
+    },
+    {
+      "catalog": "rubin_ppdb",
+      "partition": "Norder=2/Npix=187",
+      "url": "https://data.lsdb.io/hats/rubin_ppdb/dia_object_lc/dataset/Norder=2/Dir=0/Npix=187.parquet",
+      "checked_utc": "2026-12-28T22:51:37.445493+00:00",
+      "bytes": 34027704,
+      "sha256": "227d5096359cdb6eac00f3ad50be8d7fb91452f4cec50b9ad9cf2a8694b64175",
+      "rows": 120718,
+      "ra_min": 286.0678855545288,
+      "ra_max": 303.46232384863896,
+      "dec_min": -29.84859100009012,
+      "dec_max": -19.483232921940957,
+      "rows_in_ogle_bulge_box": 0,
+      "matches_2arcsec": 0
+    },
+    {
+      "catalog": "rubin_ppdb",
+      "partition": "Norder=1/Npix=29",
+      "url": "https://data.lsdb.io/hats/rubin_ppdb/dia_object_lc/dataset/Norder=1/Dir=0/Npix=29.parquet",
+      "checked_utc": "2026-12-28T22:51:37.445493+00:00",
+      "bytes": 38445264,
+      "sha256": "7a4a1c724d7fba56b67ee69d4c8e5751757381f9f992b472b5d5d3ceefbfd4b2",
+      "rows": 119794,
+      "ra_min": 290.5864549894841,
+      "ra_max": 304.58073949910215,
+      "dec_min": -19.467718675517034,
+      "dec_max": -8.829081217826916,
+      "rows_in_ogle_bulge_box": 0,
+      "matches_2arcsec": 0
+    },
+    {
+      "catalog": "rubin_alert_archive",
+      "partition": "Norder=4/Npix=1817",
+      "url": "https://data.lsdb.io/hats/rubin_alert_archive/rubin_alert_archive/dataset/Norder=4/Dir=0/Npix=1817.parquet",
+      "checked_utc": "2026-12-28T22:51:37.445493+00:00",
+      "bytes": 3323049,
+      "sha256": "df8b446c3ceb5ea080d80cb63390c62d643a28e5e6e5d347fc02a09391f56032",
+      "rows": 7719,
+      "ra_min": 279.8081498068288,
+      "ra_max": 281.2445051087797,
+      "dec_min": -20.757723547814248,
+      "dec_max": -19.240446743407748,
+      "rows_in_ogle_bulge_box": 0,
+      "matches_2arcsec": 0
+    },
+    {
+      "catalog": "rubin_alert_archive",
+      "partition": "Norder=3/Npix=456",
+      "url": "https://data.lsdb.io/hats/rubin_alert_archive/rubin_alert_archive/dataset/Norder=3/Dir=0/Npix=456.parquet",
+      "checked_utc": "2026-12-28T22:51:37.445493+00:00",
+      "bytes": 64166475,
+      "sha256": "53e76a6d8ee03ffe9213e0daa9b6b7a709b8bb320838c3cbe7228679101f6fdd",
+      "rows": 156133,
+      "ra_min": 253.6695928069883,
+      "ra_max": 260.34526916515676,
+      "dec_min": -25.385943437010535,
+      "dec_max": -19.49026944393539,
+      "rows_in_ogle_bulge_box": 8420,
+      "matches_2arcsec": 0
+    }
+  ],
+  "blocker": "Public Rubin PPDB/Alert Archive covers LSSTCam 2025-12 to 2026-11 (~6 years after Gaia DR4 2014-08 to 2020-01) and yields 1 match(es) <= 2 arcsec (0 microlensing, 1 OCVS variable control) across 2005 Phase 19 targets; full Rubin DP1/DP2 forced photometry requires RSP data-rights credentials."
+}

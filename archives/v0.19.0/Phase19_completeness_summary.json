@@ -1,0 +1,53 @@
+{
+  "total_rows": 2385,
+  "base_ok": 2005,
+  "bwsb_g175": 397,
+  "bwsb_g18": 613,
+  "bwsb_g185": 884,
+  "bwsb_with_kmtnet": 312,
+  "ocvs_eligible": 241,
+  "fresh_ocvs_eligible": 175,
+  "by_cohort_bwsb": {
+    "BLIND": {
+      "DISCOVERY_EWS": 401,
+      "VAL_SKY_GD": 15
+    },
+    "DEV": {
+      "DISCOVERY_EWS": 191,
+      "VAL_SKY_GD": 6
+    }
+  },
+  "by_cohort_ocvs": {
+    "BLIND": {
+      "OCVS_BLG_CEP_FRESH": 32,
+      "OCVS_BLG_RRLYR_FRESH": 33,
+      "OCVS_GD_CEP_FRESH": 40,
+      "OCVS_GD_ECL_FRESH": 31,
+      "OCVS_GD_LPV_FRESH": 39,
+      "VAL_SKY_OCVS_ECL": 35,
+      "VAL_SKY_OCVS_LPV": 9
+    },
+    "DEV": {
+      "OCVS_BLG_CEP_FRESH": 0,
+      "OCVS_BLG_RRLYR_FRESH": 0,
+      "OCVS_GD_CEP_FRESH": 0,
+      "OCVS_GD_ECL_FRESH": 0,
+      "OCVS_GD_LPV_FRESH": 0,
+      "VAL_SKY_OCVS_ECL": 16,
+      "VAL_SKY_OCVS_LPV": 6
+    }
+  },
+  "fail_reasons": {
+    "fainter_than_G18": 1089,
+    "PASS_BWSB": 613,
+    "failed_base_coverage": 248,
+    "PASS_OCVS": 241,
+    "gaia_too_few_transits": 102,
+    "ground_sparse_or_short_span": 56,
+    "gaia_insufficient_clean_ccds": 27,
+    "gaia_sparse_lt30_or_lt6v": 4,
+    "missing_product": 3,
+    "ocvs_sparse": 2
+  },
+  "ledger_sha256": "5059d018758c809e78868f67eb7670b92e93150046654e728cbdd67ebd1114d0"
+}

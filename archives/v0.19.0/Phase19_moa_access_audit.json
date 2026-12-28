@@ -1,0 +1,79 @@
+{
+  "survey": "MOA (Microlensing Observations in Astrophysics, 1.8 m Mt. John, MOA-Red)",
+  "checked_utc": "2026-12-28T22:51:37.445493+00:00",
+  "bulk_2014_2019_photometry_available": false,
+  "status": "UNAVAILABLE_EXTERNAL_ENDPOINTS",
+  "blocker": "All public bulk MOA-II 2014-2019 alert photometry endpoints timed out, returned HTTP 403/404, or failed DNS/routing from the acquisition host. NASA Exoplanet Archive hosts documentation/planetary summaries only; Zenodo holds isolated historical planet-search events (mostly 2005-2007).",
+  "remaining_step": "Obtain authorized mirror access or private collaboration export of 2014-2019 MOA-II MOA-Red DIA light curves (e.g. if moaprime.massey.ac.nz/moaarchive is restored) and ingest via independent baseline/p2p calibration.",
+  "probes": [
+    {
+      "name": "moaprime_archive",
+      "url": "https://moaprime.massey.ac.nz/moaarchive",
+      "checked_utc": "2026-12-28T22:51:37.445493+00:00",
+      "accessible": false,
+      "error": "URLError(TimeoutError('timed out'))"
+    },
+    {
+      "name": "massey_iabond_alerts",
+      "url": "https://www.massey.ac.nz/~iabond/moa/alerts/",
+      "checked_utc": "2026-12-28T22:51:37.445493+00:00",
+      "accessible": false,
+      "http_status": 404,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "massey_iabond_alert2019",
+      "url": "https://www.massey.ac.nz/~iabond/moa/alert2019/alert.php",
+      "checked_utc": "2026-12-28T22:51:37.445493+00:00",
+      "accessible": false,
+      "http_status": 404,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "massey_iabond_alert2016",
+      "url": "https://www.massey.ac.nz/~iabond/moa/alert2016/alert.php",
+      "checked_utc": "2026-12-28T22:51:37.445493+00:00",
+      "accessible": false,
+      "http_status": 404,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "massey_moa_root",
+      "url": "https://www.massey.ac.nz/moa/",
+      "checked_utc": "2026-12-28T22:51:37.445493+00:00",
+      "accessible": false,
+      "http_status": 404,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "name": "osaka_moa_anomaly",
+      "url": "http://iral2.ess.sci.osaka-u.ac.jp/~moa/anomaly/bin/index.html",
+      "checked_utc": "2026-12-28T22:51:37.445493+00:00",
+      "accessible": false,
+      "error": "URLError(OSError(113, 'No route to host'))"
+    },
+    {
+      "name": "nagoya_sumi_moa",
+      "url": "https://www.isee.nagoya-u.ac.jp/~sumi/moa/",
+      "checked_utc": "2026-12-28T22:51:37.445493+00:00",
+      "accessible": false,
+      "http_status": 403,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "canterbury_moa",
+      "url": "https://www.phys.canterbury.ac.nz/moa/",
+      "checked_utc": "2026-12-28T22:51:37.445493+00:00",
+      "accessible": false,
+      "error": "URLError(gaierror(-2, 'Name or service not known'))"
+    },
+    {
+      "name": "exoplanet_archive_moa_doc",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/MOAMission.html",
+      "checked_utc": "2026-12-28T22:51:37.445493+00:00",
+      "accessible": true,
+      "bytes": 32986,
+      "note": "documentation page only"
+    }
+  ]
+}
