@@ -28,3 +28,17 @@ jobs:
           python 02_code/phase12_tests.py
           python 02_code/phase13_tests.py
           python 02_code/phase15_tests.py
+          # Extract only the archived Phase 15R development witness needed by P16 regression tests.
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          sid='6870643897628482560'
+          pairs=[('Phase15R_Gaia_Cadences_03.zip',[f'01_data/phase13_hunt/derived/{sid}/{n}' for n in ('astrometry_ccd.csv','astrometry_transit.csv','photometry_transit.csv')]),('Phase15R_CohortB_Block01_01.zip',[f'03_validation/phase15/injections/{sid}_multivisit_replica.npz'])]
+          for zipname, paths in pairs:
+              with ZipFile(Path('archives/v0.15.0-r')/zipname) as z:
+                  for path in paths:
+                      dest=Path(path)
+                      dest.parent.mkdir(parents=True,exist_ok=True)
+                      dest.write_bytes(z.read(path))
+          PY
+          python 02_code/phase16_tests.py
