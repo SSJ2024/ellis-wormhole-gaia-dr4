@@ -48,5 +48,19 @@ Prespecified 90 sources (60 stable / 30 variable), 14 cases per eligible source.
 
 This is separate from archival transfer, not pooled. Full planned coverage: {r['full_coverage']}. Zero-false-flag full pilot condition: {r['fresh_pilot_clean']}. The source cluster upper bound is {r['negative']['upper95_cluster']}; not a calibrated survey-population rate. Original A witness remains unresolved and the 10,000-source hunt remains NO-GO. Data credit: ESA/Gaia/DPAC.
 """)
+ # A separate paired-observation coverage plot and detector comparison, never pooled.
+ import matplotlib
+ matplotlib.use('Agg')
+ import matplotlib.pyplot as plt
+ import numpy as np
+ colors=['#a4aeb8','#7494bb','#17645b']
+ fig,ax=plt.subplots(1,2,figsize=(10,4),layout='constrained')
+ for a,g,label in [(ax[0],r['ellis'],'Ellis recoveries'),(ax[1],r['negative'],'Conventional false flags')]:
+  vals=[g[k] for k in ('p13b','p15r','p16')];bars=a.bar(['P13b','P15R','P16'],vals,color=colors);a.bar_label(bars,labels=[f'{x}/{g["scored"]}' for x in vals]);a.set_ylim(0,max(1,max(vals)*1.28));a.set_title(label);a.set_ylabel('Number flagged')
+ fig.suptitle(f"Fresh pilot: {r['scored']}/{r['full_planned_trials']} intended simulations; {r['eligible_sources']}/90 source pairs");fig.savefig(V/'fresh_comparison.png',dpi=180);plt.close(fig)
+ p=P/'full_acquisition_audit.csv'
+ if p.exists():
+  acq=pd.read_csv(p);acq['paired']=acq.has_phot&acq.has_ast;z=acq.groupby('field').agg(selected=('source_id','size'),paired=('paired','sum'))
+  fig,ax=plt.subplots(figsize=(8,3),layout='constrained');ax.bar(z.index,z.selected,color='#dce5eb',label='Selected');ax.bar(z.index,z.paired,color='#17645b',label='Paired observation products');ax.bar_label(ax.containers[1]);ax.set_ylim(0,18);ax.set_ylabel('Source count');ax.legend(loc='upper center',ncol=2,fontsize=8);fig.savefig(V/'fresh_coverage.png',dpi=180);plt.close(fig)
  print(json.dumps(r,indent=2),flush=True)
 if __name__=='__main__':main()

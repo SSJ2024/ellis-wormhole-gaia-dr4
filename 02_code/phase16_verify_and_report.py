@@ -128,6 +128,7 @@ def charts(tab,s,r):
   vs=pd.read_csv(V/'development/evidence'/f'{z["source_id"]}_{z["trial"]}'/'p16_visit_gaps.csv');a.bar(vs.visit-.18,vs.point_gap,.36,label='Point−Ellis',color='#7494bb');a.bar(vs.visit+.18,vs.tied_gap,.36,label='Tied−Ellis',color='#c44d40');a.axhline(0,color='#444',linewidth=.8);a.set_title(f'{z["source_id"][-8:]}\n{z["trial"]}');a.set_xlabel('Visit');a.set_ylabel('Held-out loss gap')
  ax[0].legend(fontsize=8);fig.suptitle('Retrospective false-flag witnesses (synthetic)');fig.savefig(V/'witness_visit_gaps.png',dpi=180);plt.close(fig)
 def main():
+ ap=argparse.ArgumentParser();ap.add_argument("--full-audit",action="store_true",help="reconstruct all arrays and predictions instead of using immutable cached audits");args=ap.parse_args()
  s,d=load()
  # Reuse independently audited immutable source shards only when their hash matches.
  audits=[]
@@ -137,7 +138,7 @@ def main():
   a=json.loads(p.read_text())
   if a['status']!='ok' or a['sha256']!=sha(D/'shards'/f'{sid}.csv') or len(g)!=30:break
   audits.append(a['checks'])
- if len(audits)==s.source_id.nunique() and audits:
+ if not args.full_audit and len(audits)==s.source_id.nunique() and audits:
   checks={k:sum(v[k] for v in audits) for k in audits[0]}
  else:checks=verify(s,d)
  atomic_csv(s,D/'scores.csv');print('AUDIT',checks,flush=True)

@@ -26,13 +26,17 @@ def pack(name,paths):
     data=z.read(row['path']);assert len(data)==int(row['bytes']) and hashlib.sha256(data).hexdigest()==row['sha256']
   print(dest.name,len(g),dest.stat().st_size,sha(dest),flush=True)
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--raw-only',action='store_true');ap.add_argument('--incremental',action='store_true');a=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument('--raw-only',action='store_true');ap.add_argument('--incremental',action='store_true');ap.add_argument('--fresh-acq-only',action='store_true');ap.add_argument('--fresh-r06-only',action='store_true');a=ap.parse_args()
  cad=pd.read_csv(B/'cadences.csv',dtype={'source_id':str});sids=cad.source_id.tolist()
  if not list(A.glob('Phase16_Gaia_Cadences_*.zip')):
   raw=[p for r in cad.to_dict('records') for sub in ('raw','derived') for p in files(ROOT/r['data_dir']/sub/r['source_id'])]
   assert len(raw)==len(cad)*5
   pack('Gaia_Cadences',raw+[B/'cadences.csv'])
- if not a.raw_only:
+ if a.fresh_acq_only:
+  pack('Acquisition',files(V/'acquisition')+files(ROOT/'01_data/phase16_fresh'))
+ if a.fresh_r06_only:
+  pack('Fresh_R06',files(V/'fresh/R06'))
+ if not (a.raw_only or a.fresh_acq_only or a.fresh_r06_only):
   packaged=set()
   for j in range(0,len(sids),10):
    group=sids[j:j+10];name=f'Block{j//10+1:02d}'
@@ -53,9 +57,13 @@ def main():
     for ep in (B/'evidence').glob(f'{sid}_*'):ps+=files(ep)
    if ps:pack('Partial',ps)
    pack('Development',files(V/'development'))
+   pack('Diagnostics',files(V/'diagnostics'))
+   pack('BoundaryDevelopment',files(V/'boundary_development'))
    pack('Audit',files(V/'audit_shards'))
    pack('Acquisition',files(V/'acquisition')+files(ROOT/'01_data/phase16_fresh'))
-   pack('Fresh',files(V/'fresh'))
+   for name in ('R06','R01_R05'):
+    pack('Fresh_'+name,files(V/'fresh'/name))
+   pack('Fresh_Summary',[p for p in (V/'fresh').glob('*') if p.is_file()])
    pack('Summary',[p for p in V.glob('*') if p.is_file()]+[p for p in B.glob('*') if p.is_file()])
  (A/'SHA256SUMS.txt').write_text(''.join(f'{sha(p)}  {p.relative_to(ROOT)}\n' for p in sorted(A.glob('*.zip'))))
  idx=[];seen={}
