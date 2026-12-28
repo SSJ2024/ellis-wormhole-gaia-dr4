@@ -19,7 +19,7 @@
   - All 4 historical witnesses (`F28` BIC `-108.64`, both Phase 15R multivisit witnesses, Phase 16 `3096079956177547008/r4_point`) rejected.
   - Completed retrieval of all `10/10` previously timed-out `R03/R04` `epoch_astrometry` files (completing `90/90` `phase16_fresh` sources); uninjected real scoring: **`0/90` flags, `0` errors**.
 - **Why 10,000-source Survey Gate stays `NO-GO` (1/4):** `1,231` disjoint uninjected real zero-flag Gaia DR4 sources (`1,054` `v0.13.0` + `90` `phase16_fresh`/addendum + `87` `Q01–Q06`) give exact one-sided 95% upper bound **`0.243%`**, vs `< 0.1%` requiring `N >= 2,995` independent real zero-flag controls. Original Antigravity Phase 15 A/B (`4700349128558770560`) was checked across repo, GitHub, Drive, and Gmail and remains externally unavailable.
-- [Phase 17 report (PDF)](03_validation/phase17/Phase17_Validation_Report.pdf) · [Markdown report](03_validation/phase17/REPORT.md) · [Protocol](03_validation/phase17/PROTOCOL.md) · [Results JSON](03_validation/phase17/RESULTS.json) · [Summary CSV](03_validation/phase17/summary.csv) · [Artefact manifest](03_validation/phase17/ARTEFACT_MANIFEST_v0.17.0.json) · [Reproduction guide](docs/REPRODUCTION.md)
+- [Phase 17 report (PDF)](03_validation/phase17/Phase17_Validation_Report.pdf) · [Markdown report](03_validation/phase17/REPORT.md) · [Protocol](03_validation/phase17/PROTOCOL.md) · [Results JSON](03_validation/phase17/RESULTS.json) · [Summary CSV](03_validation/phase17/summary.csv) · [Artefact manifest](03_validation/phase17/ARTEFACT_MANIFEST_v0.17.0.json) · [Raw data, scores, arrays & SHA-256 sums](archives/v0.17.0/) · [Reproduction guide](docs/REPRODUCTION.md)
 
 ## Phase 16 — conditional predictive identifiability and abstention (28 December 2026)
 

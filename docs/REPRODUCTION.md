@@ -54,18 +54,18 @@ sha256sum -c archives/v0.16.0/SHA256SUMS.txt
 for z in archives/v0.16.0/*.zip; do unzip -q -o "$z" -d work_p16; done
 ```
 
-## 4. Download & Verify Phase 17 (`v0.17.0`) Release Artefacts
+## 4. Verify & Unpack Phase 17 (`v0.17.0`) Artefacts
 
-Download all assets from the `v0.17.0` GitHub Release (or unpack from
-`archives/v0.17.0/` if mirroring locally) into `release_v0.17.0/`, then verify
-every SHA-256 checksum:
+Because `uploads.github.com` returns `HTTP 401` on the remote publishing proxy
+(matching `v0.13.0`–`v0.16.0`), all 15 artefacts plus `ARTEFACT_MANIFEST_v0.17.0.json`
+and `SHA256SUMS_v0.17.0.txt` are stored verbatim under `archives/v0.17.0/` at tag
+`v0.17.0` (and downloadable directly via `https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/raw/v0.17.0/archives/v0.17.0/<filename>`):
 
 ```bash
-mkdir -p release_v0.17.0 work_p17
-gh release download v0.17.0 -R SSJ2024/ellis-wormhole-gaia-dr4 --dir release_v0.17.0
-(cd release_v0.17.0 && sha256sum -c SHA256SUMS_v0.17.0.txt)
-for z in release_v0.17.0/Phase17_*.zip; do unzip -q -o "$z" -d work_p17; done
-unzip -q -o release_v0.17.0/Phase16_Fresh_R03_R04_Addendum_Raw_And_Derived.zip -d work_p16
+mkdir -p work_p17
+(cd archives/v0.17.0 && sha256sum -c SHA256SUMS_v0.17.0.txt)
+for z in archives/v0.17.0/Phase17_*.zip; do unzip -q -o "$z" -d work_p17; done
+unzip -q -o archives/v0.17.0/Phase16_Fresh_R03_R04_Addendum_Raw_And_Derived.zip -d work_p16
 ```
 
 ## 5. Rerun Phase 17 Verification & Blind Validation
