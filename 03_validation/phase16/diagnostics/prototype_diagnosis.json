@@ -1,0 +1,12 @@
+[
+  {
+    "source_id": "3096079956177547008",
+    "trial": "r4_point",
+    "development_only": true,
+    "point_gap": 31.68562045663314,
+    "point_delete_best_gap": 21.035451791971813,
+    "would_abstain": false,
+    "training_objective_improved_folds": 3,
+    "folds": 5
+  }
+]
