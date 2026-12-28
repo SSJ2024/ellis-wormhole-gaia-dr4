@@ -1,0 +1,210 @@
+{
+  "archives": [
+    {
+      "path": "archives/v0.15.0-r/Phase15R_CohortB_Block01_01.zip",
+      "sha256": "3ca75255758d2080d6e2c225d2f705d2c922e3c7d1bdde7e28c558b119de3ede",
+      "bytes": 2353158,
+      "files": 349,
+      "npz": 260
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_CohortB_Block01_02.zip",
+      "sha256": "2a28127d679458b5248e4a7b50bf7a268d66570d1b1db289ef57027093f95651",
+      "bytes": 39682,
+      "files": 3,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_CohortB_Block02_01.zip",
+      "sha256": "01bdb06f304b7aa3a3fb1799b173b4a51e10c9b14c8bb8d1ddbead85f5615dec",
+      "bytes": 2357325,
+      "files": 345,
+      "npz": 242
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_CohortB_Block02_02.zip",
+      "sha256": "86ff5eb2a2fb5cd8c6c8dbdec1db741f467d5f2db8e55790e4698cb14bd676d4",
+      "bytes": 250182,
+      "files": 28,
+      "npz": 18
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_CohortB_Block03_01.zip",
+      "sha256": "0ca11e436305d5937551ad4788d107b8ed5bfc5869fd1b900b543a3438a530e1",
+      "bytes": 2282960,
+      "files": 350,
+      "npz": 260
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_CohortB_Block04_01.zip",
+      "sha256": "3108006b820e41351b3487d4ff2d0b538c20d5b39b3bcdb664743909e05213c5",
+      "bytes": 2362890,
+      "files": 346,
+      "npz": 260
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_CohortB_Block04_02.zip",
+      "sha256": "530378e58f01ddeb54247262aab6bfcb1161413c0dde654fc735bd9f944f8e7f",
+      "bytes": 106186,
+      "files": 8,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_CohortB_Block05_01.zip",
+      "sha256": "a5afa69db98555dd90408a058d22d111e0ee874c4390b005dcdef9dd82dbabd9",
+      "bytes": 2294579,
+      "files": 311,
+      "npz": 260
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_CohortB_Block06_01.zip",
+      "sha256": "3b3a8f332aa6d1cf9cb2f7b3d21a2843c1cc258736094827eb5c3467c57e1e92",
+      "bytes": 2244476,
+      "files": 349,
+      "npz": 260
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_CohortB_Block07_01.zip",
+      "sha256": "33628be2ffe6a5b8511f035056401b3df329cd47f2ed0f1b7dea6dc176988801",
+      "bytes": 1971093,
+      "files": 304,
+      "npz": 260
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_CohortB_Block08_01.zip",
+      "sha256": "3de4bf517958158e384ddf100d5f8c03eaf5b7904021a003fa309c89fb3c83cb",
+      "bytes": 2349269,
+      "files": 351,
+      "npz": 260
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_CohortB_Block08_02.zip",
+      "sha256": "e6c6818c3fc3f377e6ba59a0bded385c1418629ea9afc68c4d71836fc5e9aece",
+      "bytes": 82830,
+      "files": 6,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_CohortB_Block09_01.zip",
+      "sha256": "b366f6517e84c0a9207a7d8f2b3ababe15735161fc15cba820361499d4caf863",
+      "bytes": 2364496,
+      "files": 332,
+      "npz": 254
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_CohortB_Block09_02.zip",
+      "sha256": "a17d5d8021c6d09a3f88c023eb2585aa495b379ea6ac0698a1ac687fe8e5983f",
+      "bytes": 170202,
+      "files": 16,
+      "npz": 6
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_CohortB_Block10_01.zip",
+      "sha256": "f8e886922334701e3e996defa50b65e8741c05553bb91a5ff7d8925824fd1350",
+      "bytes": 2147009,
+      "files": 297,
+      "npz": 260
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_CohortB_Block11_01.zip",
+      "sha256": "8ba9bafb4d356de944246d73d25478951a499e6a3c71f4e374de3f813b5bd0c5",
+      "bytes": 2331624,
+      "files": 343,
+      "npz": 260
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_CohortB_Block12_01.zip",
+      "sha256": "4314fbc5cdfcdc0e556df9902c87c6fae4a055c288152985a5952fa3a8c8e42f",
+      "bytes": 2353121,
+      "files": 359,
+      "npz": 257
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_CohortB_Block12_02.zip",
+      "sha256": "b6a34faebdcc9c2159a0e1e6faf3f67045beb6c7c06fc38c80041bc283a2f486",
+      "bytes": 151379,
+      "files": 13,
+      "npz": 3
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_Gaia_Cadences_01.zip",
+      "sha256": "8f96fa19a39cfc1f90fdeb84efc8d094688805ed85835aaf2f3ba36610e5050b",
+      "bytes": 2377589,
+      "files": 99,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_Gaia_Cadences_02.zip",
+      "sha256": "ff859d7d1142152d9db4e50e282beeff1572b7af24d928dd17f98db015e6c278",
+      "bytes": 2390006,
+      "files": 51,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_Gaia_Cadences_03.zip",
+      "sha256": "ac9064125baf0483c7f9dd848cb4175767e5779d711e108e0bbf5e4812ddceb8",
+      "bytes": 2444155,
+      "files": 123,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_Gaia_Cadences_04.zip",
+      "sha256": "70d94e9f89dd3acd2c2c9e25c28052855f1701f5e42b0298115d0dfa66f6f6dd",
+      "bytes": 2417599,
+      "files": 109,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_Gaia_Cadences_05.zip",
+      "sha256": "d2ac55484d947cff15f410c17e47437f3caa7af5f021b1247500ea65d183c82e",
+      "bytes": 2409103,
+      "files": 56,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_Gaia_Cadences_06.zip",
+      "sha256": "f2c5d398dc1739530e8b5b7d1f33f78697c5d2fc7fb8e13d82825636c4dab06f",
+      "bytes": 2442338,
+      "files": 50,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_Gaia_Cadences_07.zip",
+      "sha256": "ac9b23ad12f4534aa64ef45eab1ecc422aca65aff68d709ec456c8e4f4e46b13",
+      "bytes": 2447891,
+      "files": 94,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_Gaia_Cadences_08.zip",
+      "sha256": "da339b6ce0553b488c01cfceeb47543548a11aafb176001dff17cc48ff831b88",
+      "bytes": 499306,
+      "files": 19,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_Retrospective_Evidence_01.zip",
+      "sha256": "2b40d949a7848b0a1c555877b8e678e1ace5871f82b3c338bd6263eb48c3db70",
+      "bytes": 547002,
+      "files": 222,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_Summary_01.zip",
+      "sha256": "8cf17a3c93dc84df046a5918dd2fb938ad83f7e0a9ca365272ae55465fb52011",
+      "bytes": 1308933,
+      "files": 29,
+      "npz": 0
+    },
+    {
+      "path": "archives/v0.15.0-r/Phase15R_Summary_02.zip",
+      "sha256": "2e0f8b927726ed5aee5f4e8c302e60d2f5512d05254805b584278408bf2d6d4d",
+      "bytes": 1389883,
+      "files": 7,
+      "npz": 0
+    }
+  ],
+  "n_archives": 29,
+  "n_unique_files": 4968,
+  "n_npz": 3120
+}

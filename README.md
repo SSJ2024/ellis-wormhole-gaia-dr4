@@ -1,5 +1,16 @@
 # Ellis Wormhole — Gaia DR4 Lensing Research
 
+## Phase 15R — reconstructed composite-veto stress replication (28 December 2026)
+
+**Status: 3,120/3,120 locked events scored; NO-GO for scale-up.** Independent replacement, not the inaccessible Antigravity Phase 15 A/B. No discovery or survey-wide exclusion claim.
+
+- Locked Phase 13b + full-data joint point + scan harmonic (AL k=2/3) and asymmetric smooth BIC veto; no threshold adjustment after scoring. Archived Phase 14 compound witness vetoed (BIC margin -108.64).
+- **120 archival classified/unclassified variable-background Gaia cadences**, excluded from locally archived prior injection lists. Fresh stable catalogue requests failed, so the locked replacement stress cohort is not a fresh independent sky sample.
+- **Ellis recovery:** P13b 54/360 (15.00%) → P15R **50/360 (13.89%)**; 4 lost. Retrospective old Phase 14 recovery: 36/96 vs 37/96.
+- **Synthetic non-Ellis flags:** P13b 3/2760 → P15R **2/2760 (0.07%)**. Event-level one-sided 95% upper limit 0.23% (descriptive IID). Source-cluster upper limit 5.15%; not survey-wide specificity. 0 errors/unevaluable. 3,120 injection arrays reconstructed and checked.
+- **NO-GO**: original A multivisit failure is not independently verified; replacement B has unresolved conventional ambiguity and sensitivity loss; the 10,000-source hunt is not authorized by the locked scientific gate.
+- [Technical report (PDF)](03_validation/phase15/Phase15R_Validation_Report.pdf) · [Report and gate](03_validation/phase15/REPORT.md) · [Locked protocol](03_validation/phase15/PROTOCOL.md) · [Results JSON](03_validation/phase15/RESULTS.json) · [Control family results](03_validation/phase15/summary.csv) · [Phase 16 development proposal](03_validation/phase15/NEXT_FIX.md) · [Exact raw cadences, individual scores, injection arrays, prediction evidence and archive manifests](archives/v0.15.0-r/)
+
 ## Phase 14 — Complete prospective transfer (`F33–F36`) & source-disjoint nuisance / compound stress calibration (`F25–F32`) (28 December 2026)
 
 **Status: Complete; `NO-GO for scale-up` per locked [`PROTOCOL.md`](03_validation/phase14/PROTOCOL.md) §C.** Unreviewed exploratory research — **no confirmed astrophysical wormhole or survey-wide exclusion is claimed.**
@@ -33,7 +44,7 @@
   - **Holdout Non-Ellis:** P8 `5` → P9 `2` → P10 `1` → P12 `1` → **P12b `0 / 803` (0.00%)**, including **`0/73`** on out-of-distribution DPAC-like 3rd-AL-harmonic `scan_correlated_h3` (descriptive 95% upper bound `0.37%`/event, `4.02%`/cluster).
   - **Real Gaia DR4 (`F13–F18`, `170` scored of `188` selected):** Orig `4`, Expanded+orbit `1`, P8/P9/P10/**P12**/**P12b**: **`0 / 170`**.
 - **Phase 11 (COMPLETE — `2,048/2,048` calibration + `448/448` transfer + `165` scored Gaia DR4 sources):** Locked Phase 10 detector evaluated unchanged across 8 nuisance families and 4 new sky cones (F9–F12).
-- **Phase 15 (Next Step):** Add a locked joint `point + scan_harmonic` (`k=2,3`) competitor to eliminate `point_plus_scan` compound false flags, validate blind (`≥2,995` independent zero-flag units for `<0.1%` at 95%), and scale with authenticated ESA Gaia archive access for dense Galactic bulge/plane fields (`|b| < 5°`).
+- **Phase 15R:** see current results above. Phase 16 development and genuinely independent stable/variable validation must precede scaling.
 
 ## Key Documents
 - [Phase 14 prospective completion & nuisance calibration report](04_results/Phase14_Prospective_And_Nuisance_Report.md) | [Phase 14 verification](03_validation/phase14/verification.json) | [Phase 14 protocol](03_validation/phase14/PROTOCOL.md) | [Phase 14 archives](archives/v0.14.0/)
@@ -92,6 +103,7 @@ python -m compileall -q 02_code 05_manuscript
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python 02_code/phase10_tests.py
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python 02_code/phase12_tests.py
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python 02_code/phase13_tests.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python 02_code/phase15_tests.py
 ```
 These checks also run via [`.github/workflows/smoke-tests.yml`](.github/workflows/smoke-tests.yml).
 
