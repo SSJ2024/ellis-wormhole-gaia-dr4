@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.18.0 — 2026-12-28 (Phase 18: Joint OGLE-IV + Gaia DR4 Search — Explicit Null, Blind Technical Gate `FAIL` 6/8)
+
+- **Added Phase 18 joint OGLE-IV `I` + Gaia DR4 `G` + Gaia DR4 `AL` pipeline:** `phase18_ephem.py`, `phase18_acquire.py`, `phase18_fetch_fast.py`, `phase18_models.py`, `phase18_detector.py`, `phase18_blind.py`, `phase18_verify_and_report.py`, `phase18_pack.py`, and `phase18_tests.py` (9/9 deterministic tests incl. real Gaia DR4 parallax sign check and zero-leakage CV; wired into `.github/workflows/smoke-tests.yml`).
+- **Pre-registered & hash-locked (`03_validation/phase18/PROTOCOL.md`, `LOCK.sha256`):** crossmatched `3,357` OGLE-IV targets (`2,607` EWS 2014–2019 `I_bl <= 18.0, tau >= 5 d`, `460` GD B1, `170` GD B2, `60` OCVS ECL, `60` OCVS LPV) directly against `gaiadr4.gaia_source` + `all_source_flags` (`84/84` chunks ok, `2,200` unambiguous unique matches; `434/2,200` in `vari_microlensing`). Fetched `4,400/4,400` Gaia DR4 epoch CSVs + `2,199/2,200` OGLE-IV light curves (`1,866` eligible post-ingest; `N_micro = 1,758`, `Δχ²_joint >= 25.0` at `α_FWER = 0.01`).
+- **Blind sky-disjoint `VAL_SKY` (`3,340/3,340` trials; `3,340/3,340` `.npz` reconstructed `max_abs_err = 0.0`):** `0/2,424` synthetic non-Ellis flags, `0/108` real OCVS variable flags, `0/202` real `VAL_SKY_GD` flags, `0/606` locked synthetic Ellis recoveries (`1` error: `5882451358234169984/r5_ellis` `ValueError('missing AGIS CCDs for transit projection')`). Technical Gate honestly evaluated `FAIL` (`6/8`).
+- **Real `DISCOVERY` (`1,556/1,556`, `0` errors): EXPLICIT NULL (`0` candidates).** Combined real microlensing: `0/1,758` (exact 95% UB `0.170%` on detected candidates; not a wormhole population exclusion due to `0/606` locked sensitivity). Sole Stage-1 survivor `OGLE-2016-BLG-0059` (`4064049685012894080`, `Δχ²_joint_point = +26.65`) was decisively rejected by `point_trend` (`Δχ² = -54.84`, negative across `I`, `G`, and `AL`).
+- **Post-lock read-only diagnostic (does NOT alter locked verdict):** `5882451358234169984/r5_ellis` passes all 8 gates (`PASS_ALL_GATES`, `Δχ²_pt_trend = +26.22`, `lovo_joint_delta_point = +181.33`) under transit-level fallback projection (`ccd_df=None`).
+- **Frozen Phases 1–17 modules, protocols, archives, and NO-GO verdicts left untouched.**
+
 ## v0.17.0 — 2026-12-28 (Phase 17: Detector Technical Gate `PASS`, Survey Gate `NO-GO`)
 
 - **Added `02_code/phase17_identifiability.py`:** leakage-free, training-AL-only `point_trend` (`point_lens + quadratic G baseline`) visit-balanced 5-fold CV veto strictly cascading from Phase 16, with AL-only rectilinear multi-start and multi-`piE` seeding and semantic boundary classification (`pie_zero_limit` vs `artificial_cap` vs `t0_edge`).

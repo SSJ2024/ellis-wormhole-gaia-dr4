@@ -1,0 +1,13 @@
+{
+  "namespace": "phase18-ogle-gaia-draws-20261228-v1",
+  "val_gd_sources": 202,
+  "val_ocvs_sources": 108,
+  "discovery_sources": 1556,
+  "n_microlensing_total": 1758,
+  "fwer_alpha": 0.01,
+  "delta_chi2_fwer_min": 25.0,
+  "trials_total": 3340,
+  "trials_per_gd_source": 16,
+  "draws_sha256": "d58cae3e38d336f5bcef52479816b720fc5cdbe4c7f94ddb9307920d4db4565f",
+  "delta_chi2_min_locked": 25.0
+}
