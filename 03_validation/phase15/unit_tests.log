@@ -1,0 +1,10 @@
+test_bounded_projection (__main__.VetoTests.test_bounded_projection) ... ok
+test_error_not_silent_pass (__main__.VetoTests.test_error_not_silent_pass) ... ok
+test_locked_boundary_and_strict (__main__.VetoTests.test_locked_boundary_and_strict) ... ok
+test_never_promotes_baseline_rejection (__main__.VetoTests.test_never_promotes_baseline_rejection) ... ok
+test_parameter_counts (__main__.VetoTests.test_parameter_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+OK

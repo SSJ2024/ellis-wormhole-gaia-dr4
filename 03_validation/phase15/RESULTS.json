@@ -1,0 +1,78 @@
+{
+  "version": "Phase 15R independent replacement",
+  "gate": "NO-GO",
+  "gates": {
+    "complete": true,
+    "zero_errors_unevaluable": true,
+    "zero_synthetic_flags": false,
+    "no_ellis_losses": false,
+    "fresh_independent_stable_validation": false,
+    "survey_rate_bound_established": false,
+    "original_A_resolved": false
+  },
+  "audit": {
+    "array_files": 3120,
+    "arrays_reconstructed": 3120,
+    "cv_tables": 174,
+    "competitors": 171,
+    "missing_arrays": 0
+  },
+  "all": {
+    "subset": "all",
+    "planned": 3120,
+    "scored": 3120,
+    "missing": 0,
+    "n_sources": 120,
+    "p13b_flags": 57,
+    "p15r_flags": 52,
+    "p15r_strict": 52,
+    "lost": 5,
+    "error_or_unevaluable": 0,
+    "rate": 0.016666666666666666,
+    "upper95_iid": 0.020953032903870895,
+    "flagged_sources": 38,
+    "cluster_upper95": 0.3935898712824735
+  },
+  "ellis": {
+    "subset": "Ellis",
+    "planned": 360,
+    "scored": 360,
+    "missing": 0,
+    "n_sources": 120,
+    "p13b_flags": 54,
+    "p15r_flags": 50,
+    "p15r_strict": 50,
+    "lost": 4,
+    "error_or_unevaluable": 0,
+    "rate": 0.1388888888888889,
+    "upper95_iid": 0.17248038791496695,
+    "flagged_sources": 37,
+    "cluster_upper95": 0.38491854968853717
+  },
+  "negative": {
+    "subset": "non-Ellis",
+    "planned": 2760,
+    "scored": 2760,
+    "missing": 0,
+    "n_sources": 120,
+    "p13b_flags": 3,
+    "p15r_flags": 2,
+    "p15r_strict": 2,
+    "lost": 1,
+    "error_or_unevaluable": 0,
+    "rate": 0.0007246376811594203,
+    "upper95_iid": 0.002279310101082301,
+    "flagged_sources": 2,
+    "cluster_upper95": 0.05153371368637799
+  },
+  "complete_ellis_clusters": 120,
+  "paired_cluster_bootstrap_delta_ci": [
+    -0.02222222222222222,
+    -0.0027777777777777775
+  ],
+  "retrospective_ellis": {
+    "p13b_flags": 37,
+    "p15r_flags": 36,
+    "lost": 1
+  }
+}

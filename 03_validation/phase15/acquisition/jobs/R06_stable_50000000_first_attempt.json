@@ -1,0 +1,18 @@
+{
+  "field": "R06",
+  "group": "stable",
+  "target": 10,
+  "prefix": 50000000,
+  "query": "SELECT TOP 10 gs.source_id, gs.ra, gs.dec, gs.parallax, gs.parallax_error, gs.pmra, gs.pmdec, gs.phot_g_mean_mag, gs.phot_bp_mean_mag, gs.phot_rp_mean_mag, gs.ruwe, gs.astrometric_matched_transits, gs.phot_variable_flag, gs.phot_variable_best_class, gs.random_index, ap.distance_gspphot, ap.distance_gspphot_lower, ap.distance_gspphot_upper, ap.radius_gspphot, ap.radius_gspphot_lower, ap.radius_gspphot_upper, ap.radius_flame, ap.radius_flame_lower, ap.radius_flame_upper, ap.ag_gspphot, ap.logg_gspphot FROM gaiadr4.gaia_source AS gs JOIN gaiadr4.all_source_flags AS sf ON gs.source_id=sf.source_id LEFT JOIN gaiadr4.ap_xp AS ap ON gs.source_id=ap.source_id WHERE 1=CONTAINS(POINT('ICRS',gs.ra,gs.dec),CIRCLE('ICRS',255,15,2.0)) AND gs.phot_g_mean_mag BETWEEN 15 AND 19 AND gs.astrometric_matched_transits>=45 AND gs.ruwe<1.4 AND gs.phot_variable_flag='NON_VARIABLE' AND sf.has_epoch_photometry='true' AND sf.has_epoch_astrometry='true' AND gs.random_index < 50000000 ORDER BY gs.random_index",
+  "url": "https://gea.esac.esa.int/tap-server/tap/async",
+  "phases": [
+    "EXECUTING",
+    "EXECUTING",
+    "EXECUTING",
+    "EXECUTING",
+    "ABORTED"
+  ],
+  "status": "terminal_error",
+  "submission_http": 303,
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/a7a952ec-0278-11f2-97d3-bc97e148b76b-O"
+}
