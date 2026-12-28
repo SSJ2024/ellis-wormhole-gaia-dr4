@@ -1,0 +1,12 @@
+{
+  "namespace": "phase17-blind-draws-20261228-v1",
+  "sources": 87,
+  "stable_sources": 48,
+  "unclassified_sources": 19,
+  "classified_sources": 20,
+  "draws": 1653,
+  "trials_per_source": 19,
+  "sha256": "73136c5dadcbefbd2f999ddf263caa2a927aa5476600b9ba3e43d015994aa9ac",
+  "cadences_sha256": "50cf72272b965ab1f57ba3a67aef8307ecee1814ee02d3d8b1d2a3c673ef2a8e",
+  "coverage_sha256": "82f2b5e678850a76327b3d159d8298de197a112154e0c16a4709a6d9b4761c90"
+}

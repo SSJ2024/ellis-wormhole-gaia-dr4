@@ -1,0 +1,53 @@
+{
+  "archive": {
+    "n_total": 3600,
+    "ellis_n": 360,
+    "ellis_p13b": 71,
+    "ellis_p15r": 68,
+    "ellis_p16": 63,
+    "ellis_old_boundary_proto": 41,
+    "ellis_p17": 54,
+    "non_ellis_n": 3240,
+    "non_ellis_p13b": 5,
+    "non_ellis_p15r": 2,
+    "non_ellis_p16": 1,
+    "non_ellis_p17": 0,
+    "errors": 0,
+    "p16_pie_zero_ellis": 17,
+    "p16_art_cap_ellis": 26
+  },
+  "R06": {
+    "n_total": 210,
+    "ellis_n": 45,
+    "ellis_p13b": 9,
+    "ellis_p15r": 8,
+    "ellis_p16": 7,
+    "ellis_old_boundary_proto": 6,
+    "ellis_p17": 6,
+    "non_ellis_n": 165,
+    "non_ellis_p13b": 0,
+    "non_ellis_p15r": 0,
+    "non_ellis_p16": 0,
+    "non_ellis_p17": 0,
+    "errors": 0,
+    "p16_pie_zero_ellis": 1,
+    "p16_art_cap_ellis": 0
+  },
+  "R01_R05": {
+    "n_total": 910,
+    "ellis_n": 195,
+    "ellis_p13b": 44,
+    "ellis_p15r": 43,
+    "ellis_p16": 38,
+    "ellis_old_boundary_proto": 24,
+    "ellis_p17": 29,
+    "non_ellis_n": 715,
+    "non_ellis_p13b": 1,
+    "non_ellis_p15r": 1,
+    "non_ellis_p16": 0,
+    "non_ellis_p17": 0,
+    "errors": 0,
+    "p16_pie_zero_ellis": 14,
+    "p16_art_cap_ellis": 15
+  }
+}
