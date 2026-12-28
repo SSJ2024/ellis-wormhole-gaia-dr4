@@ -1,0 +1,51 @@
+[
+  {
+    "witness": "phase14_f28_point_plus_scan",
+    "source_id": "6870374826518906240",
+    "trial": "point_plus_scan",
+    "p13b_strict_screened": true,
+    "p15r_strict_screened": false,
+    "p15r_bic_gap": -108.63781926558404,
+    "p16_screened": false,
+    "p17_screened": false,
+    "p17_status": "not_p16_screened",
+    "rejected": true
+  },
+  {
+    "witness": "phase15r_6870643897628482560_multivisit_replica",
+    "source_id": "6870643897628482560",
+    "trial": "multivisit_replica",
+    "p13b_strict_screened": true,
+    "p15r_strict_screened": true,
+    "p15r_bic_gap": 8.393474020562861,
+    "p16_screened": false,
+    "p17_screened": false,
+    "p17_status": "not_p16_screened",
+    "rejected": true
+  },
+  {
+    "witness": "phase15r_1240774201653591168_multivisit_confound",
+    "source_id": "1240774201653591168",
+    "trial": "multivisit_confound",
+    "p13b_strict_screened": true,
+    "p15r_strict_screened": true,
+    "p15r_bic_gap": 7.747828017344746,
+    "p16_screened": false,
+    "p17_screened": false,
+    "p17_status": "not_p16_screened",
+    "rejected": true
+  },
+  {
+    "witness": "phase16_3096079956177547008_r4_point",
+    "source_id": "3096079956177547008",
+    "trial": "r4_point",
+    "p13b_strict_screened": true,
+    "p15r_strict_screened": true,
+    "p16_screened": true,
+    "p17_screened": false,
+    "p17_status": "ambiguous",
+    "p17_point_trend_visit_gap": -8.045265864753365,
+    "p17_point_trend_delete_best_gap": -8.34905076201934,
+    "rejected": true
+  }
+]

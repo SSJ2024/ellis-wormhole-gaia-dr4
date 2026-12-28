@@ -1,5 +1,26 @@
 # Ellis Wormhole — Gaia DR4 Lensing Research
 
+## Phase 17 — trend-baseline predictive identifiability & sky-disjoint validation (28 December 2026)
+
+**Status: Detector Technical Gate `PASS` (8/8); 10,000-Source Survey Scale-Up Gate `NO-GO` (1/4).** Unreviewed exploratory research — **no confirmed astrophysical wormhole or survey-wide exclusion is claimed.**
+
+- **Root causes diagnosed & fixed (`02_code/phase17_identifiability.py`):**
+  1. Phase 16's single residual false flag (`3096079956177547008/r4_point`) occurred because the `point` comparator was restricted to a constant `G` baseline (`mag >= 1`), so the real `SOLARLIKE` star's smooth ~1% quadratic dimming drift (`poly2` G-only `chi2` drops `63.71 -> 26.94` on the *uninjected* star) hijacked the joint `G+AL` fit away from the `AL` lensing signal while `Ellis` absorbed the dimming drift in its demagnification wings.
+  2. The earlier Phase 17 boundary-flag prototype (`03_validation/phase16/boundary_development/`) conflated the interior rectilinear-motion limit `piE == 0` with artificial caps, discarding 34–37% of genuine Ellis recoveries (`63 -> 41` archive, `38 -> 24` `R01–R05`).
+  3. **Fix:** strictly cascading from unchanged Phase 16 (never promotes rejections), add a leakage-free training-AL-only `point_trend` (`point_lens + quadratic G baseline`) visit-balanced 5-fold CV competitor with deterministic AL-only rectilinear multi-start and multi-`piE` seeding, enforcing the exact same `visit_gap > 1e-9` and `delete_best_gap > 1e-9` rule against Phase 16's constant-baseline Ellis predictions (zero newly tuned thresholds). Separate `pie_zero_limit` from `artificial_cap` and `t0_edge` as diagnostic metadata.
+- **Pre-registered, hash-locked blind sky-disjoint validation (`Q01–Q06`, `>= 20.6 deg` from all prior cones):** `88/96` selected (`Q01` unclassified/classified TAP-aborted), `88/88` paired via ESA Gaia DR4 DataLink, `87/88` ingested (`48` stable, `19` unclassified, `20` classified; `1776482659281907712` ingest error logged), **`1,653/1,653` locked trials scored, `0` errors/unevaluable, `1,653/1,653` `.npz` arrays independently reconstructed, `200/200` P17 folds verified:**
+  - **Ellis recoveries:** P13b `49` → P15R `47` → P16 `40` → **P17 `32/261` (`12.26%`, `80.0%` of P16; stable `23`, variable `9`; decades `r4=1, r5=18, r6=13`)**.
+  - **Synthetic non-Ellis (incl. 4 new adversarial families `point_r4_quad_drift`, `point_r4_cubic_drift`, `point_r4_sin_spot`, `point_r5_high_piE`):** P13b `4` → P15R `1` → P16 `0` → **P17 `0/1,305`** (95% UB: `0.229%`/event, `3.385%`/cluster).
+  - **Real uninjected Gaia DR4 (`Q01–Q06` `observed`):** **P17 `0/87`**.
+- **Development replay (retrospective — NOT blind) + `R03/R04` completion:**
+  - `archive` (`3,600`): Ellis P16 `63` → old boundary proto `41` → **P17 `54/360`**; non-Ellis `1` → **`0/3,240`** (`3096079956177547008/r4_point` rejected: `visit_gap = -8.045`, `delete_best_gap = -8.349`).
+  - `R06` (`210`): Ellis `7` → `6` → **P17 `6/45`**; non-Ellis **`0/165`**.
+  - `R01–R05` (`910`): Ellis `38` → `24` → **P17 `29/195`**; non-Ellis **`0/715`**.
+  - All 4 historical witnesses (`F28` BIC `-108.64`, both Phase 15R multivisit witnesses, Phase 16 `3096079956177547008/r4_point`) rejected.
+  - Completed retrieval of all `10/10` previously timed-out `R03/R04` `epoch_astrometry` files (completing `90/90` `phase16_fresh` sources); uninjected real scoring: **`0/90` flags, `0` errors**.
+- **Why 10,000-source Survey Gate stays `NO-GO` (1/4):** `1,231` disjoint uninjected real zero-flag Gaia DR4 sources (`1,054` `v0.13.0` + `90` `phase16_fresh`/addendum + `87` `Q01–Q06`) give exact one-sided 95% upper bound **`0.243%`**, vs `< 0.1%` requiring `N >= 2,995` independent real zero-flag controls. Original Antigravity Phase 15 A/B (`4700349128558770560`) was checked across repo, GitHub, Drive, and Gmail and remains externally unavailable.
+- [Phase 17 report (PDF)](03_validation/phase17/Phase17_Validation_Report.pdf) · [Markdown report](03_validation/phase17/REPORT.md) · [Protocol](03_validation/phase17/PROTOCOL.md) · [Results JSON](03_validation/phase17/RESULTS.json) · [Summary CSV](03_validation/phase17/summary.csv) · [Artefact manifest](03_validation/phase17/ARTEFACT_MANIFEST_v0.17.0.json) · [Reproduction guide](docs/REPRODUCTION.md)
+
 ## Phase 16 — conditional predictive identifiability and abstention (28 December 2026)
 
 **Status: 3,600/3,600 locked archive trials completed; technical gate NO-GO (6/7), survey NO-GO.** Both known Phase 15R multivisit failures abstain on retrospective replay (46/50 earlier Ellis recoveries retained). This is a new frozen draw experiment, not a fresh all-sky hunt. No discovery claim.
