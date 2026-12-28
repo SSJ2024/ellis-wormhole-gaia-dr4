@@ -5,18 +5,34 @@ import phase16_verify_and_report as A
 from phase14_calibrate import atomic_csv
 ROOT=A.ROOT;V=ROOT/'03_validation/phase16/fresh';P=ROOT/'03_validation/phase16/acquisition'
 def main():
- if not (V/'draws.csv').exists():
+ batches=[V/name for name in ('R06','R01_R05') if (V/name/'coverage.csv').exists()]
+ if not batches and (V/'coverage.csv').exists():batches=[V]
+ if not batches:
   out=dict(planned_sources=90,selected_sources=0,eligible_sources=0,scored=0,planned_eligible_trials=0,full_coverage=False,status='no paired fresh cohort')
-  sample=ROOT/'01_data/phase16_fresh/sample.csv'
+  sample=P/'selected_full_sample.csv'
   if sample.exists():out['selected_sources']=len(pd.read_csv(sample))
   (V/'RESULTS.json').write_text(json.dumps(out,indent=2)+'\n');print(out);return
- A.D=V;s,d=A.load();checks=A.verify(s,d);atomic_csv(s,V/'scores.csv')
- cv=pd.read_csv(V/'coverage.csv',dtype={'source_id':str});cad=pd.read_csv(V/'cadences.csv',dtype={'source_id':str})
+ ss=[];dd=[];cc=[];aa=[];cover=[]
+ for batch in batches:
+  cover.append(pd.read_csv(batch/'coverage.csv',dtype={'source_id':str}))
+  if not (batch/'draws.csv').exists():continue
+  cc.append(pd.read_csv(batch/'cadences.csv',dtype={'source_id':str}))
+  A.D=batch
+  s0,d0=A.load();audit=A.verify(s0,d0);aa.append(audit);ss.append(s0);dd.append(d0)
+ if not ss:
+  out=dict(planned_sources=90,selected_sources=len(pd.concat(cover)),eligible_sources=0,scored=0,planned_eligible_trials=0,full_coverage=False,status='no scored fresh cohort')
+  (V/'RESULTS.json').write_text(json.dumps(out,indent=2)+'\n');print(out);return
+ s=pd.concat(ss,ignore_index=True);d=pd.concat(dd,ignore_index=True);cad=pd.concat(cc,ignore_index=True);cv=pd.concat(cover,ignore_index=True)
+ assert not s.duplicated(['source_id','trial']).any() and cad.source_id.is_unique and cv.source_id.is_unique
+ checks={k:sum(a[k] for a in aa) for k in aa[0]}
+ atomic_csv(s,V/'scores.csv');atomic_csv(d,V/'combined_draws.csv');atomic_csv(cv,V/'combined_coverage.csv')
+ if (P/'selected_full_sample.csv').exists():selected_total=len(pd.read_csv(P/'selected_full_sample.csv'))
+ else:selected_total=len(cv)
  groups=[('All',lambda z:pd.Series(True,index=z.index)),('Ellis',lambda z:z.truth.eq('ellis')),('Non-Ellis',lambda z:z.truth.ne('ellis'))]
  for o in sorted(d.origin.unique()):
   for k in ('Ellis','Non-Ellis'):groups.append((o+': '+k,lambda z,o=o,k=k:z.origin.eq(o)&(z.truth.eq('ellis') if k=='Ellis' else z.truth.ne('ellis'))))
  rows=[A.summary(s,d,f,k) for k,f in groups];tab=pd.DataFrame(rows);atomic_csv(tab,V/'summary.csv')
- r=dict(planned_sources=90,selected_sources=len(cv),eligible_sources=len(cad),stable_sources=int(cad.group.eq('stable').sum()),variable_sources=int(cad.group.ne('stable').sum()),prior_overlap=int(cv.previous_source_overlap.sum()),scored=len(s),planned_eligible_trials=len(d),full_planned_trials=1260,full_coverage=len(cv)==len(cad)==90 and len(s)==1260,all=rows[0],ellis=rows[1],negative=rows[2],audit=checks,status='complete eligible pilot' if len(s)==len(d) else 'partial eligible pilot')
+ r=dict(planned_sources=90,selected_sources=selected_total,eligible_sources=len(cad),stable_sources=int(cad.group.eq('stable').sum()),variable_sources=int(cad.group.ne('stable').sum()),prior_overlap=int(cv.previous_source_overlap.sum()),scored=len(s),planned_eligible_trials=len(d),full_planned_trials=1260,full_coverage=selected_total==len(cv)==len(cad)==90 and len(s)==1260,all=rows[0],ellis=rows[1],negative=rows[2],audit=checks,status='complete eligible pilot' if len(s)==len(d) else 'partial eligible pilot')
  r['fresh_pilot_clean']=bool(r['full_coverage'] and rows[0]['errors_unevaluable']==0 and rows[2]['p16']==0 and rows[1]['p16']>0)
  (V/'RESULTS.json').write_text(json.dumps(r,indent=2,allow_nan=False)+'\n')
  for name,mask in [('false_flags',s.truth.ne('ellis')&A.flag(s,'p16_screened')),('lost_ellis',s.truth.eq('ellis')&A.flag(s,'p15r_strict_screened')&~A.flag(s,'p16_screened'))]:
