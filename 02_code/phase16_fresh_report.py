@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,pandas as pd
 import phase16_verify_and_report as A
-from phase14_calibrate import atomic_csv
+from phase14_calibrate import atomic_csv,sha
 ROOT=A.ROOT;V=ROOT/'03_validation/phase16/fresh';P=ROOT/'03_validation/phase16/acquisition'
 def main():
  batches=[V/name for name in ('R06','R01_R05') if (V/name/'coverage.csv').exists()]
@@ -18,7 +18,15 @@ def main():
   if not (batch/'draws.csv').exists():continue
   cc.append(pd.read_csv(batch/'cadences.csv',dtype={'source_id':str}))
   A.D=batch
-  s0,d0=A.load();audit=A.verify(s0,d0);aa.append(audit);ss.append(s0);dd.append(d0)
+  s0,d0=A.load();cache=[]
+  for sid,g in s0.groupby('source_id'):
+   p=batch/'audit_shards'/f'{sid}.json'
+   if not p.exists() or len(g)!=14:break
+   a=json.loads(p.read_text())
+   if a['status']!='ok' or a['score_sha256']!=sha(batch/'shards'/f'{sid}.csv'):break
+   cache.append(a['checks'])
+  audit={k:sum(z[k] for z in cache) for k in cache[0]} if cache and len(cache)==s0.source_id.nunique() else A.verify(s0,d0)
+  aa.append(audit);ss.append(s0);dd.append(d0)
  if not ss:
   out=dict(planned_sources=90,selected_sources=len(pd.concat(cover)),eligible_sources=0,scored=0,planned_eligible_trials=0,full_coverage=False,status='no scored fresh cohort')
   (V/'RESULTS.json').write_text(json.dumps(out,indent=2)+'\n');print(out);return

@@ -42,3 +42,4 @@ jobs:
                       dest.write_bytes(z.read(path))
           PY
           python 02_code/phase16_tests.py
+          python 02_code/phase17_boundary_tests.py
