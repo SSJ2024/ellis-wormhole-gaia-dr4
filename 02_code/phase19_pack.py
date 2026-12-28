@@ -118,6 +118,27 @@ def main():
         generator='02_code/phase19_acquire.py',
     )
 
+    # 1b. Derived OGLE + Gaia DR4 tables for newly acquired fresh OCVS controls (offline audit reproducibility)
+    fr_aud = A / 'fresh_ocvs_ingest_audit.csv'
+    if fr_aud.exists():
+        fr_df = pd.read_csv(fr_aud, dtype={'source_id': str})
+        fr_ok_sids = fr_df.loc[fr_df.status.eq('ok'), 'source_id'].tolist()
+        fr_der_entries = []
+        for sid in fr_ok_sids:
+            op = D / 'derived_ogle' / f'{sid}.csv'
+            if op.exists():
+                fr_der_entries.append((str(op.relative_to(W)), op))
+            gp_dir = D / 'derived_gaia' / sid
+            if gp_dir.exists():
+                for f in sorted(gp_dir.glob('*.csv')):
+                    fr_der_entries.append((str(f.relative_to(W)), f))
+        artefacts += make_split_zips(
+            O, 'Phase19_FreshOCVS_Derived', fr_der_entries,
+            kind='derived_fresh_ocvs',
+            desc='Derived OGLE-IV and Gaia DR4 CCD/transit tables for the 177 newly acquired blind fresh OCVS controls (enables zero-network clean-checkout audit).',
+            generator='02_code/phase19_acquire.py --stage fetch-fresh-ocvs',
+        )
+
     # 2. Checksum manifest for all base derived OGLE + Gaia DR4 files (linked to immutable archives/v0.18.0/)
     base_rows = []
     for sub in ('derived_ogle', 'derived_gaia'):
@@ -259,12 +280,11 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 02_code/phase19_tests.py
 
 # 3. Unpack Phase 18 base derived OGLE/Gaia + Phase 19 multi-survey/arrays/evidence into a work dir
 WORK=/tmp/ellis_p19_repro
-mkdir -p "$WORK/03_validation/phase19/blind"
+mkdir -p "$WORK/03_validation/phase19/blind" "$WORK/03_validation/phase19/acquisition" "$WORK/01_data/phase19"
 for z in archives/v0.18.0/Phase18_OGLE_Raw_Derived_And_Receipts*.zip archives/v0.18.0/Phase18_Gaia_DR4_Raw_And_Derived*.zip; do
   unzip -qo "$z" -d "$WORK"
 done
-# Map Phase 18 derived paths to Phase 19 base layout OR re-run ingest-base:
-#   python3 02_code/phase19_acquire.py --stage ingest-base --work-dir "$WORK" --p18-dir "$WORK"
+python3 02_code/phase19_acquire.py --stage ingest-base --work-dir "$WORK" --p18-dir "$WORK"
 for z in archives/{args.release}/Phase19_*.zip; do
   unzip -qo "$z" -d "$WORK"
 done

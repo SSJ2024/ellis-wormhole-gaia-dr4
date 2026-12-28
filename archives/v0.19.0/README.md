@@ -13,12 +13,11 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 02_code/phase19_tests.py
 
 # 3. Unpack Phase 18 base derived OGLE/Gaia + Phase 19 multi-survey/arrays/evidence into a work dir
 WORK=/tmp/ellis_p19_repro
-mkdir -p "$WORK/03_validation/phase19/blind"
+mkdir -p "$WORK/03_validation/phase19/blind" "$WORK/03_validation/phase19/acquisition" "$WORK/01_data/phase19"
 for z in archives/v0.18.0/Phase18_OGLE_Raw_Derived_And_Receipts*.zip archives/v0.18.0/Phase18_Gaia_DR4_Raw_And_Derived*.zip; do
   unzip -qo "$z" -d "$WORK"
 done
-# Map Phase 18 derived paths to Phase 19 base layout OR re-run ingest-base:
-#   python3 02_code/phase19_acquire.py --stage ingest-base --work-dir "$WORK" --p18-dir "$WORK"
+python3 02_code/phase19_acquire.py --stage ingest-base --work-dir "$WORK" --p18-dir "$WORK"
 for z in archives/v0.19.0/Phase19_*.zip; do
   unzip -qo "$z" -d "$WORK"
 done

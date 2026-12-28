@@ -43,6 +43,16 @@
       "generator": "02_code/phase19_acquire.py"
     },
     {
+      "filename": "Phase19_FreshOCVS_Derived.zip",
+      "bytes": 19385184,
+      "sha256": "d5a83e63c127e46d54cac0b3abd2ec4a2c3fdf591eb83c40b79c9bfd581d9acb",
+      "file_count": 708,
+      "npz_count": 0,
+      "kind": "derived_fresh_ocvs",
+      "description": "Derived OGLE-IV and Gaia DR4 CCD/transit tables for the 177 newly acquired blind fresh OCVS controls (enables zero-network clean-checkout audit).",
+      "generator": "02_code/phase19_acquire.py --stage fetch-fresh-ocvs"
+    },
+    {
       "filename": "phase19_derived_base_manifest.csv",
       "bytes": 1282371,
       "sha256": "92eb2ddb45ea580d03013fa97e24f415283d73e70d71cf21c4cc3a746109fcbb",
@@ -948,8 +958,8 @@
     },
     {
       "filename": "README.md",
-      "bytes": 2677,
-      "sha256": "9fc9f25054fa190d5158a81dd0dfe530c7992943048c4ef05654483ed5a5cba6",
+      "bytes": 2663,
+      "sha256": "69bc8f0b1f39d995e6fc4446daf13c951c497af8ce9cebcb4cba40c6e81ecda9",
       "kind": "readme"
     }
   ]
