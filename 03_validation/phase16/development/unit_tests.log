@@ -1,0 +1,12 @@
+test_ambiguous_single_visit (__main__.Tests.test_ambiguous_single_visit) ... ok
+test_baseline_rejection (__main__.Tests.test_baseline_rejection) ... ok
+test_bounded_vector (__main__.Tests.test_bounded_vector) ... ok
+test_grid_tie_not_positive (__main__.Tests.test_grid_tie_not_positive) ... ok
+test_projection_exact (__main__.Tests.test_projection_exact) ... ok
+test_real_witness_fold_leakage (__main__.Tests.test_real_witness_fold_leakage) ... ok
+test_visit_weights (__main__.Tests.test_visit_weights) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.971s
+
+OK
