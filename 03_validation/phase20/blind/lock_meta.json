@@ -1,0 +1,27 @@
+{
+  "namespace": "phase20-fresh-blind-20261229-v1",
+  "fresh_blind_sources": 48,
+  "fresh_blind_with_kmtnet": 24,
+  "ocvs_blind_sources": 219,
+  "explicit_null_total": 795,
+  "orig_p19_benchmark_trials": 64,
+  "fresh_ellis_trials": 384,
+  "trials_total": 1243,
+  "draws_by_suite": {
+    "explicit_null_adversarial": 384,
+    "explicit_null_ocvs": 219,
+    "fresh_sensitivity_grid": 192,
+    "fresh_benchmark": 96,
+    "explicit_null_canonical": 96,
+    "fresh_signal_in_overlap": 96,
+    "explicit_null_pure": 96,
+    "orig_p19_benchmark_64": 64
+  },
+  "discovery_bwsb_g18_sources": 613,
+  "discovery_bwsb_g185_sources": 884,
+  "fwer_alpha": 0.01,
+  "delta_chi2_min_locked": 25.0,
+  "draws_sha256": "a48ab13a60e01c6c6ac88e9dbaeb850322e67ebe3f99247901c9681c8b9613b5",
+  "config_sha256": "1c37304d32390a012bbd88726e3f478263d5df8e71263f5062a7d42c3c886231",
+  "prereg_sha256": "8c86439568b95047b2da32ca27d51cea6fae9531e21e26118f1180f3e6b0a691"
+}
