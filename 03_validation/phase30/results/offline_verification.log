@@ -1,0 +1,717 @@
+[OK] STAGE_A_LOCK.sha256
+[OK] STAGE_B_LOCK.sha256
+
+=== STAGE A FIELD G010p14 (l=10.0, b=+14.0, ra=259.405609, dec=-13.071058, r=0.4) ===
+[ENROLL] G010p14: parent=534 eligible=501 checked=50 failed_iso=12 enrolled=30 med_G=14.3062 med_f16=0.95338
+
+=== STAGE A FIELD G010m14 (l=10.0, b=-14.0, ra=285.609075, dec=-26.537548, r=0.4) ===
+[ENROLL] G010m14: parent=1047 eligible=997 checked=100 failed_iso=40 enrolled=30 med_G=14.3537 med_f16=0.9101
+
+=== STAGE A FIELD G350p14 (l=350.0, b=+14.0, ra=246.832102, dec=-28.546869, r=0.4) ===
+[ENROLL] G350p14: parent=478 eligible=457 checked=50 failed_iso=7 enrolled=30 med_G=14.3566 med_f16=0.95871
+
+=== STAGE A FIELD G350m14 (l=350.0, b=-14.0, ra=275.95306, dec=-44.306975, r=0.4) ===
+[ENROLL] G350m14: parent=1208 eligible=1156 checked=50 failed_iso=18 enrolled=30 med_G=13.5472 med_f16=0.95135
+
+=== PHASE 30 STAGE A COMPLETE ===
+{
+  "data_domain": "CATALOG_METADATA_ONLY_ZERO_EPOCH_FLUX_OR_CENTROID",
+  "namespace": "phase30-isolated-bright-v5-20261229",
+  "g_range_cut": [
+    12.0,
+    15.0
+  ],
+  "iso_f16_min_cut": 0.8,
+  "require_n_brighter_16as_eq_0": true,
+  "exclusions": {
+    "gaia_p25_historical": 3487,
+    "gaia_p25_enrolled": 100,
+    "gaia_p26_provisional": 27,
+    "gaia_union": 3614,
+    "virac_p26": 50,
+    "virac_p24": 11,
+    "virac_union": 61,
+    "gaia_p28_p29_cohort": 75,
+    "gaia_union_p30": 3689
+  },
+  "cohort_stars": 120,
+  "window_grid_count": 14,
+  "windows_14": [
+    {
+      "t0_tcb": 2760,
+      "tE_days": 30
+    },
+    {
+      "t0_tcb": 2820,
+      "tE_days": 30
+    },
+    {
+      "t0_tcb": 2880,
+      "tE_days": 30
+    },
+    {
+      "t0_tcb": 2720,
+      "tE_days": 60
+    },
+    {
+      "t0_tcb": 2760,
+      "tE_days": 60
+    },
+    {
+      "t0_tcb": 2820,
+      "tE_days": 60
+    },
+    {
+      "t0_tcb": 2880,
+      "tE_days": 60
+    },
+    {
+      "t0_tcb": 3440,
+      "tE_days": 60
+    },
+    {
+      "t0_tcb": 2680,
+      "tE_days": 120
+    },
+    {
+      "t0_tcb": 2720,
+      "tE_days": 120
+    },
+    {
+      "t0_tcb": 2760,
+      "tE_days": 120
+    },
+    {
+      "t0_tcb": 2820,
+      "tE_days": 120
+    },
+    {
+      "t0_tcb": 2900,
+      "tE_days": 120
+    },
+    {
+      "t0_tcb": 3440,
+      "tE_days": 120
+    }
+  ],
+  "total_source_windows": 1680,
+  "median_g_mag": 14.232,
+  "median_f_frac_16as": 0.94651,
+  "min_f_frac_16as": 0.80298,
+  "by_field": {
+    "G010p14": {
+      "cone_center_icrs": [
+        259.405609,
+        -13.071058
+      ],
+      "cone_center_gal": [
+        10.0,
+        14.0
+      ],
+      "cone_radius_deg": 0.4,
+      "parent_count": 534,
+      "eligible_after_meta": 501,
+      "excl_reasons": {
+        "EXCLUDED_PM_MISSING_OR_GT50": 32,
+        "EXCLUDED_UNKNOWN_EPOCH_FLAGS": 1
+      },
+      "batches_queried": 1,
+      "checked_for_crowding": 50,
+      "failed_isolation": 12,
+      "enrolled": 30,
+      "median_g_mag": 14.3062,
+      "g_range": [
+        12.1666,
+        14.9797
+      ],
+      "median_f_frac_16as": 0.95338,
+      "min_f_frac_16as": 0.80323
+    },
+    "G010m14": {
+      "cone_center_icrs": [
+        285.609075,
+        -26.537548
+      ],
+      "cone_center_gal": [
+        10.0,
+        -14.0
+      ],
+      "cone_radius_deg": 0.4,
+      "parent_count": 1047,
+      "eligible_after_meta": 997,
+      "excl_reasons": {
+        "EXCLUDED_PM_MISSING_OR_GT50": 49,
+        "EXCLUDED_UNKNOWN_EPOCH_FLAGS": 1
+      },
+      "batches_queried": 2,
+      "checked_for_crowding": 100,
+      "failed_isolation": 40,
+      "enrolled": 30,
+      "median_g_mag": 14.3537,
+      "g_range": [
+        12.3812,
+        14.984
+      ],
+      "median_f_frac_16as": 0.9101,
+      "min_f_frac_16as": 0.80332
+    },
+    "G350p14": {
+      "cone_center_icrs": [
+        246.832102,
+        -28.546869
+      ],
+      "cone_center_gal": [
+        350.0,
+        14.0
+      ],
+      "cone_radius_deg": 0.4,
+      "parent_count": 478,
+      "eligible_after_meta": 457,
+      "excl_reasons": {
+        "EXCLUDED_PM_MISSING_OR_GT50": 21
+      },
+      "batches_queried": 1,
+      "checked_for_crowding": 50,
+      "failed_isolation": 7,
+      "enrolled": 30,
+      "median_g_mag": 14.3566,
+      "g_range": [
+        12.0526,
+        14.998
+      ],
+      "median_f_frac_16as": 0.95871,
+      "min_f_frac_16as": 0.80298
+    },
+    "G350m14": {
+      "cone_center_icrs": [
+        275.95306,
+        -44.306975
+      ],
+      "cone_center_gal": [
+        350.0,
+        -14.0
+      ],
+      "cone_radius_deg": 0.4,
+      "parent_count": 1208,
+      "eligible_after_meta": 1156,
+      "excl_reasons": {
+        "EXCLUDED_PM_MISSING_OR_GT50": 52
+      },
+      "batches_queried": 1,
+      "checked_for_crowding": 50,
+      "failed_isolation": 18,
+      "enrolled": 30,
+      "median_g_mag": 13.5472,
+      "g_range": [
+        12.073,
+        14.9559
+      ],
+      "median_f_frac_16as": 0.95135,
+      "min_f_frac_16as": 0.80839
+    }
+  }
+}
+[GAIA-DL] 20/240 files ready
+[GAIA-DL] 40/240 files ready
+[GAIA-DL] 60/240 files ready
+[GAIA-DL] 80/240 files ready
+[GAIA-DL] 100/240 files ready
+[GAIA-DL] 120/240 files ready
+[GAIA-DL] 140/240 files ready
+[GAIA-DL] 160/240 files ready
+[GAIA-DL] 180/240 files ready
+[GAIA-DL] 200/240 files ready
+[GAIA-DL] 220/240 files ready
+[GAIA-DL] 240/240 files ready
+[GAIA] G010p14 4141339206340466560: status=OK v5=52 v4=52 drop_v5=0
+[GAIA] G010p14 4141233580209657728: status=OK v5=54 v4=54 drop_v5=0
+[GAIA] G010p14 4141339103261358336: status=OK v5=53 v4=53 drop_v5=0
+[GAIA] G010p14 4141231454201158144: status=OK v5=48 v4=49 drop_v5=3
+[GAIA] G010p14 4141307728522286848: status=OK v5=49 v4=49 drop_v5=0
+[GAIA] G010p14 4141229598774644224: status=OK v5=58 v4=58 drop_v5=0
+[GAIA] G010p14 4141260007143168384: status=OK v5=68 v4=68 drop_v5=0
+[GAIA] G010p14 4141233343986787840: status=OK v5=44 v4=44 drop_v5=0
+[GAIA] G010p14 4141279317315776640: status=OK v5=49 v4=49 drop_v5=0
+[GAIA] G010p14 4141338416066541952: status=OK v5=49 v4=49 drop_v5=0
+[GAIA] G010p14 4141305430718026752: status=OK v5=44 v4=44 drop_v5=0
+[GAIA] G010p14 4141230492127872256: status=OK v5=55 v4=56 drop_v5=1
+[GAIA] G010p14 4141710909992683776: status=OK v5=61 v4=61 drop_v5=0
+[GAIA] G010p14 4141332952868015616: status=OK v5=55 v4=55 drop_v5=0
+[GAIA] G010p14 4141284024600437888: status=OK v5=43 v4=43 drop_v5=0
+[GAIA] G010p14 4141258014278352128: status=OK v5=59 v4=59 drop_v5=0
+[GAIA] G010p14 4141308213856255744: status=OK v5=41 v4=41 drop_v5=0
+[GAIA] G010p14 4141338175548342400: status=OK v5=52 v4=52 drop_v5=0
+[GAIA] G010p14 4141321373636350592: status=OK v5=59 v4=60 drop_v5=1
+[GAIA] G010p14 4141282409692690176: status=OK v5=38 v4=38 drop_v5=0
+[GAIA] G010p14 4141299894502324352: status=OK v5=50 v4=50 drop_v5=1
+[GAIA] G010p14 4141254234707056512: status=OK v5=68 v4=68 drop_v5=0
+[GAIA] G010p14 4141316357114249600: status=OK v5=61 v4=61 drop_v5=0
+[GAIA] G010p14 4141326974273552256: status=OK v5=47 v4=48 drop_v5=1
+[GAIA] G010p14 4141273712383854080: status=OK v5=45 v4=45 drop_v5=0
+[GAIA] G010p14 4141287460574774400: status=OK v5=46 v4=47 drop_v5=2
+[GAIA] G010p14 4141326527596926080: status=OK v5=46 v4=46 drop_v5=0
+[GAIA] G010p14 4141232343256313856: status=OK v5=48 v4=49 drop_v5=1
+[GAIA] G010p14 4141310546021073536: status=OK v5=47 v4=47 drop_v5=0
+[GAIA] G010p14 4141270207686605440: status=OK v5=69 v4=69 drop_v5=0
+[GAIA] G010m14 6763784802075755520: status=OK v5=62 v4=62 drop_v5=0
+[GAIA] G010m14 6763745082217528704: status=OK v5=65 v4=65 drop_v5=0
+[GAIA] G010m14 6763733601757793408: status=OK v5=64 v4=64 drop_v5=0
+[GAIA] G010m14 6763836685281969664: status=OK v5=67 v4=67 drop_v5=0
+[GAIA] G010m14 6763717800584555904: status=OK v5=67 v4=67 drop_v5=0
+[GAIA] G010m14 6763813355019151616: status=OK v5=63 v4=64 drop_v5=1
+[GAIA] G010m14 6763741332698776448: status=OK v5=65 v4=66 drop_v5=1
+[GAIA] G010m14 6763835104733998080: status=OK v5=65 v4=66 drop_v5=1
+[GAIA] G010m14 6763733159387785472: status=OK v5=66 v4=66 drop_v5=0
+[GAIA] G010m14 6763786485703000832: status=OK v5=61 v4=63 drop_v5=2
+[GAIA] G010m14 6763772123331951232: status=OK v5=65 v4=65 drop_v5=0
+[GAIA] G010m14 6763740301906691200: status=OK v5=62 v4=64 drop_v5=2
+[GAIA] G010m14 6763770645863351680: status=OK v5=64 v4=64 drop_v5=0
+[GAIA] G010m14 6763737213836998656: status=OK v5=58 v4=60 drop_v5=2
+[GAIA] G010m14 6763815210445019520: status=OK v5=68 v4=68 drop_v5=0
+[GAIA] G010m14 6763810846758345344: status=OK v5=58 v4=59 drop_v5=2
+[GAIA] G010m14 6763785626709505792: status=OK v5=62 v4=63 drop_v5=1
+[GAIA] G010m14 6763816374371896192: status=OK v5=64 v4=65 drop_v5=1
+[GAIA] G010m14 6763826411719765504: status=OK v5=67 v4=67 drop_v5=0
+[GAIA] G010m14 6763814832487920256: status=OK v5=62 v4=63 drop_v5=1
+[GAIA] G010m14 6763746147369436160: status=OK v5=61 v4=62 drop_v5=1
+[GAIA] G010m14 6763829396712834944: status=OK v5=63 v4=63 drop_v5=0
+[GAIA] G010m14 6763763052360912640: status=OK v5=66 v4=67 drop_v5=1
+[GAIA] G010m14 6764196363018701440: status=OK v5=63 v4=63 drop_v5=0
+[GAIA] G010m14 6763784252319999616: status=OK v5=67 v4=67 drop_v5=0
+[GAIA] G010m14 6763802016304878592: status=OK v5=67 v4=68 drop_v5=1
+[GAIA] G010m14 6763745185296741632: status=OK v5=64 v4=65 drop_v5=1
+[GAIA] G010m14 6764144308013799936: status=OK v5=60 v4=61 drop_v5=1
+[GAIA] G010m14 6763741989841200768: status=OK v5=65 v4=65 drop_v5=0
+[GAIA] G010m14 6763818298517295104: status=OK v5=66 v4=67 drop_v5=1
+[GAIA] G350p14 6044127430633871744: status=OK v5=48 v4=49 drop_v5=1
+[GAIA] G350p14 6044231166985934592: status=OK v5=50 v4=50 drop_v5=0
+[GAIA] G350p14 6044186396246249856: status=OK v5=43 v4=43 drop_v5=0
+[GAIA] G350p14 6044174542136996224: status=OK v5=45 v4=45 drop_v5=0
+[GAIA] G350p14 6044226768939388928: status=OK v5=47 v4=47 drop_v5=0
+[GAIA] G350p14 6044218934918765184: status=OK v5=46 v4=46 drop_v5=0
+[GAIA] G350p14 6044233224267217024: status=OK v5=50 v4=50 drop_v5=0
+[GAIA] G350p14 6044245976033224960: status=OK v5=45 v4=47 drop_v5=2
+[GAIA] G350p14 6044178218629032832: status=OK v5=43 v4=43 drop_v5=0
+[GAIA] G350p14 6044218900559027840: status=OK v5=43 v4=43 drop_v5=0
+[GAIA] G350p14 6044180692530210944: status=OK v5=42 v4=42 drop_v5=0
+[GAIA] G350p14 6044181654602891648: status=OK v5=44 v4=44 drop_v5=0
+[GAIA] G350p14 6044240920848498560: status=OK v5=45 v4=45 drop_v5=0
+[GAIA] G350p14 6044198456514714368: status=OK v5=44 v4=44 drop_v5=1
+[GAIA] G350p14 6044193233834458496: status=OK v5=45 v4=45 drop_v5=0
+[GAIA] G350p14 6044232060339147136: status=OK v5=47 v4=47 drop_v5=0
+[GAIA] G350p14 6044170071069976448: status=OK v5=49 v4=49 drop_v5=0
+[GAIA] G350p14 6044161176198721280: status=OK v5=46 v4=46 drop_v5=0
+[GAIA] G350p14 6044145130200724864: status=OK v5=45 v4=45 drop_v5=0
+[GAIA] G350p14 6044167635830871936: status=OK v5=46 v4=46 drop_v5=0
+[GAIA] G350p14 6044191344048565120: status=OK v5=46 v4=46 drop_v5=0
+[GAIA] G350p14 6044216873334544256: status=OK v5=47 v4=47 drop_v5=0
+[GAIA] G350p14 6044165711684930816: status=OK v5=43 v4=43 drop_v5=0
+[GAIA] G350p14 6044227387417178240: status=OK v5=45 v4=45 drop_v5=0
+[GAIA] G350p14 6044227627932858368: status=OK v5=45 v4=45 drop_v5=0
+[GAIA] G350p14 6044219862632188416: status=OK v5=43 v4=43 drop_v5=0
+[GAIA] G350p14 6044222813265937280: status=OK v5=44 v4=44 drop_v5=0
+[GAIA] G350p14 6044244459901679488: status=OK v5=41 v4=42 drop_v5=1
+[GAIA] G350p14 6044175607288905088: status=OK v5=47 v4=47 drop_v5=0
+[GAIA] G350p14 6044225944305920128: status=OK v5=41 v4=42 drop_v5=1
+[GAIA] G350m14 6721712539393685120: status=OK v5=73 v4=73 drop_v5=0
+[GAIA] G350m14 6721701716075871616: status=OK v5=76 v4=76 drop_v5=0
+[GAIA] G350m14 6721716864417371264: status=OK v5=70 v4=70 drop_v5=0
+[GAIA] G350m14 6720211255038650624: status=OK v5=65 v4=66 drop_v5=1
+[GAIA] G350m14 6720404635954164096: status=OK v5=59 v4=59 drop_v5=0
+[GAIA] G350m14 6720195552639517696: status=OK v5=68 v4=68 drop_v5=0
+[GAIA] G350m14 6720209369561214336: status=OK v5=70 v4=70 drop_v5=0
+[GAIA] G350m14 6720420956829981056: status=OK v5=56 v4=56 drop_v5=0
+[GAIA] G350m14 6720196896976171392: status=OK v5=70 v4=71 drop_v5=1
+[GAIA] G350m14 6721909038434973696: status=OK v5=70 v4=70 drop_v5=0
+[GAIA] G350m14 6721694942904659712: status=OK v5=76 v4=76 drop_v5=1
+[GAIA] G350m14 6721697421108707456: status=OK v5=74 v4=74 drop_v5=0
+[GAIA] G350m14 6721642170648035456: status=OK v5=74 v4=75 drop_v5=1
+[GAIA] G350m14 6721905636820833024: status=OK v5=71 v4=71 drop_v5=0
+[GAIA] G350m14 6720195518279802368: status=OK v5=66 v4=66 drop_v5=0
+[GAIA] G350m14 6721656807896558336: status=OK v5=80 v4=80 drop_v5=0
+[GAIA] G350m14 6721908080665067648: status=OK v5=83 v4=83 drop_v5=0
+[GAIA] G350m14 6721908836579243264: status=OK v5=64 v4=65 drop_v5=1
+[GAIA] G350m14 6721724771460548864: status=OK v5=74 v4=74 drop_v5=0
+[GAIA] G350m14 6720196828256692096: status=OK v5=72 v4=72 drop_v5=0
+[GAIA] G350m14 6720209816237827712: status=OK v5=70 v4=71 drop_v5=1
+[GAIA] G350m14 6720399683841850496: status=OK v5=62 v4=62 drop_v5=1
+[GAIA] G350m14 6721645121283876224: status=OK v5=79 v4=79 drop_v5=0
+[GAIA] G350m14 6721713359724059264: status=OK v5=74 v4=75 drop_v5=1
+[GAIA] G350m14 6721695011623775232: status=OK v5=70 v4=70 drop_v5=0
+[GAIA] G350m14 6720397729646770688: status=OK v5=54 v4=54 drop_v5=0
+[GAIA] G350m14 6721907187311862144: status=OK v5=77 v4=79 drop_v5=2
+[GAIA] G350m14 6721642303785122944: status=OK v5=75 v4=77 drop_v5=2
+[GAIA] G350m14 6720400856382876544: status=OK v5=64 v4=64 drop_v5=0
+[GAIA] G350m14 6720406766257920640: status=OK v5=66 v4=66 drop_v5=0
+[ASASSN] G010p14 4141339206340466560: G=14.46 f16=0.910 match=UNIQUE_DR4_MATCH lc=OK V_n=202 g_n=811 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010p14 4141233580209657728: G=12.58 f16=0.983 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=936 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010p14 4141339103261358336: G=14.78 f16=0.803 match=UNIQUE_DR4_MATCH lc=OK V_n=200 g_n=873 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010p14 4141231454201158144: G=14.54 f16=0.972 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=911 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010p14 4141307728522286848: G=13.31 f16=0.900 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=936 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010p14 4141229598774644224: G=13.53 f16=0.967 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=937 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010p14 4141260007143168384: G=14.22 f16=0.975 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=904 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010p14 4141233343986787840: G=14.35 f16=0.970 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=933 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010p14 4141279317315776640: G=14.91 f16=0.928 match=UNIQUE_DR4_MATCH lc=OK V_n=198 g_n=820 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010p14 4141338416066541952: G=14.48 f16=0.947 match=UNIQUE_DR4_MATCH lc=OK V_n=197 g_n=741 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010p14 4141305430718026752: G=14.26 f16=0.973 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=935 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010p14 4141230492127872256: G=14.23 f16=0.831 match=UNIQUE_DR4_MATCH lc=OK V_n=202 g_n=886 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010p14 4141710909992683776: G=12.17 f16=0.997 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=936 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010p14 4141332952868015616: G=14.94 f16=0.960 match=UNIQUE_DR4_MATCH lc=OK V_n=200 g_n=904 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010p14 4141284024600437888: G=12.68 f16=0.935 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=936 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010p14 4141258014278352128: G=14.94 f16=0.856 match=UNIQUE_DR4_MATCH lc=OK V_n=202 g_n=871 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010p14 4141308213856255744: G=13.99 f16=0.949 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=937 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010p14 4141338175548342400: G=14.67 f16=0.942 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=928 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010p14 4141321373636350592: G=14.98 f16=0.974 match=UNIQUE_DR4_MATCH lc=OK V_n=198 g_n=901 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010p14 4141282409692690176: G=14.40 f16=0.961 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=933 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010p14 4141299894502324352: G=13.29 f16=0.974 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=937 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010p14 4141254234707056512: G=14.46 f16=0.912 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=937 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010p14 4141316357114249600: G=13.37 f16=0.938 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=937 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010p14 4141326974273552256: G=13.84 f16=0.982 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=937 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010p14 4141273712383854080: G=14.80 f16=0.945 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=928 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010p14 4141287460574774400: G=14.72 f16=0.809 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=899 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010p14 4141326527596926080: G=14.69 f16=0.852 match=UNIQUE_DR4_MATCH lc=OK V_n=201 g_n=854 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010p14 4141232343256313856: G=12.24 f16=0.958 match=UNIQUE_DR4_MATCH lc=OK V_n=202 g_n=936 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010p14 4141310546021073536: G=14.23 f16=0.977 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=924 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010p14 4141270207686605440: G=12.46 f16=0.972 match=UNIQUE_DR4_MATCH lc=OK V_n=203 g_n=936 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763784802075755520: G=14.18 f16=0.901 match=UNIQUE_DR4_MATCH lc=OK V_n=265 g_n=1017 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763745082217528704: G=14.79 f16=0.908 match=UNIQUE_DR4_MATCH lc=OK V_n=265 g_n=1006 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763733601757793408: G=13.68 f16=0.950 match=UNIQUE_DR4_MATCH lc=OK V_n=266 g_n=1015 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763836685281969664: G=14.33 f16=0.957 match=UNIQUE_DR4_MATCH lc=OK V_n=265 g_n=1016 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763717800584555904: G=14.43 f16=0.811 match=UNIQUE_DR4_MATCH lc=OK V_n=265 g_n=1012 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763813355019151616: G=14.82 f16=0.917 match=UNIQUE_DR4_MATCH lc=OK V_n=265 g_n=1011 g_rich=1 joint_V=0 joint_g=1
+[ASASSN] G010m14 6763741332698776448: G=12.38 f16=0.984 match=UNIQUE_DR4_MATCH lc=OK V_n=266 g_n=1015 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010m14 6763835104733998080: G=14.98 f16=0.870 match=UNIQUE_DR4_MATCH lc=OK V_n=263 g_n=960 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763733159387785472: G=13.16 f16=0.914 match=UNIQUE_DR4_MATCH lc=OK V_n=266 g_n=1015 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763786485703000832: G=14.90 f16=0.912 match=UNIQUE_DR4_MATCH lc=OK V_n=264 g_n=1010 g_rich=1 joint_V=0 joint_g=1
+[ASASSN] G010m14 6763772123331951232: G=14.50 f16=0.902 match=UNIQUE_DR4_MATCH lc=OK V_n=265 g_n=998 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763740301906691200: G=13.79 f16=0.826 match=UNIQUE_DR4_MATCH lc=OK V_n=265 g_n=1019 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010m14 6763770645863351680: G=13.94 f16=0.987 match=UNIQUE_DR4_MATCH lc=OK V_n=266 g_n=1015 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763737213836998656: G=14.81 f16=0.918 match=UNIQUE_DR4_MATCH lc=OK V_n=265 g_n=1010 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763815210445019520: G=13.85 f16=0.946 match=UNIQUE_DR4_MATCH lc=OK V_n=265 g_n=1018 g_rich=1 joint_V=0 joint_g=1
+[ASASSN] G010m14 6763810846758345344: G=13.39 f16=0.871 match=UNIQUE_DR4_MATCH lc=OK V_n=265 g_n=1015 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763785626709505792: G=14.97 f16=0.939 match=UNIQUE_DR4_MATCH lc=OK V_n=258 g_n=934 g_rich=1 joint_V=0 joint_g=1
+[ASASSN] G010m14 6763816374371896192: G=14.38 f16=0.863 match=UNIQUE_DR4_MATCH lc=OK V_n=265 g_n=1017 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763826411719765504: G=13.05 f16=0.979 match=UNIQUE_DR4_MATCH lc=OK V_n=265 g_n=1017 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763814832487920256: G=14.83 f16=0.935 match=UNIQUE_DR4_MATCH lc=OK V_n=265 g_n=1011 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763746147369436160: G=14.25 f16=0.958 match=UNIQUE_DR4_MATCH lc=OK V_n=265 g_n=1018 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763829396712834944: G=13.77 f16=0.867 match=UNIQUE_DR4_MATCH lc=OK V_n=266 g_n=1014 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763763052360912640: G=13.62 f16=0.977 match=UNIQUE_DR4_MATCH lc=OK V_n=265 g_n=1019 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6764196363018701440: G=14.66 f16=0.848 match=UNIQUE_DR4_MATCH lc=OK V_n=265 g_n=1017 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763784252319999616: G=14.30 f16=0.955 match=UNIQUE_DR4_MATCH lc=OK V_n=265 g_n=1018 g_rich=1 joint_V=0 joint_g=1
+[ASASSN] G010m14 6763802016304878592: G=14.97 f16=0.811 match=UNIQUE_DR4_MATCH lc=OK V_n=264 g_n=1008 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763745185296741632: G=14.94 f16=0.905 match=UNIQUE_DR4_MATCH lc=OK V_n=258 g_n=982 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G010m14 6764144308013799936: G=14.86 f16=0.899 match=UNIQUE_DR4_MATCH lc=OK V_n=264 g_n=1018 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763741989841200768: G=14.20 f16=0.895 match=UNIQUE_DR4_MATCH lc=OK V_n=265 g_n=1019 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G010m14 6763818298517295104: G=14.53 f16=0.803 match=UNIQUE_DR4_MATCH lc=OK V_n=265 g_n=1016 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044127430633871744: G=14.04 f16=0.913 match=UNIQUE_DR4_MATCH lc=OK V_n=357 g_n=1341 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044231166985934592: G=12.05 f16=0.992 match=UNIQUE_DR4_MATCH lc=OK V_n=357 g_n=1342 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044186396246249856: G=14.49 f16=0.954 match=UNIQUE_DR4_MATCH lc=OK V_n=233 g_n=684 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044174542136996224: G=13.90 f16=0.980 match=UNIQUE_DR4_MATCH lc=OK V_n=357 g_n=1338 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044226768939388928: G=13.68 f16=0.970 match=UNIQUE_DR4_MATCH lc=OK V_n=356 g_n=1255 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044218934918765184: G=14.37 f16=0.975 match=UNIQUE_DR4_MATCH lc=OK V_n=357 g_n=1326 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044233224267217024: G=14.77 f16=0.987 match=UNIQUE_DR4_MATCH lc=OK V_n=328 g_n=1066 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044245976033224960: G=13.40 f16=0.937 match=UNIQUE_DR4_MATCH lc=OK V_n=401 g_n=1376 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044178218629032832: G=14.84 f16=0.960 match=UNIQUE_DR4_MATCH lc=OK V_n=352 g_n=1278 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044218900559027840: G=14.72 f16=0.894 match=UNIQUE_DR4_MATCH lc=OK V_n=355 g_n=1297 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044180692530210944: G=14.04 f16=0.951 match=UNIQUE_DR4_MATCH lc=OK V_n=357 g_n=1342 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044181654602891648: G=14.64 f16=0.975 match=UNIQUE_DR4_MATCH lc=OK V_n=348 g_n=1182 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044240920848498560: G=14.34 f16=0.846 match=UNIQUE_DR4_MATCH lc=OK V_n=246 g_n=962 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044198456514714368: G=14.99 f16=0.985 match=UNIQUE_DR4_MATCH lc=OK V_n=230 g_n=824 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G350p14 6044193233834458496: G=13.36 f16=0.993 match=UNIQUE_DR4_MATCH lc=OK V_n=272 g_n=1090 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044232060339147136: G=15.00 f16=0.963 match=UNIQUE_DR4_MATCH lc=OK V_n=327 g_n=1144 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044170071069976448: G=13.96 f16=0.975 match=UNIQUE_DR4_MATCH lc=OK V_n=356 g_n=1327 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044161176198721280: G=14.56 f16=0.815 match=UNIQUE_DR4_MATCH lc=OK V_n=357 g_n=1325 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044145130200724864: G=14.91 f16=0.959 match=UNIQUE_DR4_MATCH lc=OK V_n=337 g_n=1144 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G350p14 6044167635830871936: G=14.85 f16=0.873 match=UNIQUE_DR4_MATCH lc=OK V_n=335 g_n=1122 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044191344048565120: G=14.05 f16=0.937 match=UNIQUE_DR4_MATCH lc=OK V_n=262 g_n=1049 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044216873334544256: G=14.45 f16=0.803 match=UNIQUE_DR4_MATCH lc=OK V_n=247 g_n=972 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044165711684930816: G=13.67 f16=0.978 match=UNIQUE_DR4_MATCH lc=OK V_n=356 g_n=1336 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044227387417178240: G=14.04 f16=0.923 match=UNIQUE_DR4_MATCH lc=OK V_n=356 g_n=1305 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044227627932858368: G=13.63 f16=0.967 match=UNIQUE_DR4_MATCH lc=OK V_n=357 g_n=1342 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044219862632188416: G=13.68 f16=0.987 match=UNIQUE_DR4_MATCH lc=OK V_n=357 g_n=1342 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044222813265937280: G=13.90 f16=0.897 match=UNIQUE_DR4_MATCH lc=OK V_n=357 g_n=1342 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044244459901679488: G=14.95 f16=0.948 match=UNIQUE_DR4_MATCH lc=OK V_n=304 g_n=974 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044175607288905088: G=14.92 f16=0.959 match=UNIQUE_DR4_MATCH lc=OK V_n=335 g_n=1177 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350p14 6044225944305920128: G=14.47 f16=0.898 match=UNIQUE_DR4_MATCH lc=OK V_n=355 g_n=1286 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6721712539393685120: G=12.99 f16=0.953 match=UNIQUE_DR4_MATCH lc=OK V_n=373 g_n=1460 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6721701716075871616: G=13.47 f16=0.972 match=UNIQUE_DR4_MATCH lc=OK V_n=372 g_n=1460 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G350m14 6721716864417371264: G=12.15 f16=0.994 match=UNIQUE_DR4_MATCH lc=OK V_n=384 g_n=1496 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6720211255038650624: G=12.07 f16=0.950 match=UNIQUE_DR4_MATCH lc=OK V_n=371 g_n=1457 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6720404635954164096: G=14.64 f16=0.853 match=UNIQUE_DR4_MATCH lc=OK V_n=375 g_n=1459 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6720195552639517696: G=14.52 f16=0.874 match=UNIQUE_DR4_MATCH lc=OK V_n=371 g_n=1459 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6720209369561214336: G=13.92 f16=0.860 match=UNIQUE_DR4_MATCH lc=OK V_n=372 g_n=1454 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6720420956829981056: G=14.17 f16=0.974 match=UNIQUE_DR4_MATCH lc=OK V_n=384 g_n=1497 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6720196896976171392: G=14.61 f16=0.841 match=UNIQUE_DR4_MATCH lc=OK V_n=372 g_n=1451 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6721909038434973696: G=13.23 f16=0.916 match=UNIQUE_DR4_MATCH lc=OK V_n=385 g_n=1499 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6721694942904659712: G=14.05 f16=0.935 match=UNIQUE_DR4_MATCH lc=OK V_n=371 g_n=1459 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6721697421108707456: G=14.51 f16=0.968 match=UNIQUE_DR4_MATCH lc=OK V_n=371 g_n=1445 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6721642170648035456: G=12.69 f16=0.983 match=UNIQUE_DR4_MATCH lc=OK V_n=371 g_n=1456 g_rich=2 joint_V=2 joint_g=0
+[ASASSN] G350m14 6721905636820833024: G=14.96 f16=0.844 match=UNIQUE_DR4_MATCH lc=OK V_n=375 g_n=1058 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6720195518279802368: G=13.78 f16=0.873 match=UNIQUE_DR4_MATCH lc=OK V_n=371 g_n=1457 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6721656807896558336: G=12.85 f16=0.891 match=UNIQUE_DR4_MATCH lc=OK V_n=371 g_n=1456 g_rich=1 joint_V=1 joint_g=0
+[ASASSN] G350m14 6721908080665067648: G=14.87 f16=0.831 match=UNIQUE_DR4_MATCH lc=OK V_n=381 g_n=1468 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6721908836579243264: G=12.86 f16=0.978 match=UNIQUE_DR4_MATCH lc=OK V_n=385 g_n=1499 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6721724771460548864: G=14.52 f16=0.808 match=UNIQUE_DR4_MATCH lc=OK V_n=384 g_n=1497 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6720196828256692096: G=13.63 f16=0.968 match=UNIQUE_DR4_MATCH lc=OK V_n=371 g_n=1457 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6720209816237827712: G=14.70 f16=0.884 match=UNIQUE_DR4_MATCH lc=OK V_n=371 g_n=1451 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6720399683841850496: G=12.49 f16=0.980 match=UNIQUE_DR4_MATCH lc=OK V_n=374 g_n=1471 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6721645121283876224: G=13.11 f16=0.976 match=UNIQUE_DR4_MATCH lc=OK V_n=371 g_n=1457 g_rich=2 joint_V=2 joint_g=0
+[ASASSN] G350m14 6721713359724059264: G=12.81 f16=0.958 match=UNIQUE_DR4_MATCH lc=OK V_n=377 g_n=1471 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6721695011623775232: G=13.45 f16=0.863 match=UNIQUE_DR4_MATCH lc=OK V_n=371 g_n=1457 g_rich=2 joint_V=2 joint_g=0
+[ASASSN] G350m14 6720397729646770688: G=14.07 f16=0.973 match=UNIQUE_DR4_MATCH lc=OK V_n=367 g_n=1457 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6721907187311862144: G=12.84 f16=0.978 match=UNIQUE_DR4_MATCH lc=OK V_n=384 g_n=1499 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6721642303785122944: G=13.06 f16=0.992 match=UNIQUE_DR4_MATCH lc=OK V_n=370 g_n=1456 g_rich=2 joint_V=2 joint_g=0
+[ASASSN] G350m14 6720400856382876544: G=13.40 f16=0.957 match=UNIQUE_DR4_MATCH lc=OK V_n=372 g_n=1459 g_rich=0 joint_V=0 joint_g=0
+[ASASSN] G350m14 6720406766257920640: G=14.90 f16=0.903 match=UNIQUE_DR4_MATCH lc=OK V_n=383 g_n=1464 g_rich=0 joint_V=0 joint_g=0
+
+=== PHASE 30 STAGE B COMPLETE ===
+{
+  "data_domain": "REAL_SKY_SIGNAL_BLIND_GAIA_DR4_V5_AND_ASASSN_V3_NO_FLUX_MAG_OR_CENTROID_READ",
+  "asassn_release_id": "85548276addd484b",
+  "asassn_serve_id": "59a069d24cd114b7",
+  "q5_mask_hex": "0x617",
+  "cohort_stars": 120,
+  "gaia_ok_sources": 120,
+  "matched_unique_dr4": 120,
+  "lc_ok_sources": 120,
+  "lc_unknown_sources": 0,
+  "total_gaia_transits_v5": 6932,
+  "total_gaia_transits_v4_diag": 6972,
+  "total_gaia_dropped_v5_flag_or_single": 48,
+  "total_source_windows": 1680,
+  "asassn_single_band_rich_windows": 1297,
+  "gaia_rich_windows": 37,
+  "joint_rich_sources_primary": 33,
+  "joint_rich_windows_primary": 37,
+  "joint_rich_windows_v": 32,
+  "joint_rich_windows_g": 5,
+  "by_field": {
+    "G010p14": {
+      "enrolled": 30,
+      "gaia_ok": 30,
+      "matched_unique": 30,
+      "lc_ok": 30,
+      "sources_joint_rich_primary": 17,
+      "windows_total": 420,
+      "windows_asassn_rich": 270,
+      "windows_gaia_rich": 17,
+      "windows_joint_rich_v": 17,
+      "windows_joint_rich_g": 0,
+      "windows_joint_rich_primary": 17
+    },
+    "G010m14": {
+      "enrolled": 30,
+      "gaia_ok": 30,
+      "matched_unique": 30,
+      "lc_ok": 30,
+      "sources_joint_rich_primary": 8,
+      "windows_total": 420,
+      "windows_asassn_rich": 360,
+      "windows_gaia_rich": 8,
+      "windows_joint_rich_v": 3,
+      "windows_joint_rich_g": 5,
+      "windows_joint_rich_primary": 8
+    },
+    "G350p14": {
+      "enrolled": 30,
+      "gaia_ok": 30,
+      "matched_unique": 30,
+      "lc_ok": 30,
+      "sources_joint_rich_primary": 2,
+      "windows_total": 420,
+      "windows_asassn_rich": 307,
+      "windows_gaia_rich": 2,
+      "windows_joint_rich_v": 2,
+      "windows_joint_rich_g": 0,
+      "windows_joint_rich_primary": 2
+    },
+    "G350m14": {
+      "enrolled": 30,
+      "gaia_ok": 30,
+      "matched_unique": 30,
+      "lc_ok": 30,
+      "sources_joint_rich_primary": 6,
+      "windows_total": 420,
+      "windows_asassn_rich": 360,
+      "windows_gaia_rich": 10,
+      "windows_joint_rich_v": 10,
+      "windows_joint_rich_g": 0,
+      "windows_joint_rich_primary": 10
+    }
+  },
+  "by_window": {
+    "2680_120": {
+      "total": 120,
+      "v_rich": 120,
+      "g_rich": 0,
+      "gaia_rich": 25,
+      "joint_primary": 25
+    },
+    "2720_120": {
+      "total": 120,
+      "v_rich": 120,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "2720_60": {
+      "total": 120,
+      "v_rich": 120,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "2760_120": {
+      "total": 120,
+      "v_rich": 120,
+      "g_rich": 0,
+      "gaia_rich": 7,
+      "joint_primary": 7
+    },
+    "2760_30": {
+      "total": 120,
+      "v_rich": 115,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "2760_60": {
+      "total": 120,
+      "v_rich": 120,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "2820_120": {
+      "total": 120,
+      "v_rich": 81,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "2820_30": {
+      "total": 120,
+      "v_rich": 60,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "2820_60": {
+      "total": 120,
+      "v_rich": 81,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "2880_30": {
+      "total": 120,
+      "v_rich": 0,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "2880_60": {
+      "total": 120,
+      "v_rich": 0,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "2900_120": {
+      "total": 120,
+      "v_rich": 90,
+      "g_rich": 60,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "3440_120": {
+      "total": 120,
+      "v_rich": 0,
+      "g_rich": 120,
+      "gaia_rich": 5,
+      "joint_primary": 5
+    },
+    "3440_60": {
+      "total": 120,
+      "v_rich": 0,
+      "g_rich": 120,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    }
+  },
+  "diagnostic_all_dr4_tE120": {
+    "gaia_rich": {
+      "1800": 0,
+      "1900": 0,
+      "2000": 14,
+      "2100": 0,
+      "2200": 11,
+      "2300": 15,
+      "2400": 21,
+      "2500": 50,
+      "2600": 30,
+      "2700": 33,
+      "2800": 3,
+      "2900": 0,
+      "3000": 0,
+      "3100": 30,
+      "3200": 52,
+      "3300": 55,
+      "3400": 0,
+      "3500": 0
+    },
+    "opt_rich": {
+      "1800": 90,
+      "1900": 120,
+      "2000": 120,
+      "2100": 80,
+      "2200": 60,
+      "2300": 120,
+      "2400": 120,
+      "2500": 90,
+      "2600": 88,
+      "2700": 120,
+      "2800": 120,
+      "2900": 120,
+      "3000": 120,
+      "3100": 120,
+      "3200": 108,
+      "3300": 120,
+      "3400": 120,
+      "3500": 120
+    },
+    "joint_rich": {
+      "1800": 0,
+      "1900": 0,
+      "2000": 14,
+      "2100": 0,
+      "2200": 0,
+      "2300": 15,
+      "2400": 21,
+      "2500": 50,
+      "2600": 30,
+      "2700": 33,
+      "2800": 3,
+      "2900": 0,
+      "3000": 0,
+      "3100": 30,
+      "3200": 52,
+      "3300": 55,
+      "3400": 0,
+      "3500": 0
+    }
+  }
+}
+[BYTE-IDENTICAL] historical_exclusions_gaia.csv (77420 bytes)
+[BYTE-IDENTICAL] cohort_lock.csv (47910 bytes)
+[BYTE-IDENTICAL] crowding_gaia_24as.csv (28465 bytes)
+[BYTE-IDENTICAL] cohort_windows_lock.csv (185003 bytes)
+[BYTE-IDENTICAL] stage_a_summary.json (3998 bytes)
+[BYTE-IDENTICAL] gaia_transits.csv (932782 bytes)
+[BYTE-IDENTICAL] asassn_sources.csv (32484 bytes)
+[BYTE-IDENTICAL] asassn_times.csv (49826034 bytes)
+[BYTE-IDENTICAL] asassn_windows.csv (169294 bytes)
+[BYTE-IDENTICAL] joint_windows.csv (289986 bytes)
+[BYTE-IDENTICAL] joint_qualified_windows.csv (6728 bytes)
+[BYTE-IDENTICAL] stage_b_summary.json (5049 bytes)
+ALL 12 PHASE 30 STAGE A/B OUTPUTS REPRODUCED BYTE-IDENTICALLY OFFLINE.

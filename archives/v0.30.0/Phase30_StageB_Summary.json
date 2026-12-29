@@ -1,0 +1,237 @@
+{
+  "data_domain": "REAL_SKY_SIGNAL_BLIND_GAIA_DR4_V5_AND_ASASSN_V3_NO_FLUX_MAG_OR_CENTROID_READ",
+  "asassn_release_id": "85548276addd484b",
+  "asassn_serve_id": "59a069d24cd114b7",
+  "q5_mask_hex": "0x617",
+  "cohort_stars": 120,
+  "gaia_ok_sources": 120,
+  "matched_unique_dr4": 120,
+  "lc_ok_sources": 120,
+  "lc_unknown_sources": 0,
+  "total_gaia_transits_v5": 6932,
+  "total_gaia_transits_v4_diag": 6972,
+  "total_gaia_dropped_v5_flag_or_single": 48,
+  "total_source_windows": 1680,
+  "asassn_single_band_rich_windows": 1297,
+  "gaia_rich_windows": 37,
+  "joint_rich_sources_primary": 33,
+  "joint_rich_windows_primary": 37,
+  "joint_rich_windows_v": 32,
+  "joint_rich_windows_g": 5,
+  "by_field": {
+    "G010p14": {
+      "enrolled": 30,
+      "gaia_ok": 30,
+      "matched_unique": 30,
+      "lc_ok": 30,
+      "sources_joint_rich_primary": 17,
+      "windows_total": 420,
+      "windows_asassn_rich": 270,
+      "windows_gaia_rich": 17,
+      "windows_joint_rich_v": 17,
+      "windows_joint_rich_g": 0,
+      "windows_joint_rich_primary": 17
+    },
+    "G010m14": {
+      "enrolled": 30,
+      "gaia_ok": 30,
+      "matched_unique": 30,
+      "lc_ok": 30,
+      "sources_joint_rich_primary": 8,
+      "windows_total": 420,
+      "windows_asassn_rich": 360,
+      "windows_gaia_rich": 8,
+      "windows_joint_rich_v": 3,
+      "windows_joint_rich_g": 5,
+      "windows_joint_rich_primary": 8
+    },
+    "G350p14": {
+      "enrolled": 30,
+      "gaia_ok": 30,
+      "matched_unique": 30,
+      "lc_ok": 30,
+      "sources_joint_rich_primary": 2,
+      "windows_total": 420,
+      "windows_asassn_rich": 307,
+      "windows_gaia_rich": 2,
+      "windows_joint_rich_v": 2,
+      "windows_joint_rich_g": 0,
+      "windows_joint_rich_primary": 2
+    },
+    "G350m14": {
+      "enrolled": 30,
+      "gaia_ok": 30,
+      "matched_unique": 30,
+      "lc_ok": 30,
+      "sources_joint_rich_primary": 6,
+      "windows_total": 420,
+      "windows_asassn_rich": 360,
+      "windows_gaia_rich": 10,
+      "windows_joint_rich_v": 10,
+      "windows_joint_rich_g": 0,
+      "windows_joint_rich_primary": 10
+    }
+  },
+  "by_window": {
+    "2680_120": {
+      "total": 120,
+      "v_rich": 120,
+      "g_rich": 0,
+      "gaia_rich": 25,
+      "joint_primary": 25
+    },
+    "2720_120": {
+      "total": 120,
+      "v_rich": 120,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "2720_60": {
+      "total": 120,
+      "v_rich": 120,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "2760_120": {
+      "total": 120,
+      "v_rich": 120,
+      "g_rich": 0,
+      "gaia_rich": 7,
+      "joint_primary": 7
+    },
+    "2760_30": {
+      "total": 120,
+      "v_rich": 115,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "2760_60": {
+      "total": 120,
+      "v_rich": 120,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "2820_120": {
+      "total": 120,
+      "v_rich": 81,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "2820_30": {
+      "total": 120,
+      "v_rich": 60,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "2820_60": {
+      "total": 120,
+      "v_rich": 81,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "2880_30": {
+      "total": 120,
+      "v_rich": 0,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "2880_60": {
+      "total": 120,
+      "v_rich": 0,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "2900_120": {
+      "total": 120,
+      "v_rich": 90,
+      "g_rich": 60,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    },
+    "3440_120": {
+      "total": 120,
+      "v_rich": 0,
+      "g_rich": 120,
+      "gaia_rich": 5,
+      "joint_primary": 5
+    },
+    "3440_60": {
+      "total": 120,
+      "v_rich": 0,
+      "g_rich": 120,
+      "gaia_rich": 0,
+      "joint_primary": 0
+    }
+  },
+  "diagnostic_all_dr4_tE120": {
+    "gaia_rich": {
+      "1800": 0,
+      "1900": 0,
+      "2000": 14,
+      "2100": 0,
+      "2200": 11,
+      "2300": 15,
+      "2400": 21,
+      "2500": 50,
+      "2600": 30,
+      "2700": 33,
+      "2800": 3,
+      "2900": 0,
+      "3000": 0,
+      "3100": 30,
+      "3200": 52,
+      "3300": 55,
+      "3400": 0,
+      "3500": 0
+    },
+    "opt_rich": {
+      "1800": 90,
+      "1900": 120,
+      "2000": 120,
+      "2100": 80,
+      "2200": 60,
+      "2300": 120,
+      "2400": 120,
+      "2500": 90,
+      "2600": 88,
+      "2700": 120,
+      "2800": 120,
+      "2900": 120,
+      "3000": 120,
+      "3100": 120,
+      "3200": 108,
+      "3300": 120,
+      "3400": 120,
+      "3500": 120
+    },
+    "joint_rich": {
+      "1800": 0,
+      "1900": 0,
+      "2000": 14,
+      "2100": 0,
+      "2200": 0,
+      "2300": 15,
+      "2400": 21,
+      "2500": 50,
+      "2600": 30,
+      "2700": 33,
+      "2800": 3,
+      "2900": 0,
+      "3000": 0,
+      "3100": 30,
+      "3200": 52,
+      "3300": 55,
+      "3400": 0,
+      "3500": 0
+    }
+  }
+}

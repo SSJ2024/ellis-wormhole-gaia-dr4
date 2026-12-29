@@ -1,0 +1,36 @@
+{
+  "data_domain": "REAL_SKY_ASASSN_V3_AND_GAIA_DR4_ONE_SHOT_FROZEN_V5",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "openblas_num_threads": "1",
+    "omp_num_threads": "1"
+  },
+  "detector": "phase30_detector.screen_joint_v5 (GDR4 NSS cf in {0,8192}, n_ccd>=2; frozen v4 thresholds, delta_chi2_min=25.0)",
+  "unsealed_stars": 33,
+  "sealed_stars_remaining": 87,
+  "full_band_curves_scored": 33,
+  "full_band_errors": 0,
+  "full_band_candidates": 0,
+  "locked_windows_scored": 37,
+  "locked_window_errors": 0,
+  "locked_window_candidates": 0,
+  "candidate_stars": 0,
+  "exact_onesided_95_iid_ub": 0.08678,
+  "exact_onesided_95_iid_ub_pct": 8.68,
+  "full_band_reject_stages": {
+    "failed_joint_epoch_evidence": 32,
+    "failed_joint_point": 1
+  },
+  "locked_window_reject_stages": {
+    "failed_joint_epoch_evidence": 34,
+    "failed_joint_point": 3
+  },
+  "v4_diagnostic_curves": 5,
+  "v4_diagnostic_candidates": 0,
+  "survey_ready": false,
+  "detection_claim": false
+}

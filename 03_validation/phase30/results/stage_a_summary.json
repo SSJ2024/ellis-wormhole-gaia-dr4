@@ -1,0 +1,197 @@
+{
+  "data_domain": "CATALOG_METADATA_ONLY_ZERO_EPOCH_FLUX_OR_CENTROID",
+  "namespace": "phase30-isolated-bright-v5-20261229",
+  "g_range_cut": [
+    12.0,
+    15.0
+  ],
+  "iso_f16_min_cut": 0.8,
+  "require_n_brighter_16as_eq_0": true,
+  "exclusions": {
+    "gaia_p25_historical": 3487,
+    "gaia_p25_enrolled": 100,
+    "gaia_p26_provisional": 27,
+    "gaia_union": 3614,
+    "virac_p26": 50,
+    "virac_p24": 11,
+    "virac_union": 61,
+    "gaia_p28_p29_cohort": 75,
+    "gaia_union_p30": 3689
+  },
+  "cohort_stars": 120,
+  "window_grid_count": 14,
+  "windows_14": [
+    {
+      "t0_tcb": 2760,
+      "tE_days": 30
+    },
+    {
+      "t0_tcb": 2820,
+      "tE_days": 30
+    },
+    {
+      "t0_tcb": 2880,
+      "tE_days": 30
+    },
+    {
+      "t0_tcb": 2720,
+      "tE_days": 60
+    },
+    {
+      "t0_tcb": 2760,
+      "tE_days": 60
+    },
+    {
+      "t0_tcb": 2820,
+      "tE_days": 60
+    },
+    {
+      "t0_tcb": 2880,
+      "tE_days": 60
+    },
+    {
+      "t0_tcb": 3440,
+      "tE_days": 60
+    },
+    {
+      "t0_tcb": 2680,
+      "tE_days": 120
+    },
+    {
+      "t0_tcb": 2720,
+      "tE_days": 120
+    },
+    {
+      "t0_tcb": 2760,
+      "tE_days": 120
+    },
+    {
+      "t0_tcb": 2820,
+      "tE_days": 120
+    },
+    {
+      "t0_tcb": 2900,
+      "tE_days": 120
+    },
+    {
+      "t0_tcb": 3440,
+      "tE_days": 120
+    }
+  ],
+  "total_source_windows": 1680,
+  "median_g_mag": 14.232,
+  "median_f_frac_16as": 0.94651,
+  "min_f_frac_16as": 0.80298,
+  "by_field": {
+    "G010p14": {
+      "cone_center_icrs": [
+        259.405609,
+        -13.071058
+      ],
+      "cone_center_gal": [
+        10.0,
+        14.0
+      ],
+      "cone_radius_deg": 0.4,
+      "parent_count": 534,
+      "eligible_after_meta": 501,
+      "excl_reasons": {
+        "EXCLUDED_PM_MISSING_OR_GT50": 32,
+        "EXCLUDED_UNKNOWN_EPOCH_FLAGS": 1
+      },
+      "batches_queried": 1,
+      "checked_for_crowding": 50,
+      "failed_isolation": 12,
+      "enrolled": 30,
+      "median_g_mag": 14.3062,
+      "g_range": [
+        12.1666,
+        14.9797
+      ],
+      "median_f_frac_16as": 0.95338,
+      "min_f_frac_16as": 0.80323
+    },
+    "G010m14": {
+      "cone_center_icrs": [
+        285.609075,
+        -26.537548
+      ],
+      "cone_center_gal": [
+        10.0,
+        -14.0
+      ],
+      "cone_radius_deg": 0.4,
+      "parent_count": 1047,
+      "eligible_after_meta": 997,
+      "excl_reasons": {
+        "EXCLUDED_PM_MISSING_OR_GT50": 49,
+        "EXCLUDED_UNKNOWN_EPOCH_FLAGS": 1
+      },
+      "batches_queried": 2,
+      "checked_for_crowding": 100,
+      "failed_isolation": 40,
+      "enrolled": 30,
+      "median_g_mag": 14.3537,
+      "g_range": [
+        12.3812,
+        14.984
+      ],
+      "median_f_frac_16as": 0.9101,
+      "min_f_frac_16as": 0.80332
+    },
+    "G350p14": {
+      "cone_center_icrs": [
+        246.832102,
+        -28.546869
+      ],
+      "cone_center_gal": [
+        350.0,
+        14.0
+      ],
+      "cone_radius_deg": 0.4,
+      "parent_count": 478,
+      "eligible_after_meta": 457,
+      "excl_reasons": {
+        "EXCLUDED_PM_MISSING_OR_GT50": 21
+      },
+      "batches_queried": 1,
+      "checked_for_crowding": 50,
+      "failed_isolation": 7,
+      "enrolled": 30,
+      "median_g_mag": 14.3566,
+      "g_range": [
+        12.0526,
+        14.998
+      ],
+      "median_f_frac_16as": 0.95871,
+      "min_f_frac_16as": 0.80298
+    },
+    "G350m14": {
+      "cone_center_icrs": [
+        275.95306,
+        -44.306975
+      ],
+      "cone_center_gal": [
+        350.0,
+        -14.0
+      ],
+      "cone_radius_deg": 0.4,
+      "parent_count": 1208,
+      "eligible_after_meta": 1156,
+      "excl_reasons": {
+        "EXCLUDED_PM_MISSING_OR_GT50": 52
+      },
+      "batches_queried": 1,
+      "checked_for_crowding": 50,
+      "failed_isolation": 18,
+      "enrolled": 30,
+      "median_g_mag": 13.5472,
+      "g_range": [
+        12.073,
+        14.9559
+      ],
+      "median_f_frac_16as": 0.95135,
+      "min_f_frac_16as": 0.80839
+    }
+  }
+}

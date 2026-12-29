@@ -1,0 +1,6 @@
+field,gaia_source_id,band,gaia_g_mag,f_frac_16as,n_ga_v4,n_ga_v5,v4_null_chi2_AL,v5_null_chi2_AL,v4_dchi2_AL_null,v5_dchi2_AL_null,v4_dchi2_G_null,v5_dchi2_G_null,v4_dchi2_grd_null,v5_dchi2_grd_null,v4_dchi2_joint_pt,v5_dchi2_joint_pt,v4_candidate,v5_candidate,v4_reject,v5_reject
+G010m14,6763740301906691200,V,13.792133,0.8263387249676808,64,62,311.548,6.915,0.0,0.0,-0.365,-0.786,74.497,75.742,6.691,8.523,False,False,failed_joint_epoch_evidence,failed_joint_epoch_evidence
+G010p14,4141233580209657728,V,12.584366,0.98291500422999,54,54,1.359,1.391,0.006,0.004,0.124,0.132,30.271,29.649,11.533,12.636,False,False,failed_joint_epoch_evidence,failed_joint_epoch_evidence
+G010p14,4141710909992683776,V,12.166646,0.9972761936433064,61,61,4.745,4.889,0.0,0.0,-0.884,-0.903,39.863,39.954,12.937,12.989,False,False,failed_joint_epoch_evidence,failed_joint_epoch_evidence
+G350m14,6721642170648035456,V,12.687435,0.983222424141192,75,74,5.82,5.63,0.098,0.217,-0.121,-0.071,79.715,79.448,23.872,24.55,False,False,failed_joint_point,failed_joint_point
+G350m14,6721645121283876224,V,13.105935,0.9763017194010268,79,79,4057.936,4055.081,216.087,215.334,5.79,5.826,-0.004,-0.004,34.386,34.944,False,False,failed_joint_epoch_evidence,failed_joint_epoch_evidence

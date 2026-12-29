@@ -1,0 +1,12 @@
+suite,n,flags,rate,errors,top_reject
+alt_compound,16,0,0.0,0,failed_joint_point
+alt_point,16,0,0.0,0,failed_joint_point
+alt_single_nonagis_glitch,8,0,0.0,0,failed_joint_epoch_evidence
+alt_smooth_bump,16,0,0.0,0,failed_joint_epoch_evidence
+null_pure,16,0,0.0,0,failed_joint_epoch_evidence
+sanity_ideal_ellis,4,4,1.0,0,PASS_ALL_GATES
+sanity_ideal_null,2,0,0.0,0,failed_joint_epoch_evidence
+sanity_ideal_point,2,0,0.0,0,failed_joint_point
+sim_ellis_bright,64,43,0.6719,0,PASS_ALL_GATES
+sim_ellis_crowded,16,14,0.875,0,PASS_ALL_GATES
+sim_ellis_dim_wing,16,12,0.75,0,PASS_ALL_GATES
