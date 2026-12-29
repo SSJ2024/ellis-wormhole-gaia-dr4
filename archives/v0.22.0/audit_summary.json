@@ -1,0 +1,25 @@
+{
+  "trials": {
+    "20": 448,
+    "21": 448
+  },
+  "misses": {
+    "20": 378,
+    "21": 384
+  },
+  "classes": {
+    "20": {
+      "detector_design": 96,
+      "indeterminate": 81,
+      "information_limited": 146,
+      "information_or_noise_model": 55
+    },
+    "21": {
+      "detector_design": 6,
+      "indeterminate": 87,
+      "information_limited": 224,
+      "information_or_noise_model": 67
+    }
+  },
+  "limitations": "Retrospective diagnoses, conditional on archived uncertainties; not an impossibility proof or a new blind result."
+}

@@ -1,28 +1,35 @@
 # Ellis Wormhole — Gaia DR4 Lensing Research
 
-## Phase 22 — Detector v4 joint epoch likelihood (validation in progress; unreleased)
+## Phase 22 — Detector v4 (archive v0.22.0; release pending merge)
 
-**Not survey-ready.** Phase 21 remains the latest completed phase. No Phase 22 sensitivity, false-alarm or real-sky result is claimed until all locked trials complete and the independent gate is verified. Real-sky v4 scoring is prohibited unless that gate passes.
+**Survey-ready: NO.** No wormhole detection claimed.
 
-- [Frozen preregistration](03_validation/phase22/PREREGISTRATION.md) and [configuration](03_validation/phase22/phase22_config.json).
-- [Audit summary](03_validation/phase22/audit/audit_summary.json), [miss causes](03_validation/phase22/audit/miss_cause_summary.csv), [all 896 simulated trial diagnoses (gzip CSV)](03_validation/phase22/audit/per_injection_audit.csv.gz).
-- P20 378 misses: 96 design, 146 information, 55 noise/information, 81 indeterminate. P21 384 misses: 6 design, 224 information, 67 noise/information, 87 indeterminate. These are conditional retrospective diagnoses, not proven physical ceilings.
-- V4 pools signed ground, Gaia G and AL epoch likelihood evidence at a joint threshold of 59, retains the ground anchor, old uncertainty calibration, independent AL robustness, competitor and trend vetoes. The rejection region changes, not the total evidence floor; empirical nulls are mandatory.
-- [Locked draw table](03_validation/phase22/blind/draws.csv) and [SHA-256 protocol/input lock](03_validation/phase22/blind/LOCK.sha256): 1,339 trials, 448 simulated Ellis (64 historical replay, 384 fresh), 672 freshly simulated nulls and 219 reused real variable controls. 96 of the fresh nulls are compound fakes. No real candidate outcomes used for tuning.
-- Reproduction: run from clean checkout using pinned dependencies; [workflow](.github/workflows/phase22-validation.yml) performs exact lock comparison and preserves raw outputs. Only after validated completion and checksum verification may v0.22.0 be released.
+[Preregistration](03_validation/phase22/PREREGISTRATION.md) · [Complete checksummed archive](archives/v0.22.0/) · [Report](archives/v0.22.0/Phase22_REPORT.md)
 
-```bash
-pip install -r 02_code/requirements.txt
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-python 02_code/phase22_tests.py
-python 02_code/phase22_runner.py setup --work work22 --lock lock22 --workers 4
-for f in LOCK.sha256 draws.csv fresh_cadences.csv; do
-  cmp "03_validation/phase22/blind/$f" "lock22/$f"
-done
-python 02_code/phase22_runner.py run --work work22 --lock lock22 --workers 4
-python 02_code/run_v4_discovery.py --work work22 --lock lock22 --workers 4
-```
+Positive trials are simulated; the original 64 are a historical replay. OCVS is reused real-sky variable control; all other explicit nulls are simulated on survey cadences.
 
+| Subset | Flags / trials | Rate | Errors |
+|---|---:|---:|---:|
+| explicit_null_adversarial | 0/384 | 0.00% | 0 |
+| explicit_null_canonical | 0/96 | 0.00% | 0 |
+| explicit_null_compound | 0/96 | 0.00% | 0 |
+| explicit_null_ocvs | 0/219 | 0.00% | 0 |
+| explicit_null_pure | 0/96 | 0.00% | 0 |
+| fresh_benchmark | 24/96 | 25.00% | 0 |
+| fresh_sensitivity_grid | 13/192 | 6.77% | 0 |
+| fresh_signal_in_overlap | 5/96 | 5.21% | 0 |
+| orig_p19_benchmark_64 | 25/64 | 39.06% | 0 |
+| fresh_benchmark_theta4 | 5/48 | 10.42% | 0 |
+| fresh_benchmark_theta10 | 19/48 | 39.58% | 0 |
+| original_theta4 | 5/32 | 15.62% | 0 |
+| original_theta10 | 20/32 | 62.50% | 0 |
+| explicit_null_all | 0/891 | 0.00% | 0 |
+
+Real sky: {"status": "NOT_RUN", "reason": "prospective gate did not pass", "primary_n": null, "extended_n": null, "detection_claim": false}
+
+Gate outcomes: {"complete": true, "error_free": true, "null_zero": true, "original_floor": true, "fresh_benchmark": false, "theta4": false, "overlap": false, "grid": true, "all_arrays": true}
+
+Historical audit and frozen protocol are unchanged. No tuning on real outcomes. Confidence intervals in archive are IID descriptive; finite and clustered controls do not prove zero false-alarm probability.
 
 ## Phase 20 — Blind-Miss Audit, Pre-Registered Detector v2 & Honest Re-Validation (`v0.20.0`, 29 December 2026)
 

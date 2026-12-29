@@ -1,0 +1,16 @@
+{
+  "gates": {
+    "complete": true,
+    "error_free": true,
+    "null_zero": true,
+    "original_floor": true,
+    "fresh_benchmark": false,
+    "theta4": false,
+    "overlap": false,
+    "grid": true,
+    "all_arrays": true
+  },
+  "survey_ready": false,
+  "real_sky": "NOT_RUN (conditional on successful blind gate)",
+  "target_90_achieved": false
+}

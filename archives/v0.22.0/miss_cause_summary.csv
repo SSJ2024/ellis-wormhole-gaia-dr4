@@ -1,0 +1,86 @@
+phase,suite,audit_class,audit_cause,n
+20,fresh_benchmark,detector_design,oracle AL passes; fitted trajectory or gate fails,3
+20,fresh_benchmark,indeterminate,model indistinguishability or competing fit; no proven oracle bound,2
+20,fresh_benchmark,indeterminate,predictive fit instability or competing model,14
+20,fresh_benchmark,indeterminate,residual noise or model mismatch,5
+20,fresh_benchmark,information_limited,AL information concentrated in one visit or weak after deletion,5
+20,fresh_benchmark,information_limited,insufficient observed wing coverage,2
+20,fresh_benchmark,information_limited,low projected true AL SNR,11
+20,fresh_benchmark,information_or_noise_model,AL below target only with AGIS excess,17
+20,fresh_benchmark,information_or_noise_model,realized AL noise fluctuation at known trajectory,3
+20,fresh_sensitivity_grid,detector_design,brightening-only gate rejects dimming,49
+20,fresh_sensitivity_grid,indeterminate,Gaia excursion versus fit/cadence,6
+20,fresh_sensitivity_grid,indeterminate,ground excursion versus fit/cadence,4
+20,fresh_sensitivity_grid,indeterminate,model indistinguishability or competing fit; no proven oracle bound,11
+20,fresh_sensitivity_grid,indeterminate,predictive fit instability or competing model,5
+20,fresh_sensitivity_grid,indeterminate,residual noise or model mismatch,1
+20,fresh_sensitivity_grid,information_limited,AL information concentrated in one visit or weak after deletion,6
+20,fresh_sensitivity_grid,information_limited,insufficient observed wing coverage,2
+20,fresh_sensitivity_grid,information_limited,low projected true AL SNR,63
+20,fresh_sensitivity_grid,information_limited,no Gaia visit within tE,2
+20,fresh_sensitivity_grid,information_limited,weak true Gaia G photometry,22
+20,fresh_sensitivity_grid,information_or_noise_model,AL below target only with AGIS excess,8
+20,fresh_sensitivity_grid,information_or_noise_model,realized AL noise fluctuation at known trajectory,4
+20,fresh_signal_in_overlap,detector_design,brightening-only gate rejects dimming,43
+20,fresh_signal_in_overlap,indeterminate,Gaia excursion versus fit/cadence,3
+20,fresh_signal_in_overlap,indeterminate,ground excursion versus fit/cadence,2
+20,fresh_signal_in_overlap,indeterminate,model indistinguishability or competing fit; no proven oracle bound,9
+20,fresh_signal_in_overlap,indeterminate,predictive fit instability or competing model,3
+20,fresh_signal_in_overlap,indeterminate,residual noise or model mismatch,3
+20,fresh_signal_in_overlap,information_limited,low projected true AL SNR,22
+20,fresh_signal_in_overlap,information_limited,weak true Gaia G photometry,2
+20,fresh_signal_in_overlap,information_limited,weak true ground photometry,1
+20,fresh_signal_in_overlap,information_or_noise_model,AL below target only with AGIS excess,5
+20,fresh_signal_in_overlap,information_or_noise_model,realized AL noise fluctuation at known trajectory,1
+20,orig_p19_benchmark_64,detector_design,oracle AL passes; fitted trajectory or gate fails,1
+20,orig_p19_benchmark_64,indeterminate,failed_ground_single_night,1
+20,orig_p19_benchmark_64,indeterminate,model indistinguishability or competing fit; no proven oracle bound,6
+20,orig_p19_benchmark_64,indeterminate,predictive fit instability or competing model,6
+20,orig_p19_benchmark_64,information_limited,AL information concentrated in one visit or weak after deletion,3
+20,orig_p19_benchmark_64,information_limited,low projected true AL SNR,5
+20,orig_p19_benchmark_64,information_or_noise_model,AL below target only with AGIS excess,14
+20,orig_p19_benchmark_64,information_or_noise_model,realized AL noise fluctuation at known trajectory,3
+21,fresh_benchmark,detector_design,oracle AL passes; fitted trajectory or gate fails,2
+21,fresh_benchmark,indeterminate,model indistinguishability or competing fit; no proven oracle bound,4
+21,fresh_benchmark,indeterminate,predictive fit instability or competing model,12
+21,fresh_benchmark,indeterminate,residual noise or model mismatch,3
+21,fresh_benchmark,information_limited,AL information concentrated in one visit or weak after deletion,3
+21,fresh_benchmark,information_limited,insufficient observed wing coverage,2
+21,fresh_benchmark,information_limited,low projected true AL SNR,17
+21,fresh_benchmark,information_or_noise_model,AL below target only with AGIS excess,13
+21,fresh_benchmark,information_or_noise_model,realized AL noise fluctuation at known trajectory,10
+21,fresh_sensitivity_grid,detector_design,oracle AL passes; fitted trajectory or gate fails,1
+21,fresh_sensitivity_grid,detector_design,oracle AL passes; joint fit worse than truth by >15,1
+21,fresh_sensitivity_grid,indeterminate,Gaia excursion versus fit/cadence,12
+21,fresh_sensitivity_grid,indeterminate,ground excursion versus fit/cadence,2
+21,fresh_sensitivity_grid,indeterminate,model indistinguishability or competing fit; no proven oracle bound,9
+21,fresh_sensitivity_grid,indeterminate,predictive fit instability or competing model,4
+21,fresh_sensitivity_grid,indeterminate,residual noise or model mismatch,4
+21,fresh_sensitivity_grid,information_limited,AL information concentrated in one visit or weak after deletion,9
+21,fresh_sensitivity_grid,information_limited,insufficient observed wing coverage,4
+21,fresh_sensitivity_grid,information_limited,low projected true AL SNR,82
+21,fresh_sensitivity_grid,information_limited,no Gaia visit within tE,12
+21,fresh_sensitivity_grid,information_limited,weak true Gaia G photometry,23
+21,fresh_sensitivity_grid,information_limited,weak true ground photometry,1
+21,fresh_sensitivity_grid,information_or_noise_model,AL below target only with AGIS excess,16
+21,fresh_sensitivity_grid,information_or_noise_model,realized AL noise fluctuation at known trajectory,5
+21,fresh_signal_in_overlap,detector_design,oracle AL passes; fitted trajectory or gate fails,1
+21,fresh_signal_in_overlap,indeterminate,Gaia excursion versus fit/cadence,11
+21,fresh_signal_in_overlap,indeterminate,failed_ground_single_night,1
+21,fresh_signal_in_overlap,indeterminate,model indistinguishability or competing fit; no proven oracle bound,11
+21,fresh_signal_in_overlap,indeterminate,predictive fit instability or competing model,1
+21,fresh_signal_in_overlap,information_limited,insufficient observed wing coverage,1
+21,fresh_signal_in_overlap,information_limited,low projected true AL SNR,40
+21,fresh_signal_in_overlap,information_limited,no Gaia visit within tE,1
+21,fresh_signal_in_overlap,information_limited,weak true Gaia G photometry,19
+21,fresh_signal_in_overlap,information_limited,weak true ground photometry,2
+21,fresh_signal_in_overlap,information_or_noise_model,AL below target only with AGIS excess,5
+21,fresh_signal_in_overlap,information_or_noise_model,realized AL noise fluctuation at known trajectory,1
+21,orig_p19_benchmark_64,detector_design,oracle AL passes; fitted trajectory or gate fails,1
+21,orig_p19_benchmark_64,indeterminate,failed_ground_single_night,1
+21,orig_p19_benchmark_64,indeterminate,model indistinguishability or competing fit; no proven oracle bound,6
+21,orig_p19_benchmark_64,indeterminate,predictive fit instability or competing model,6
+21,orig_p19_benchmark_64,information_limited,AL information concentrated in one visit or weak after deletion,3
+21,orig_p19_benchmark_64,information_limited,low projected true AL SNR,5
+21,orig_p19_benchmark_64,information_or_noise_model,AL below target only with AGIS excess,14
+21,orig_p19_benchmark_64,information_or_noise_model,realized AL noise fluctuation at known trajectory,3
