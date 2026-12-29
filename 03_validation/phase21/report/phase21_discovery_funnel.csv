@@ -1,0 +1,34 @@
+sample,stage,survivors,n_total,frac
+bwsb_g18_primary,Input evaluated,613,613,1.0
+bwsb_g18_primary,"G1: Photometric excursion & dchi2_phot>=50, gr>=16",613,613,1.0
+bwsb_g18_primary,G2: Gaia G excursion & dchi2_G>=9,504,613,0.8221859706362153
+bwsb_g18_primary,G3: Gaia AL wobble dchi2_AL>=9 & thetaE>=0.3 mas,63,613,0.10277324632952692
+bwsb_g18_primary,G4: FWER Ellis vs Point dchi2>=25.0,9,613,0.01468189233278956
+bwsb_g18_primary,G5: Calibrated trimmed & in-event GoF <=2.5,7,613,0.011419249592169658
+bwsb_g18_primary,G6: Trough-aware joint wing coverage,6,613,0.009787928221859706
+bwsb_g18_primary,"G7: Trend (eq+BIC), non-contra & night deletion",1,613,0.0016313213703099511
+bwsb_g18_primary,G8: All 7 full-sample competitors (BIC_ref>=10),0,613,0.0
+bwsb_g18_primary,G9: Zero-leakage 5-fold bimodal AL CV,0,613,0.0
+bwsb_g18_primary,G10: Gaia AL LOVO refit (FINAL CANDIDATES),0,613,0.0
+bwsb_g185_extended,Input evaluated,884,884,1.0
+bwsb_g185_extended,"G1: Photometric excursion & dchi2_phot>=50, gr>=16",884,884,1.0
+bwsb_g185_extended,G2: Gaia G excursion & dchi2_G>=9,701,884,0.7929864253393665
+bwsb_g185_extended,G3: Gaia AL wobble dchi2_AL>=9 & thetaE>=0.3 mas,95,884,0.1074660633484163
+bwsb_g185_extended,G4: FWER Ellis vs Point dchi2>=25.0,11,884,0.012443438914027148
+bwsb_g185_extended,G5: Calibrated trimmed & in-event GoF <=2.5,9,884,0.010180995475113122
+bwsb_g185_extended,G6: Trough-aware joint wing coverage,8,884,0.00904977375565611
+bwsb_g185_extended,"G7: Trend (eq+BIC), non-contra & night deletion",2,884,0.0022624434389140274
+bwsb_g185_extended,G8: All 7 full-sample competitors (BIC_ref>=10),0,884,0.0
+bwsb_g185_extended,G9: Zero-leakage 5-fold bimodal AL CV,0,884,0.0
+bwsb_g185_extended,G10: Gaia AL LOVO refit (FINAL CANDIDATES),0,884,0.0
+p19_top10_nearmiss,Input evaluated,10,10,1.0
+p19_top10_nearmiss,"G1: Photometric excursion & dchi2_phot>=50, gr>=16",10,10,1.0
+p19_top10_nearmiss,G2: Gaia G excursion & dchi2_G>=9,9,10,0.9
+p19_top10_nearmiss,G3: Gaia AL wobble dchi2_AL>=9 & thetaE>=0.3 mas,2,10,0.2
+p19_top10_nearmiss,G4: FWER Ellis vs Point dchi2>=25.0,1,10,0.1
+p19_top10_nearmiss,G5: Calibrated trimmed & in-event GoF <=2.5,0,10,0.0
+p19_top10_nearmiss,G6: Trough-aware joint wing coverage,0,10,0.0
+p19_top10_nearmiss,"G7: Trend (eq+BIC), non-contra & night deletion",0,10,0.0
+p19_top10_nearmiss,G8: All 7 full-sample competitors (BIC_ref>=10),0,10,0.0
+p19_top10_nearmiss,G9: Zero-leakage 5-fold bimodal AL CV,0,10,0.0
+p19_top10_nearmiss,G10: Gaia AL LOVO refit (FINAL CANDIDATES),0,10,0.0
