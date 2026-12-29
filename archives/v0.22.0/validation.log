@@ -1,0 +1,46 @@
+Sources complete 10/299; trials 15/1339
+Sources complete 20/299; trials 88/1339
+Sources complete 30/299; trials 99/1339
+Sources complete 40/299; trials 133/1339
+Sources complete 50/299; trials 162/1339
+Sources complete 60/299; trials 198/1339
+Sources complete 70/299; trials 238/1339
+Sources complete 80/299; trials 294/1339
+Sources complete 90/299; trials 324/1339
+Sources complete 100/299; trials 407/1339
+Sources complete 110/299; trials 438/1339
+Sources complete 120/299; trials 479/1339
+Sources complete 130/299; trials 521/1339
+Sources complete 140/299; trials 610/1339
+Sources complete 150/299; trials 671/1339
+Sources complete 160/299; trials 692/1339
+Sources complete 170/299; trials 754/1339
+Sources complete 180/299; trials 769/1339
+Sources complete 190/299; trials 785/1339
+Sources complete 200/299; trials 797/1339
+Sources complete 210/299; trials 921/1339
+Sources complete 220/299; trials 970/1339
+Sources complete 230/299; trials 1005/1339
+Sources complete 240/299; trials 1025/1339
+Sources complete 250/299; trials 1061/1339
+Sources complete 260/299; trials 1080/1339
+Sources complete 270/299; trials 1145/1339
+Sources complete 280/299; trials 1195/1339
+Sources complete 290/299; trials 1241/1339
+Sources complete 299/299; trials 1339/1339
+                   subset   n  flags     rate  errors   ci_low  ci_high
+explicit_null_adversarial 384      0 0.000000       0 0.000000 0.009560
+  explicit_null_canonical  96      0 0.000000       0 0.000000 0.037697
+   explicit_null_compound  96      0 0.000000       0 0.000000 0.037697
+       explicit_null_ocvs 219      0 0.000000       0 0.000000 0.016703
+       explicit_null_pure  96      0 0.000000       0 0.000000 0.037697
+          fresh_benchmark  96     24 0.250000       0 0.167212 0.348771
+   fresh_sensitivity_grid 192     13 0.067708       0 0.036542 0.113000
+  fresh_signal_in_overlap  96      5 0.052083       0 0.017125 0.117371
+    orig_p19_benchmark_64  64     25 0.390625       0 0.271036 0.520685
+   fresh_benchmark_theta4  48      5 0.104167       0 0.034698 0.226578
+  fresh_benchmark_theta10  48     19 0.395833       0 0.257699 0.547304
+          original_theta4  32      5 0.156250       0 0.052751 0.327879
+         original_theta10  32     20 0.625000       0 0.436922 0.789000
+        explicit_null_all 891      0 0.000000       0 0.000000 0.004132
+{'gates': {'complete': True, 'error_free': True, 'null_zero': True, 'original_floor': True, 'fresh_benchmark': False, 'theta4': False, 'overlap': False, 'grid': True, 'all_arrays': True}, 'survey_ready': False, 'real_sky': 'NOT_RUN (conditional on successful blind gate)', 'target_90_achieved': False}

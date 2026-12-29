@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.28.0 — 2026-12-29 (Phase 28 Astra Steps & Phase 22 Discrepancy Resolution — Real Search `NOT RUN`, Survey-Ready `NO`)
+
+- **Phase 22 discrepancy resolution (`03_validation/phase22/DISCREPANCY_RESOLUTION.md`):** Isolated all `124/1,517` lock hash mismatches to the `124` re-ingested v0.18.0 `derived_ogle/*.csv` files; re-ingesting both witnesses matched `CANONICAL_LOCK.sha256` bit-for-bit and reproduced canonical local LOVO outputs to 15+ digits (`6.295443912434699`, `9.397814385526232`). Both runs give `0/891` explicit nulls, `Survey-ready: NO`, `V4 real-sky: NOT_RUN`. Official conservative hosted CI result `24/96` retained.
+- **Stage A (`967478f`):** Reconciled `5,934` VIRAC2 `Ks` observations for `b310`/`b295`/`b296` against Phase 27 (`max_mjd_diff=0.0`); excluded `3,614` Gaia + `61` VIRAC2 historical IDs; enrolled `75` disjoint unexamined 1-to-1 sources (`25`/tile; `737` reserve) from `2,682` Gaia DR4 (`G 12–18`) and `33,223` VIRAC2 filtered parents.
+- **Stage B (`450666a`, `mag` excluded from SQL):** `75/75` OK, `1,022/1,050` (`97.3%`) IR-rich (`b310=337/350` max `45`n, `b295=345/350` max `44`n, `b296=340/350` max `41`n).
+- **Stage C (`c4387df`, timing/error/scan/flags only):** `75/75` Gaia DR4 OK (`0` unknown), **`0/1,050` Gaia-rich** (max `5/6` days) → **`0/1,050` joint-rich**. All-DR4 diagnostic (`21,150` windows): `877` Gaia-rich (2017 peak) vs `1,022` IR-rich (2015 peak) → **`0/21,150` joint-rich**.
+- **Info-limit simulation (`90` hash-locked synthetic trials, `0` errors, zero real fluxes/centroids read):** `locked_2000_120`: `14/24` `sim_ellis_bright` (`θ4=6/6`, `θ10=5/6`), `0/24` `sim_ellis_dim` (inverted dip), `0/24` FP across nulls/point/smooth/compound; `expl_gaia_peak_2760_120`: `4/6` bright, `0/6` dim, `0/6` FP. Real-data search `NOT RUN`. Survivors `N/A`.
+- **Verification & release:** `5/5` unit tests PASS, `18/18` Stage A/B/C files byte-identical offline, `v0.28.0` release assets checksummed.
+
 ## Unreleased — Phase 27 (observing-footprint-first)
 
 - Preregistered complete VIRAC2 Ks tile/night schedule grid, fixed independent-night rule. ESO aggregate parser failed; equivalent exact catid/MJD transport locked before timestamp results. All 174,340 observation IDs reconciled, 348/348 complete tiles, 25,160 tile-nights, 84,564 windows.
@@ -29,13 +38,36 @@
 
 - Canonical simulated high-information recovery 36/100 versus 8/284 other trials; 20 fixed historical real rejected sources for follow-up, not candidates. Archived information map and all 20 epoch reconstructions. Both Phase 23 CI checks passed.
 
-## Unreleased — Phase 22 (Detector v4)
+## v0.22.0 — Detector v4 (archive v0.22.0; discrepancies RESOLVED, merged)
 
-- Historical read-only P20/P21 audit: 896 simulated Ellis trials; 762 misses classified with oracle diagnostics. See Phase 22 audit outputs.
-- Frozen joint signed epoch-likelihood evidence criterion, unchanged calibration and anti-confound gates; three deterministic v4 test cases.
-- Hash-locked validation: 1,339 trials, including 891 explicit nulls (96 compound; 219 reused observed variable controls). Both frozen validations complete: canonical local 26/96 vs clean hosted 24/96 fresh simulated; 0/891 null flags in both. Two LOVO disagreements require focused review before release. Real v4 NOT RUN.
-- Added clean-checkout reproduction, conditional real search and checksum-verified archive workflow. Status **not survey-ready; unreleased** pending focused reproducibility review and publication. No detection.
+**Survey-ready: NO.** No wormhole detection claimed.
 
+[Preregistration](03_validation/phase22/PREREGISTRATION.md) · [Complete checksummed archive](archives/v0.22.0/) · [Report](archives/v0.22.0/Phase22_REPORT.md)
+
+Positive trials are simulated; the original 64 are a historical replay. OCVS is reused real-sky variable control; all other explicit nulls are simulated on survey cadences.
+
+| Subset | Flags / trials | Rate | Errors |
+|---|---:|---:|---:|
+| explicit_null_adversarial | 0/384 | 0.00% | 0 |
+| explicit_null_canonical | 0/96 | 0.00% | 0 |
+| explicit_null_compound | 0/96 | 0.00% | 0 |
+| explicit_null_ocvs | 0/219 | 0.00% | 0 |
+| explicit_null_pure | 0/96 | 0.00% | 0 |
+| fresh_benchmark | 24/96 | 25.00% | 0 |
+| fresh_sensitivity_grid | 13/192 | 6.77% | 0 |
+| fresh_signal_in_overlap | 5/96 | 5.21% | 0 |
+| orig_p19_benchmark_64 | 25/64 | 39.06% | 0 |
+| fresh_benchmark_theta4 | 5/48 | 10.42% | 0 |
+| fresh_benchmark_theta10 | 19/48 | 39.58% | 0 |
+| original_theta4 | 5/32 | 15.62% | 0 |
+| original_theta10 | 20/32 | 62.50% | 0 |
+| explicit_null_all | 0/891 | 0.00% | 0 |
+
+Real sky: {"status": "NOT_RUN", "reason": "prospective gate did not pass", "primary_n": null, "extended_n": null, "detection_claim": false}
+
+Gate outcomes: {"complete": true, "error_free": true, "null_zero": true, "original_floor": true, "fresh_benchmark": false, "theta4": false, "overlap": false, "grid": true, "all_arrays": true}
+
+Historical audit and frozen protocol are unchanged. No tuning on real outcomes. Confidence intervals in archive are IID descriptive; finite and clustered controls do not prove zero false-alarm probability.
 
 ## v0.21.0 — 2026-12-29 (Phase 21: Detector v3, Dimming-Aware Gate & Locked Validation — Gate `PASS` 7/7, Survey-Ready `NO`, Real Search `0/613` & `0/884`)
 

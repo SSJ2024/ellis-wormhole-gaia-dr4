@@ -1,0 +1,14 @@
+Ingested 25/299
+Ingested 50/299
+Ingested 75/299
+Ingested 100/299
+Ingested 125/299
+Ingested 150/299
+Ingested 175/299
+Ingested 200/299
+Ingested 225/299
+Ingested 250/299
+Ingested 275/299
+Ingested 299/299
+Prepared 299 real cadences (no candidate scoring)
+LOCKED 1339 {'explicit_null_adversarial': 384, 'explicit_null_ocvs': 219, 'fresh_sensitivity_grid': 192, 'fresh_benchmark': 96, 'fresh_signal_in_overlap': 96, 'explicit_null_canonical': 96, 'explicit_null_compound': 96, 'explicit_null_pure': 96, 'orig_p19_benchmark_64': 64}

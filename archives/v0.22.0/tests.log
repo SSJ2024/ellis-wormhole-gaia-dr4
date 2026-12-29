@@ -1,0 +1,8 @@
+test_ellis_dimming_and_point (__main__.Tests.test_ellis_dimming_and_point) ... ok
+test_joint_pooling_and_floors (__main__.Tests.test_joint_pooling_and_floors) ... ok
+test_nonfinite_and_pure_null (__main__.Tests.test_nonfinite_and_pure_null) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 9.078s
+
+OK
