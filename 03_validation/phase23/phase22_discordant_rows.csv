@@ -1,0 +1,17 @@
+source_id,trial,suite_local,candidate_local,candidate_hosted,reject_stage_local,reject_stage_hosted,lovo_al_improvement_local,lovo_al_improvement_hosted,lovo_joint_delta_point_local,lovo_joint_delta_point_hosted,lovo_ellis_thetaE_local,lovo_ellis_thetaE_hosted,lovo_top_visit_local,lovo_top_visit_hosted,lovo_status_local,lovo_status_hosted
+4039513297103934720,p22_grid_3,fresh_sensitivity_grid,False,False,failed_cv_null,failed_joint_epoch_evidence,,,,,,,,,,
+4041724208830103680,p22_grid_2,fresh_sensitivity_grid,False,False,failed_in_event_chi2,failed_point_trend_bic,,,,,,,,,,
+4052173692474494464,p22_bench_th4,fresh_benchmark,False,False,failed_lovo,failed_cv_smooth,1.232712605789196,,1114.8885480159208,,2.099328319496776,,3.0,,evaluated,
+4053976376149303552,p22_null_bg,explicit_null_pure,False,False,failed_abs_chi2_cal,failed_joint_epoch_evidence,,,,,,,,,,
+4053976376149303552,p22_ov5_point,explicit_null_canonical,False,False,failed_joint_epoch_evidence,failed_abs_chi2_cal,,,,,,,,,,
+4057337067741350912,observed,explicit_null_ocvs,False,False,failed_abs_chi2_cal,failed_joint_point,,,,,,,,,,
+4059513654187024384,p22_ov5_ellis,fresh_signal_in_overlap,False,False,failed_joint_epoch_evidence,failed_point_trend_equal,,,,,,,,,,
+4062477761547511424,p22_null_bg,explicit_null_pure,False,False,failed_competitor_smooth_bump_dip_tied,failed_channel_noncontradiction,,,,,,,,,,
+4062644650983803648,p22_null_bg,explicit_null_pure,False,False,failed_in_event_chi2,failed_joint_epoch_evidence,,,,,,,,,,
+4062889223718162432,p22_null_bg,explicit_null_pure,False,False,failed_competitor_double_point_proxy,failed_channel_noncontradiction,,,,,,,,,,
+4064927026560815872,p22_bench_th10,fresh_benchmark,True,False,PASS_ALL_GATES,failed_lovo,6.295443912434699,6.1230928145511285,1391.0519398811248,1390.4629225556828,5.596752562683172,5.406556968220964,14.0,14.0,evaluated,evaluated
+4066757511557068928,p22_bench_th4,fresh_benchmark,True,False,PASS_ALL_GATES,failed_lovo,9.397814385526232,5.048692959860844,1053.8104314785355,1039.9376814858465,5.990383672683432,3.7936426578908624,0.0,3.0,evaluated,evaluated
+4159289760163774848,observed,explicit_null_ocvs,False,False,failed_joint_epoch_evidence,failed_joint_point,,,,,,,,,,
+5241559155847370112,observed,explicit_null_ocvs,False,False,failed_point_trend_bic,failed_point_trend_equal,,,,,,,,,,
+5859149618871813376,observed,explicit_null_ocvs,False,False,failed_abs_chi2_cal,failed_joint_epoch_evidence,,,,,,,,,,
+5875632496381959168,observed,explicit_null_ocvs,False,False,failed_joint_point,failed_joint_epoch_evidence,,,,,,,,,,

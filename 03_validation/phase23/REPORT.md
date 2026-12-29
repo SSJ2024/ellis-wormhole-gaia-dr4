@@ -2,6 +2,8 @@
 
 **Status:** complete first-pass retrospective analysis, no discovery claim; independent vetting not yet done. Protocol committed before opening individual archived real scores in this continuation (GitHub 673a090f5fa2a5930ccb3520a6865397760a9abb). Phase 22 scientific results were known; this is not independent blind validation. Detector v4 remains frozen; survey-ready NO; v4 never applied to the real BWSB sample.
 
+**Hosted reproduction update:** the previously pending Phase 22 CI completed. It has 24/96 fresh recoveries rather than the 26/96 in the canonical local arrays analyzed below. Both runs give survey-ready NO and zero flags in 891 nulls; see [two LOVO discordances](PHASE22_REPRODUCTION_STATUS.md). A hosted-flag overlay on the canonical map gives 35/100 vs 7/284 outside the rich subset. This does not change the interpretation.
+
 ## Track A — simulated Ellis observations
 
 384 new Phase 22 simulations on 48 reused observing cadences; 44/384 detector v4 recoveries (11.46%). The 64 original replays and all non-Ellis controls are excluded from this information map. Known injected trajectory is used only for this retrospective calculation. Squared signal distances are from noiseless truth to nuisance-profiled null in the actual archived diagonal measurement weights, not realized chi-square improvements or p-values.
@@ -45,7 +47,7 @@ Read exactly 884 unique archived Phase 21 rows (613 primary subset); 620 met ran
 
 ## Reproduce
 
-From repo root, install `02_code/requirements.txt` in a Python environment. Obtain canonical Phase 22 archive as a directory (verified complete local archive; hosted retry was pending). Canonical manifest SHA256: `22a34d4664737921099f0b5c8d5bdb9f906c32403046bc64bdcc9ac9ca1fc0cf`; scores.csv SHA256 `25888d529e777bbe603699b6742842d2561b73dcef1edd6fbbf2a108df08c3de`. The GitHub hosted archive may have different byte-level runner metadata; check scientific agreement before comparing arrays, and never silently replace canonical results. Phase 21 real input file SHA locked in protocol.
+From repo root, install `02_code/requirements.txt` in a Python environment. Obtain canonical Phase 22 archive as a directory (verified complete local archive; hosted retry completed with two flag discrepancies). Canonical manifest SHA256: `22a34d4664737921099f0b5c8d5bdb9f906c32403046bc64bdcc9ac9ca1fc0cf`; scores.csv SHA256 `25888d529e777bbe603699b6742842d2561b73dcef1edd6fbbf2a108df08c3de`. The GitHub hosted archive may have different byte-level runner metadata; check scientific agreement before comparing arrays, and never silently replace canonical results. Phase 21 real input file SHA locked in protocol.
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
