@@ -45,3 +45,4 @@ jobs:
           python 02_code/phase17_boundary_tests.py
           python 02_code/phase17_tests.py
           python 02_code/phase18_tests.py
+          python 02_code/phase19_tests.py
