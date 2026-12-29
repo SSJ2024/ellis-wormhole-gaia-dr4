@@ -12,7 +12,7 @@ on:
       - '.github/workflows/phase22-validation.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   frozen-reproduction:
@@ -44,9 +44,12 @@ jobs:
           mkdir -p run22/logs
           python 02_code/phase22_tests.py 2>&1 | tee run22/logs/tests.log
           python 02_code/phase22_runner.py setup --work run22/work --lock run22/blind --workers 4 2>&1 | tee run22/logs/setup.log
-          for f in LOCK.sha256 draws.csv fresh_cadences.csv; do
+          for f in draws.csv fresh_cadences.csv; do
             cmp "03_validation/phase22/blind/$f" "run22/blind/$f"
           done
+          python 02_code/verify_v4_reproduction.py verify --canonical 03_validation/phase22/blind/LOCK.sha256 --regenerated run22/blind/LOCK.sha256 --manifest 03_validation/phase22/blind/DERIVED_EQUIVALENCE.json.gz --work run22/work | tee run22/logs/equivalence.log
+          cp 03_validation/phase22/blind/LOCK.sha256 run22/blind/CANONICAL_LOCK.sha256
+          cp 03_validation/phase22/blind/DERIVED_EQUIVALENCE.json.gz run22/blind/DERIVED_EQUIVALENCE.json.gz
       - name: Score frozen blind validation and conditionally search real sky
         shell: bash
         run: |
@@ -66,3 +69,17 @@ jobs:
             run22/logs/
             run22/blind/
           retention-days: 30
+
+      - name: Commit complete verified archive onto PR branch (no merge or release)
+        if: success()
+        shell: bash
+        run: |
+          mkdir -p archives/v0.22.0
+          cp -a run22/archive/v0.22.0/. archives/v0.22.0/
+          (cd archives/v0.22.0 && sha256sum -c SHA256SUMS_v0.22.0.txt)
+          python 02_code/finalize_v4_archive.py
+          git add --sparse archives/v0.22.0 README.md CHANGELOG.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Phase 22: complete immutable validation archive and verdict"
+          git push origin HEAD:phase22-detector-v4-joint-al
