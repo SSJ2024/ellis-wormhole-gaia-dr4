@@ -1,0 +1,68 @@
+{
+  "data_domain": "REAL_SKY_TIMING_ERRORS_SCAN_FLAGS_ONLY_NO_FLUX_OR_CENTROID_READ",
+  "ir_qualified_sources_tested": 75,
+  "gaia_ok_sources": 75,
+  "gaia_unknown_sources": 0,
+  "total_source_windows": 1050,
+  "gaia_rich_sources": 0,
+  "gaia_rich_windows": 0,
+  "joint_rich_sources_same_tile": 0,
+  "joint_rich_windows_same_tile": 0,
+  "joint_rich_sources_all_ks": 0,
+  "joint_rich_windows_all_ks": 0,
+  "by_tile": {
+    "b310": {
+      "ir_qualified_sources_tested": 25,
+      "gaia_ok": 25,
+      "gaia_unknown": 0,
+      "sources_with_gaia_rich": 0,
+      "sources_with_joint_rich_same_tile": 0,
+      "sources_with_joint_rich_all_ks": 0,
+      "windows_gaia_rich": 0,
+      "windows_joint_rich_same_tile": 0,
+      "windows_joint_rich_all_ks": 0
+    },
+    "b295": {
+      "ir_qualified_sources_tested": 25,
+      "gaia_ok": 25,
+      "gaia_unknown": 0,
+      "sources_with_gaia_rich": 0,
+      "sources_with_joint_rich_same_tile": 0,
+      "sources_with_joint_rich_all_ks": 0,
+      "windows_gaia_rich": 0,
+      "windows_joint_rich_same_tile": 0,
+      "windows_joint_rich_all_ks": 0
+    },
+    "b296": {
+      "ir_qualified_sources_tested": 25,
+      "gaia_ok": 25,
+      "gaia_unknown": 0,
+      "sources_with_gaia_rich": 0,
+      "sources_with_joint_rich_same_tile": 0,
+      "sources_with_joint_rich_all_ks": 0,
+      "windows_gaia_rich": 0,
+      "windows_joint_rich_same_tile": 0,
+      "windows_joint_rich_all_ks": 0
+    }
+  },
+  "by_tE": {
+    "30": {
+      "windows": 225,
+      "ir_rich_same_tile": 223,
+      "gaia_rich": 0,
+      "joint_rich_same_tile": 0
+    },
+    "60": {
+      "windows": 375,
+      "ir_rich_same_tile": 356,
+      "gaia_rich": 0,
+      "joint_rich_same_tile": 0
+    },
+    "120": {
+      "windows": 450,
+      "ir_rich_same_tile": 443,
+      "gaia_rich": 0,
+      "joint_rich_same_tile": 0
+    }
+  }
+}

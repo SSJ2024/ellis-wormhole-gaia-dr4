@@ -1,0 +1,159 @@
+{
+  "status": "RESOLVED",
+  "date_utc": "2026-12-29",
+  "hosted_archive_commit": "f0560cd98aba5367e915825069a5e80b39020248",
+  "hosted_workflow_run": "https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/actions/runs/52470273553",
+  "resolution_environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "openblas_num_threads": "1",
+    "omp_num_threads": "1"
+  },
+  "lock_comparison": {
+    "total_lock_entries": 1517,
+    "differing_entries": 124,
+    "differing_category": "work:01_data/phase19/derived_ogle/*.csv (exclusively the 124 v0.18.0 re-ingested sources)",
+    "catalogue_breakdown": {
+      "OGLE_EWS": 72,
+      "OCVS_GD_ECL": 35,
+      "OCVS_GD_LPV": 9,
+      "OGLE_GD_B1": 5,
+      "OGLE_GD_B2": 3
+    },
+    "discordant_rows_total": 16,
+    "discordant_rows_in_124_ogle_diffs": 11,
+    "discordant_rows_explicit_null_ocvs": 5,
+    "candidate_flag_disagreements": 2
+  },
+  "witness_derived_ogle_sha256": {
+    "4064927026560815872": {
+      "local_sha256": "4f9611ac8c212ee8efa547df6d98d0b4f0adf7607e5f5f889331686e93d3fa6c",
+      "canonical_sha256": "4f9611ac8c212ee8efa547df6d98d0b4f0adf7607e5f5f889331686e93d3fa6c",
+      "hosted_sha256": "7960517eec8f4b3c3ddaba86bd440ac83609c560857a2a924df4140109329529",
+      "matches_canonical": true,
+      "matches_hosted": false
+    },
+    "4066757511557068928": {
+      "local_sha256": "ff332220ba17fc49f6b4ba45d5ccdb782038600102117ebc2b4f91993b62ea14",
+      "canonical_sha256": "ff332220ba17fc49f6b4ba45d5ccdb782038600102117ebc2b4f91993b62ea14",
+      "hosted_sha256": "9bdfbcac297a7870c13cba14d97e79f0e55d8c024d511498027e877bd04d8d89",
+      "matches_canonical": true,
+      "matches_hosted": false
+    }
+  },
+  "witness_trials": {
+    "4064927026560815872/p22_bench_th10": {
+      "canonical_local": {
+        "candidate": true,
+        "reject_stage": "PASS_ALL_GATES",
+        "lovo_top_visit": 14,
+        "lovo_al_improvement": 6.295443912434699,
+        "lovo_joint_delta_point": 1391.0519398811248,
+        "lovo_ellis_thetaE": 5.596752562683172
+      },
+      "our_fresh_replay": {
+        "candidate": true,
+        "reject_stage": "PASS_ALL_GATES",
+        "lovo_top_visit": 14,
+        "lovo_al_improvement": 6.295443912434699,
+        "lovo_joint_delta_point": 1391.0519398811248,
+        "lovo_ellis_thetaE": 5.596752562683172,
+        "exact_match_to_canonical": true
+      },
+      "hosted_ci": {
+        "candidate": false,
+        "reject_stage": "failed_lovo",
+        "lovo_top_visit": 14,
+        "lovo_al_improvement": 6.1230928145511285,
+        "lovo_joint_delta_point": 1390.4629225556828,
+        "lovo_ellis_thetaE": 5.406556968220964
+      },
+      "our_replay_of_hosted_inj": {
+        "candidate": true,
+        "reject_stage": "PASS_ALL_GATES",
+        "lovo_top_visit": 14,
+        "lovo_al_improvement": 6.288081989825265,
+        "lovo_joint_delta_point": 1390.4837819872455,
+        "lovo_ellis_thetaE": 5.58823062889323,
+        "ellis_chi2_diff_vs_hosted": 0.0177213252
+      },
+      "array_diff_fresh_vs_hosted": {
+        "max_abs_wa_bg_diff_mas": 0.001253,
+        "max_abs_f_bg_gaia_g_diff": 1.07,
+        "median_gaia_g_flux": 3152.03,
+        "rel_max_gaia_g_diff": 0.0003395
+      },
+      "cause": "Two coupled effects: (1) cross-platform derived_ogle float difference shifted phase19_blind._background_for_injection slightly (max Gaia_G rel 3.4e-4, max wa_bg 1.253e-3 mas); (2) on the exact same hosted injection array, scipy least_squares (tol=2.5e-6, max_nfev=150) converged to slightly different points along the shallow Ellis ridge (ellis_chi2 diff +0.0177), moving lovo_al_improvement across the 6.25 threshold (6.2881 vs 6.1231)."
+    },
+    "4066757511557068928/p22_bench_th4": {
+      "canonical_local": {
+        "candidate": true,
+        "reject_stage": "PASS_ALL_GATES",
+        "lovo_top_visit": 0,
+        "lovo_al_improvement": 9.397814385526232,
+        "lovo_joint_delta_point": 1053.8104314785355,
+        "lovo_ellis_thetaE": 5.990383672683432
+      },
+      "our_fresh_replay": {
+        "candidate": true,
+        "reject_stage": "PASS_ALL_GATES",
+        "lovo_top_visit": 0,
+        "lovo_al_improvement": 9.397814385526232,
+        "lovo_joint_delta_point": 1053.8104314785355,
+        "lovo_ellis_thetaE": 5.990383672683432,
+        "exact_match_to_canonical": true
+      },
+      "hosted_ci": {
+        "candidate": false,
+        "reject_stage": "failed_lovo",
+        "lovo_top_visit": 3,
+        "lovo_al_improvement": 5.048692959860844,
+        "lovo_joint_delta_point": 1039.9376814858465,
+        "lovo_ellis_thetaE": 3.7936426578908624
+      },
+      "our_replay_of_hosted_inj": {
+        "candidate": false,
+        "reject_stage": "failed_lovo",
+        "lovo_top_visit": 3,
+        "lovo_al_improvement": 5.048831978085154,
+        "lovo_joint_delta_point": 1039.9377344696252,
+        "lovo_ellis_thetaE": 3.793972696065081,
+        "lovo_al_improvement_diff_vs_hosted": 0.000139
+      },
+      "array_diff_fresh_vs_hosted": {
+        "max_abs_wa_bg_diff_mas": 0.0,
+        "max_abs_f_bg_gaia_g_diff": 0.051,
+        "median_gaia_g_flux": 3064.62,
+        "rel_max_gaia_g_diff": 1.665e-05
+      },
+      "vgap_top2_fresh": {
+        "0": 2.29327877558321,
+        "3": 1.7794721695592592
+      },
+      "vgap_top2_hosted": {
+        "3": 2.2460028873198525,
+        "0": 1.8568436403181594
+      },
+      "cause": "Tiny cross-platform derived_ogle float difference shifted phase19_blind._background_for_injection in Gaia_G (max 0.0510 out of 3064.62, rel 1.67e-5; wa_bg diff 0.0). This flipped the nearly-tied argmax AL visit gap (vgap) from visit 0 (2.293 vs 1.779) to visit 3 (2.246 vs 1.857), changing which visit LOVO deletes (9.398 PASS vs 5.049 FAIL)."
+    }
+  },
+  "adopted_official_result": {
+    "policy": "Preserve both immutable frozen archives; report conservative hosted CI result (24/96 fresh benchmark) as official clean-checkout result alongside exact canonical local reproduction (26/96). Do not rerun all 1,339 trials or alter thresholds.",
+    "hosted_conservative_fresh_benchmark": "24/96 (25.00%) [theta4: 5/48, theta10: 19/48]",
+    "canonical_local_fresh_benchmark": "26/96 (27.08%) [theta4: 6/48, theta10: 20/48]",
+    "original_64_replay": "25/64 (39.06%) [both]",
+    "overlap": "5/96 (5.21%) [both]",
+    "grid": "13/192 (6.77%) [both]",
+    "explicit_nulls": "0/891 (0.00%) [both]",
+    "survey_ready": false,
+    "v4_real_sky": "NOT_RUN",
+    "detection_claim": false
+  },
+  "remediation_for_future_phases": [
+    "Hash-lock synthesized injection .npz arrays directly rather than re-synthesizing from re-ingested CSVs through a nonlinear optimizer background fit (_background_for_injection).",
+    "Record platform, Python, NumPy, SciPy, Pandas, and BLAS threading settings in every validation manifest."
+  ]
+}
