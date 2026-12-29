@@ -1,0 +1,85 @@
+name: Phase 22 locked validation
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths:
+      - '02_code/phase22_*.py'
+      - '02_code/run_v4_discovery.py'
+      - '02_code/pack_v4_outputs.py'
+      - '03_validation/phase22/**'
+      - '.github/workflows/phase22-validation.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  frozen-reproduction:
+    if: github.head_ref == 'phase22-detector-v4-joint-al' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          sparse-checkout: |
+            02_code
+            03_validation/phase22
+            archives/v0.18.0
+            archives/v0.19.0
+            archives/v0.20.0
+            archives/v0.21.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned requirements
+        run: pip install -r 02_code/requirements.txt
+      - name: Reconstruct and compare immutable blind lock
+        shell: bash
+        run: |
+          mkdir -p run22/logs
+          python 02_code/phase22_tests.py 2>&1 | tee run22/logs/tests.log
+          python 02_code/phase22_runner.py setup --work run22/work --lock run22/blind --workers 4 2>&1 | tee run22/logs/setup.log
+          for f in draws.csv fresh_cadences.csv; do
+            cmp "03_validation/phase22/blind/$f" "run22/blind/$f"
+          done
+          python 02_code/verify_v4_reproduction.py verify --canonical 03_validation/phase22/blind/LOCK.sha256 --regenerated run22/blind/LOCK.sha256 --manifest 03_validation/phase22/blind/DERIVED_EQUIVALENCE.json.gz --work run22/work | tee run22/logs/equivalence.log
+          cp 03_validation/phase22/blind/LOCK.sha256 run22/blind/CANONICAL_LOCK.sha256
+          cp 03_validation/phase22/blind/DERIVED_EQUIVALENCE.json.gz run22/blind/DERIVED_EQUIVALENCE.json.gz
+      - name: Score frozen blind validation and conditionally search real sky
+        shell: bash
+        run: |
+          python 02_code/phase22_runner.py run --work run22/work --lock run22/blind --workers 4 2>&1 | tee run22/logs/validation.log
+          python 02_code/run_v4_discovery.py --work run22/work --lock run22/blind --workers 4 2>&1 | tee run22/logs/real-sky.log
+      - name: Package and verify archive
+        shell: bash
+        run: |
+          python 02_code/pack_v4_outputs.py --work run22/work --lock run22/blind --archive run22/archive/v0.22.0 --logs run22/logs
+          cd run22/archive/v0.22.0 && sha256sum -c SHA256SUMS_v0.22.0.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase22-locked-validation-${{ github.event.pull_request.head.sha }}
+          path: |
+            run22/archive/v0.22.0/
+            run22/logs/
+            run22/blind/
+          retention-days: 30
+
+      - name: Commit complete verified archive onto PR branch (no merge or release)
+        if: success()
+        shell: bash
+        run: |
+          mkdir -p archives/v0.22.0
+          cp -a run22/archive/v0.22.0/. archives/v0.22.0/
+          (cd archives/v0.22.0 && sha256sum -c SHA256SUMS_v0.22.0.txt)
+          python 02_code/finalize_v4_archive.py
+          git add --sparse archives/v0.22.0 README.md CHANGELOG.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Phase 22: complete immutable validation archive and verdict"
+          git push origin HEAD:phase22-detector-v4-joint-al

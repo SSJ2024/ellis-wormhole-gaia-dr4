@@ -1,5 +1,36 @@
 # Changelog
 
+## v0.22.0 — Detector v4 (archive v0.22.0; release pending merge)
+
+**Survey-ready: NO.** No wormhole detection claimed.
+
+[Preregistration](03_validation/phase22/PREREGISTRATION.md) · [Complete checksummed archive](archives/v0.22.0/) · [Report](archives/v0.22.0/Phase22_REPORT.md)
+
+Positive trials are simulated; the original 64 are a historical replay. OCVS is reused real-sky variable control; all other explicit nulls are simulated on survey cadences.
+
+| Subset | Flags / trials | Rate | Errors |
+|---|---:|---:|---:|
+| explicit_null_adversarial | 0/384 | 0.00% | 0 |
+| explicit_null_canonical | 0/96 | 0.00% | 0 |
+| explicit_null_compound | 0/96 | 0.00% | 0 |
+| explicit_null_ocvs | 0/219 | 0.00% | 0 |
+| explicit_null_pure | 0/96 | 0.00% | 0 |
+| fresh_benchmark | 24/96 | 25.00% | 0 |
+| fresh_sensitivity_grid | 13/192 | 6.77% | 0 |
+| fresh_signal_in_overlap | 5/96 | 5.21% | 0 |
+| orig_p19_benchmark_64 | 25/64 | 39.06% | 0 |
+| fresh_benchmark_theta4 | 5/48 | 10.42% | 0 |
+| fresh_benchmark_theta10 | 19/48 | 39.58% | 0 |
+| original_theta4 | 5/32 | 15.62% | 0 |
+| original_theta10 | 20/32 | 62.50% | 0 |
+| explicit_null_all | 0/891 | 0.00% | 0 |
+
+Real sky: {"status": "NOT_RUN", "reason": "prospective gate did not pass", "primary_n": null, "extended_n": null, "detection_claim": false}
+
+Gate outcomes: {"complete": true, "error_free": true, "null_zero": true, "original_floor": true, "fresh_benchmark": false, "theta4": false, "overlap": false, "grid": true, "all_arrays": true}
+
+Historical audit and frozen protocol are unchanged. No tuning on real outcomes. Confidence intervals in archive are IID descriptive; finite and clustered controls do not prove zero false-alarm probability.
+
 ## v0.21.0 — 2026-12-29 (Phase 21: Detector v3, Dimming-Aware Gate & Locked Validation — Gate `PASS` 7/7, Survey-Ready `NO`, Real Search `0/613` & `0/884`)
 
 - **v0.20.0 release asset check:** Attempted attaching `archives/v0.20.0/SHA256SUMS_v0.20.0.txt` to release `v0.20.0`; failed with `HTTP 401: Bad credentials` on `uploads.github.com` (remote proxy token limitation). Moved on per plan; all 36 `v0.20.0` files remain intact under `archives/v0.20.0/`.

@@ -48,3 +48,4 @@ jobs:
           python 02_code/phase19_tests.py
           python 02_code/phase20_tests.py
           python 02_code/phase21_tests.py
+          python 02_code/phase22_tests.py
