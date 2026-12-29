@@ -1,0 +1,26 @@
+{
+  "data_domain": "REAL_SKY_SURVEY_SCHEDULE_METADATA_ONLY",
+  "all_ks_records": 174340,
+  "missing_tile_or_time": 0,
+  "parent_complete": true,
+  "statuses": [
+    "OK",
+    "OK",
+    "OK"
+  ],
+  "tile_count": 348,
+  "complete_tiles": 348,
+  "unknown_tiles": 0,
+  "tile_nights": 25160,
+  "unique_observation_ids": 174340,
+  "evaluated_windows": 84564,
+  "eligible_tiles": 8,
+  "eligible_windows": 108,
+  "nominated_tiles": [
+    "b310",
+    "b295",
+    "b296"
+  ],
+  "real_scoring": "NOT_RUN",
+  "source_identity_and_gaia_coverage": "NOT_RUN"
+}

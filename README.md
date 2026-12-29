@@ -1,5 +1,9 @@
 # Ellis Wormhole — Gaia DR4 Lensing Research
 
+## Phase 27 — observing-footprint-first schedule screen (unreleased)
+
+**Survey-ready NO; no detection.** All 174,340 Ks observation records, 348/348 VIRAC2 tiles and 84,564 fixed schedule windows reconciled. Eight tiles and 108 windows meet optimistic independent-night criteria at tile level (24/28,188 at 30 d; 36/28,188 at 60 d; 48/28,188 at 120 d). Fixed top 3 b310, b295, b296, 42 nominated windows concentrated in 2015. This is a meaningful coverage opportunity, not actual stellar coverage: pawprints/quality/identity/Gaia AL and G still require confirmation. No source or signal scores. [Report](03_validation/phase27/REPORT.md) • [Phase 28 handover](03_validation/phase27/NEXT_STEPS.md) • [full results, raw archives and checksums](03_validation/phase27/results/).
+
 ## Phase 26 — independent archive-first cadence witness (unreleased)
 
 **Survey-ready NO; no detection.** Fixed bulge cone: 12,022 VIRAC2 catalogue sources passing metadata cuts; 50 ranked, 27 provisional new Gaia matches. 20 fixed IR cadence witnesses (7 other matches untouched metadata reserve), 20/20 public light curves retrieved, 0/20 meet independent coverage, 0/480 frozen windows qualify. The 466–484 usable Ks visits per source span just 77–78 distinct nights; maximum in-window counts are 1, 2 and 6 at 30, 60 and 120 days versus 12 required. Full identity checks and Gaia epoch fetching NOT RUN (empty lock). Observation-only; no signal scores or new simulated sensitivity. Next: survey footprint and observation timestamps first, before selecting stars. [Report](03_validation/phase26/REPORT.md) • [Phase 27 handover](03_validation/phase26/NEXT_STEPS.md) • [results, raw archives and checksums](03_validation/phase26/results/).

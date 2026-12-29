@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Phase 27 (observing-footprint-first)
+
+- Preregistered complete VIRAC2 Ks tile/night schedule grid, fixed independent-night rule. ESO aggregate parser failed; equivalent exact catid/MJD transport locked before timestamp results. All 174,340 observation IDs reconciled, 348/348 complete tiles, 25,160 tile-nights, 84,564 windows.
+- 8/348 tiles, 108/84,564 tile-windows potentially qualify; all duration subsets reported. Three fixed nominated tiles b310/b295/b296 and 42 windows for future individual-source geometry and Gaia/IR verification. No real signal or new simulation run, survey-ready NO.
+- All 26 raw receipts (22 successful, 4 failed parser attempts), full tile/night/window tables, hash manifest, figure, tests and offline reconstruction. No detector tuning. Phase 28 handoff for genuine source-level opportunity.
+
 ## Unreleased — Phase 26 (independent archive-first cadence)
 
 - Preregistered before new metadata; 12,022 eligible VIRAC2 parent, 50 ranked, 27 provisional new Gaia matches, 20 fixed IR witnesses and 7 metadata-only reserves.
