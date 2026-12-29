@@ -1,0 +1,23 @@
+name: Phase 29 ASAS-SN V3 + Gaia DR4 overlap and audit checks
+on:
+  pull_request:
+    paths:
+      - '02_code/phase29_*.py'
+      - 'tests/test_phase29.py'
+      - '03_validation/phase29/**'
+      - '.github/workflows/phase29-checks.yml'
+jobs:
+  verify-phase29:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r 02_code/requirements.txt
+      - name: Run Phase 29 unit tests and SHA-256 locks
+        run: |
+          python -m compileall -q 02_code/phase29_*.py tests/test_phase29.py
+          python tests/test_phase29.py
+          (cd 03_validation/phase29/results && sha256sum -c STAGE_A_LOCK.sha256 STAGE_B_LOCK.sha256 SHA256SUMS.txt)

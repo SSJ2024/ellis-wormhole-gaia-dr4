@@ -1,0 +1,28 @@
+{
+  "data_domain": "REAL_SKY_ASASSN_V3_AND_GAIA_DR4_ONE_SHOT_FROZEN_V4",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "openblas_num_threads": "1",
+    "omp_num_threads": "1"
+  },
+  "detector": "phase22_detector.screen_joint_v4 (frozen phase22_config.json, delta_chi2_min=25.0)",
+  "unsealed_stars": 3,
+  "sealed_stars_remaining": 72,
+  "full_band_curves_scored": 5,
+  "full_band_errors": 0,
+  "full_band_candidates": 0,
+  "locked_windows_scored": 14,
+  "locked_window_errors": 0,
+  "locked_window_candidates": 0,
+  "full_band_reject_stages": {
+    "failed_joint_epoch_evidence": 5
+  },
+  "locked_window_reject_stages": {
+    "failed_joint_epoch_evidence": 14
+  },
+  "detection_claim": false
+}
