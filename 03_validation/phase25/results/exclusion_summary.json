@@ -1,0 +1,24 @@
+{
+  "unique_ids": 3487,
+  "input_count": 80,
+  "required_input_count": 30,
+  "missing_or_bad_required": [],
+  "nonexact_required": [],
+  "extra_inputs": [
+    {
+      "input": "phase22_hosted_scores.csv",
+      "sha256": "8114ea4e6211a0ab459e4971f563b04f84712679636c5696afd2b6b526f24e17",
+      "exact_ids": 299,
+      "novel_ids_vs_tracked": 0,
+      "nonexact": 0
+    },
+    {
+      "input": "per_source_scores.csv",
+      "sha256": "ca08a50fb721b5d7a27a6467881e54677e272a7a8a566590f74ec7bf32bc78fb",
+      "exact_ids": 299,
+      "novel_ids_vs_tracked": 0,
+      "nonexact": 0
+    }
+  ],
+  "required_complete": true
+}
