@@ -1,5 +1,29 @@
 # Ellis Wormhole — Gaia DR4 Lensing Research
 
+## Phase 22 — Detector v4 joint epoch likelihood (validation in progress; unreleased)
+
+**Not survey-ready.** Phase 21 remains the latest completed phase. No Phase 22 sensitivity, false-alarm or real-sky result is claimed until all locked trials complete and the independent gate is verified. Real-sky v4 scoring is prohibited unless that gate passes.
+
+- [Frozen preregistration](03_validation/phase22/PREREGISTRATION.md) and [configuration](03_validation/phase22/phase22_config.json).
+- [Audit summary](03_validation/phase22/audit/audit_summary.json), [miss causes](03_validation/phase22/audit/miss_cause_summary.csv), [all 896 simulated trial diagnoses (gzip CSV)](03_validation/phase22/audit/per_injection_audit.csv.gz).
+- P20 378 misses: 96 design, 146 information, 55 noise/information, 81 indeterminate. P21 384 misses: 6 design, 224 information, 67 noise/information, 87 indeterminate. These are conditional retrospective diagnoses, not proven physical ceilings.
+- V4 pools signed ground, Gaia G and AL epoch likelihood evidence at a joint threshold of 59, retains the ground anchor, old uncertainty calibration, independent AL robustness, competitor and trend vetoes. The rejection region changes, not the total evidence floor; empirical nulls are mandatory.
+- [Locked draw table](03_validation/phase22/blind/draws.csv) and [SHA-256 protocol/input lock](03_validation/phase22/blind/LOCK.sha256): 1,339 trials, 448 simulated Ellis (64 historical replay, 384 fresh), 672 freshly simulated nulls and 219 reused real variable controls. 96 of the fresh nulls are compound fakes. No real candidate outcomes used for tuning.
+- Reproduction: run from clean checkout using pinned dependencies; [workflow](.github/workflows/phase22-validation.yml) performs exact lock comparison and preserves raw outputs. Only after validated completion and checksum verification may v0.22.0 be released.
+
+```bash
+pip install -r 02_code/requirements.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python 02_code/phase22_tests.py
+python 02_code/phase22_runner.py setup --work work22 --lock lock22 --workers 4
+for f in LOCK.sha256 draws.csv fresh_cadences.csv; do
+  cmp "03_validation/phase22/blind/$f" "lock22/$f"
+done
+python 02_code/phase22_runner.py run --work work22 --lock lock22 --workers 4
+python 02_code/run_v4_discovery.py --work work22 --lock lock22 --workers 4
+```
+
+
 ## Phase 20 — Blind-Miss Audit, Pre-Registered Detector v2 & Honest Re-Validation (`v0.20.0`, 29 December 2026)
 
 **Validation gate: `PASS` (`7/7`, pre-registered at commit `e7ab7eb7b8ee5b92bc8fabb47da49893f8c15d4e`, zero post-hoc tuning, `0 / 1,243` errors, `1,243 / 1,243` `.npz` arrays bit-for-bit reconstructed `max_abs_err = 0.0`). Real-data result: EXPLICIT NULL — `0 / 613` primary `BWSB (G ≤ 18.0)` candidates (`0 / 884` extended `G ≤ 18.5`; `0 / 10` Phase 19 top near-misses; exact 95% UB IID `0.488%` primary / `0.338%` extended, field-cluster `2.95%` / `2.74%`). No candidate survives corrected significance and no wormhole detection is claimed.** Historical Phases 1–19 (`v0.19.0`) frozen modules, protocols, archives, and verdicts remain strictly untouched.

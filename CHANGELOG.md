@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Phase 22 (Detector v4)
+
+- Historical read-only P20/P21 audit: 896 simulated Ellis trials; 762 misses classified with oracle diagnostics. See Phase 22 audit outputs.
+- Frozen joint signed epoch-likelihood evidence criterion, unchanged calibration and anti-confound gates; three deterministic v4 test cases.
+- Hash-locked validation: 1,339 trials, including 891 explicit nulls (96 compound; 219 reused observed variable controls). Full run pending; no v4 sensitivity, null count or real-sky result claimed. Real search contingent on all preregistered gates passing.
+- Added clean-checkout reproduction, conditional real search and checksum-verified archive workflow. Status **not survey-ready; unreleased** until full run is complete.
+
+
 ## v0.21.0 — 2026-12-29 (Phase 21: Detector v3, Dimming-Aware Gate & Locked Validation — Gate `PASS` 7/7, Survey-Ready `NO`, Real Search `0/613` & `0/884`)
 
 - **v0.20.0 release asset check:** Attempted attaching `archives/v0.20.0/SHA256SUMS_v0.20.0.txt` to release `v0.20.0`; failed with `HTTP 401: Bad credentials` on `uploads.github.com` (remote proxy token limitation). Moved on per plan; all 36 `v0.20.0` files remain intact under `archives/v0.20.0/`.
