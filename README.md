@@ -1,5 +1,43 @@
 # Ellis Wormhole — Gaia DR4 Lensing Research
 
+## Phase 20 — Blind-Miss Audit, Pre-Registered Detector v2 & Honest Re-Validation (`v0.20.0`, 29 December 2026)
+
+**Validation gate: `PASS` (`7/7`, pre-registered at commit `e7ab7eb7b8ee5b92bc8fabb47da49893f8c15d4e`, zero post-hoc tuning, `0 / 1,243` errors, `1,243 / 1,243` `.npz` arrays bit-for-bit reconstructed `max_abs_err = 0.0`). Real-data result: EXPLICIT NULL — `0 / 613` primary `BWSB (G ≤ 18.0)` candidates (`0 / 884` extended `G ≤ 18.5`; `0 / 10` Phase 19 top near-misses; exact 95% UB IID `0.488%` primary / `0.338%` extended, field-cluster `2.95%` / `2.74%`). No candidate survives corrected significance and no wormhole detection is claimed.** Historical Phases 1–19 (`v0.19.0`) frozen modules, protocols, archives, and verdicts remain strictly untouched.
+
+- **Verified `v0.19.0` context & discrepancies (trusted repo over prompt summary):**
+  - Explicit null `0/613` (`0/884` at `G ≤ 18.5`), blind benchmark `8/64` (`12.50%`), MOA-II `UNAVAILABLE_EXTERNAL_ENDPOINTS`, and Rubin `0` microlensing matches (`1` Cepheid control `OGLE-BLG-CEP-168`, ~6 yr post-Gaia DR4): **CONFIRMED**.
+  - **Discrepancy — "10 retained candidates at SNR 3–5":** `v0.19.0` actually has **0 retained candidates** (`25` `near_miss` rows in `bwsb_g18`, `41` in `bwsb_g185`, all rejected). Top 10 `bwsb_g18` near-misses by `dchi2_joint_point` were tagged `p19_top10_nearmiss`.
+  - **Discrepancy — "`red_chi2` capped at `1e6`":** **no `1e6` cap exists** in `v0.19.0` (`any_red_chi2_capped_1e6 = 0`); the rejecting limit on `29/56` misses was uncalibrated `abs_red_chi2 ≤ 2.5`.
+  - **Release assets note:** GitHub Release `v0.19.0` had `assets: []` (archives live inside `archives/v0.19.0/`, `SHA256SUMS_v0.19.0.txt` OK).
+- **Task 1 — Per-injection audit of the 56 blind misses (`02_code/phase20_audit.py`, `03_validation/phase20/audit/`):**
+  - Primary causes (`sensitivity_benchmark`, 56 misses): `red_chi2_noise_model` **`29/56` (`51.8%`)**, `snr_amplitude` **`14/56` (`25.0%`)**, `sampling_cadence` **`6/56` (`10.7%`)**, `colour_achromaticity` **`4/56` (`7.1%`)**, `thresholding_cv_veto` **`3/56` (`5.4%`)**, `fit_failure_optimizer` **`0/56`** (but **`108/744` = `14.5%`** across wider Ellis suites: `49` grid, `33` overlap, `26` all_prior).
+  - Key root cause: `phase19_ephem.py` saved Gaia DR4 `agis_source_excess_noise` (nonzero on `76.7%` of `BWSB`, median `0.226 mas`) but discarded it from transit `σ` (`Spearman r(oracle_red_chi2_AL, agis_excess_noise) = 0.78`; `39/64` fitted and `39/64` *oracle* true-parameter fits exceeded `red_chi2 ≤ 2.5`).
+- **Task 2 — Pre-registered Detector v2 (`03_validation/phase20/PREREGISTRATION.md`, `phase20_config.json`, `LOCK.sha256`):**
+  - Adds `agis_source_excess_noise` in quadrature on Gaia AL (`use_gaia_al_mad=false`), peak-immune lower-tail quantile Gaia `G` scale `(q35 − q10) / 0.89623`, 90%-trimmed global & in-event GoF (`≤ 2.5`) with uncapped `raw_red_chi2_*` logging, 9×6 log-spaced `(tE, u0)` exact linear matched-filter template bank + 32× faster `CubicSpline` `ellis_fast` (`<1e-9` err; exact `lens.ellis` on `detail=True`), `dchi2_AL_null ≥ 9.0` (3σ), `wing_mode='joint_all'`, `noncontra_scope='survey'` (`≥ −4.0`), equal-freedom `ellis_trend vs point_trend`, FWER `Δχ²_joint ≥ 25.0` (`α = 0.01`, `N = 884`, plus `chi2_1` Bonferroni/BH FDR), and zero-leakage 5-fold bimodal conditional Gaia AL CV.
+- **Task 3 — Hash-locked blind validation (`1,243 / 1,243` trials, `0` errors, `113` CV tables verified):**
+  - **`orig_p19_benchmark_64` (verbatim P19 `.npz`):** **`25/64` (`39.1%`, 95% CI `[27.1%, 52.1%]`)** vs P19 `8/64` (`12.5%`) — paired: `both_hit=6`, **`gained=19`**, `lost=2` (`4058695651868250112/sens_bench_th10` failed calibrated `dchi2_AL_null = 0.0`, `6071097694947108992/sens_bench_th4` failed `point_trend_equal`), `both_miss=37`. `θE=10 mas`: `20/32 (62.5%)`, `θE=4 mas`: `5/32 (15.6%)`.
+  - **`fresh_benchmark` (`48` untouched `BLIND` sources):** **`34/96` (`35.4%`, 95% CI `[25.9%, 45.8%]`)** — `θE=10 mas`: `26/48 (54.2%)`, `θE=4 mas`: `8/48 (16.7%)`, `OGLE+Gaia`: `17/48 (35.4%)`, `OGLE+KMTNet+Gaia`: `17/48 (35.4%)`.
+  - **`fresh_sensitivity_grid`:** **`9/192` (`4.7%`, 95% CI `[2.2%, 8.7%]`)** vs P19 `10/384` (`2.6%`); peaks at `tE=120 d` (`20.0%`), `|u0|=0.15` (`10.0%`), `θE=4.0 mas` (`12.2%`), `G ≤ 16` (`12.5%`).
+  - **`fresh_signal_in_overlap` (Galactic prior):** **`2/96` (`2.1%`, 95% CI `[0.3%, 7.3%]`)** vs P19 `6/180` (`3.3%`) — **honest non-improvement in point estimate** (overlapping 95% CIs; limited by faint/small-`θE` Galactic-prior draws and low-amplitude ground/AL SNR).
+  - **`explicit_null_all` (`N = 795 ≥ 613`):** **`0/795` (`0.00%`; 95% UB IID `0.376%`, source-cluster `1.116%`, field-cluster `1.465%`)** — `0/219` real `BLIND` OCVS, `0/96` canonical point, `0/384` adversarial (8 families), `0/96` pure null.
+- **Task 4 — Real searched sample (`884/884` scored once, `0` errors) & independent follow-up:**
+  - `0/613` primary `BWSB (G ≤ 18.0)`, `0/884` extended `BWSB (G ≤ 18.5)`, `0/10` `p19_top10_nearmiss` (`6` `failed_al_wobble`, `1` `failed_gaia_brightening`, `2` `failed_point_trend_bic`, `1` `failed_in_event_chi2`). `136/884` (`102/613`) had unvetoed `Δχ²_joint_point ≥ 25.0`, `14/884` passed all 3 per-channel SNR gates + `Δχ² ≥ 25.0`, and `0/884` survived trend/GoF/competitor gates to reach Stage-3 CV.
+  - Exported `15` light-curve/fit `.npz` arrays (`10` P19 top near-misses + top `5` by `dchi2_joint_point`); no external ZTF/NEOWISE/MOA/Rubin triggers needed because `0` survivors passed Detector v2 (MOA-II remains unavailable; Rubin LSSTCam 2025–2026 has no temporal overlap with Gaia DR4).
+- **Exact reproduction commands:**
+  ```bash
+  python3 -m venv .venv_p20 && .venv_p20/bin/pip install -r 02_code/requirements.txt pyarrow reportlab
+  .venv_p20/bin/python 02_code/phase20_tests.py
+  # After unpacking archives/v0.18.0 & archives/v0.19.0 into $WORK and running phase19_acquire.py --stage ingest-base:
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv_p20/bin/python 02_code/phase20_batch_val.py --work-dir "$WORK" --lock-dir "$LOCK" --workers 4
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv_p20/bin/python 02_code/phase20_runner.py --mode audit --work-dir "$WORK" --lock-dir "$LOCK"
+  .venv_p20/bin/python 02_code/phase20_verify_and_report.py --mode gate --lock-dir "$LOCK"
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv_p20/bin/python 02_code/phase20_runner.py --mode discovery --work-dir "$WORK" --lock-dir "$LOCK" --disc-dir "$DISC" --workers 4
+  .venv_p20/bin/python 02_code/phase20_followup.py --work-dir "$WORK" --disc-dir "$DISC" --out-dir "$FU"
+  .venv_p20/bin/python 02_code/phase20_verify_and_report.py --mode report --lock-dir "$LOCK" --disc-dir "$DISC" --out-dir 03_validation/phase20/report --followup-json "$FU/followup_summary.json" --prereg-commit e7ab7eb7b8ee5b92bc8fabb47da49893f8c15d4e
+  .venv_p20/bin/python 02_code/phase20_pack.py --lock-dir "$LOCK" --disc-dir "$DISC" --followup-dir "$FU" --out-dir "$REL" --repo-archive-dir archives/v0.20.0
+  ```
+- [Phase 20 report (PDF)](03_validation/phase20/report/Phase20_REPORT.pdf) · [Markdown report](03_validation/phase20/report/Phase20_REPORT.md) · [Pre-registration](03_validation/phase20/PREREGISTRATION.md) · [Results JSON](03_validation/phase20/report/Phase20_RESULTS.json) · [Task 1 audit](03_validation/phase20/audit/) · [Archives & SHA-256 sums](archives/v0.20.0/) · [GitHub Release `v0.20.0` (all raw/scores/NPZ arrays)](https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/releases/tag/v0.20.0)
+
 ## Phase 19 — Root-Cause Fix, Multi-Survey Integration (OGLE-IV + KMTNet + Gaia DR4) & Hash-Locked Blind Validation (28 December 2026)
 
 **Sensitivity verdict: `NONZERO BLIND SENSITIVITY CONFIRMED` (zero post-hoc tuning, `0 / 1,942` errors). Real-data result: EXPLICIT NULL — `0 / 613` primary `BWSB (G ≤ 18.0)` candidates (`0 / 884` extended `G ≤ 18.5`; exact 95% UB `0.49%` primary / `0.34%` extended).** Historical Phases 1–18 (`v0.18.0`) frozen modules, protocols, archives, and NO-GO/FAIL verdicts remain strictly immutable.

@@ -1,0 +1,178 @@
+{
+  "release": "v0.20.0",
+  "phase": 20,
+  "n_assets": 34,
+  "total_bytes": 65311885,
+  "assets": [
+    {
+      "name": "Phase20_AUDIT.json",
+      "bytes": 151,
+      "sha256": "f6e1c5239dfc8586aafb2ece529d640a2864144ffa9b5a8c84e4b82f9cf9c5ea"
+    },
+    {
+      "name": "Phase20_BLIND_And_Null_Injection_Arrays.zip",
+      "bytes": 47183767,
+      "sha256": "44fd0d8c349017fa35feedb0f93f53f18d9b74eb6cfd31bdb487c2f55963e744"
+    },
+    {
+      "name": "Phase20_CV_Evidence_And_Fold_Predictions.zip",
+      "bytes": 1672747,
+      "sha256": "e31c006f12c2f4a3fac0e8eb199e7aeba89320d3a938055138d15b2cea24cca9"
+    },
+    {
+      "name": "Phase20_Candidate_LightCurve_Fit_Arrays.zip",
+      "bytes": 1575540,
+      "sha256": "668327360bf9fbcc1a9e2956f91155b3153eb73d0854ef6e21dd24eb2615fb7a"
+    },
+    {
+      "name": "Phase20_DEV_Logs_And_Shards.zip",
+      "bytes": 811110,
+      "sha256": "f08ab477fdd8262ebdf52e1538877f74697aa08072714130a73aa332b8de2a6d"
+    },
+    {
+      "name": "Phase20_Figures.zip",
+      "bytes": 434373,
+      "sha256": "2f57ff95451abe1abb334e95ce70600ec12d4b296a9e0813fe8a2b9cf2fe3369"
+    },
+    {
+      "name": "Phase20_LOCK.sha256",
+      "bytes": 1539,
+      "sha256": "9a90608b14d09c74f389dbc46c395fd71b55bfcb81b375cbe49639c0abe1fb69"
+    },
+    {
+      "name": "Phase20_PREREGISTRATION.md",
+      "bytes": 10351,
+      "sha256": "8c86439568b95047b2da32ca27d51cea6fae9531e21e26118f1180f3e6b0a691"
+    },
+    {
+      "name": "Phase20_REPORT.md",
+      "bytes": 8901,
+      "sha256": "b59b049d32fa1dea58726152ed397d8eecc2c2211556bd5faf5f0a459a6415a3"
+    },
+    {
+      "name": "Phase20_REPORT.pdf",
+      "bytes": 479718,
+      "sha256": "6689d4954d54d9f59ff4015ca7dfc32a8f2a89815eef15862de10b48fb1ebac3"
+    },
+    {
+      "name": "Phase20_RESULTS.json",
+      "bytes": 14346,
+      "sha256": "31eb6b021cc139d26f2bfaa0737ff0654decdda21b2c71f45410a6ca52ea563c"
+    },
+    {
+      "name": "Phase20_Raw_PerSource_Shards.zip",
+      "bytes": 2570264,
+      "sha256": "b028a7686b969e4dbd765c4ecd5cb1537b08bb7b11960d25656e57d7e6f7d089"
+    },
+    {
+      "name": "Phase20_audit_summary.json",
+      "bytes": 2797,
+      "sha256": "9dcf2b08a482cf888e24918587de5e34685206da48c08c37e398b21956a1bd9b"
+    },
+    {
+      "name": "Phase20_config.json",
+      "bytes": 1179,
+      "sha256": "1c37304d32390a012bbd88726e3f478263d5df8e71263f5062a7d42c3c886231"
+    },
+    {
+      "name": "Phase20_followup_summary.json",
+      "bytes": 95,
+      "sha256": "3a6163628a4dff620e46d4c33d6a4873f7c77c5f92ad0f7b3a78ca33f9286450"
+    },
+    {
+      "name": "Phase20_lock_meta.json",
+      "bytes": 942,
+      "sha256": "7de15de88a14a00d6358aeff44a34978160526001a5a2b1597427628ff56383e"
+    },
+    {
+      "name": "Phase20_validation_gate.json",
+      "bytes": 4648,
+      "sha256": "f9d9561e502a79e9c276e4ab3a01fe160193ea48739572f349c09648cbcb54ba"
+    },
+    {
+      "name": "phase20_audit_all_808_ellis.csv",
+      "bytes": 1776795,
+      "sha256": "857e2539eaac54e20682bd6b247ec86fdcc3a18b90ebc8bd50ac784377932454"
+    },
+    {
+      "name": "phase20_audit_all_808_ellis.parquet",
+      "bytes": 772086,
+      "sha256": "6761deb33d2987daf153ecd5c7a3fc830e7b5360fdc0e11d6cb268da33d1b60b"
+    },
+    {
+      "name": "phase20_audit_benchmark_56_misses.csv",
+      "bytes": 126310,
+      "sha256": "d609e8b2dd12aee33894a43f5a023adc20792030cb3199bd7788b9f1430d37c1"
+    },
+    {
+      "name": "phase20_audit_benchmark_56_misses.parquet",
+      "bytes": 183188,
+      "sha256": "2dbdb06d2e8dd6076b50438903b630e8714f8d74a92b8331b394a435a1b5538c"
+    },
+    {
+      "name": "phase20_audit_benchmark_64.csv",
+      "bytes": 151239,
+      "sha256": "a6d2ec2c442959f27e26612d31ec8e48008b1c8bde4180431d3084932a21e43e"
+    },
+    {
+      "name": "phase20_audit_benchmark_64.parquet",
+      "bytes": 195000,
+      "sha256": "8e474b4d76b2e2b6f0b045240ac66294661b8585c9e9ed6c178c6eaa0bacc6a2"
+    },
+    {
+      "name": "phase20_discovery_noise_diagnostics.csv",
+      "bytes": 252830,
+      "sha256": "969def3cb254c2e8eb056dc146d80e8604cd319893eda06b5e417f49c14142f3"
+    },
+    {
+      "name": "phase20_discovery_scores.csv",
+      "bytes": 1351182,
+      "sha256": "ca41e5af3322e56c07e31ff23aa95cfc0ea21dcf960cd16d261f4d01d58b7d8b"
+    },
+    {
+      "name": "phase20_discovery_scores.parquet",
+      "bytes": 703476,
+      "sha256": "d4f83cbc41c6073bf312fe0c3573b45a048eef80945256804ab9bd4f1e3c6399"
+    },
+    {
+      "name": "phase20_draws.csv",
+      "bytes": 527371,
+      "sha256": "a48ab13a60e01c6c6ac88e9dbaeb850322e67ebe3f99247901c9681c8b9613b5"
+    },
+    {
+      "name": "phase20_draws.parquet",
+      "bytes": 151422,
+      "sha256": "0c20e66793577f6b6cec61a40ce13952adcdc71bfc210375865ae2a5d5791229"
+    },
+    {
+      "name": "phase20_fresh_blind_cadences.csv",
+      "bytes": 33262,
+      "sha256": "7fc00e2eb1e97fd4e87e08c2190b386592e531ba93d6cbdcfcf084522006d02f"
+    },
+    {
+      "name": "phase20_scores_arrays.npz",
+      "bytes": 1236211,
+      "sha256": "da18104f0017dbd64e67dc879fff2ccb69b5b8bbb4956610ba6f95376e973831"
+    },
+    {
+      "name": "phase20_sensitivity_curves.csv",
+      "bytes": 2568,
+      "sha256": "35731da174d1bbb0b72b88ead35bafaef6694c5c8601644fb13bc4b2b5377323"
+    },
+    {
+      "name": "phase20_summary.csv",
+      "bytes": 1782,
+      "sha256": "4cc7793735613de350e41da809c26d297df53d61b99e7a87ef2010749c39e101"
+    },
+    {
+      "name": "phase20_val_scores.csv",
+      "bytes": 2100513,
+      "sha256": "cbc5f5444025be5acdcd781a9ed984403cb2347d9ca26a56d7f48a2567f739c4"
+    },
+    {
+      "name": "phase20_val_scores.parquet",
+      "bytes": 974182,
+      "sha256": "c9b268feedb3cba015f5627f933697d6586f7281ec975e8c8a0697ffdf119165"
+    }
+  ]
+}
