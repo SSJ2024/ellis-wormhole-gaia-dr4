@@ -1,0 +1,27 @@
+name: Phase 25 prospective cadence checks
+on:
+  pull_request:
+    paths:
+      - '02_code/phase25_*.py'
+      - 'tests/test_phase25_cadence.py'
+      - '03_validation/phase25/**'
+      - '.github/workflows/phase25-checks.yml'
+jobs:
+  verify-offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /02_code/phase25_*.py
+            /tests/test_phase25_cadence.py
+            /03_validation/phase25/**
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python tests/test_phase25_cadence.py
+          (cd 03_validation/phase25 && sha256sum -c ENROLLMENT_LOCK.sha256)
+          (cd 03_validation/phase25/results && sha256sum -c SHA256SUMS.txt)
+          python 02_code/phase25_verify.py

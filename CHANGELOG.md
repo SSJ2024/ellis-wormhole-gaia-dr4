@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Phase 25 (prospective cadence witness)
+
+- Recovered the fixed Gaia DR4 parent metadata via UWS and explicit flag reconciliation: 4,009 parents, 3,998 both-flag-positive, 11 confirmed absent flag records, 100 new source IDs with zero known historical overlap; committed enrollment before epoch access.
+- Real-sky observation-quality pilot only: 19/20 Gaia retrievals complete, 7/20 Gaia-rich sources, 13/456 evaluable Gaia-rich windows all tE=120 d, 0 verified jointly-rich windows. One incomplete retrieval; 80 source reserves remain untouched. No new detector fit, simulated sensitivity, or detection.
+- 160 byte-verified raw receipts (90 metadata, 70 cadence), metadata/epoch arrays, per-window and source tables, figures, logs and offline recreation. Next: independent archive-first coverage; survey-ready NO.
+
 ## Unreleased — Phase 24 (independent real-sky follow-up)
 
 - Committed fixed-queue protocol and VIRAC2 addendum before target observations; queried all 20 historical rejects, no new detector scoring or tuning.

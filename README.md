@@ -1,5 +1,9 @@
 # Ellis Wormhole — Gaia DR4 Lensing Research
 
+## Phase 25 — Prospective Gaia DR4 cadence-only pilot (unreleased)
+
+**No detection; survey-ready NO.** Successfully enrolled 100 new Gaia DR4 sources (50 per fixed field, zero against 3,487 historical IDs), locked before epoch access. 20 observation-only witnesses, 80 untouched reserves. Both Gaia epoch products retrieved for 19/20, seven bulge sources and 13/456 evaluable time windows meet Gaia-only coverage (all tE=120 d); **0 verified joint-rich windows** with independent archive coverage. One incomplete Gaia request (24 unknown windows). No real detector scoring or new simulated sensitivity estimate. The next route is archive-first independent nightly coverage before Gaia cadence assessment. [Report](03_validation/phase25/REPORT.md) • [Phase 26 handover](03_validation/phase25/NEXT_STEPS.md) • [results and raw checksums](03_validation/phase25/results/).
+
 ## Phase 24 — Discovery-first independent archival follow-up (unreleased)
 
 **Survey-ready NO; no detection.** Real-sky Phase 21 result remains 0/613 primary, 0/884 extended. Phase 22 v4 was NOT RUN on real BWSB. Phase 23 explored information limits (canonical simulated high-information 36/100 recovered versus 8/284 other trials); its real queue contains 20 historical rejects, not candidates.

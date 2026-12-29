@@ -1,0 +1,55 @@
+{
+  "data_domain": "REAL_SKY_CADENCE_ONLY_NO_SIGNAL_VALUES",
+  "enrolled": 100,
+  "witnesses": 20,
+  "reserve_unopened": 80,
+  "gaia_access_complete": 19,
+  "gaia_access_incomplete": 1,
+  "gaia_rich_sources": 7,
+  "all_windows": 480,
+  "evaluable_gaia_windows": 456,
+  "gaia_rich_windows": 13,
+  "joint_rich_verified_windows": 0,
+  "source_dispositions": {
+    "GAIA_COVERAGE_FAIL": 12,
+    "INDEPENDENT_AMBIGUOUS_IDENTITY": 4,
+    "INDEPENDENT_MATCH_INSUFFICIENT_SIMULTANEOUS_NIGHTS": 2,
+    "INDEPENDENT_NO_MATCH_REPORTED": 1,
+    "GAIA_ACCESS_UNCERTAIN": 1
+  },
+  "by_field": {
+    "B": {
+      "witnesses": 10,
+      "gaia_access_complete": 10,
+      "gaia_rich_sources": 7,
+      "gaia_rich_windows": 13,
+      "joint_rich": 0,
+      "unknown_windows": 0
+    },
+    "O": {
+      "witnesses": 10,
+      "gaia_access_complete": 9,
+      "gaia_rich_sources": 0,
+      "gaia_rich_windows": 0,
+      "joint_rich": 0,
+      "unknown_windows": 24
+    }
+  },
+  "by_tE": {
+    "30": {
+      "evaluable": 152,
+      "gaia_rich": 0,
+      "joint_rich": 0
+    },
+    "60": {
+      "evaluable": 152,
+      "gaia_rich": 0,
+      "joint_rich": 0
+    },
+    "120": {
+      "evaluable": 152,
+      "gaia_rich": 13,
+      "joint_rich": 0
+    }
+  }
+}

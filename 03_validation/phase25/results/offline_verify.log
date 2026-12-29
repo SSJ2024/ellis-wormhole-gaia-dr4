@@ -1,0 +1,55 @@
+[
+  {
+    "field": "B",
+    "status": "OK",
+    "full_parent": 3709,
+    "joined_rows": 3699,
+    "verified_absent": 10,
+    "verified_recovered_flags": 0,
+    "unresolved": 0,
+    "known_both_flags": 3699,
+    "witness_first50": 50,
+    "historical_exclusions": 0,
+    "enrolled": 50,
+    "cadence_witness": 10,
+    "untouched_reserve": 40
+  },
+  {
+    "field": "O",
+    "status": "OK",
+    "full_parent": 300,
+    "joined_rows": 299,
+    "verified_absent": 1,
+    "verified_recovered_flags": 0,
+    "unresolved": 0,
+    "known_both_flags": 299,
+    "witness_first50": 50,
+    "historical_exclusions": 0,
+    "enrolled": 50,
+    "cadence_witness": 10,
+    "untouched_reserve": 40
+  }
+]
+Metadata: 90 byte receipts; 100 new IDs and parent tables byte-identical
+4062359907740232064 B OK 57 0 NOT_TESTED_GAIA_COVERAGE_FAIL 0
+4062359911849804416 B OK 59 2 ATTEMPTED 0
+4062359911753190656 B OK 49 2 ATTEMPTED 0
+4062359907740254080 B OK 61 2 ATTEMPTED 0
+4062359911815004032 B OK 65 2 ATTEMPTED 0
+4062359941792078848 B OK 31 0 NOT_TESTED_GAIA_COVERAGE_FAIL 0
+4062359911993725312 B OK 40 1 ATTEMPTED 0
+4062359941790876288 B OK 68 2 ATTEMPTED 0
+4145528513146939392 O OK 44 0 NOT_TESTED_GAIA_COVERAGE_FAIL 0
+4062359941792091648 B OK 30 0 NOT_TESTED_GAIA_COVERAGE_FAIL 0
+4145528586223587072 O OK 48 0 NOT_TESTED_GAIA_COVERAGE_FAIL 0
+4145528517511566208 O OK 18 0 NOT_TESTED_GAIA_COVERAGE_FAIL 0
+4145528650594986368 O OK 45 0 NOT_TESTED_GAIA_COVERAGE_FAIL 0
+4145528654938699776 O OK 48 0 NOT_TESTED_GAIA_COVERAGE_FAIL 0
+4145528654938713600 O OK 44 0 NOT_TESTED_GAIA_COVERAGE_FAIL 0
+4145528684940526976 O OK 48 0 NOT_TESTED_GAIA_COVERAGE_FAIL 0
+4062359941792078720 B OK 60 2 ATTEMPTED 0
+4145528719305353216 O OK 39 0 NOT_TESTED_GAIA_COVERAGE_FAIL 0
+4145528689298426752 O ACCESS_OR_SCHEMA_INCOMPLETE: archive access 0 0 NOT_TESTED_GAIA_ACCESS_UNCERTAIN 0
+4145528689298429952 O OK 50 0 NOT_TESTED_GAIA_COVERAGE_FAIL 0
+witnesses processed 20 gaia rich 7 joint rich 0
+Cadence: 70 byte receipts; six tables byte-identical
