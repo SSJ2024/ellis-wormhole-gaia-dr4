@@ -6,3 +6,11 @@ __pycache__/
 .env
 *.key
 *.pem
+03_validation/phase30/results/raw_gaia_meta/
+03_validation/phase30/results/raw_gaia/
+03_validation/phase30/results/raw_asassn/
+03_validation/phase30/results/asassn_times.csv
+03_validation/phase30/results/sim_gate/injections/
+03_validation/phase30/results/sim_gate/fits/
+03_validation/phase30/results/sim_gate/records/
+03_validation/phase30/results/real_search/fits/

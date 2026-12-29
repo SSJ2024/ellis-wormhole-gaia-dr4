@@ -1,0 +1,179 @@
+{
+  "p28_flag_census": {
+    "n_stars": 75,
+    "data_domain": "FLAGS_ONLY_USECOLS_NO_CENTROID_OR_FLUX_READ_ON_72_SEALED_STARS",
+    "clean_header_transits": 4529,
+    "filter_a_p29_legacy": 4524,
+    "filter_a_pct": 99.89,
+    "filter_b_no_0x270_nccd2": 4466,
+    "filter_b_pct": 98.61,
+    "filter_c_nss_0_8192_nccd2": 4466,
+    "filter_c_pct": 98.61,
+    "filter_b_equals_filter_c": true,
+    "top_15_af_ccd_proc_flags": [
+      [
+        0,
+        34105
+      ],
+      [
+        8192,
+        4408
+      ],
+      [
+        528,
+        629
+      ],
+      [
+        64,
+        574
+      ],
+      [
+        6,
+        530
+      ],
+      [
+        622,
+        210
+      ],
+      [
+        8256,
+        68
+      ],
+      [
+        558,
+        52
+      ],
+      [
+        592,
+        49
+      ],
+      [
+        1646,
+        32
+      ],
+      [
+        128,
+        28
+      ],
+      [
+        8720,
+        27
+      ],
+      [
+        8814,
+        20
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        832,
+        8
+      ]
+    ]
+  },
+  "p29_unsealed_3star_replay": [
+    {
+      "tile": "b296",
+      "gaia_source_id": "4065440434137041920",
+      "band": "V",
+      "n_ga_v4": 61,
+      "n_ga_v5": 60,
+      "dropped_v5_transits": 1,
+      "has_117411436704600158_v4": false,
+      "has_117411436704600158_v5": false,
+      "null_chi2_AL_v4": 24.7271,
+      "null_chi2_AL_v5": 8.299,
+      "dchi2_AL_null_v4": 0.4052,
+      "dchi2_AL_null_v5": 0.472,
+      "dchi2_G_null_v4": -0.3653,
+      "dchi2_G_null_v5": -0.3633,
+      "dchi2_joint_pt_v4": 1.7373,
+      "dchi2_joint_pt_v5": 1.4805,
+      "candidate_v4": false,
+      "candidate_v5": false
+    },
+    {
+      "tile": "b310",
+      "gaia_source_id": "4065901266935244544",
+      "band": "V",
+      "n_ga_v4": 63,
+      "n_ga_v5": 63,
+      "dropped_v5_transits": 0,
+      "has_117411436704600158_v4": false,
+      "has_117411436704600158_v5": false,
+      "null_chi2_AL_v4": 41.2272,
+      "null_chi2_AL_v5": 40.6867,
+      "dchi2_AL_null_v4": 26.8582,
+      "dchi2_AL_null_v5": 26.9553,
+      "dchi2_G_null_v4": 17.3954,
+      "dchi2_G_null_v5": 17.3981,
+      "dchi2_joint_pt_v4": 3.0214,
+      "dchi2_joint_pt_v5": 3.308,
+      "candidate_v4": false,
+      "candidate_v5": false
+    },
+    {
+      "tile": "b310",
+      "gaia_source_id": "4065901266935244544",
+      "band": "g",
+      "n_ga_v4": 63,
+      "n_ga_v5": 63,
+      "dropped_v5_transits": 0,
+      "has_117411436704600158_v4": false,
+      "has_117411436704600158_v5": false,
+      "null_chi2_AL_v4": 41.2272,
+      "null_chi2_AL_v5": 40.6867,
+      "dchi2_AL_null_v4": 27.4622,
+      "dchi2_AL_null_v5": 27.1267,
+      "dchi2_G_null_v4": 15.8859,
+      "dchi2_G_null_v5": 16.9084,
+      "dchi2_joint_pt_v4": 5.9367,
+      "dchi2_joint_pt_v5": 6.1876,
+      "candidate_v4": false,
+      "candidate_v5": false
+    },
+    {
+      "tile": "b310",
+      "gaia_source_id": "4065901468740408448",
+      "band": "V",
+      "n_ga_v4": 66,
+      "n_ga_v5": 63,
+      "dropped_v5_transits": 3,
+      "has_117411436704600158_v4": true,
+      "has_117411436704600158_v5": false,
+      "null_chi2_AL_v4": 130.602,
+      "null_chi2_AL_v5": 8.2001,
+      "dchi2_AL_null_v4": 123.0894,
+      "dchi2_AL_null_v5": 0.0127,
+      "dchi2_G_null_v4": 34.0458,
+      "dchi2_G_null_v5": -0.005,
+      "dchi2_joint_pt_v4": 64.9412,
+      "dchi2_joint_pt_v5": 9.7258,
+      "candidate_v4": false,
+      "candidate_v5": false
+    },
+    {
+      "tile": "b310",
+      "gaia_source_id": "4065901468740408448",
+      "band": "g",
+      "n_ga_v4": 66,
+      "n_ga_v5": 63,
+      "dropped_v5_transits": 3,
+      "has_117411436704600158_v4": true,
+      "has_117411436704600158_v5": false,
+      "null_chi2_AL_v4": 130.602,
+      "null_chi2_AL_v5": 8.2001,
+      "dchi2_AL_null_v4": 123.0019,
+      "dchi2_AL_null_v5": 1.1854,
+      "dchi2_G_null_v4": 34.1089,
+      "dchi2_G_null_v5": 3.4557,
+      "dchi2_joint_pt_v4": 68.0852,
+      "dchi2_joint_pt_v5": -17.4599,
+      "candidate_v4": false,
+      "candidate_v5": false
+    }
+  ],
+  "artifact_117411436704600158_removed_in_v5": true
+}
