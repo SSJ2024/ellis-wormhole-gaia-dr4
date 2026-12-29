@@ -1,6 +1,44 @@
 # Changelog
 
-## v0.22.0 — Detector v4 (archive v0.22.0; release pending merge)
+## v0.28.0 — 2026-12-29 (Phase 28 Astra Steps & Phase 22 Discrepancy Resolution — Real Search `NOT RUN`, Survey-Ready `NO`)
+
+- **Phase 22 discrepancy resolution (`03_validation/phase22/DISCREPANCY_RESOLUTION.md`):** Isolated all `124/1,517` lock hash mismatches to the `124` re-ingested v0.18.0 `derived_ogle/*.csv` files; re-ingesting both witnesses matched `CANONICAL_LOCK.sha256` bit-for-bit and reproduced canonical local LOVO outputs to 15+ digits (`6.295443912434699`, `9.397814385526232`). Both runs give `0/891` explicit nulls, `Survey-ready: NO`, `V4 real-sky: NOT_RUN`. Official conservative hosted CI result `24/96` retained.
+- **Stage A (`967478f`):** Reconciled `5,934` VIRAC2 `Ks` observations for `b310`/`b295`/`b296` against Phase 27 (`max_mjd_diff=0.0`); excluded `3,614` Gaia + `61` VIRAC2 historical IDs; enrolled `75` disjoint unexamined 1-to-1 sources (`25`/tile; `737` reserve) from `2,682` Gaia DR4 (`G 12–18`) and `33,223` VIRAC2 filtered parents.
+- **Stage B (`450666a`, `mag` excluded from SQL):** `75/75` OK, `1,022/1,050` (`97.3%`) IR-rich (`b310=337/350` max `45`n, `b295=345/350` max `44`n, `b296=340/350` max `41`n).
+- **Stage C (`c4387df`, timing/error/scan/flags only):** `75/75` Gaia DR4 OK (`0` unknown), **`0/1,050` Gaia-rich** (max `5/6` days) → **`0/1,050` joint-rich**. All-DR4 diagnostic (`21,150` windows): `877` Gaia-rich (2017 peak) vs `1,022` IR-rich (2015 peak) → **`0/21,150` joint-rich**.
+- **Info-limit simulation (`90` hash-locked synthetic trials, `0` errors, zero real fluxes/centroids read):** `locked_2000_120`: `14/24` `sim_ellis_bright` (`θ4=6/6`, `θ10=5/6`), `0/24` `sim_ellis_dim` (inverted dip), `0/24` FP across nulls/point/smooth/compound; `expl_gaia_peak_2760_120`: `4/6` bright, `0/6` dim, `0/6` FP. Real-data search `NOT RUN`. Survivors `N/A`.
+- **Verification & release:** `5/5` unit tests PASS, `18/18` Stage A/B/C files byte-identical offline, `v0.28.0` release assets checksummed.
+
+## Unreleased — Phase 27 (observing-footprint-first)
+
+- Preregistered complete VIRAC2 Ks tile/night schedule grid, fixed independent-night rule. ESO aggregate parser failed; equivalent exact catid/MJD transport locked before timestamp results. All 174,340 observation IDs reconciled, 348/348 complete tiles, 25,160 tile-nights, 84,564 windows.
+- 8/348 tiles, 108/84,564 tile-windows potentially qualify; all duration subsets reported. Three fixed nominated tiles b310/b295/b296 and 42 windows for future individual-source geometry and Gaia/IR verification. No real signal or new simulation run, survey-ready NO.
+- All 26 raw receipts (22 successful, 4 failed parser attempts), full tile/night/window tables, hash manifest, figure, tests and offline reconstruction. No detector tuning. Phase 28 handoff for genuine source-level opportunity.
+
+## Unreleased — Phase 26 (independent archive-first cadence)
+
+- Preregistered before new metadata; 12,022 eligible VIRAC2 parent, 50 ranked, 27 provisional new Gaia matches, 20 fixed IR witnesses and 7 metadata-only reserves.
+- 20/20 public light curves retrieved; 9,570 usable measurements, only 77–78 distinct nights/source. 0/20 independent-rich sources; 0/480 information-rich windows. No identity/AL/G requests after empty lock. No real signal scoring, new sensitivity or detection.
+- Archive all 22 raw byte receipts, complete source/window/time ledgers, plot, parser correction note, tests, SHA256 manifest and offline exact recreation. Next: archive footprint and overlap time windows first. Survey-ready NO.
+
+## Unreleased — Phase 25 (prospective cadence witness)
+
+- Recovered the fixed Gaia DR4 parent metadata via UWS and explicit flag reconciliation: 4,009 parents, 3,998 both-flag-positive, 11 confirmed absent flag records, 100 new source IDs with zero known historical overlap; committed enrollment before epoch access.
+- Real-sky observation-quality pilot only: 19/20 Gaia retrievals complete, 7/20 Gaia-rich sources, 13/456 evaluable Gaia-rich windows all tE=120 d, 0 verified jointly-rich windows. One incomplete retrieval; 80 source reserves remain untouched. No new detector fit, simulated sensitivity, or detection.
+- 160 byte-verified raw receipts (90 metadata, 70 cadence), metadata/epoch arrays, per-window and source tables, figures, logs and offline recreation. Next: independent archive-first coverage; survey-ready NO.
+
+## Unreleased — Phase 24 (independent real-sky follow-up)
+
+- Committed fixed-queue protocol and VIRAC2 addendum before target observations; queried all 20 historical rejects, no new detector scoring or tuning.
+- Two published binary-lens explanations use independent Spitzer photometry; retrieved three alternate public reductions for OGLE-2015-BLG-0196 (66 epochs per reduction, not independent replicates).
+- Independent ZTF/VIRAC2 photometric coverage eligibility 0/20; eight unique positional VIRAC2 sources with returned epoch arrays. Two prospective Gaia metadata queries HTTP 503; no new cohort.
+- Archived 96 HTTP receipts/raw bytes, per-source/band results, literature search receipts, figures, logs, SHA256 manifest, offline exact recreation, tests and next-phase handover. Survey-ready NO, no detection. Unreleased pending stacked PR review.
+
+## Unreleased — Phase 23 (exploratory discovery-first)
+
+- Canonical simulated high-information recovery 36/100 versus 8/284 other trials; 20 fixed historical real rejected sources for follow-up, not candidates. Archived information map and all 20 epoch reconstructions. Both Phase 23 CI checks passed.
+
+## v0.22.0 — Detector v4 (archive v0.22.0; discrepancies RESOLVED, merged)
 
 **Survey-ready: NO.** No wormhole detection claimed.
 

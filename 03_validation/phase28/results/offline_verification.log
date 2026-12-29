@@ -1,0 +1,531 @@
+[OK] ENROLLMENT_LOCK.sha256
+[OK] IR_LOCK.sha256
+[OK] JOINT_COVERAGE_LOCK.sha256
+
+=== STAGE A TILE b310 (272.19, -24.09) r=0.05 ===
+{
+  "b310": {
+    "gaia_parent_count": 143,
+    "virac_filtered_parent_count": 10176,
+    "provisional_1to1_filtered": 45,
+    "enrolled_witnesses": 25,
+    "reason_counts": {
+      "ENROLLED_WITNESS": 25,
+      "EXCLUDED_DUPLICATE_VIRAC_MAPPING": 2,
+      "EXCLUDED_GAIA_ALLG_NEIGHBOR": 3,
+      "EXCLUDED_GAIA_PM_MISSING_OR_GT50": 2,
+      "EXCLUDED_NO_VIRAC_FILTERED_MATCH_2AS": 24,
+      "EXCLUDED_VIRAC_AMBIGUOUS_OR_GT1AS": 70,
+      "UNTOUCHED_METADATA_RESERVE": 17
+    }
+  }
+}
+
+=== STAGE A TILE b295 (272.47, -25.88) r=0.05 ===
+{
+  "b295": {
+    "gaia_parent_count": 1664,
+    "virac_filtered_parent_count": 12598,
+    "provisional_1to1_filtered": 452,
+    "enrolled_witnesses": 25,
+    "reason_counts": {
+      "ENROLLED_WITNESS": 25,
+      "EXCLUDED_DUPLICATE_VIRAC_MAPPING": 5,
+      "EXCLUDED_GAIA_ALLG_NEIGHBOR": 11,
+      "EXCLUDED_GAIA_PM_MISSING_OR_GT50": 5,
+      "EXCLUDED_HISTORICAL_GAIA": 1,
+      "EXCLUDED_NO_VIRAC_FILTERED_MATCH_2AS": 68,
+      "EXCLUDED_UNKNOWN_EPOCH_FLAGS": 4,
+      "EXCLUDED_VIRAC_ALL_NEIGHBOR": 1,
+      "EXCLUDED_VIRAC_AMBIGUOUS_OR_GT1AS": 1129,
+      "UNTOUCHED_METADATA_RESERVE": 415
+    }
+  }
+}
+
+=== STAGE A TILE b296 (273.25, -24.6) r=0.05 ===
+{
+  "b296": {
+    "gaia_parent_count": 875,
+    "virac_filtered_parent_count": 10449,
+    "provisional_1to1_filtered": 348,
+    "enrolled_witnesses": 25,
+    "reason_counts": {
+      "ENROLLED_WITNESS": 25,
+      "EXCLUDED_DUPLICATE_VIRAC_MAPPING": 1,
+      "EXCLUDED_GAIA_ALLG_NEIGHBOR": 18,
+      "EXCLUDED_GAIA_PM_MISSING_OR_GT50": 3,
+      "EXCLUDED_NO_VIRAC_FILTERED_MATCH_2AS": 50,
+      "EXCLUDED_UNKNOWN_EPOCH_FLAGS": 1,
+      "EXCLUDED_VIRAC_AMBIGUOUS_OR_GT1AS": 472,
+      "UNTOUCHED_METADATA_RESERVE": 305
+    }
+  }
+}
+
+=== STAGE A COMPLETE ===
+{
+  "data_domain": "REAL_SKY_METADATA_ONLY_NO_LC_NO_GAIA_EPOCHS",
+  "namespace": "phase28-astra-tiles-20261229",
+  "cone_radius_deg": 0.05,
+  "enroll_target_per_tile": 25,
+  "total_enrolled": 75,
+  "total_reserve": 737,
+  "total_gaia_parent": 2682,
+  "historical_exclusions": {
+    "gaia_p25_historical": 3487,
+    "gaia_p25_enrolled": 100,
+    "gaia_p26_provisional": 27,
+    "gaia_union": 3614,
+    "virac_p26": 50,
+    "virac_p24": 11,
+    "virac_union": 61
+  },
+  "obs_footprint_reconciliation": {
+    "b310": {
+      "obs_count": 2037,
+      "p27_reconciled": true,
+      "max_mjd_diff": 0.0,
+      "distinct_nights": 212,
+      "primary_pawprints": 6,
+      "cone_center_icrs": [
+        272.19,
+        -24.09
+      ],
+      "cone_radius_deg": 0.05,
+      "paw_ra_range": [
+        272.050721,
+        272.326983
+      ],
+      "paw_dec_range": [
+        -24.21683,
+        -23.95657
+      ],
+      "paw_l_range": [
+        6.69519290394045,
+        6.88691246269801
+      ],
+      "paw_b_range": [
+        -2.13899867011216,
+        -1.94732254385154
+      ],
+      "median_seeing_arcsec": 0.758,
+      "nominated_windows": 14
+    },
+    "b295": {
+      "obs_count": 1930,
+      "p27_reconciled": true,
+      "max_mjd_diff": 0.0,
+      "distinct_nights": 196,
+      "primary_pawprints": 6,
+      "cone_center_icrs": [
+        272.47,
+        -25.88
+      ],
+      "cone_radius_deg": 0.05,
+      "paw_ra_range": [
+        272.334379,
+        272.614483
+      ],
+      "paw_dec_range": [
+        -26.01051,
+        -25.7505
+      ],
+      "paw_l_range": [
+        5.24728085136002,
+        5.43918334361206
+      ],
+      "paw_b_range": [
+        -3.23118025146568,
+        -3.03949367083233
+      ],
+      "median_seeing_arcsec": 0.7689,
+      "nominated_windows": 14
+    },
+    "b296": {
+      "obs_count": 1967,
+      "p27_reconciled": true,
+      "max_mjd_diff": 0.0,
+      "distinct_nights": 196,
+      "primary_pawprints": 6,
+      "cone_center_icrs": [
+        273.25,
+        -24.6
+      ],
+      "cone_radius_deg": 0.05,
+      "paw_ra_range": [
+        273.110658,
+        273.385067
+      ],
+      "paw_dec_range": [
+        -24.73045,
+        -24.47077
+      ],
+      "paw_l_range": [
+        6.70753417594745,
+        6.89943268856083
+      ],
+      "paw_b_range": [
+        -3.23110791383096,
+        -3.03954889544242
+      ],
+      "median_seeing_arcsec": 0.7577,
+      "nominated_windows": 14
+    }
+  },
+  "tile_selection_stats": {
+    "b310": {
+      "gaia_parent_count": 143,
+      "virac_filtered_parent_count": 10176,
+      "provisional_1to1_filtered": 45,
+      "enrolled_witnesses": 25,
+      "reason_counts": {
+        "ENROLLED_WITNESS": 25,
+        "EXCLUDED_DUPLICATE_VIRAC_MAPPING": 2,
+        "EXCLUDED_GAIA_ALLG_NEIGHBOR": 3,
+        "EXCLUDED_GAIA_PM_MISSING_OR_GT50": 2,
+        "EXCLUDED_NO_VIRAC_FILTERED_MATCH_2AS": 24,
+        "EXCLUDED_VIRAC_AMBIGUOUS_OR_GT1AS": 70,
+        "UNTOUCHED_METADATA_RESERVE": 17
+      }
+    },
+    "b295": {
+      "gaia_parent_count": 1664,
+      "virac_filtered_parent_count": 12598,
+      "provisional_1to1_filtered": 452,
+      "enrolled_witnesses": 25,
+      "reason_counts": {
+        "ENROLLED_WITNESS": 25,
+        "EXCLUDED_DUPLICATE_VIRAC_MAPPING": 5,
+        "EXCLUDED_GAIA_ALLG_NEIGHBOR": 11,
+        "EXCLUDED_GAIA_PM_MISSING_OR_GT50": 5,
+        "EXCLUDED_HISTORICAL_GAIA": 1,
+        "EXCLUDED_NO_VIRAC_FILTERED_MATCH_2AS": 68,
+        "EXCLUDED_UNKNOWN_EPOCH_FLAGS": 4,
+        "EXCLUDED_VIRAC_ALL_NEIGHBOR": 1,
+        "EXCLUDED_VIRAC_AMBIGUOUS_OR_GT1AS": 1129,
+        "UNTOUCHED_METADATA_RESERVE": 415
+      }
+    },
+    "b296": {
+      "gaia_parent_count": 875,
+      "virac_filtered_parent_count": 10449,
+      "provisional_1to1_filtered": 348,
+      "enrolled_witnesses": 25,
+      "reason_counts": {
+        "ENROLLED_WITNESS": 25,
+        "EXCLUDED_DUPLICATE_VIRAC_MAPPING": 1,
+        "EXCLUDED_GAIA_ALLG_NEIGHBOR": 18,
+        "EXCLUDED_GAIA_PM_MISSING_OR_GT50": 3,
+        "EXCLUDED_NO_VIRAC_FILTERED_MATCH_2AS": 50,
+        "EXCLUDED_UNKNOWN_EPOCH_FLAGS": 1,
+        "EXCLUDED_VIRAC_AMBIGUOUS_OR_GT1AS": 472,
+        "UNTOUCHED_METADATA_RESERVE": 305
+      }
+    }
+  }
+}
+[IR] b310 4066276647074806912 vid=13050905001763: clean_same=314 (159n) clean_all=314 (159n) rich_same=14/14 rich_all=14/14
+[IR] b310 4065901266935244544 vid=13055001007532: clean_same=190 (96n) clean_all=190 (96n) rich_same=9/14 rich_all=9/14
+[IR] b310 4065901331301458048 vid=13055001002471: clean_same=681 (208n) clean_all=681 (208n) rich_same=14/14 rich_all=14/14
+[IR] b310 4065904531110410112 vid=13050904011137: clean_same=682 (208n) clean_all=682 (208n) rich_same=14/14 rich_all=14/14
+[IR] b310 4065904595476612992 vid=13050904001074: clean_same=682 (208n) clean_all=682 (208n) rich_same=14/14 rich_all=14/14
+[IR] b310 4066276647075302784 vid=13050905001107: clean_same=635 (205n) clean_all=635 (205n) rich_same=14/14 rich_all=14/14
+[IR] b310 4065900712826131968 vid=13059096010749: clean_same=517 (193n) clean_all=517 (193n) rich_same=14/14 rich_all=14/14
+[IR] b310 4065901468740408448 vid=13055001008370: clean_same=666 (207n) clean_all=666 (207n) rich_same=14/14 rich_all=14/14
+[IR] b310 4066276642731085568 vid=13050905005250: clean_same=680 (208n) clean_all=680 (208n) rich_same=14/14 rich_all=14/14
+[IR] b310 4065904428031195520 vid=13050904004215: clean_same=386 (167n) clean_all=386 (167n) rich_same=12/14 rich_all=12/14
+[IR] b310 4066279876890221568 vid=13046809011013: clean_same=678 (208n) clean_all=678 (208n) rich_same=14/14 rich_all=14/14
+[IR] b310 4065900511020998400 vid=13059097004813: clean_same=1016 (209n) clean_all=1016 (209n) rich_same=14/14 rich_all=14/14
+[IR] b310 4065901507443063936 vid=13055001000080: clean_same=680 (208n) clean_all=680 (208n) rich_same=14/14 rich_all=14/14
+[IR] b310 4065901266935245312 vid=13055001002302: clean_same=427 (182n) clean_all=427 (182n) rich_same=12/14 rich_all=12/14
+[IR] b310 4065901095136553856 vid=13055001005525: clean_same=674 (207n) clean_all=674 (207n) rich_same=14/14 rich_all=14/14
+[IR] b310 4065900992057347328 vid=13059096004223: clean_same=678 (208n) clean_all=678 (208n) rich_same=14/14 rich_all=14/14
+[IR] b310 4065900472307977856 vid=13059097010893: clean_same=2016 (212n) clean_all=2016 (212n) rich_same=14/14 rich_all=14/14
+[IR] b310 4065900506667714944 vid=13059097007205: clean_same=633 (183n) clean_all=633 (183n) rich_same=14/14 rich_all=14/14
+[IR] b310 4065901473093689728 vid=13055001010673: clean_same=1340 (211n) clean_all=1340 (211n) rich_same=14/14 rich_all=14/14
+[IR] b310 4065901434380664448 vid=13055001007721: clean_same=479 (188n) clean_all=479 (188n) rich_same=12/14 rich_all=12/14
+[IR] b310 4066276853233734528 vid=13050905009528: clean_same=449 (187n) clean_all=449 (187n) rich_same=14/14 rich_all=14/14
+[IR] b310 4066276642726212352 vid=13050905009320: clean_same=668 (208n) clean_all=668 (208n) rich_same=14/14 rich_all=14/14
+[IR] b310 4065904492397392640 vid=13050904007373: clean_same=1356 (210n) clean_all=1356 (210n) rich_same=14/14 rich_all=14/14
+[IR] b310 4065900992057017728 vid=13059096011617: clean_same=471 (191n) clean_all=471 (191n) rich_same=12/14 rich_all=12/14
+[IR] b310 4065900953344301568 vid=13059096003543: clean_same=675 (208n) clean_all=675 (208n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064843223285376256 vid=13231131007939: clean_same=1166 (196n) clean_all=1166 (196n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064842261270035584 vid=13231132008778: clean_same=1223 (196n) clean_all=1223 (196n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064842914047741056 vid=13231131001965: clean_same=924 (195n) clean_all=924 (195n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064841952032219648 vid=13235228015583: clean_same=639 (195n) clean_all=639 (195n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064830097742436864 vid=13239324005866: clean_same=638 (195n) clean_all=638 (195n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064842196681094144 vid=13235228010514: clean_same=639 (195n) clean_all=639 (195n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064842913925084544 vid=13231131002646: clean_same=950 (195n) clean_all=950 (195n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064842093756940800 vid=13235228011990: clean_same=637 (195n) clean_all=637 (195n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064842265454094336 vid=13231132010391: clean_same=224 (116n) clean_all=224 (116n) rich_same=11/14 rich_all=11/14
+[IR] b295 4064841848953003264 vid=13235228001510: clean_same=636 (195n) clean_all=636 (195n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064842089414456448 vid=13235228008180: clean_same=637 (195n) clean_all=637 (195n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064842673407015808 vid=13231132000058: clean_same=442 (179n) clean_all=442 (179n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064829999021256576 vid=13239324013637: clean_same=637 (195n) clean_all=637 (195n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064830102100487296 vid=13239324006261: clean_same=589 (195n) clean_all=589 (195n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064842604684433536 vid=13231132003516: clean_same=643 (195n) clean_all=643 (195n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064842261099194496 vid=13231132005525: clean_same=1268 (196n) clean_all=1268 (196n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064841750058042368 vid=13235228005347: clean_same=639 (195n) clean_all=639 (195n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064842368634581632 vid=13231132005702: clean_same=309 (161n) clean_all=309 (161n) rich_same=12/14 rich_all=12/14
+[IR] b295 4064841750004324352 vid=13235228004428: clean_same=500 (189n) clean_all=500 (189n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064842677771090304 vid=13231132011134: clean_same=640 (195n) clean_all=640 (195n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064843017028329728 vid=13231131000007: clean_same=986 (195n) clean_all=986 (195n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064841883129446912 vid=13235228013536: clean_same=635 (195n) clean_all=635 (195n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064842643411463424 vid=13231132004075: clean_same=645 (195n) clean_all=645 (195n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064842226913339008 vid=13235228009725: clean_same=411 (163n) clean_all=411 (163n) rich_same=14/14 rich_all=14/14
+[IR] b295 4064842742126565248 vid=13231132014102: clean_same=599 (180n) clean_all=599 (180n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065440434137041920 vid=13100068010792: clean_same=651 (195n) clean_all=651 (195n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065427544910563584 vid=13108261000571: clean_same=652 (195n) clean_all=652 (195n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065440434137065216 vid=13100068004474: clean_same=213 (124n) clean_all=213 (124n) rich_same=9/14 rich_all=9/14
+[IR] b296 4065428442546280192 vid=13104165019283: clean_same=651 (195n) clean_all=651 (195n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065427922833264256 vid=13108260004809: clean_same=643 (195n) clean_all=643 (195n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065427583678246016 vid=13108261003611: clean_same=1291 (193n) clean_all=1291 (193n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065428717463923584 vid=13104165011511: clean_same=640 (195n) clean_all=640 (195n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065427888474382336 vid=13108260009520: clean_same=182 (109n) clean_all=182 (109n) rich_same=11/14 rich_all=11/14
+[IR] b296 4065428511266026368 vid=13104165025183: clean_same=653 (195n) clean_all=653 (195n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065428373866463616 vid=13104165021573: clean_same=679 (195n) clean_all=679 (195n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065428644422230912 vid=13104165006725: clean_same=541 (171n) clean_all=541 (171n) rich_same=12/14 rich_all=12/14
+[IR] b296 4065427888473505920 vid=13108260011401: clean_same=652 (195n) clean_all=652 (195n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065427892830079744 vid=13108260009815: clean_same=655 (195n) clean_all=655 (195n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065428610028105344 vid=13104165019341: clean_same=651 (195n) clean_all=651 (195n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065428476905932032 vid=13104165002195: clean_same=649 (195n) clean_all=649 (195n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065428614384719232 vid=13104165027529: clean_same=1221 (192n) clean_all=1221 (192n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065427995869902080 vid=13108260002528: clean_same=632 (195n) clean_all=632 (195n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065428232073914624 vid=13108260005891: clean_same=656 (195n) clean_all=656 (195n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065440395418369408 vid=13100068003082: clean_same=465 (173n) clean_all=465 (173n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065428236388429312 vid=13108260009057: clean_same=656 (195n) clean_all=656 (195n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065427961510243968 vid=13108260007875: clean_same=613 (194n) clean_all=613 (194n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065427721031334400 vid=13108261009100: clean_same=651 (195n) clean_all=651 (195n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065428403869654528 vid=13104165025042: clean_same=651 (195n) clean_all=651 (195n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065428300791266048 vid=13104165004975: clean_same=651 (195n) clean_all=651 (195n) rich_same=14/14 rich_all=14/14
+[IR] b296 4065427579236756224 vid=13108261006640: clean_same=655 (195n) clean_all=655 (195n) rich_same=14/14 rich_all=14/14
+
+=== STAGE B COMPLETE ===
+{
+  "data_domain": "REAL_SKY_IR_TIMING_FLAGS_ERRORS_ONLY_NO_MAG_DOWNLOADED",
+  "enrolled_sources": 75,
+  "ok_sources": 75,
+  "unknown_sources": 0,
+  "evaluated_source_windows": 1050,
+  "ir_qualified_sources_same_tile": 75,
+  "ir_qualified_windows_same_tile": 1022,
+  "ir_qualified_sources_all_ks": 75,
+  "ir_qualified_windows_all_ks": 1022,
+  "by_tile": {
+    "b310": {
+      "enrolled": 25,
+      "ok": 25,
+      "unknown": 0,
+      "sources_ir_rich_same_tile": 25,
+      "sources_ir_rich_all_ks": 25,
+      "windows_ir_rich_same_tile": 337,
+      "windows_ir_rich_all_ks": 337,
+      "max_inside_same_tile": 45,
+      "max_inside_all": 45
+    },
+    "b295": {
+      "enrolled": 25,
+      "ok": 25,
+      "unknown": 0,
+      "sources_ir_rich_same_tile": 25,
+      "sources_ir_rich_all_ks": 25,
+      "windows_ir_rich_same_tile": 345,
+      "windows_ir_rich_all_ks": 345,
+      "max_inside_same_tile": 44,
+      "max_inside_all": 44
+    },
+    "b296": {
+      "enrolled": 25,
+      "ok": 25,
+      "unknown": 0,
+      "sources_ir_rich_same_tile": 25,
+      "sources_ir_rich_all_ks": 25,
+      "windows_ir_rich_same_tile": 340,
+      "windows_ir_rich_all_ks": 340,
+      "max_inside_same_tile": 41,
+      "max_inside_all": 41
+    }
+  },
+  "by_tE": {
+    "30": {
+      "windows": 225,
+      "ir_rich_same_tile": 223,
+      "ir_rich_all_ks": 223
+    },
+    "60": {
+      "windows": 375,
+      "ir_rich_same_tile": 356,
+      "ir_rich_all_ks": 356
+    },
+    "120": {
+      "windows": 450,
+      "ir_rich_same_tile": 443,
+      "ir_rich_all_ks": 443
+    }
+  }
+}
+[GAIA] b295 4064829999021256576: status=OK paired=61 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064830097742436864: status=OK paired=61 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064841750004324352: status=OK paired=59 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064830102100487296: status=OK paired=62 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064841750058042368: status=OK paired=62 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064841848953003264: status=OK paired=60 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064841883129446912: status=OK paired=59 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064842089414456448: status=OK paired=53 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064841952032219648: status=OK paired=59 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064842093756940800: status=OK paired=30 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064842196681094144: status=OK paired=62 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064842261099194496: status=OK paired=60 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064842226913339008: status=OK paired=59 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064842261270035584: status=OK paired=60 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064842265454094336: status=OK paired=66 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064842368634581632: status=OK paired=31 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064842604684433536: status=OK paired=62 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064842643411463424: status=OK paired=62 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064842673407015808: status=OK paired=61 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064842742126565248: status=OK paired=64 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064842677771090304: status=OK paired=59 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064842913925084544: status=OK paired=62 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064842914047741056: status=OK paired=62 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064843017028329728: status=OK paired=62 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b295 4064843223285376256: status=OK paired=58 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065427544910563584: status=OK paired=65 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065427579236756224: status=OK paired=62 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065427583678246016: status=OK paired=38 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065427721031334400: status=OK paired=64 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065427888473505920: status=OK paired=63 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065427888474382336: status=OK paired=62 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065427922833264256: status=OK paired=61 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065427892830079744: status=OK paired=62 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065427961510243968: status=OK paired=54 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065427995869902080: status=OK paired=55 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065428236388429312: status=OK paired=61 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065428232073914624: status=OK paired=58 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065428373866463616: status=OK paired=58 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065428300791266048: status=OK paired=61 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065428403869654528: status=OK paired=63 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065428442546280192: status=OK paired=60 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065428511266026368: status=OK paired=62 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065428476905932032: status=OK paired=60 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065428610028105344: status=OK paired=62 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065428614384719232: status=OK paired=64 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065428644422230912: status=OK paired=64 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065428717463923584: status=OK paired=60 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065440395418369408: status=OK paired=57 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065440434137041920: status=OK paired=62 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b296 4065440434137065216: status=OK paired=60 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4065900472307977856: status=OK paired=63 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4065900511020998400: status=OK paired=60 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4065900506667714944: status=OK paired=65 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4065900712826131968: status=OK paired=63 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4065900953344301568: status=OK paired=62 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4065900992057347328: status=OK paired=58 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4065900992057017728: status=OK paired=63 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4065901095136553856: status=OK paired=64 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4065901266935245312: status=OK paired=59 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4065901266935244544: status=OK paired=63 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4065901331301458048: status=OK paired=62 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4065901434380664448: status=OK paired=63 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4065901468740408448: status=OK paired=66 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4065901473093689728: status=OK paired=66 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4065901507443063936: status=OK paired=64 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4065904428031195520: status=OK paired=64 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4065904492397392640: status=OK paired=62 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4065904531110410112: status=OK paired=68 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4065904595476612992: status=OK paired=61 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4066276642726212352: status=OK paired=60 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4066276642731085568: status=OK paired=60 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4066276647074806912: status=OK paired=64 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4066276647075302784: status=OK paired=62 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4066276853233734528: status=OK paired=62 g_rich=0 joint_same=0 joint_all=0
+[GAIA] b310 4066279876890221568: status=OK paired=66 g_rich=0 joint_same=0 joint_all=0
+
+=== STAGE C COMPLETE ===
+{
+  "data_domain": "REAL_SKY_TIMING_ERRORS_SCAN_FLAGS_ONLY_NO_FLUX_OR_CENTROID_READ",
+  "ir_qualified_sources_tested": 75,
+  "gaia_ok_sources": 75,
+  "gaia_unknown_sources": 0,
+  "total_source_windows": 1050,
+  "gaia_rich_sources": 0,
+  "gaia_rich_windows": 0,
+  "joint_rich_sources_same_tile": 0,
+  "joint_rich_windows_same_tile": 0,
+  "joint_rich_sources_all_ks": 0,
+  "joint_rich_windows_all_ks": 0,
+  "by_tile": {
+    "b310": {
+      "ir_qualified_sources_tested": 25,
+      "gaia_ok": 25,
+      "gaia_unknown": 0,
+      "sources_with_gaia_rich": 0,
+      "sources_with_joint_rich_same_tile": 0,
+      "sources_with_joint_rich_all_ks": 0,
+      "windows_gaia_rich": 0,
+      "windows_joint_rich_same_tile": 0,
+      "windows_joint_rich_all_ks": 0
+    },
+    "b295": {
+      "ir_qualified_sources_tested": 25,
+      "gaia_ok": 25,
+      "gaia_unknown": 0,
+      "sources_with_gaia_rich": 0,
+      "sources_with_joint_rich_same_tile": 0,
+      "sources_with_joint_rich_all_ks": 0,
+      "windows_gaia_rich": 0,
+      "windows_joint_rich_same_tile": 0,
+      "windows_joint_rich_all_ks": 0
+    },
+    "b296": {
+      "ir_qualified_sources_tested": 25,
+      "gaia_ok": 25,
+      "gaia_unknown": 0,
+      "sources_with_gaia_rich": 0,
+      "sources_with_joint_rich_same_tile": 0,
+      "sources_with_joint_rich_all_ks": 0,
+      "windows_gaia_rich": 0,
+      "windows_joint_rich_same_tile": 0,
+      "windows_joint_rich_all_ks": 0
+    }
+  },
+  "by_tE": {
+    "30": {
+      "windows": 225,
+      "ir_rich_same_tile": 223,
+      "gaia_rich": 0,
+      "joint_rich_same_tile": 0
+    },
+    "60": {
+      "windows": 375,
+      "ir_rich_same_tile": 356,
+      "gaia_rich": 0,
+      "joint_rich_same_tile": 0
+    },
+    "120": {
+      "windows": 450,
+      "ir_rich_same_tile": 443,
+      "gaia_rich": 0,
+      "joint_rich_same_tile": 0
+    }
+  }
+}
+[BYTE-IDENTICAL] cohort_lock.csv (27924 bytes)
+[BYTE-IDENTICAL] selection_ledger.csv (800461 bytes)
+[BYTE-IDENTICAL] reserve_metadata.csv (274251 bytes)
+[BYTE-IDENTICAL] tile_obs_metadata.csv (886362 bytes)
+[BYTE-IDENTICAL] pawprint_geometry.csv (2963 bytes)
+[BYTE-IDENTICAL] historical_exclusions_gaia.csv (75845 bytes)
+[BYTE-IDENTICAL] historical_exclusions_virac.csv (989 bytes)
+[BYTE-IDENTICAL] stage_a_summary.json (4169 bytes)
+[BYTE-IDENTICAL] ir_sources.csv (8150 bytes)
+[BYTE-IDENTICAL] ir_windows.csv (91329 bytes)
+[BYTE-IDENTICAL] ir_times.csv (5407401 bytes)
+[BYTE-IDENTICAL] ir_qualified_lock.csv (88898 bytes)
+[BYTE-IDENTICAL] stage_b_summary.json (1558 bytes)
+[BYTE-IDENTICAL] gaia_sources.csv (7036 bytes)
+[BYTE-IDENTICAL] gaia_transits.csv (608130 bytes)
+[BYTE-IDENTICAL] joint_windows.csv (138435 bytes)
+[BYTE-IDENTICAL] joint_qualified_windows.csv (325 bytes)
+[BYTE-IDENTICAL] stage_c_summary.json (1842 bytes)
+ALL 18 PHASE 28 STAGE A/B/C OUTPUTS REPRODUCED BYTE-IDENTICALLY OFFLINE.

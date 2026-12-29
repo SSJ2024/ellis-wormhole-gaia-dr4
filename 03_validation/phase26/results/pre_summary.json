@@ -1,0 +1,21 @@
+{
+  "data_domain": "REAL_SKY_CADENCE_ONLY_NO_SIGNAL_VALUES",
+  "parent_count": 12022,
+  "top50_rows": 50,
+  "parent_status": "OK",
+  "gaia_parent": 3709,
+  "excluded_ids": 3587,
+  "local_match_dispositions": {
+    "PROVISIONAL_MATCH": 27,
+    "NO_G_RANGE_MATCH": 14,
+    "AMBIGUOUS_OR_MOTION": 9
+  },
+  "ir_witnesses": 20,
+  "ir_access_complete": 20,
+  "ir_tested_windows": 480,
+  "ir_rich_sources": 0,
+  "ir_rich_windows": 0,
+  "unique_positional_sources": 0,
+  "proposed_gaia_windows": 0,
+  "gaia_epoch_access": "NOT_RUN_UNTIL_GITHUB_LOCK"
+}

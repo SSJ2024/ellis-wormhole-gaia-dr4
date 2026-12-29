@@ -1,0 +1,30 @@
+name: Phase 26 archive-first cadence checks
+on:
+  pull_request:
+    paths:
+      - '02_code/phase26_*.py'
+      - 'tests/test_phase26.py'
+      - '03_validation/phase26/**'
+      - '.github/workflows/phase26-checks.yml'
+jobs:
+  verify-offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /02_code/phase25_*.py
+            /02_code/phase26_*.py
+            /tests/test_phase26.py
+            /03_validation/phase25/results/metadata_tables.zip
+            /03_validation/phase25/results/historical_ids.csv
+            /03_validation/phase25/results/enrolled.csv
+            /03_validation/phase26/**
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python tests/test_phase26.py
+          (cd 03_validation/phase26/results && sha256sum -c SHA256SUMS.txt)
+          python 02_code/phase26_verify.py

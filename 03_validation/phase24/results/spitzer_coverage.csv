@@ -1,0 +1,4 @@
+event,source_id,reduction,epochs,distinct_nights_approx,first_approx_mjd,last_approx_mjd,inside_window_epochs,before_center,after_center,note,max_abs_timestamp_diff_from_phot1_days
+OGLE-2015-BLG-0196,4053976376149303552,spitzer2015_phot_1.dat,66,36,57181.889892,57218.654233,66,0,66,"Same Spitzer observations, alternate photometric reductions; no fit or independent count across versions",0.0
+OGLE-2015-BLG-0196,4053976376149303552,spitzer2015_phot_2.dat,66,36,57181.889892,57218.654233,66,0,66,"Same Spitzer observations, alternate photometric reductions; no fit or independent count across versions",0.0013330000001587905
+OGLE-2015-BLG-0196,4053976376149303552,spitzer2015_phot_3.dat,66,36,57181.889892,57218.654233,66,0,66,"Same Spitzer observations, alternate photometric reductions; no fit or independent count across versions",0.0013330000001587905

@@ -1,0 +1,23 @@
+name: Phase 28 Astra coverage and simulation checks
+on:
+  pull_request:
+    paths:
+      - '02_code/phase28_*.py'
+      - 'tests/test_phase28.py'
+      - '03_validation/phase28/**'
+      - '03_validation/phase22/DISCREPANCY_RESOLUTION.md'
+      - '03_validation/phase22/witness_reconciliation.json'
+      - '.github/workflows/phase28-checks.yml'
+jobs:
+  verify-phase28:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run Phase 28 unit tests and SHA-256 locks
+        run: |
+          python -m compileall -q 02_code/phase28_*.py
+          python tests/test_phase28.py
+          (cd 03_validation/phase28/results && sha256sum -c ENROLLMENT_LOCK.sha256 IR_LOCK.sha256 JOINT_COVERAGE_LOCK.sha256 SHA256SUMS.txt)

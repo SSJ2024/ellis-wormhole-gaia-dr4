@@ -1,0 +1,63 @@
+{
+  "data_domain": "REAL_SKY_IR_TIMING_FLAGS_ERRORS_ONLY_NO_MAG_DOWNLOADED",
+  "enrolled_sources": 75,
+  "ok_sources": 75,
+  "unknown_sources": 0,
+  "evaluated_source_windows": 1050,
+  "ir_qualified_sources_same_tile": 75,
+  "ir_qualified_windows_same_tile": 1022,
+  "ir_qualified_sources_all_ks": 75,
+  "ir_qualified_windows_all_ks": 1022,
+  "by_tile": {
+    "b310": {
+      "enrolled": 25,
+      "ok": 25,
+      "unknown": 0,
+      "sources_ir_rich_same_tile": 25,
+      "sources_ir_rich_all_ks": 25,
+      "windows_ir_rich_same_tile": 337,
+      "windows_ir_rich_all_ks": 337,
+      "max_inside_same_tile": 45,
+      "max_inside_all": 45
+    },
+    "b295": {
+      "enrolled": 25,
+      "ok": 25,
+      "unknown": 0,
+      "sources_ir_rich_same_tile": 25,
+      "sources_ir_rich_all_ks": 25,
+      "windows_ir_rich_same_tile": 345,
+      "windows_ir_rich_all_ks": 345,
+      "max_inside_same_tile": 44,
+      "max_inside_all": 44
+    },
+    "b296": {
+      "enrolled": 25,
+      "ok": 25,
+      "unknown": 0,
+      "sources_ir_rich_same_tile": 25,
+      "sources_ir_rich_all_ks": 25,
+      "windows_ir_rich_same_tile": 340,
+      "windows_ir_rich_all_ks": 340,
+      "max_inside_same_tile": 41,
+      "max_inside_all": 41
+    }
+  },
+  "by_tE": {
+    "30": {
+      "windows": 225,
+      "ir_rich_same_tile": 223,
+      "ir_rich_all_ks": 223
+    },
+    "60": {
+      "windows": 375,
+      "ir_rich_same_tile": 356,
+      "ir_rich_all_ks": 356
+    },
+    "120": {
+      "windows": 450,
+      "ir_rich_same_tile": 443,
+      "ir_rich_all_ks": 443
+    }
+  }
+}

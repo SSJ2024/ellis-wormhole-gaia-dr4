@@ -1,0 +1,8 @@
+missing_count 200 6 
+all_count 200 11 
+tile_counts 200 3843 
+all_nights 400 488 HTTP Error 400: Bad Request
+all_nights_retry 400 488 HTTP Error 400: Bad Request
+Full tile/night query incomplete; using locked partitions UNCERTAIN: ACCESS_OR_SCHEMA_ERROR: HTTP Error 400: Bad Request; ACCESS_OR_SCHEMA_ERROR: HTTP Error 400: Bad Request
+group_000 400 488 HTTP Error 400: Bad Request
+group_000_retry 400 488 HTTP Error 400: Bad Request

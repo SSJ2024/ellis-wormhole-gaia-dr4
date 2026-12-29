@@ -1,0 +1,161 @@
+{
+  "data_domain": "REAL_SKY_METADATA_ONLY_NO_LC_NO_GAIA_EPOCHS",
+  "namespace": "phase28-astra-tiles-20261229",
+  "cone_radius_deg": 0.05,
+  "enroll_target_per_tile": 25,
+  "total_enrolled": 75,
+  "total_reserve": 737,
+  "total_gaia_parent": 2682,
+  "historical_exclusions": {
+    "gaia_p25_historical": 3487,
+    "gaia_p25_enrolled": 100,
+    "gaia_p26_provisional": 27,
+    "gaia_union": 3614,
+    "virac_p26": 50,
+    "virac_p24": 11,
+    "virac_union": 61
+  },
+  "obs_footprint_reconciliation": {
+    "b310": {
+      "obs_count": 2037,
+      "p27_reconciled": true,
+      "max_mjd_diff": 0.0,
+      "distinct_nights": 212,
+      "primary_pawprints": 6,
+      "cone_center_icrs": [
+        272.19,
+        -24.09
+      ],
+      "cone_radius_deg": 0.05,
+      "paw_ra_range": [
+        272.050721,
+        272.326983
+      ],
+      "paw_dec_range": [
+        -24.21683,
+        -23.95657
+      ],
+      "paw_l_range": [
+        6.69519290394045,
+        6.88691246269801
+      ],
+      "paw_b_range": [
+        -2.13899867011216,
+        -1.94732254385154
+      ],
+      "median_seeing_arcsec": 0.758,
+      "nominated_windows": 14
+    },
+    "b295": {
+      "obs_count": 1930,
+      "p27_reconciled": true,
+      "max_mjd_diff": 0.0,
+      "distinct_nights": 196,
+      "primary_pawprints": 6,
+      "cone_center_icrs": [
+        272.47,
+        -25.88
+      ],
+      "cone_radius_deg": 0.05,
+      "paw_ra_range": [
+        272.334379,
+        272.614483
+      ],
+      "paw_dec_range": [
+        -26.01051,
+        -25.7505
+      ],
+      "paw_l_range": [
+        5.24728085136002,
+        5.43918334361206
+      ],
+      "paw_b_range": [
+        -3.23118025146568,
+        -3.03949367083233
+      ],
+      "median_seeing_arcsec": 0.7689,
+      "nominated_windows": 14
+    },
+    "b296": {
+      "obs_count": 1967,
+      "p27_reconciled": true,
+      "max_mjd_diff": 0.0,
+      "distinct_nights": 196,
+      "primary_pawprints": 6,
+      "cone_center_icrs": [
+        273.25,
+        -24.6
+      ],
+      "cone_radius_deg": 0.05,
+      "paw_ra_range": [
+        273.110658,
+        273.385067
+      ],
+      "paw_dec_range": [
+        -24.73045,
+        -24.47077
+      ],
+      "paw_l_range": [
+        6.70753417594745,
+        6.89943268856083
+      ],
+      "paw_b_range": [
+        -3.23110791383096,
+        -3.03954889544242
+      ],
+      "median_seeing_arcsec": 0.7577,
+      "nominated_windows": 14
+    }
+  },
+  "tile_selection_stats": {
+    "b310": {
+      "gaia_parent_count": 143,
+      "virac_filtered_parent_count": 10176,
+      "provisional_1to1_filtered": 45,
+      "enrolled_witnesses": 25,
+      "reason_counts": {
+        "ENROLLED_WITNESS": 25,
+        "EXCLUDED_DUPLICATE_VIRAC_MAPPING": 2,
+        "EXCLUDED_GAIA_ALLG_NEIGHBOR": 3,
+        "EXCLUDED_GAIA_PM_MISSING_OR_GT50": 2,
+        "EXCLUDED_NO_VIRAC_FILTERED_MATCH_2AS": 24,
+        "EXCLUDED_VIRAC_AMBIGUOUS_OR_GT1AS": 70,
+        "UNTOUCHED_METADATA_RESERVE": 17
+      }
+    },
+    "b295": {
+      "gaia_parent_count": 1664,
+      "virac_filtered_parent_count": 12598,
+      "provisional_1to1_filtered": 452,
+      "enrolled_witnesses": 25,
+      "reason_counts": {
+        "ENROLLED_WITNESS": 25,
+        "EXCLUDED_DUPLICATE_VIRAC_MAPPING": 5,
+        "EXCLUDED_GAIA_ALLG_NEIGHBOR": 11,
+        "EXCLUDED_GAIA_PM_MISSING_OR_GT50": 5,
+        "EXCLUDED_HISTORICAL_GAIA": 1,
+        "EXCLUDED_NO_VIRAC_FILTERED_MATCH_2AS": 68,
+        "EXCLUDED_UNKNOWN_EPOCH_FLAGS": 4,
+        "EXCLUDED_VIRAC_ALL_NEIGHBOR": 1,
+        "EXCLUDED_VIRAC_AMBIGUOUS_OR_GT1AS": 1129,
+        "UNTOUCHED_METADATA_RESERVE": 415
+      }
+    },
+    "b296": {
+      "gaia_parent_count": 875,
+      "virac_filtered_parent_count": 10449,
+      "provisional_1to1_filtered": 348,
+      "enrolled_witnesses": 25,
+      "reason_counts": {
+        "ENROLLED_WITNESS": 25,
+        "EXCLUDED_DUPLICATE_VIRAC_MAPPING": 1,
+        "EXCLUDED_GAIA_ALLG_NEIGHBOR": 18,
+        "EXCLUDED_GAIA_PM_MISSING_OR_GT50": 3,
+        "EXCLUDED_NO_VIRAC_FILTERED_MATCH_2AS": 50,
+        "EXCLUDED_UNKNOWN_EPOCH_FLAGS": 1,
+        "EXCLUDED_VIRAC_AMBIGUOUS_OR_GT1AS": 472,
+        "UNTOUCHED_METADATA_RESERVE": 305
+      }
+    }
+  }
+}

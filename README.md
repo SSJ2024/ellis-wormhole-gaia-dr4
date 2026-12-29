@@ -1,8 +1,37 @@
 # Ellis Wormhole — Gaia DR4 Lensing Research
 
-## Phase 22 — Detector v4 (archive v0.22.0; release pending merge)
+## Phase 28 — Astra Steps: Footprint-Guided Joint Cadence, Info-Limit Simulation & Honest Stop (`v0.28.0`, 29 December 2026)
 
-**Survey-ready: NO.** No wormhole detection claimed.
+**Real-data search: `NOT RUN` (blocked by Stage C coverage gate: `0/1,050` joint-rich windows; `0/75` sources). Survey-ready: `NO`. Detection claim: `FALSE`. Phase 22 discrepancies: `RESOLVED`.**
+
+- [Protocol](03_validation/phase28/PROTOCOL.md) · [Report](03_validation/phase28/REPORT.md) · [Handover](03_validation/phase28/NEXT_STEPS.md) · [Anti-phase figure](03_validation/phase28/results/phase28_coverage_antiphase.png) · [Results & checksums](03_validation/phase28/results/)
+- **Stage A (metadata only, `max_mjd_diff = 0.0` vs Phase 27):** `5,934` Ks observations (`b310=2,037`, `b295=1,930`, `b296=1,967`), `6` primary pawprints/tile, `2,682` Gaia DR4 parent (`G 12–18`, `r=0.05°`), `33,223` VIRAC2 filtered parent; `3,614` Gaia + `61` VIRAC2 historical exclusions applied; `75` unexamined 1-to-1 sources enrolled (`25`/tile; `737` untouched reserve).
+- **Stage B (`mag` excluded from SQL):** `75/75` OK (`0` unknown), **`1,022/1,050` (`97.3%`) IR-rich** (`b310=337/350` max `45`n, `b295=345/350` max `44`n, `b296=340/350` max `41`n).
+- **Stage C (timing/errors/scan/flags only):** `75/75` Gaia DR4 OK (`0` unknown), **`0/1,050` (`0.0%`) Gaia-rich** (max `5/6` days in `t0=2000, tE=120`) → **`0/1,050` joint-rich**. Exploratory all-DR4 timing diagnostic (`75 × 282 = 21,150` windows, `t0=1700..3560`): `877` Gaia-rich (2017 peak) vs `1,022` IR-rich (2015 peak) → **`0/21,150` joint-rich** (2-year survey anti-phase).
+- **Info-limit simulation (`90` hash-locked synthetic trials, `0` errors, zero real fluxes/centroids read):** `locked_2000_120`: `14/24` `sim_ellis_bright` (`θ4=6/6`, `θ10=5/6`), `0/24` `sim_ellis_dim` (inverted `1-(m-1)` dip; frozen v4 enforces `f_s ≥ 0`), `0/24` false positives across nulls/point/smooth/compound. Combined gate `sim_benchmark_gate_would_pass = False`. `expl_gaia_peak_2760_120`: `4/6` `ellis_bright`, `0/6` `ellis_dim`, `0/6` FP.
+- **Offline verification:** `5/5` unit tests PASS; `18/18` Stage A/B/C tables byte-identical offline.
+
+## Phase 27 — observing-footprint-first schedule screen (unreleased)
+
+**Survey-ready NO; no detection.** All 174,340 Ks observation records, 348/348 VIRAC2 tiles and 84,564 fixed schedule windows reconciled. Eight tiles and 108 windows meet optimistic independent-night criteria at tile level (24/28,188 at 30 d; 36/28,188 at 60 d; 48/28,188 at 120 d). Fixed top 3 b310, b295, b296, 42 nominated windows concentrated in 2015. This is a meaningful coverage opportunity, not actual stellar coverage: pawprints/quality/identity/Gaia AL and G still require confirmation. No source or signal scores. [Report](03_validation/phase27/REPORT.md) • [Phase 28 handover](03_validation/phase27/NEXT_STEPS.md) • [full results, raw archives and checksums](03_validation/phase27/results/).
+
+## Phase 26 — independent archive-first cadence witness (unreleased)
+
+**Survey-ready NO; no detection.** Fixed bulge cone: 12,022 VIRAC2 catalogue sources passing metadata cuts; 50 ranked, 27 provisional new Gaia matches. 20 fixed IR cadence witnesses (7 other matches untouched metadata reserve), 20/20 public light curves retrieved, 0/20 meet independent coverage, 0/480 frozen windows qualify. The 466–484 usable Ks visits per source span just 77–78 distinct nights; maximum in-window counts are 1, 2 and 6 at 30, 60 and 120 days versus 12 required. Full identity checks and Gaia epoch fetching NOT RUN (empty lock). Observation-only; no signal scores or new simulated sensitivity. Next: survey footprint and observation timestamps first, before selecting stars. [Report](03_validation/phase26/REPORT.md) • [Phase 27 handover](03_validation/phase26/NEXT_STEPS.md) • [results, raw archives and checksums](03_validation/phase26/results/).
+
+## Phase 25 — Prospective Gaia DR4 cadence-only pilot (unreleased)
+
+**No detection; survey-ready NO.** Successfully enrolled 100 new Gaia DR4 sources (50 per fixed field, zero against 3,487 historical IDs), locked before epoch access. 20 observation-only witnesses, 80 untouched reserves. Both Gaia epoch products retrieved for 19/20, seven bulge sources and 13/456 evaluable time windows meet Gaia-only coverage (all tE=120 d); **0 verified joint-rich windows** with independent archive coverage. One incomplete Gaia request (24 unknown windows). No real detector scoring or new simulated sensitivity estimate. The next route is archive-first independent nightly coverage before Gaia cadence assessment. [Report](03_validation/phase25/REPORT.md) • [Phase 26 handover](03_validation/phase25/NEXT_STEPS.md) • [results and raw checksums](03_validation/phase25/results/).
+
+## Phase 24 — Discovery-first independent archival follow-up (unreleased)
+
+**Survey-ready NO; no detection.** Real-sky Phase 21 result remains 0/613 primary, 0/884 extended. Phase 22 v4 was NOT RUN on real BWSB. Phase 23 explored information limits (canonical simulated high-information 36/100 recovered versus 8/284 other trials); its real queue contains 20 historical rejects, not candidates.
+
+Phase 24 kept those 20 unchanged, obtained independent archival data, and identified two published conventional binary-lens explanations with Spitzer corroboration. ZTF/VIRAC2: 0/20 meet frozen independent photometry coverage; 8 potentially matched infrared sources have epoch arrays. New Gaia metadata-only pilot queries both returned HTTP 503; no new cohort or fit. [Report](03_validation/phase24/REPORT.md), [next-agent handover](03_validation/phase24/NEXT_STEPS.md), [archive/results](03_validation/phase24/results/). Follow `AGENTS.md` before restarting anything; prioritize an independently validated prospective information-rich, dimming-inclusive search instead of benchmark optimization. Phases 22–24 remain stacked unreleased work.
+
+## Phase 22 — Detector v4 (archive v0.22.0; discrepancies RESOLVED, merged)
+
+**Survey-ready: NO.** No wormhole detection claimed. Both LOVO witness discrepancies between canonical local (`26/96`) and hosted CI (`24/96`, run `52470273553`, commit `f0560cd`) are **RESOLVED** ([DISCREPANCY_RESOLUTION.md](03_validation/phase22/DISCREPANCY_RESOLUTION.md), [witness_reconciliation.json](03_validation/phase22/witness_reconciliation.json)): all `124/1,517` lock hash mismatches were the `124` re-ingested v0.18.0 `derived_ogle/*.csv` files; both witnesses reproduced to 15+ decimal digits. Conservative hosted CI (`24/96` fresh benchmark, `0/891` explicit nulls) is retained as the official clean-checkout result alongside the canonical local reproduction (`26/96`, `0/891`).
 
 [Preregistration](03_validation/phase22/PREREGISTRATION.md) · [Complete checksummed archive](archives/v0.22.0/) · [Report](archives/v0.22.0/Phase22_REPORT.md)
 

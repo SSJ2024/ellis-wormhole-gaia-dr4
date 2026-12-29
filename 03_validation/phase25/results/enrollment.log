@@ -1,0 +1,34 @@
+missing_flags 200 52 
+missing_left_join 200 313 
+[
+  {
+    "field": "B",
+    "status": "OK",
+    "full_parent": 3709,
+    "joined_rows": 3699,
+    "verified_absent": 10,
+    "verified_recovered_flags": 0,
+    "unresolved": 0,
+    "known_both_flags": 3699,
+    "witness_first50": 50,
+    "historical_exclusions": 0,
+    "enrolled": 50,
+    "cadence_witness": 10,
+    "untouched_reserve": 40
+  },
+  {
+    "field": "O",
+    "status": "OK",
+    "full_parent": 300,
+    "joined_rows": 299,
+    "verified_absent": 1,
+    "verified_recovered_flags": 0,
+    "unresolved": 0,
+    "known_both_flags": 299,
+    "witness_first50": 50,
+    "historical_exclusions": 0,
+    "enrolled": 50,
+    "cadence_witness": 10,
+    "untouched_reserve": 40
+  }
+]

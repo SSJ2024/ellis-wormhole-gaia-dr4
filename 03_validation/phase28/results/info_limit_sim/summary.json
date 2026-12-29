@@ -1,0 +1,65 @@
+{
+  "data_domain": "INFORMATION_LIMIT_SIMULATION_ONLY_ZERO_REAL_FLUX_OR_CENTROID_READ",
+  "pre_registered_coverage_gate": "FAIL (0/1,050 joint-rich windows; 0/75 sources)",
+  "real_data_search": "NOT_RUN (blocked by Stage C coverage gate)",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "openblas_num_threads": "1",
+    "omp_num_threads": "1"
+  },
+  "detector": "phase22_detector.screen_joint_v4 (frozen phase22_config.json)",
+  "total_trials": 90,
+  "errors": 0,
+  "locked_2000_120": {
+    "ellis_all": "14/48",
+    "ellis_th4_th10": "11/24",
+    "ellis_th4": "6/12",
+    "ellis_bright": "14/24",
+    "ellis_dim": "0/24",
+    "all_nulls_and_alts_fp": "0/24",
+    "sim_benchmark_gate_would_pass": false
+  },
+  "witnesses": [
+    {
+      "tile": "b310",
+      "source_id": "4065901473093689728",
+      "virac_sourceid": "13055001010673",
+      "ra": 272.17485814726035,
+      "dec": -24.08084314967756,
+      "gaia_g_mag": 14.571463,
+      "ir_inside_2000_120": 45,
+      "al_inside_2000_120": 5,
+      "al_med_sigma": 0.0635114237536126
+    },
+    {
+      "tile": "b295",
+      "source_id": "4064843223285376256",
+      "virac_sourceid": "13231131007939",
+      "ra": 272.4249039111795,
+      "dec": -25.851912454156984,
+      "gaia_g_mag": 15.158394,
+      "ir_inside_2000_120": 44,
+      "al_inside_2000_120": 5,
+      "al_med_sigma": 0.1595020374197452
+    },
+    {
+      "tile": "b296",
+      "source_id": "4065440434137041920",
+      "virac_sourceid": "13100068010792",
+      "ra": 273.2277948964249,
+      "dec": -24.564703847534638,
+      "gaia_g_mag": 14.980692,
+      "ir_inside_2000_120": 41,
+      "al_inside_2000_120": 5,
+      "al_med_sigma": 0.075287647114403
+    }
+  ],
+  "expl_gaia_peak_2760_120": {
+    "ellis_th4_th10": "4/12",
+    "all_nulls_and_alts_fp": "0/6"
+  }
+}
