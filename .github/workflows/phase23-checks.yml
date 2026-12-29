@@ -1,0 +1,28 @@
+name: Phase 23 exploratory checks
+on:
+  pull_request:
+    paths:
+      - 'AGENTS.md'
+      - '02_code/phase23_*.py'
+      - '03_validation/phase23/**'
+      - '.github/workflows/phase23-checks.yml'
+jobs:
+  verify-exploratory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            02_code
+            03_validation/phase23
+            archives/v0.21.0/phase21_discovery_scores.csv
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r 02_code/requirements.txt
+      - run: |
+          python -m compileall -q 02_code/phase23_*.py
+          python 02_code/phase23_tests.py
+          cd 03_validation/phase23/results
+          sha256sum -c SHA256SUMS.txt

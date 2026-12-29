@@ -1,0 +1,14 @@
+# Ellis wormhole research — start here
+
+**Current direction: discovery-first. Detector v4 is frozen.** Do not restart earlier phases, chase 100% sensitivity, lower thresholds, retune on real outcomes, or claim a wormhole. Read [Phase 23 report](03_validation/phase23/REPORT.md), [locked exploratory protocol](03_validation/phase23/PROTOCOL.md), and [handover](03_validation/phase23/NEXT_STEPS.md) before coding.
+
+**Latest update:** Hosted Phase 22 CI completed and committed the archive, but two simulated benchmark flags differ from the canonical local run (24/96 vs 26/96). Both verdicts NO and 0/891 nulls. Read [reproduction status](03_validation/phase23/PHASE22_REPRODUCTION_STATUS.md); do not merge until the discrepancy is explicitly resolved/documented. Only investigate the two witness trials; do not rerun all 1,339.
+
+## Mandatory first actions
+1. Inspect remote main, open branches, pull requests, latest commits, releases, and archive SHA256 manifests. Do not assume a pending branch or workflow completed. Work off the latest verified base. Check PR #15 (Phase 22) and the Phase 23 branch/PR first; do not rerun completed work just because a previous agent's workspace disappeared.
+2. Finish Phase 22 publication separately: hosted retry run 52470273553 completed SUCCESS; all archived scores, arrays, raw outputs and checksums must be compared with the canonical local validation before merging PR #15 and tagging v0.22.0. Local canonical results: 1,339/1,339, 0 errors; 25/64 original, 26/96 fresh, 6/48 theta4, 20/48 theta10, 5/96 overlap, 13/192 grid, 0/891 null flags. **Survey-ready NO; v4 real BWSB NOT RUN.** Previous real Phase 21: 0/613 primary, 0/884 extended. No detection.
+3. Phase 23 is retrospective and exploratory, not a new blind validation. Its frozen ranking yielded 20 historical rejected real sources, all with independent follow-up NOT DONE. Do not call them confirmed anomalies or detector candidates. The complete queue, all-source rank ledger, 384 simulated information rows, reconstructed epoch arrays and plots are under `03_validation/phase23/results/`. Never change the queue to make it more exciting.
+4. Continue with Phase 24 as described in NEXT_STEPS.md: seek independent historical observations for the fixed 20, and design a prospective sensitivity-rich/dimming-inclusive cohort based on observable information rather than historical real scores. No new blind thresholds or real-data calibration without an independently locked protocol.
+5. Keep a dated handover, exact commits, commands, statuses, explicit denominators, data domain, provenance and hashes. Work in branches and PRs; merge only after relevant CI and checksums pass. Do not mark incomplete work/release as done.
+
+The scientific purpose is to find credible evidence if it exists, including a publishable null when it does not. A statistically stronger signal without independent corroboration is not a detection.
