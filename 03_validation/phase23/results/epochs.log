@@ -1,0 +1,23 @@
+Ingested 20/20
+Prepared 20 real cadences (no candidate scoring)
+ priority              event  visits_during_fitted_tE  G_epochs_during_fitted_tE  AL_null_chi2_agreement  artificial_cap          prior_reject
+        1 OGLE-2019-BLG-0459                        0                          0                    True           False      failed_al_wobble
+        2 OGLE-2019-BLG-0847                        0                          0                    True           False failed_gaia_excursion
+        3 OGLE-2019-BLG-0608                        0                          0                    True            True failed_gaia_excursion
+        4 OGLE-2018-BLG-1141                        0                          0                    True           False      failed_al_wobble
+        5 OGLE-2015-BLG-0196                        5                          8                    True            True      failed_al_wobble
+        6 OGLE-2016-BLG-0340                        0                          0                    True            True      failed_al_wobble
+        7 OGLE-2018-BLG-1343                        9                         13                    True           False      failed_al_wobble
+        8 OGLE-2018-BLG-1379                        0                          0                    True            True failed_gaia_excursion
+        9 OGLE-2019-BLG-0151                        2                          2                    True           False      failed_al_wobble
+       10 OGLE-2017-BLG-0329                        0                          0                    True           False   failed_abs_chi2_cal
+       11 OGLE-2016-BLG-1671                        3                          5                    True            True    failed_joint_point
+       12 OGLE-2017-BLG-1771                        2                          4                    True            True    failed_joint_point
+       13 OGLE-2016-BLG-0167                       21                         49                    True            True failed_gaia_excursion
+       14 OGLE-2016-BLG-0922                        0                          0                    True            True failed_gaia_excursion
+       15 OGLE-2017-BLG-0898                        3                          7                    True            True    failed_joint_point
+       16     GD1342.05.1150                       10                         15                    True            True    failed_joint_point
+       17 OGLE-2019-BLG-0691                        5                          8                    True            True failed_gaia_excursion
+       18 OGLE-2018-BLG-0013                        4                         28                    True           False    failed_joint_point
+       19 OGLE-2018-BLG-1206                       11                         41                    True            True failed_gaia_excursion
+       20 OGLE-2016-BLG-1425                        8                         18                    True           False failed_gaia_excursion

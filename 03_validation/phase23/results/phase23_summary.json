@@ -1,0 +1,28 @@
+{
+  "simulated_trials": 384,
+  "simulated_recovered": 44,
+  "simulated_all_four": 100,
+  "simulated_recovered_all_four": 36,
+  "simulated_low_conventional_upper": 24,
+  "real_archive_rows": 884,
+  "real_primary": 613,
+  "real_extended": 884,
+  "real_phase21_survivors": 0,
+  "real_eligible": 620,
+  "real_queue": 20,
+  "real_queue_primary": 15,
+  "real_queue_old_p19_top10": 3,
+  "real_queue_prior_rejections": {
+    "failed_gaia_excursion": 8,
+    "failed_al_wobble": 6,
+    "failed_joint_point": 5,
+    "failed_abs_chi2_cal": 1
+  },
+  "real_queue_lanes": {
+    "J_joint": 10,
+    "A_al": 10
+  },
+  "real_v4_not_run": true,
+  "independent_followup_done": 0,
+  "survey_ready": false
+}
