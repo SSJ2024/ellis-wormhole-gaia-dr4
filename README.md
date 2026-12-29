@@ -1,8 +1,14 @@
 # Ellis Wormhole — Gaia DR4 Lensing Research
 
-## Phase 22 — Detector v4 joint epoch likelihood (validation in progress; unreleased)
+## Phase 24 — Discovery-first independent archival follow-up (unreleased)
 
-**Not survey-ready.** Phase 21 remains the latest completed phase. No Phase 22 sensitivity, false-alarm or real-sky result is claimed until all locked trials complete and the independent gate is verified. Real-sky v4 scoring is prohibited unless that gate passes.
+**Survey-ready NO; no detection.** Real-sky Phase 21 result remains 0/613 primary, 0/884 extended. Phase 22 v4 was NOT RUN on real BWSB. Phase 23 explored information limits (canonical simulated high-information 36/100 recovered versus 8/284 other trials); its real queue contains 20 historical rejects, not candidates.
+
+Phase 24 kept those 20 unchanged, obtained independent archival data, and identified two published conventional binary-lens explanations with Spitzer corroboration. ZTF/VIRAC2: 0/20 meet frozen independent photometry coverage; 8 potentially matched infrared sources have epoch arrays. New Gaia metadata-only pilot queries both returned HTTP 503; no new cohort or fit. [Report](03_validation/phase24/REPORT.md), [next-agent handover](03_validation/phase24/NEXT_STEPS.md), [archive/results](03_validation/phase24/results/). Follow `AGENTS.md` before restarting anything; prioritize an independently validated prospective information-rich, dimming-inclusive search instead of benchmark optimization. Phases 22–24 remain stacked unreleased work.
+
+## Phase 22 — Detector v4 joint epoch likelihood (completed validation, unreleased)
+
+**Not survey-ready.** Phase 21 remains the latest merged release. Both frozen Phase 22 validations completed: canonical local 26/96 fresh simulated vs hosted 24/96, 0/891 null flags in both, gate NO, real v4 NOT RUN. Two LOVO disagreements remain under review; read [reproduction status](03_validation/phase23/PHASE22_REPRODUCTION_STATUS.md). Do not rerun the full cohort or modify thresholds.
 
 - [Frozen preregistration](03_validation/phase22/PREREGISTRATION.md) and [configuration](03_validation/phase22/phase22_config.json).
 - [Audit summary](03_validation/phase22/audit/audit_summary.json), [miss causes](03_validation/phase22/audit/miss_cause_summary.csv), [all 896 simulated trial diagnoses (gzip CSV)](03_validation/phase22/audit/per_injection_audit.csv.gz).

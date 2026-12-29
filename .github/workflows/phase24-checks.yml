@@ -1,0 +1,28 @@
+name: Phase 24 independent follow-up checks
+on:
+  pull_request:
+    paths:
+      - '02_code/phase24_*.py'
+      - 'tests/test_phase24_independent.py'
+      - '03_validation/phase24/**'
+      - '.github/workflows/phase24-checks.yml'
+jobs:
+  archived-coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            02_code/phase24_independent.py
+            02_code/phase24_verify.py
+            tests/test_phase24_independent.py
+            03_validation/phase23/results/real_followup_queue_full_scores.csv
+            03_validation/phase24
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python tests/test_phase24_independent.py
+          (cd 03_validation/phase24/results && sha256sum -c SHA256SUMS.txt)
+          python 02_code/phase24_verify.py

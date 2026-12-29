@@ -1,0 +1,732 @@
+[
+  {
+    "phase23_priority": "1",
+    "source_id": "4050409594816751616",
+    "event": "OGLE-2019-BLG-0459",
+    "kmt_event": "KMT-2019-BLG-0600",
+    "ra": "271.309625",
+    "dec": "-29.027277777777776",
+    "literature_status": "NO_EXACT_INDEPENDENT_MODEL_IDENTIFIED",
+    "paper": "",
+    "instrument": "",
+    "reported_position_offset_arcsec": "",
+    "notes": "Bounded exact-event and alias searches; no independently supported conventional fit verified; not proof of absence.",
+    "exact_search": {
+      "query": [
+        "\"OGLE-2019-BLG-0459\" microlensing"
+      ],
+      "returned_urls": [
+        "https://ogle.astrouw.edu.pl/ogle4/ews/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2023/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2025/ews.html",
+        "https://wwwmpa.mpa-garching.mpg.de/RKcat/whoswho.html",
+        "https://wwwmpa.mpa-garching.mpg.de/RKcat/archive/30june2014/whoswho.html",
+        "https://wwwmpa.mpa-garching.mpg.de/RKcat/archive/31dec2012/whoswho.html"
+      ]
+    },
+    "alias_search": {
+      "query": [
+        "OGLE-2019-BLG-0459 KMT-2019-BLG-0600"
+      ],
+      "returned_urls": [
+        "https://iopscience.iop.org/article/10.1088/1674-4527/21/9/239/pdf#page=5",
+        "https://kmtnet.kasi.re.kr/~ulens/data/KMTNet_exoplanet_list.pdf#page=1",
+        "https://wrap.warwick.ac.uk/id/eprint/170979/1/WRAP-OGLE-2019-BLG-0362Lb-super-Jovian-mass-planet-around-low-mass-star-2022.pdf#page=2",
+        "https://www.aanda.org/articles/aa/pdf/2022/02/aa42327-21.pdf#page=2"
+      ]
+    }
+  },
+  {
+    "phase23_priority": "2",
+    "source_id": "4056275489330540160",
+    "event": "OGLE-2019-BLG-0847",
+    "kmt_event": "KMT-2019-BLG-1161",
+    "ra": "269.05966666666666",
+    "dec": "-30.105444444444444",
+    "literature_status": "NO_EXACT_INDEPENDENT_MODEL_IDENTIFIED",
+    "paper": "",
+    "instrument": "",
+    "reported_position_offset_arcsec": "",
+    "notes": "Bounded exact-event and alias searches; no independently supported conventional fit verified; not proof of absence.",
+    "exact_search": {
+      "query": [
+        "\"OGLE-2019-BLG-0847\" microlensing"
+      ],
+      "returned_urls": [
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2023/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2025/ews.html",
+        "https://mast.stsci.edu/registry-search/catalog/email.html?f%5BcapabilityType_facet%5D%5B%5D=Table+Access+Protocol&f%5Bpublisher_facet_trim%5D%5B%5D=CDS&f%5Brights_facet%5D%5B%5D=public&f%5Bsubject_facet_lc%5D%5B%5D=gravitational+lensing&f%5Btype_facet%5D%5B%5D=Catalog&f%5BvalidationLevel_facet%5D%5B%5D=2&per_page=100&sort=title_sort+asc%2C+date_sort+desc",
+        "https://mast.stsci.edu/registry-search/catalog/email.html?f%5BcontentLevel_facet%5D%5B%5D=Research&f%5Bpublisher_facet_trim%5D%5B%5D=CDS&f%5Brights_facet%5D%5B%5D=public&f%5Bsubject_facet_lc%5D%5B%5D=gravitational+lensing&f%5Btype_facet%5D%5B%5D=Catalog&f%5BvalidationLevel_facet%5D%5B%5D=2&per_page=20&sort=date+desc%2C+title_sort+asc",
+        "https://mast.stsci.edu/registry-search/catalog/email.html?f%5BcapabilityType_facet%5D%5B%5D=Table+Access+Protocol&f%5BcontentLevel_facet%5D%5B%5D=Research&f%5Bpublisher_facet_trim%5D%5B%5D=CDS&f%5Brights_facet%5D%5B%5D=public&f%5Bsubject_facet_lc%5D%5B%5D=gravitational+lensing&f%5Btype_facet%5D%5B%5D=Catalog&f%5BvalidationLevel_facet%5D%5B%5D=2&per_page=20&sort=date+desc%2C+title_sort+asc",
+        "https://mast.stsci.edu/registry-search/catalog/email.html?f%5BcapabilityType_facet%5D%5B%5D=Table+Access+Protocol&f%5BcontentLevel_facet%5D%5B%5D=Research&f%5Bpublisher_facet_trim%5D%5B%5D=CDS&f%5Brights_facet%5D%5B%5D=public&f%5Bsubject_facet_lc%5D%5B%5D=gravitational+lensing&f%5Btype_facet%5D%5B%5D=Catalog&per_page=50&sort=date+desc%2C+title_sort+asc"
+      ]
+    },
+    "alias_search": {
+      "query": [
+        "OGLE-2019-BLG-0847 KMT-2019-BLG-1161"
+      ],
+      "returned_urls": [
+        "https://ntrs.nasa.gov/api/citations/20210012874/downloads/Barry_KMT-2019-BLG-0842Lb%20A%20Cold%20Planet%20below%20the.pdf?attachment=true#page=2",
+        "https://iopscience.iop.org/article/10.1088/1674-4527/21/9/239/pdf#page=5",
+        "https://kmtnet.kasi.re.kr/~ulens/data/KMTNet_exoplanet_list.pdf#page=1",
+        "https://mast.stsci.edu/registry-search/catalog/email.html?f%5BcapabilityType_facet%5D%5B%5D=Table+Access+Protocol&f%5Bpublisher_facet_trim%5D%5B%5D=CDS&f%5Brights_facet%5D%5B%5D=public&f%5Bsubject_facet_lc%5D%5B%5D=gravitational+lensing&f%5Btype_facet%5D%5B%5D=Catalog&f%5BvalidationLevel_facet%5D%5B%5D=2&per_page=100&sort=title_sort+asc%2C+date_sort+desc"
+      ]
+    }
+  },
+  {
+    "phase23_priority": "3",
+    "source_id": "4056306271313516032",
+    "event": "OGLE-2019-BLG-0608",
+    "kmt_event": "KMT-2019-BLG-1240",
+    "ra": "269.154125",
+    "dec": "-29.853",
+    "literature_status": "NO_EXACT_INDEPENDENT_MODEL_IDENTIFIED",
+    "paper": "",
+    "instrument": "",
+    "reported_position_offset_arcsec": "",
+    "notes": "Bounded exact-event and alias searches; no independently supported conventional fit verified; not proof of absence.",
+    "exact_search": {
+      "query": [
+        "\"OGLE-2019-BLG-0608\" microlensing"
+      ],
+      "returned_urls": [
+        "https://ogle.astrouw.edu.pl/ogle4/ews/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2023/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2025/ews.html",
+        "https://gvard.github.io/variability/eb/",
+        "https://wrap.warwick.ac.uk/view/year/2021.default.html",
+        "https://researchonline.ljmu.ac.uk/view/subjects/QC.type.html"
+      ]
+    },
+    "alias_search": {
+      "query": [
+        "OGLE-2019-BLG-0608 KMT-2019-BLG-1240"
+      ],
+      "returned_urls": [
+        "https://wrap.warwick.ac.uk/id/eprint/167476/1/WRAP-Systematic-KMTNet-planetary-anomaly-search-IV-complete-2022.pdf#page=10",
+        "https://simbad.idia.ac.za/simbad/sim-ref?bibcode=2023AJ....165..226J",
+        "https://wrap.warwick.ac.uk/id/eprint/170979/1/WRAP-OGLE-2019-BLG-0362Lb-super-Jovian-mass-planet-around-low-mass-star-2022.pdf#page=2",
+        "https://wrap.warwick.ac.uk/id/eprint/175551/"
+      ]
+    }
+  },
+  {
+    "phase23_priority": "4",
+    "source_id": "4060413982406216960",
+    "event": "OGLE-2018-BLG-1141",
+    "kmt_event": "KMT-2018-BLG-0446",
+    "ra": "263.537125",
+    "dec": "-28.15952777777777",
+    "literature_status": "NO_EXACT_INDEPENDENT_MODEL_IDENTIFIED",
+    "paper": "",
+    "instrument": "",
+    "reported_position_offset_arcsec": "",
+    "notes": "Bounded exact-event and alias searches; no independently supported conventional fit verified; not proof of absence.",
+    "exact_search": {
+      "query": [
+        "\"OGLE-2018-BLG-1141\" microlensing"
+      ],
+      "returned_urls": [
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2025/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2023/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2024/ews.html",
+        "https://openexoplanetcatalogue.com/systems.xml",
+        "https://naritalab.c.u-tokyo.ac.jp/papers/",
+        "https://www.openexoplanetcatalogue.com/systems/?fields=discoverymethod&fields=discoveryyear&fields=namelink"
+      ]
+    },
+    "alias_search": {
+      "query": [
+        "OGLE-2018-BLG-1141 KMT-2018-BLG-0446"
+      ],
+      "returned_urls": [
+        "https://ntrs.nasa.gov/api/citations/20205002111/downloads/Barry_Spectroscopic%20Mass%20and%20Host-star%20Metallicity%20Measurements.pdf#page=3",
+        "https://discovery.dundee.ac.uk/ws/files/49850040/2004.09067.pdf#page=7",
+        "https://mro.massey.ac.nz/items/ff6c57d5-6b93-4dd0-bfa9-3c90a3fbcbf6",
+        "https://mro.massey.ac.nz/server/api/core/bitstreams/86aadbfd-481c-4d03-9596-9904b117bb14/content#page=21"
+      ]
+    }
+  },
+  {
+    "phase23_priority": "5",
+    "source_id": "4053976376149303552",
+    "event": "OGLE-2015-BLG-0196",
+    "kmt_event": "",
+    "ra": "266.4929583333333",
+    "dec": "-32.95677777777778",
+    "literature_status": "PUBLISHED_CONVENTIONAL_MODEL",
+    "paper": "https://doi.org/10.3847/1538-4357/834/1/82",
+    "instrument": "Spitzer + OGLE",
+    "reported_position_offset_arcsec": 0.1258621783261761,
+    "notes": "Han et al. (2017), ApJ 834:82: binary M dwarfs; ground parallax corroborated by Spitzer independently. Published fit, not a new fit by this project.",
+    "exact_search": {
+      "query": [
+        "\"OGLE-2015-BLG-0196\" microlensing"
+      ],
+      "returned_urls": [
+        "https://arxiv.org/abs/1611.02765",
+        "https://simbad.harvard.edu/simbad/sim-id?Ident=OGLE-2015-BLG-0196&Name=OGLE-2015-BLG-0196&Radius=submit%3Dsubmit",
+        "https://www.ipac.caltech.edu/publication/2017ApJ...834...82H",
+        "https://iopscience.iop.org/issue/0004-637X/834/1",
+        "https://simbad.idia.ac.za/simbad/sim-ref?bibcode=2017ApJ...834...82H",
+        "https://iopscience.iop.org/article/10.3847/1538-4357/834/1/82/pdf#page=7"
+      ]
+    },
+    "alias_search": {
+      "query": [
+        "OGLE-2015-BLG-0196"
+      ],
+      "returned_urls": [
+        "https://arxiv.org/abs/1611.02765",
+        "https://iopscience.iop.org/article/10.3847/1538-4357/834/1/82/pdf#page=2",
+        "https://iopscience.iop.org/article/10.3847/1538-4357/834/1/82/pdf#page=7",
+        "https://iopscience.iop.org/article/10.3847/1538-4357/834/1/82/pdf#page=5"
+      ]
+    }
+  },
+  {
+    "phase23_priority": "6",
+    "source_id": "4056384645947681792",
+    "event": "OGLE-2016-BLG-0340",
+    "kmt_event": "KMT-2016-BLG-1835",
+    "ra": "268.30037500000003",
+    "dec": "-30.03513888888889",
+    "literature_status": "NO_EXACT_INDEPENDENT_MODEL_IDENTIFIED",
+    "paper": "",
+    "instrument": "",
+    "reported_position_offset_arcsec": "",
+    "notes": "Bounded exact-event and alias searches; no independently supported conventional fit verified; not proof of absence.",
+    "exact_search": {
+      "query": [
+        "\"OGLE-2016-BLG-0340\" microlensing"
+      ],
+      "returned_urls": [
+        "https://ogle.astrouw.edu.pl/ogle4/ews/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2025/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2023/ews.html",
+        "https://www.dejavu.org/cgi-bin/get.cgi?url=https%3A%2F%2Fwww.astrouw.edu.pl%2F~wyrzykow%2FGaiaDR4%2F&ver=95",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2024/ews.html",
+        "https://wwwmpa.mpa-garching.mpg.de/RKcat/whoswho.html"
+      ]
+    },
+    "alias_search": {
+      "query": [
+        "OGLE-2016-BLG-0340 KMT-2016-BLG-1835"
+      ],
+      "returned_urls": [
+        "https://mro.massey.ac.nz/items/6f14e684-7397-4c1c-b8ad-ea8a88f4fedd",
+        "https://ir.canterbury.ac.nz/server/api/core/bitstreams/dc50fa44-4212-44b2-87cc-980406370450/content#page=2",
+        "https://wrap.warwick.ac.uk/id/eprint/170979/1/WRAP-OGLE-2019-BLG-0362Lb-super-Jovian-mass-planet-around-low-mass-star-2022.pdf#page=2",
+        "https://kmtnet.kasi.re.kr/ulens/data/KMTNet_exoplanet_list.pdf#page=1"
+      ]
+    }
+  },
+  {
+    "phase23_priority": "7",
+    "source_id": "4056616436650419072",
+    "event": "OGLE-2018-BLG-1343",
+    "kmt_event": "",
+    "ra": "268.5918333333333",
+    "dec": "-28.715333333333334",
+    "literature_status": "NO_EXACT_INDEPENDENT_MODEL_IDENTIFIED",
+    "paper": "",
+    "instrument": "",
+    "reported_position_offset_arcsec": "",
+    "notes": "Bounded exact-event and alias searches; no independently supported conventional fit verified; not proof of absence.",
+    "exact_search": {
+      "query": [
+        "\"OGLE-2018-BLG-1343\" microlensing"
+      ],
+      "returned_urls": [
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2025/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2024/ews.html",
+        "https://www.openexoplanetcatalogue.com/systems/?fields=discoverymethod&fields=discoveryyear&fields=namelink",
+        "https://simbad.idia.ac.za/simbad/sim-id-refs?Ident=NAME+Galactic+Bulge&Name=NAME+Galactic+Bulge",
+        "https://ogle.astrouw.edu.pl/cont/6_publ/related.html",
+        "https://openexoplanetcatalogue.com/systems.xml"
+      ]
+    },
+    "alias_search": {
+      "query": [
+        "OGLE-2018-BLG-1343"
+      ],
+      "returned_urls": [
+        "https://en.wikipedia.org/wiki/Optical_Gravitational_Lensing_Experiment",
+        "https://science.nasa.gov/exoplanet-catalog/ogle-2017-blg-1434l-b/",
+        "https://discovery.dundee.ac.uk/ws/files/49850040/2004.09067.pdf#page=7",
+        "https://ntrs.nasa.gov/api/citations/20230002513/downloads/aa43744-22.pdf#page=8"
+      ]
+    }
+  },
+  {
+    "phase23_priority": "8",
+    "source_id": "4062910560981206784",
+    "event": "OGLE-2018-BLG-1379",
+    "kmt_event": "KMT-2018-BLG-2275",
+    "ra": "271.1624166666667",
+    "dec": "-27.750722222222223",
+    "literature_status": "NO_EXACT_INDEPENDENT_MODEL_IDENTIFIED",
+    "paper": "",
+    "instrument": "",
+    "reported_position_offset_arcsec": "",
+    "notes": "Bounded exact-event and alias searches; no independently supported conventional fit verified; not proof of absence. CFHT article concerns OGLE-2018-BLG-0532, not this source.",
+    "exact_search": {
+      "query": [
+        "\"OGLE-2018-BLG-1379\" microlensing"
+      ],
+      "returned_urls": [
+        "https://ir.canterbury.ac.nz/server/api/core/bitstreams/5a5668d8-e2c4-480b-ac6d-bf3147eb7067/content#page=40",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2025/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2024/ews.html",
+        "https://iopscience.iop.org/article/10.3847/1538-3881/abaa3f/pdf#page=9",
+        "https://www.saao.ac.za/wp-content/uploads/2020/10/SAAO-Annual-Review-2019-2020.pdf#page=40",
+        "https://www.openexoplanetcatalogue.com/systems/?fields=discoverymethod&fields=discoveryyear&fields=namelink"
+      ]
+    },
+    "alias_search": {
+      "query": [
+        "OGLE-2018-BLG-1379 KMT-2018-BLG-2275"
+      ],
+      "returned_urls": [
+        "https://ntrs.nasa.gov/api/citations/20205002111/downloads/Barry_Spectroscopic%20Mass%20and%20Host-star%20Metallicity%20Measurements.pdf#page=3",
+        "https://kmtnet.kasi.re.kr/~ulens/data/KMTNet_exoplanet_list.pdf#page=1",
+        "https://iopscience.iop.org/article/10.3847/1538-3881/ab893e",
+        "https://mro.massey.ac.nz/items/ff6c57d5-6b93-4dd0-bfa9-3c90a3fbcbf6"
+      ]
+    }
+  },
+  {
+    "phase23_priority": "9",
+    "source_id": "4044008684767646848",
+    "event": "OGLE-2019-BLG-0151",
+    "kmt_event": "KMT-2019-BLG-2931",
+    "ra": "269.383375",
+    "dec": "-31.401722222222222",
+    "literature_status": "NO_EXACT_INDEPENDENT_MODEL_IDENTIFIED",
+    "paper": "",
+    "instrument": "",
+    "reported_position_offset_arcsec": "",
+    "notes": "Bounded exact-event and alias searches; no independently supported conventional fit verified; not proof of absence.",
+    "exact_search": {
+      "query": [
+        "\"OGLE-2019-BLG-0151\" microlensing"
+      ],
+      "returned_urls": [
+        "https://ogle.astrouw.edu.pl/ogle4/ews/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2023/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2025/ews.html",
+        "https://www.dejavu.org/cgi-bin/get.cgi?url=https%3A%2F%2Fwww.astrouw.edu.pl%2F~wyrzykow%2FGaiaDR4%2F&ver=95",
+        "https://www.robotplanet.dk/astro/exoplanets.php?list=1",
+        "https://www.robotplanet.dk/astro/exoplanets.php?list=3"
+      ]
+    },
+    "alias_search": {
+      "query": [
+        "OGLE-2019-BLG-0151 KMT-2019-BLG-2931"
+      ],
+      "returned_urls": [
+        "https://academic.oup.com/mnras/article/505/4/5584/6315707?login=false&rss=1",
+        "https://www.researchgate.net/publication/341382641_A_Free-floating_or_Wide-orbit_Planet_in_the_Microlensing_Event_OGLE-2019-BLG-0551",
+        "https://wrap.warwick.ac.uk/id/eprint/170979/1/WRAP-OGLE-2019-BLG-0362Lb-super-Jovian-mass-planet-around-low-mass-star-2022.pdf#page=2",
+        "https://openrepository.aut.ac.nz/server/api/core/bitstreams/03eb43ff-00d6-4272-b094-eaf75bb81134/content#page=27"
+      ]
+    }
+  },
+  {
+    "phase23_priority": "10",
+    "source_id": "4043432227076366592",
+    "event": "OGLE-2017-BLG-0329",
+    "kmt_event": "KMT-2017-BLG-1105",
+    "ra": "268.43",
+    "dec": "-32.924277777777775",
+    "literature_status": "PUBLISHED_CONVENTIONAL_MODEL",
+    "paper": "https://doi.org/10.3847/1538-4357/aabd87",
+    "instrument": "Spitzer + ground",
+    "reported_position_offset_arcsec": 0,
+    "notes": "Han et al. (2018), ApJ 859:82: binary microlensing event, Spitzer improves parallax precision. Published fit, not a new fit by this project.",
+    "exact_search": {
+      "query": [
+        "\"OGLE-2017-BLG-0329\" microlensing"
+      ],
+      "returned_urls": [
+        "https://simbad.harvard.edu/simbad/sim-id?Ident=OGLE-2017-BLG-0329&Name=OGLE-2017-BLG-0329&Radius=submit%3Dsubmit",
+        "https://iopscience.iop.org/article/10.3847/1538-4357/aabd87",
+        "https://arxiv.org/abs/1802.10196",
+        "https://ir.canterbury.ac.nz/items/d081a2cd-c1de-4045-a4e4-acfcefc983fe",
+        "https://iopscience.iop.org/article/10.3847/1538-4357/aabd87/pdf#page=2",
+        "https://kar.kent.ac.uk/74004/1/Han_2018_ApJ_859_82.pdf#page=3"
+      ]
+    },
+    "alias_search": {
+      "query": [
+        "OGLE-2017-BLG-0329 KMT-2017-BLG-1105"
+      ],
+      "returned_urls": [
+        "https://oro.open.ac.uk/55316/1/Han_2018_ApJ_859_82.pdf#page=3",
+        "https://kmtnet.kasi.re.kr/ulens/",
+        "https://iopscience.iop.org/article/10.3847/1538-4357/aabd87/pdf#page=1",
+        "https://kar.kent.ac.uk/74004/1/Han_2018_ApJ_859_82.pdf#page=4"
+      ]
+    }
+  },
+  {
+    "phase23_priority": "11",
+    "source_id": "4063409326879736192",
+    "event": "OGLE-2016-BLG-1671",
+    "kmt_event": "",
+    "ra": "268.87458333333336",
+    "dec": "-28.21905555555556",
+    "literature_status": "NO_EXACT_INDEPENDENT_MODEL_IDENTIFIED",
+    "paper": "",
+    "instrument": "",
+    "reported_position_offset_arcsec": "",
+    "notes": "Bounded exact-event and alias searches; no independently supported conventional fit verified; not proof of absence.",
+    "exact_search": {
+      "query": [
+        "\"OGLE-2016-BLG-1671\" microlensing"
+      ],
+      "returned_urls": [
+        "https://drupal-s3fs-prod.s3.eu-west-1.amazonaws.com/resources/academic/6915/4815/5833/ExoplanetHandbook2-AppendixC-F-end2017.pdf#page=162",
+        "https://www.michaelperryman.co.uk/_files/ugd/6e4321_74d8ce4878be42df8e40f170766174cf.pdf#page=162",
+        "https://extremetica.com/atlas/",
+        "https://www.openexoplanetcatalogue.com/systems/?fields=discoverymethod&fields=discoveryyear&fields=namelink",
+        "https://openexoplanetcatalogue.com/systems.xml",
+        "https://en.wikipedia.org/wiki/List_of_exoplanets_discovered_in_2025"
+      ]
+    },
+    "alias_search": {
+      "query": [
+        "OGLE-2016-BLG-1671"
+      ],
+      "returned_urls": [
+        "https://en.wikipedia.org/wiki/Optical_Gravitational_Lensing_Experiment",
+        "https://ir.canterbury.ac.nz/bitstreams/6ccf9de7-9818-46a6-99ea-b66e82e4472e/download#page=3",
+        "https://iopscience.iop.org/article/10.3847/1538-3881/aa8a74/pdf#page=3",
+        "https://www.cambridge.org/core/journals/symposium-international-astronomical-union/article/results-from-the-optical-gravitational-lensing-experiment-ogle/C1571EAA73A9A4316F2319C0B04CCF22"
+      ]
+    }
+  },
+  {
+    "phase23_priority": "12",
+    "source_id": "4059736855050658048",
+    "event": "OGLE-2017-BLG-1771",
+    "kmt_event": "",
+    "ra": "260.5779166666667",
+    "dec": "-28.972555555555555",
+    "literature_status": "NO_EXACT_INDEPENDENT_MODEL_IDENTIFIED",
+    "paper": "",
+    "instrument": "",
+    "reported_position_offset_arcsec": "",
+    "notes": "Bounded exact-event and alias searches; no independently supported conventional fit verified; not proof of absence. OGLE-2015-BLG-1771 is a different event.",
+    "exact_search": {
+      "query": [
+        "\"OGLE-2017-BLG-1771\" microlensing"
+      ],
+      "returned_urls": [
+        "https://www.aanda.org/articles/aa/pdf/2024/12/aa51620-24.pdf#page=8",
+        "https://iopscience.iop.org/article/10.3847/1538-3881/ae14f3/meta",
+        "https://ntrs.nasa.gov/api/citations/20230002510/downloads/aa43484-22.pdf?attachment=true#page=10",
+        "https://www.researchgate.net/publication/331420546_OGLE-2014-BLG-0962_and_a_Comparison_of_Galactic_Model_Priors_to_Microlensing_Data?_tp=eyJjb250ZXh0Ijp7InBhZ2UiOiJzY2llbnRpZmljQ29udHJpYnV0aW9ucyIsInByZXZpb3VzUGFnZSI6bnVsbCwic3ViUGFnZSI6bnVsbH19",
+        "https://iopscience.iop.org/article/10.3847/1538-3881/ae14f3/pdf#page=4",
+        "https://mast.stsci.edu/registry-search/catalog/email.html?f%5BcapabilityType_facet%5D%5B%5D=Table+Access+Protocol&f%5BcontentLevel_facet%5D%5B%5D=Research&f%5BresultType_facet%5D%5B%5D=text%2Fxml%2Bvotable&f%5Brights_facet%5D%5B%5D=public&f%5Bsubject_facet_lc%5D%5B%5D=exoplanets&f%5Bsubject_facet_lc%5D%5B%5D=photometry&f%5Btype_facet%5D%5B%5D=Catalog&f%5BvalidationLevel_facet%5D%5B%5D=2&page=2&per_page=50&sort=score+desc%2C+date_sort+desc%2C+title_sort+asc"
+      ]
+    },
+    "alias_search": {
+      "query": [
+        "OGLE-2017-BLG-1771"
+      ],
+      "returned_urls": [
+        "https://iopscience.iop.org/issue/1538-3881/159/3",
+        "https://simbad.idia.ac.za/simbad/sim-ref?bibcode=2020AJ....159..116Z",
+        "https://arxiv.org/abs/1911.02439",
+        "https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/J/AJ/159/116?format=html&tex=true"
+      ]
+    }
+  },
+  {
+    "phase23_priority": "13",
+    "source_id": "4055650824915047424",
+    "event": "OGLE-2016-BLG-0167",
+    "kmt_event": "",
+    "ra": "267.7387083333333",
+    "dec": "-31.8055",
+    "literature_status": "NO_EXACT_INDEPENDENT_MODEL_IDENTIFIED",
+    "paper": "",
+    "instrument": "",
+    "reported_position_offset_arcsec": "",
+    "notes": "Bounded exact-event and alias searches; no independently supported conventional fit verified; not proof of absence.",
+    "exact_search": {
+      "query": [
+        "\"OGLE-2016-BLG-0167\" microlensing"
+      ],
+      "returned_urls": [
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2025/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2023/ews.html",
+        "https://www.dejavu.org/cgi-bin/get.cgi?url=https%3A%2F%2Fwww.astrouw.edu.pl%2F~wyrzykow%2FGaiaDR4%2F&ver=95",
+        "https://wrap.warwick.ac.uk/view/divisions/physics/2018.html",
+        "https://researchonline.ljmu.ac.uk/view/creators/Wang%3D3AT%3D3A%3D3A.html",
+        "https://kar.kent.ac.uk/view/divisions/12700%3D2F1.html"
+      ]
+    },
+    "alias_search": {
+      "query": [
+        "OGLE-2016-BLG-0167"
+      ],
+      "returned_urls": [
+        "https://gcn.gsfc.nasa.gov/ogle_events.html",
+        "https://en.wikipedia.org/wiki/Optical_Gravitational_Lensing_Experiment",
+        "https://ir.canterbury.ac.nz/server/api/core/bitstreams/6ccf9de7-9818-46a6-99ea-b66e82e4472e/content#page=3",
+        "https://ir.canterbury.ac.nz/bitstreams/6ccf9de7-9818-46a6-99ea-b66e82e4472e/download#page=3"
+      ]
+    }
+  },
+  {
+    "phase23_priority": "14",
+    "source_id": "4063165063554637184",
+    "event": "OGLE-2016-BLG-0922",
+    "kmt_event": "KMT-2016-BLG-1864",
+    "ra": "270.3933333333333",
+    "dec": "-27.46097222222222",
+    "literature_status": "NO_EXACT_INDEPENDENT_MODEL_IDENTIFIED",
+    "paper": "",
+    "instrument": "",
+    "reported_position_offset_arcsec": "",
+    "notes": "Bounded exact-event and alias searches; no independently supported conventional fit verified; not proof of absence.",
+    "exact_search": {
+      "query": [
+        "\"OGLE-2016-BLG-0922\" microlensing"
+      ],
+      "returned_urls": [
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2023/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2025/ews.html",
+        "https://scirate.com/search?q=au%3AAbe_F+in%3Aastro-ph",
+        "https://www.scilit.com/scholars/019f26c6cbea73768c8a8075d977288e",
+        "https://shinsio.click/arxiv.org/search/?query=Shin%2C+I&searchtype=author"
+      ]
+    },
+    "alias_search": {
+      "query": [
+        "OGLE-2016-BLG-0922 KMT-2016-BLG-1864"
+      ],
+      "returned_urls": [
+        "https://mro.massey.ac.nz/items/6f14e684-7397-4c1c-b8ad-ea8a88f4fedd",
+        "https://en.wikipedia.org/wiki/Optical_Gravitational_Lensing_Experiment",
+        "https://oup.silverchair-cdn.com/article-minimal/6315707",
+        "https://scixplorer.org/abs/2022yCat..19039011M/abstract?ads_compat=1&fromADS=true"
+      ]
+    }
+  },
+  {
+    "phase23_priority": "15",
+    "source_id": "4062477761547511424",
+    "event": "OGLE-2017-BLG-0898",
+    "kmt_event": "KMT-2017-BLG-0457",
+    "ra": "270.2559166666667",
+    "dec": "-28.703416666666666",
+    "literature_status": "NO_EXACT_INDEPENDENT_MODEL_IDENTIFIED",
+    "paper": "",
+    "instrument": "",
+    "reported_position_offset_arcsec": "",
+    "notes": "Bounded exact-event and alias searches; no independently supported conventional fit verified; not proof of absence.",
+    "exact_search": {
+      "query": [
+        "\"OGLE-2017-BLG-0898\" microlensing"
+      ],
+      "returned_urls": [
+        "https://ogle.astrouw.edu.pl/ogle4/ews/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2025/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2023/ews.html",
+        "https://ntrs.nasa.gov/api/citations/20205001906/downloads/Barry_Candidate%20Brown-dwarf%20Microlensing%20Events.pdf#page=4",
+        "https://iopscience.iop.org/article/10.3847/1538-3881/ab6f66/pdf#page=4",
+        "https://kar.kent.ac.uk/view/year/2019.type.html"
+      ]
+    },
+    "alias_search": {
+      "query": [
+        "OGLE-2017-BLG-0898 KMT-2017-BLG-0457"
+      ],
+      "returned_urls": [
+        "https://discovery.dundee.ac.uk/ws/files/36093646/Shvartzvald_2019_AJ_157_106.pdf#page=5",
+        "https://mro.massey.ac.nz/server/api/core/bitstreams/5ca3cf14-fa3b-4bd0-adb2-fa1f1e31fee8/content#page=2",
+        "https://ir.canterbury.ac.nz/server/api/core/bitstreams/842d847e-9f95-4cb6-872f-d4eed59de0e5/content#page=14",
+        "https://par.nsf.gov/servlets/purl/10429522#page=4"
+      ]
+    }
+  },
+  {
+    "phase23_priority": "16",
+    "source_id": "5336018131049894400",
+    "event": "GD1342.05.1150",
+    "kmt_event": "",
+    "ra": "171.52019",
+    "dec": "-60.369933",
+    "literature_status": "PUBLISHED_OGLE_POSSIBLE_EVENT_ONLY",
+    "paper": "https://doi.org/10.3847/1538-4365/ab9366",
+    "instrument": "OGLE only",
+    "reported_position_offset_arcsec": 0.05255639579000303,
+    "notes": "Mróz et al. (2020) Table B2 lists possible event with no fitted parameters; no independent evidence, same OGLE survey.",
+    "exact_search": {
+      "query": [
+        "\"GD1342.05.1150\" microlensing"
+      ],
+      "returned_urls": [
+        "https://iopscience.iop.org/article/10.3847/1538-4365/ab9366/pdf#page=14",
+        "https://www.astrouw.edu.pl/ogle/ogle4/galactic_disk_microlensing/data_c/",
+        "https://iopscience.iop.org/article/10.3847/1538-4365/ab9366"
+      ]
+    },
+    "alias_search": {
+      "query": [],
+      "returned_urls": []
+    }
+  },
+  {
+    "phase23_priority": "17",
+    "source_id": "4059902812504033152",
+    "event": "OGLE-2019-BLG-0691",
+    "kmt_event": "KMT-2019-BLG-0642",
+    "ra": "261.9967916666667",
+    "dec": "-28.00733333333333",
+    "literature_status": "NO_EXACT_INDEPENDENT_MODEL_IDENTIFIED",
+    "paper": "",
+    "instrument": "",
+    "reported_position_offset_arcsec": "",
+    "notes": "Bounded exact-event and alias searches; no independently supported conventional fit verified; not proof of absence.",
+    "exact_search": {
+      "query": [
+        "\"OGLE-2019-BLG-0691\" microlensing"
+      ],
+      "returned_urls": [
+        "https://ogle.astrouw.edu.pl/ogle4/ews/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2025/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2023/ews.html",
+        "https://wwwmpa.mpa-garching.mpg.de/RKcat/whoswho.html",
+        "https://wwwmpa.mpa-garching.mpg.de/RKcat/archive/30june2014/whoswho.html",
+        "https://wwwmpa.mpa-garching.mpg.de/RKcat/archive/31dec2013/whoswho.html"
+      ]
+    },
+    "alias_search": {
+      "query": [
+        "OGLE-2019-BLG-0691 KMT-2019-BLG-0642"
+      ],
+      "returned_urls": [
+        "https://www.aanda.org/articles/aa/pdf/2022/02/aa42327-21.pdf#page=2",
+        "https://wrap.warwick.ac.uk/id/eprint/175551/1/pdf.pdf#page=27",
+        "https://iopscience.iop.org/article/10.3847/1538-3881/ab893e",
+        "https://openrepository.aut.ac.nz/server/api/core/bitstreams/03eb43ff-00d6-4272-b094-eaf75bb81134/content#page=21"
+      ]
+    }
+  },
+  {
+    "phase23_priority": "18",
+    "source_id": "4062697698094388864",
+    "event": "OGLE-2018-BLG-0013",
+    "kmt_event": "KMT-2018-BLG-1105",
+    "ra": "270.08966666666663",
+    "dec": "-28.186666666666667",
+    "literature_status": "NO_EXACT_INDEPENDENT_MODEL_IDENTIFIED",
+    "paper": "",
+    "instrument": "",
+    "reported_position_offset_arcsec": "",
+    "notes": "Bounded exact-event and alias searches; no independently supported conventional fit verified; not proof of absence.",
+    "exact_search": {
+      "query": [
+        "\"OGLE-2018-BLG-0013\" microlensing"
+      ],
+      "returned_urls": [
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2023/ews.html",
+        "https://iopscience.iop.org/article/10.3847/1538-3881/ab5db9/pdf#page=1",
+        "https://accelresearching.com/accel-zinc-picolinate-50mg/?_=%2Fpdf%2F1905.00155%23nLw79nwZb1b3uPkZUsgpm5M%3D#page=1",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2025/ews.html",
+        "https://collections.si.edu/search/results.htm?fq=object_type%3A%22Smithsonian+staff+publications%22&q=%22Kim%2C+H.%22",
+        "https://www.dejavu.org/cgi-bin/get.cgi?url=https%3A%2F%2Fwww.astrouw.edu.pl%2F~wyrzykow%2FGaiaDR4%2F&ver=95"
+      ]
+    },
+    "alias_search": {
+      "query": [
+        "OGLE-2018-BLG-0013 KMT-2018-BLG-1105"
+      ],
+      "returned_urls": [
+        "https://kmtnet.kasi.re.kr/~ulens/data/KMTNet_exoplanet_list.pdf#page=1",
+        "https://mro.massey.ac.nz/server/api/core/bitstreams/86aadbfd-481c-4d03-9596-9904b117bb14/content#page=21",
+        "https://wrap.warwick.ac.uk/id/eprint/175383/1/aa45525-22.pdf#page=3",
+        "https://mro.massey.ac.nz/items/ff6c57d5-6b93-4dd0-bfa9-3c90a3fbcbf6"
+      ]
+    }
+  },
+  {
+    "phase23_priority": "19",
+    "source_id": "4062796349161614208",
+    "event": "OGLE-2018-BLG-1206",
+    "kmt_event": "KMT-2018-BLG-1027",
+    "ra": "269.8962083333334",
+    "dec": "-27.58147222222222",
+    "literature_status": "NO_EXACT_INDEPENDENT_MODEL_IDENTIFIED",
+    "paper": "",
+    "instrument": "",
+    "reported_position_offset_arcsec": "",
+    "notes": "Bounded exact-event and alias searches; no independently supported conventional fit verified; not proof of absence.",
+    "exact_search": {
+      "query": [
+        "\"OGLE-2018-BLG-1206\" microlensing"
+      ],
+      "returned_urls": [
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2023/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2025/ews.html",
+        "https://ogle.astrouw.edu.pl/cont/6_publ/related.html",
+        "https://openexoplanetcatalogue.com/systems.xml",
+        "https://www.openexoplanetcatalogue.com/systems/?fields=discoverymethod&fields=discoveryyear&fields=namelink",
+        "https://extremetica.com/atlas/"
+      ]
+    },
+    "alias_search": {
+      "query": [
+        "OGLE-2018-BLG-1206 KMT-2018-BLG-1027"
+      ],
+      "returned_urls": [
+        "https://kmtnet.kasi.re.kr/~ulens/data/KMTNet_exoplanet_list.pdf#page=1",
+        "https://ntrs.nasa.gov/api/citations/20205002111/downloads/Barry_Spectroscopic%20Mass%20and%20Host-star%20Metallicity%20Measurements.pdf#page=3",
+        "https://kmtnet.kasi.re.kr/ulens/data/KMTNet_exoplanet_list.pdf#page=1",
+        "https://mro.massey.ac.nz/server/api/core/bitstreams/86aadbfd-481c-4d03-9596-9904b117bb14/content#page=21"
+      ]
+    }
+  },
+  {
+    "phase23_priority": "20",
+    "source_id": "4042380857826322176",
+    "event": "OGLE-2016-BLG-1425",
+    "kmt_event": "",
+    "ra": "269.56016666666665",
+    "dec": "-33.79377777777778",
+    "literature_status": "NO_EXACT_INDEPENDENT_MODEL_IDENTIFIED",
+    "paper": "",
+    "instrument": "",
+    "reported_position_offset_arcsec": "",
+    "notes": "Bounded exact-event and alias searches; no independently supported conventional fit verified; not proof of absence. Search hits KMT-2016-BLG-1425 are not identity matches; that event corresponds to OGLE-2016-BLG-0882.",
+    "exact_search": {
+      "query": [
+        "\"OGLE-2016-BLG-1425\" microlensing"
+      ],
+      "returned_urls": [
+        "https://mro.massey.ac.nz/server/api/core/bitstreams/ba807857-cb6a-4407-9013-57055df8c1c3/content#page=29",
+        "https://iopscience.iop.org/article/10.3847/1538-3881/ad3ba3",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2024/ews.html",
+        "https://ogle.astrouw.edu.pl/ogle4/ews/2025/ews.html",
+        "https://www.openexoplanetcatalogue.com/systems/?fields=discoverymethod&fields=discoveryyear&fields=namelink",
+        "https://openexoplanetcatalogue.com/systems.xml"
+      ]
+    },
+    "alias_search": {
+      "query": [
+        "OGLE-2016-BLG-1425"
+      ],
+      "returned_urls": [
+        "https://iopscience.iop.org/article/10.3847/1538-3881/ad3ba3",
+        "https://mro.massey.ac.nz/server/api/core/bitstreams/ba807857-cb6a-4407-9013-57055df8c1c3/content#page=29",
+        "https://en.wikipedia.org/wiki/Optical_Gravitational_Lensing_Experiment",
+        "https://iopscience.iop.org/article/10.3847/1538-3881/adcec2"
+      ]
+    }
+  }
+]

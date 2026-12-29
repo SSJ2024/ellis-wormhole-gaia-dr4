@@ -1,11 +1,22 @@
 # Changelog
 
+## Unreleased — Phase 24 (independent real-sky follow-up)
+
+- Committed fixed-queue protocol and VIRAC2 addendum before target observations; queried all 20 historical rejects, no new detector scoring or tuning.
+- Two published binary-lens explanations use independent Spitzer photometry; retrieved three alternate public reductions for OGLE-2015-BLG-0196 (66 epochs per reduction, not independent replicates).
+- Independent ZTF/VIRAC2 photometric coverage eligibility 0/20; eight unique positional VIRAC2 sources with returned epoch arrays. Two prospective Gaia metadata queries HTTP 503; no new cohort.
+- Archived 96 HTTP receipts/raw bytes, per-source/band results, literature search receipts, figures, logs, SHA256 manifest, offline exact recreation, tests and next-phase handover. Survey-ready NO, no detection. Unreleased pending stacked PR review.
+
+## Unreleased — Phase 23 (exploratory discovery-first)
+
+- Canonical simulated high-information recovery 36/100 versus 8/284 other trials; 20 fixed historical real rejected sources for follow-up, not candidates. Archived information map and all 20 epoch reconstructions. Both Phase 23 CI checks passed.
+
 ## Unreleased — Phase 22 (Detector v4)
 
 - Historical read-only P20/P21 audit: 896 simulated Ellis trials; 762 misses classified with oracle diagnostics. See Phase 22 audit outputs.
 - Frozen joint signed epoch-likelihood evidence criterion, unchanged calibration and anti-confound gates; three deterministic v4 test cases.
-- Hash-locked validation: 1,339 trials, including 891 explicit nulls (96 compound; 219 reused observed variable controls). Full run pending; no v4 sensitivity, null count or real-sky result claimed. Real search contingent on all preregistered gates passing.
-- Added clean-checkout reproduction, conditional real search and checksum-verified archive workflow. Status **not survey-ready; unreleased** until full run is complete.
+- Hash-locked validation: 1,339 trials, including 891 explicit nulls (96 compound; 219 reused observed variable controls). Both frozen validations complete: canonical local 26/96 vs clean hosted 24/96 fresh simulated; 0/891 null flags in both. Two LOVO disagreements require focused review before release. Real v4 NOT RUN.
+- Added clean-checkout reproduction, conditional real search and checksum-verified archive workflow. Status **not survey-ready; unreleased** pending focused reproducibility review and publication. No detection.
 
 
 ## v0.21.0 — 2026-12-29 (Phase 21: Detector v3, Dimming-Aware Gate & Locked Validation — Gate `PASS` 7/7, Survey-Ready `NO`, Real Search `0/613` & `0/884`)
