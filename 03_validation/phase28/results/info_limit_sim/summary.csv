@@ -1,0 +1,11 @@
+window_tag,suite,n,flags,rate,errors,top_reject
+expl_gaia_peak_2760_120,expl_2760_ellis_bright,6,4,0.6667,0,PASS_ALL_GATES
+expl_gaia_peak_2760_120,expl_2760_ellis_dim,6,0,0.0,0,failed_joint_epoch_evidence
+expl_gaia_peak_2760_120,expl_2760_null,3,0,0.0,0,failed_joint_epoch_evidence
+expl_gaia_peak_2760_120,expl_2760_point,3,0,0.0,0,failed_joint_point
+locked_2000_120,alt_compound,6,0,0.0,0,failed_joint_point
+locked_2000_120,alt_point,6,0,0.0,0,failed_joint_point
+locked_2000_120,alt_smooth_bump,6,0,0.0,0,failed_joint_epoch_evidence
+locked_2000_120,null_pure,6,0,0.0,0,failed_joint_epoch_evidence
+locked_2000_120,sim_ellis_bright,24,14,0.5833,0,PASS_ALL_GATES
+locked_2000_120,sim_ellis_dim,24,0,0.0,0,failed_joint_epoch_evidence
