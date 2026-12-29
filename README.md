@@ -1,5 +1,9 @@
 # Ellis Wormhole — Gaia DR4 Lensing Research
 
+## Phase 26 — independent archive-first cadence witness (unreleased)
+
+**Survey-ready NO; no detection.** Fixed bulge cone: 12,022 VIRAC2 catalogue sources passing metadata cuts; 50 ranked, 27 provisional new Gaia matches. 20 fixed IR cadence witnesses (7 other matches untouched metadata reserve), 20/20 public light curves retrieved, 0/20 meet independent coverage, 0/480 frozen windows qualify. The 466–484 usable Ks visits per source span just 77–78 distinct nights; maximum in-window counts are 1, 2 and 6 at 30, 60 and 120 days versus 12 required. Full identity checks and Gaia epoch fetching NOT RUN (empty lock). Observation-only; no signal scores or new simulated sensitivity. Next: survey footprint and observation timestamps first, before selecting stars. [Report](03_validation/phase26/REPORT.md) • [Phase 27 handover](03_validation/phase26/NEXT_STEPS.md) • [results, raw archives and checksums](03_validation/phase26/results/).
+
 ## Phase 25 — Prospective Gaia DR4 cadence-only pilot (unreleased)
 
 **No detection; survey-ready NO.** Successfully enrolled 100 new Gaia DR4 sources (50 per fixed field, zero against 3,487 historical IDs), locked before epoch access. 20 observation-only witnesses, 80 untouched reserves. Both Gaia epoch products retrieved for 19/20, seven bulge sources and 13/456 evaluable time windows meet Gaia-only coverage (all tE=120 d); **0 verified joint-rich windows** with independent archive coverage. One incomplete Gaia request (24 unknown windows). No real detector scoring or new simulated sensitivity estimate. The next route is archive-first independent nightly coverage before Gaia cadence assessment. [Report](03_validation/phase25/REPORT.md) • [Phase 26 handover](03_validation/phase25/NEXT_STEPS.md) • [results and raw checksums](03_validation/phase25/results/).

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Phase 26 (independent archive-first cadence)
+
+- Preregistered before new metadata; 12,022 eligible VIRAC2 parent, 50 ranked, 27 provisional new Gaia matches, 20 fixed IR witnesses and 7 metadata-only reserves.
+- 20/20 public light curves retrieved; 9,570 usable measurements, only 77–78 distinct nights/source. 0/20 independent-rich sources; 0/480 information-rich windows. No identity/AL/G requests after empty lock. No real signal scoring, new sensitivity or detection.
+- Archive all 22 raw byte receipts, complete source/window/time ledgers, plot, parser correction note, tests, SHA256 manifest and offline exact recreation. Next: archive footprint and overlap time windows first. Survey-ready NO.
+
 ## Unreleased — Phase 25 (prospective cadence witness)
 
 - Recovered the fixed Gaia DR4 parent metadata via UWS and explicit flag reconciliation: 4,009 parents, 3,998 both-flag-positive, 11 confirmed absent flag records, 100 new source IDs with zero known historical overlap; committed enrollment before epoch access.
