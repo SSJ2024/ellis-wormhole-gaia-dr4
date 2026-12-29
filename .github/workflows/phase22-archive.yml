@@ -1,0 +1,72 @@
+name: Phase 22 verified archive handoff
+
+on:
+  pull_request:
+    types: [synchronize]
+    branches: [main]
+    paths:
+      - '.github/workflows/phase22-archive.yml'
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  archive-to-branch:
+    if: github.head_ref == 'phase22-detector-v4-joint-al' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase22-detector-v4-joint-al
+          sparse-checkout: |
+            02_code
+            03_validation/phase22
+      - name: Wait for existing immutable validation run (no new scoring)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          for i in $(seq 1 590); do
+            state=$(gh api "repos/${{ github.repository }}/actions/runs/52469511116" --jq '.status')
+            if [ "$state" = completed ]; then
+              test "$(gh api "repos/${{ github.repository }}/actions/runs/52469511116" --jq '.conclusion')" = success
+              exit 0
+            fi
+            sleep 35
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase22-locked-validation-9c7e086fe9468770dd7044952e8a85f9e8e4822f
+          path: completed22
+          run-id: 52469511116
+          github-token: ${{ github.token }}
+      - name: Verify and stage archive and final documentation
+        shell: bash
+        run: |
+          test -d completed22/archive/v0.22.0
+          mkdir -p archives/v0.22.0
+          cp -a completed22/archive/v0.22.0/. archives/v0.22.0/
+          (cd archives/v0.22.0 && sha256sum -c SHA256SUMS_v0.22.0.txt)
+          python 02_code/finalize_v4_archive.py
+          git add --sparse archives/v0.22.0 README.md CHANGELOG.md
+          git diff --cached --stat
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rerun v4 deterministic tests on final staged archive
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          pip install -r 02_code/requirements.txt
+          python 02_code/phase22_tests.py
+      - name: Commit verified archive to PR branch (no merge or release)
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Phase 22: archive complete immutable validation outputs and truthful verdict"
+          git push origin HEAD:phase22-detector-v4-joint-al
