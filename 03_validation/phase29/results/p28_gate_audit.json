@@ -1,0 +1,261 @@
+{
+  "audit_target": "Phase 28 v0.28.0 (note: prompt referenced v0.1.28; actual repo SemVer tag is v0.28.0)",
+  "p28_locks_verified": true,
+  "p28_locked_windows": 1050,
+  "p28_gaia_rich": 0,
+  "p28_joint_rich": 0,
+  "p28_verdict": "GENUINE_SURVEY_CADENCE_ANTIPHASE_NOT_PIPELINE_BUG",
+  "p28_failure_reason_counts": {
+    "al_inside_lt_6": 1050,
+    "g_inside_lt_6": 1050,
+    "al_before_lt_2": 826,
+    "g_before_lt_2": 826,
+    "al_after_lt_2": 609,
+    "g_after_lt_2": 609,
+    "scan_sep_lt_30deg": 532,
+    "al_median_sigma_gt_1mas_or_empty": 231
+  },
+  "p28_al_inside_histogram": {
+    "0": 231,
+    "1": 299,
+    "2": 94,
+    "3": 150,
+    "4": 148,
+    "5": 128
+  },
+  "p28_g_inside_histogram": {
+    "0": 231,
+    "1": 299,
+    "2": 94,
+    "3": 150,
+    "4": 148,
+    "5": 128
+  },
+  "raw_gaia_witness_audit": [
+    {
+      "tile": "b310",
+      "source_id": "4065901473093689728",
+      "raw_al_rows": 68,
+      "clean_al_transits": 66,
+      "raw_g_rows": 68,
+      "clean_g_transits": 68,
+      "paired_transits": 66,
+      "w2000_120_raw_al_distinct_days": 5,
+      "w2000_120_raw_al_days": [
+        1882,
+        1907,
+        1933,
+        2072,
+        2101
+      ],
+      "w2000_120_raw_g_distinct_days": 5,
+      "w2000_120_raw_al_filter_reasons": {
+        "KEEP": 7
+      },
+      "w2000_120_clean_al_inside": 5,
+      "w2000_120_gaia_rich": false,
+      "w2760_120_clean_al_inside": 7,
+      "w2760_120_clean_al_before": 2,
+      "w2760_120_clean_al_after": 5,
+      "w2760_120_clean_al_outside": 25,
+      "w2760_120_scan_diverse": true,
+      "w2760_120_median_sigma_mas": 0.05941223143552955,
+      "w2760_120_gaia_rich": true
+    },
+    {
+      "tile": "b295",
+      "source_id": "4064843223285376256",
+      "raw_al_rows": 65,
+      "clean_al_transits": 58,
+      "raw_g_rows": 63,
+      "clean_g_transits": 63,
+      "paired_transits": 58,
+      "w2000_120_raw_al_distinct_days": 5,
+      "w2000_120_raw_al_days": [
+        1882,
+        1908,
+        1933,
+        2072,
+        2101
+      ],
+      "w2000_120_raw_g_distinct_days": 5,
+      "w2000_120_raw_al_filter_reasons": {
+        "KEEP": 6,
+        "multipeak": 1
+      },
+      "w2000_120_clean_al_inside": 5,
+      "w2000_120_gaia_rich": false,
+      "w2760_120_clean_al_inside": 9,
+      "w2760_120_clean_al_before": 3,
+      "w2760_120_clean_al_after": 6,
+      "w2760_120_clean_al_outside": 25,
+      "w2760_120_scan_diverse": true,
+      "w2760_120_median_sigma_mas": 0.15817817596175116,
+      "w2760_120_gaia_rich": true
+    },
+    {
+      "tile": "b296",
+      "source_id": "4065440434137041920",
+      "raw_al_rows": 66,
+      "clean_al_transits": 62,
+      "raw_g_rows": 64,
+      "clean_g_transits": 64,
+      "paired_transits": 62,
+      "w2000_120_raw_al_distinct_days": 5,
+      "w2000_120_raw_al_days": [
+        1882,
+        1907,
+        1933,
+        2073,
+        2101
+      ],
+      "w2000_120_raw_g_distinct_days": 5,
+      "w2000_120_raw_al_filter_reasons": {
+        "KEEP": 7
+      },
+      "w2000_120_clean_al_inside": 5,
+      "w2000_120_gaia_rich": false,
+      "w2760_120_clean_al_inside": 9,
+      "w2760_120_clean_al_before": 2,
+      "w2760_120_clean_al_after": 7,
+      "w2760_120_clean_al_outside": 24,
+      "w2760_120_scan_diverse": true,
+      "w2760_120_median_sigma_mas": 0.07137031798272145,
+      "w2760_120_gaia_rich": true
+    }
+  ],
+  "p28_all_dr4_gaia_rich_total": 877,
+  "p28_stars_with_any_gaia_rich": 73,
+  "p28_top10_gaia_rich_windows": [
+    {
+      "t0_tcb": 2760,
+      "tE_days": 120,
+      "gaia_rich_stars": 72
+    },
+    {
+      "t0_tcb": 2780,
+      "tE_days": 120,
+      "gaia_rich_stars": 72
+    },
+    {
+      "t0_tcb": 2720,
+      "tE_days": 120,
+      "gaia_rich_stars": 71
+    },
+    {
+      "t0_tcb": 2740,
+      "tE_days": 120,
+      "gaia_rich_stars": 71
+    },
+    {
+      "t0_tcb": 2860,
+      "tE_days": 120,
+      "gaia_rich_stars": 71
+    },
+    {
+      "t0_tcb": 2800,
+      "tE_days": 120,
+      "gaia_rich_stars": 70
+    },
+    {
+      "t0_tcb": 2900,
+      "tE_days": 120,
+      "gaia_rich_stars": 70
+    },
+    {
+      "t0_tcb": 2700,
+      "tE_days": 120,
+      "gaia_rich_stars": 47
+    },
+    {
+      "t0_tcb": 2680,
+      "tE_days": 120,
+      "gaia_rich_stars": 45
+    },
+    {
+      "t0_tcb": 2820,
+      "tE_days": 60,
+      "gaia_rich_stars": 45
+    }
+  ],
+  "p27_vvvx_total_windows": 84564,
+  "p27_vvvx_eligible_upper_bound": 108,
+  "p27_vvvx_eligible_years": {
+    "2015": 108
+  },
+  "p27_vvvx_t0_ge_2300_windows": 60552,
+  "p27_vvvx_t0_ge_2300_max_inside_nights": 11,
+  "p27_vvvx_t0_ge_2300_ge12_nights": 0,
+  "ellis_dimming_physics_audit": {
+    "model": "Abe (2010) / Toki et al. (2011) weak-field positive-deflection Ellis wormhole (02_code/lens.py)",
+    "u_at_minimum_mag": 1.6708666587714998,
+    "minimum_flux_ratio": 0.9577969293949211,
+    "max_physical_dimming_percent": 4.2203070605078885,
+    "p28_sim_ellis_dim_formula": "np.maximum(1.0 - (m - 1.0), 0.15)",
+    "p28_sim_ellis_dim_root_cause": "Synthetic generator inverted magnification excess downward (dip to 0.15), whereas physical lens.ellis(u) is brightening-dominated for |u0|<1 and exhibits weak (~4.2% max) demagnification wings around u~1.67. Frozen Detector v4 enforces f_s >= 0 on positive lensing excess, so it correctly rejects inverted deep dips and recovers 0/24 synthetic mirrored-dip trials.",
+    "sample_table": [
+      {
+        "u": 0.15,
+        "m_physical": 4.499999301446651,
+        "shift_physical": 0.32784645271987567,
+        "m_p28_mirrored": 0.15
+      },
+      {
+        "u": 0.25,
+        "m_physical": 2.759250358247522,
+        "shift_physical": 0.3184208844919454,
+        "m_p28_mirrored": 0.15
+      },
+      {
+        "u": 0.5,
+        "m_physical": 1.5182459993459565,
+        "shift_physical": 0.27922540346709246,
+        "m_p28_mirrored": 0.4817540006540435
+      },
+      {
+        "u": 1.0,
+        "m_physical": 1.0298050788918895,
+        "shift_physical": 0.1774619543874547,
+        "m_p28_mirrored": 0.9701949211081105
+      },
+      {
+        "u": 1.2,
+        "m_physical": 0.9839250340052179,
+        "shift_physical": 0.14177461010286016,
+        "m_p28_mirrored": 1.016074965994782
+      },
+      {
+        "u": 1.5,
+        "m_physical": 0.96003957308084,
+        "shift_physical": 0.09936938709150962,
+        "m_p28_mirrored": 1.03996042691916
+      },
+      {
+        "u": 1.6708666587714998,
+        "m_physical": 0.9577969293949211,
+        "shift_physical": 0.08094794793178395,
+        "m_p28_mirrored": 1.0422030706050789
+      },
+      {
+        "u": 2.0,
+        "m_physical": 0.9621382757748134,
+        "shift_physical": 0.054913918814289975,
+        "m_p28_mirrored": 1.0378617242251866
+      },
+      {
+        "u": 3.0,
+        "m_physical": 0.9821610435100014,
+        "shift_physical": 0.019270717203680714,
+        "m_p28_mirrored": 1.0178389564899986
+      }
+    ]
+  },
+  "p28_sim_parallax_epoch_bug": {
+    "file": "02_code/phase28_sim_check.py (lines 86, 163-164; frozen, left untouched)",
+    "description": "Passed mjd+2400000.5 / t+JD_GAIA_EPOCH into phase19_ephem.earth_parallax_en, which already adds JD_GAIA_EPOCH internally. Verified on b310 4065901468740408448: double-epoch RMS=0.1862 (r=0.9371) vs exact Gaia TCB days RMS=0.00170 (r=0.999994). Did NOT affect Phase 28 Stage A/B/C coverage (0/1,050), which does not call earth_parallax_en. Fixed in Phase 29 (phase29_sim_gate.py, phase29_real_search.py) with a regression test.",
+    "rms_bug": 0.186229,
+    "rms_fixed": 0.001701,
+    "corr_bug": 0.93713,
+    "corr_fixed": 0.999994
+  }
+}

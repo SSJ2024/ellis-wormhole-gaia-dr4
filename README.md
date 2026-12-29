@@ -1,5 +1,15 @@
 # Ellis Wormhole — Gaia DR4 Lensing Research
 
+## Phase 29 — Gaia-Peak Non-Event-Selected Ground Overlap (ASAS-SN Sky Patrol V3 + Gaia DR4) & Phase 28 Gate Audit (`v0.29.0`, 29 December 2026)
+
+**Joint-rich coverage gate: `61 / 1,050` (`5.81%`, `12/75` stars; `14/1,050` isolated `f_frac_16as ≥ 0.50` across `3` stars). Stage C hash-locked validation gate: `PASS` (`0/128` errors, `0/52` FP, `16/24` `sim_ellis_bright θ4,10`, `6/12` `θ4`, `4/4` `sim_ellis_crowded f16 ≥ 0.50`, `3/12` physical `sim_ellis_dim_wing`, `4/4` ideal control). One-shot real-data search: EXPLICIT NULL (`0/3` stars, `0/5` curves, `0/14` locked windows; `72/75` stars remain sealed). Survey-ready: `NO`. Detection claim: `FALSE`.**
+
+- [Protocol](03_validation/phase29/PROTOCOL.md) · [Report](03_validation/phase29/REPORT.md) · [Handover](03_validation/phase29/NEXT_STEPS.md) · [Summary figure](03_validation/phase29/results/phase29_overlap_crowding_sim.png) · [Results & checksums](03_validation/phase29/results/)
+- **Stage 0 (Phase 28 `0/1,050` audit):** `GENUINE_SURVEY_CADENCE_ANTIPHASE_NOT_PIPELINE_BUG` (all 3 best witnesses genuinely have only `5` raw Gaia days in `t0=2000, tE=120`; `0/84,564` VVVX windows reach `12` nights at `t0≥2300`, max `11`). Clarified `sim_ellis_dim` (`1-(m-1)` mirror vs physical `4.2203%` Ellis demagnification wing at `u=1.671`). Caught and fixed an inherited double-`JD_GAIA_EPOCH` bug in `earth_parallax_en` calls (`phase28_sim_check.py`: `RMS 0.1862 → 0.00170`, `r=0.999994`).
+- **Stage A/B (`75 × 14 = 1,050` 2017–2019 Gaia-peak windows, pinned ASAS-SN V3 `serve_id 59a069d24cd114b7`, flux-blind allowlist):** `15/75` `UNIQUE_DR4_MATCH` (`15/15` `lc=OK`, `0` HTTP unknowns after retrying `6` transient `429`s), `60/75` genuine `NO_MATCH_404`. Unchanged `12/3/3/10` + `6/2/2/10` rules yielded **`61/1,050` (`58 V + 3 g`) joint-rich windows across `12/75` stars**, **`14/1,050` (`3` stars)** at `f_frac_16as ≥ 0.50` (bulge median `0.0688`).
+- **Stage D (one-shot frozen Detector v4):** **`0/3` stars, `0/5` curves, `0/14` windows, `0` errors** (`failed_joint_epoch_evidence`). Top residual (`b310 4065901468740408448`, `Δχ²_pt=+64.9..+71.3`) was **1 non-AGIS Gaia transit (`117411436704600158`, `ccd_proc_flags=512`)**, independently flat in ASAS-SN `g` 47 min later (`1.0195 ± 0.0250`).
+- **Verification:** `6/6` Phase 29 unit tests PASS; `9/9` Stage A/B outputs byte-identical offline; full Phase 10–28 regression tests PASS.
+
 ## Phase 28 — Astra Steps: Footprint-Guided Joint Cadence, Info-Limit Simulation & Honest Stop (`v0.28.0`, 29 December 2026)
 
 **Real-data search: `NOT RUN` (blocked by Stage C coverage gate: `0/1,050` joint-rich windows; `0/75` sources). Survey-ready: `NO`. Detection claim: `FALSE`. Phase 22 discrepancies: `RESOLVED`.**

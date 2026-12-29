@@ -1,0 +1,188 @@
+{
+  "data_domain": "REAL_SKY_ASASSN_V3_TIMING_ERRORS_FLAGS_ONLY_NO_MAG_OR_FLUX_READ",
+  "asassn_release_id": "85548276addd484b",
+  "asassn_serve_id": "59a069d24cd114b7",
+  "q5_mask_hex": "0x617",
+  "cohort_stars": 75,
+  "matched_unique_dr4": 15,
+  "lc_ok_sources": 15,
+  "lc_unknown_sources": 60,
+  "total_source_windows": 1050,
+  "asassn_single_band_rich_windows": 142,
+  "gaia_rich_windows": 368,
+  "joint_rich_sources_primary": 12,
+  "joint_rich_windows_primary": 61,
+  "joint_rich_windows_v": 58,
+  "joint_rich_windows_g": 3,
+  "joint_rich_windows_combined_vg_diag": 61,
+  "crowding_strata_joint_rich_windows": {
+    "all": 61,
+    "f_frac_16as_ge_0p20": 27,
+    "f_frac_16as_ge_0p50": 14,
+    "f_frac_16as_ge_0p80": 4
+  },
+  "crowding_strata_joint_rich_sources": {
+    "all": 12,
+    "f_frac_16as_ge_0p20": 6,
+    "f_frac_16as_ge_0p50": 3,
+    "f_frac_16as_ge_0p80": 1
+  },
+  "by_tile": {
+    "b310": {
+      "enrolled": 25,
+      "matched_unique": 5,
+      "lc_ok": 5,
+      "sources_joint_rich_primary": 4,
+      "windows_total": 350,
+      "windows_asassn_single_band_rich": 48,
+      "windows_gaia_rich": 92,
+      "windows_joint_rich_v": 12,
+      "windows_joint_rich_g": 3,
+      "windows_joint_rich_primary": 15,
+      "windows_joint_rich_f16_ge_0p50": 8,
+      "windows_joint_rich_f16_ge_0p80": 4
+    },
+    "b295": {
+      "enrolled": 25,
+      "matched_unique": 8,
+      "lc_ok": 8,
+      "sources_joint_rich_primary": 6,
+      "windows_total": 350,
+      "windows_asassn_single_band_rich": 70,
+      "windows_gaia_rich": 133,
+      "windows_joint_rich_v": 34,
+      "windows_joint_rich_g": 0,
+      "windows_joint_rich_primary": 34,
+      "windows_joint_rich_f16_ge_0p50": 0,
+      "windows_joint_rich_f16_ge_0p80": 0
+    },
+    "b296": {
+      "enrolled": 25,
+      "matched_unique": 2,
+      "lc_ok": 2,
+      "sources_joint_rich_primary": 2,
+      "windows_total": 350,
+      "windows_asassn_single_band_rich": 24,
+      "windows_gaia_rich": 143,
+      "windows_joint_rich_v": 12,
+      "windows_joint_rich_g": 0,
+      "windows_joint_rich_primary": 12,
+      "windows_joint_rich_f16_ge_0p50": 6,
+      "windows_joint_rich_f16_ge_0p80": 0
+    }
+  },
+  "by_window": {
+    "2680_120": {
+      "total": 75,
+      "v_rich": 12,
+      "g_rich": 0,
+      "gaia_rich": 45,
+      "joint_primary": 8,
+      "joint_f16_ge_0p50": 1
+    },
+    "2720_120": {
+      "total": 75,
+      "v_rich": 12,
+      "g_rich": 0,
+      "gaia_rich": 71,
+      "joint_primary": 12,
+      "joint_f16_ge_0p50": 3
+    },
+    "2720_60": {
+      "total": 75,
+      "v_rich": 12,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0,
+      "joint_f16_ge_0p50": 0
+    },
+    "2760_120": {
+      "total": 75,
+      "v_rich": 12,
+      "g_rich": 0,
+      "gaia_rich": 72,
+      "joint_primary": 12,
+      "joint_f16_ge_0p50": 3
+    },
+    "2760_30": {
+      "total": 75,
+      "v_rich": 11,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0,
+      "joint_f16_ge_0p50": 0
+    },
+    "2760_60": {
+      "total": 75,
+      "v_rich": 12,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0,
+      "joint_f16_ge_0p50": 0
+    },
+    "2820_120": {
+      "total": 75,
+      "v_rich": 12,
+      "g_rich": 0,
+      "gaia_rich": 45,
+      "joint_primary": 7,
+      "joint_f16_ge_0p50": 1
+    },
+    "2820_30": {
+      "total": 75,
+      "v_rich": 11,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0,
+      "joint_f16_ge_0p50": 0
+    },
+    "2820_60": {
+      "total": 75,
+      "v_rich": 12,
+      "g_rich": 0,
+      "gaia_rich": 45,
+      "joint_primary": 7,
+      "joint_f16_ge_0p50": 1
+    },
+    "2880_30": {
+      "total": 75,
+      "v_rich": 0,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0,
+      "joint_f16_ge_0p50": 0
+    },
+    "2880_60": {
+      "total": 75,
+      "v_rich": 0,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0,
+      "joint_f16_ge_0p50": 0
+    },
+    "2900_120": {
+      "total": 75,
+      "v_rich": 12,
+      "g_rich": 0,
+      "gaia_rich": 70,
+      "joint_primary": 12,
+      "joint_f16_ge_0p50": 3
+    },
+    "3440_120": {
+      "total": 75,
+      "v_rich": 0,
+      "g_rich": 12,
+      "gaia_rich": 20,
+      "joint_primary": 3,
+      "joint_f16_ge_0p50": 2
+    },
+    "3440_60": {
+      "total": 75,
+      "v_rich": 0,
+      "g_rich": 12,
+      "gaia_rich": 0,
+      "joint_primary": 0,
+      "joint_f16_ge_0p50": 0
+    }
+  }
+}

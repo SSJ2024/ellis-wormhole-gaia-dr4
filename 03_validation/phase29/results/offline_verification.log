@@ -1,0 +1,379 @@
+[OK] STAGE_A_LOCK.sha256
+[OK] STAGE_B_LOCK.sha256
+[CROWD] b310: 820 unique Gaia DR4 rows in 25x26" padded cones
+[CROWD] b295: 4476 unique Gaia DR4 rows in 25x26" padded cones
+[CROWD] b296: 3909 unique Gaia DR4 rows in 25x26" padded cones
+
+=== STAGE A COMPLETE ===
+{
+  "data_domain": "CATALOG_MEAN_POSITIONS_AND_G_MAG_ONLY_ZERO_EPOCH_FLUX_OR_CENTROID",
+  "cohort_stars": 75,
+  "window_grid_count": 14,
+  "windows_14": [
+    {
+      "t0_tcb": 2760,
+      "tE_days": 30
+    },
+    {
+      "t0_tcb": 2820,
+      "tE_days": 30
+    },
+    {
+      "t0_tcb": 2880,
+      "tE_days": 30
+    },
+    {
+      "t0_tcb": 2720,
+      "tE_days": 60
+    },
+    {
+      "t0_tcb": 2760,
+      "tE_days": 60
+    },
+    {
+      "t0_tcb": 2820,
+      "tE_days": 60
+    },
+    {
+      "t0_tcb": 2880,
+      "tE_days": 60
+    },
+    {
+      "t0_tcb": 3440,
+      "tE_days": 60
+    },
+    {
+      "t0_tcb": 2680,
+      "tE_days": 120
+    },
+    {
+      "t0_tcb": 2720,
+      "tE_days": 120
+    },
+    {
+      "t0_tcb": 2760,
+      "tE_days": 120
+    },
+    {
+      "t0_tcb": 2820,
+      "tE_days": 120
+    },
+    {
+      "t0_tcb": 2900,
+      "tE_days": 120
+    },
+    {
+      "t0_tcb": 3440,
+      "tE_days": 120
+    }
+  ],
+  "total_source_windows": 1050,
+  "median_f_frac_16as": 0.06878983774293802,
+  "f_frac_16as_ge_0p80": 1,
+  "f_frac_16as_ge_0p50": 5,
+  "f_frac_16as_ge_0p20": 21,
+  "by_tile": {
+    "b310": {
+      "n_stars": 25,
+      "median_f_frac_8as": 0.6374448555734686,
+      "median_f_frac_16as": 0.21679246810762948,
+      "f_frac_16as_ge_0p80": 1,
+      "f_frac_16as_ge_0p50": 4,
+      "f_frac_16as_ge_0p20": 16,
+      "unique_gaia_nb_rows": 820
+    },
+    "b295": {
+      "n_stars": 25,
+      "median_f_frac_8as": 0.17196781244279793,
+      "median_f_frac_16as": 0.036260034856108216,
+      "f_frac_16as_ge_0p80": 0,
+      "f_frac_16as_ge_0p50": 0,
+      "f_frac_16as_ge_0p20": 1,
+      "unique_gaia_nb_rows": 4476
+    },
+    "b296": {
+      "n_stars": 25,
+      "median_f_frac_8as": 0.22666263013119164,
+      "median_f_frac_16as": 0.05432849103904362,
+      "f_frac_16as_ge_0p80": 0,
+      "f_frac_16as_ge_0p50": 1,
+      "f_frac_16as_ge_0p20": 4,
+      "unique_gaia_nb_rows": 3909
+    }
+  }
+}
+[ASASSN] b310 4066276647074806912: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.144 g_rich=4 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4065904531110410112: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.572 g_rich=3 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4065901331301458048: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.062 g_rich=4 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4065904595476612992: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.417 g_rich=4 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4066276647075302784: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.217 g_rich=4 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4065901266935244544: match=UNIQUE_DR4_MATCH lc=OK V_n=181 g_n=422 f16=0.707 g_rich=4 joint_V=3 joint_g=1 joint_pri=4
+[ASASSN] b310 4066276642731085568: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.067 g_rich=4 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4065900712826131968: match=UNIQUE_DR4_MATCH lc=OK V_n=218 g_n=1226 f16=0.450 g_rich=4 joint_V=3 joint_g=1 joint_pri=4
+[ASASSN] b310 4065901468740408448: match=UNIQUE_DR4_MATCH lc=OK V_n=218 g_n=1255 f16=0.914 g_rich=4 joint_V=3 joint_g=1 joint_pri=4
+[ASASSN] b310 4065904428031195520: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.104 g_rich=4 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4065901507443063936: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.376 g_rich=3 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4065900511020998400: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.301 g_rich=2 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4066279876890221568: match=UNIQUE_DR4_MATCH lc=OK V_n=1 g_n=1 f16=0.447 g_rich=4 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4065901266935245312: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.205 g_rich=4 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4065901095136553856: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.210 g_rich=4 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4065900992057347328: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.133 g_rich=4 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4065900472307977856: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.206 g_rich=4 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4065900506667714944: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.184 g_rich=4 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4066276853233734528: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.283 g_rich=3 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4065901434380664448: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.175 g_rich=4 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4066276642726212352: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.174 g_rich=3 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4065904492397392640: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.751 g_rich=4 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4065900992057017728: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.048 g_rich=4 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4065900953344301568: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.242 g_rich=3 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b310 4065901473093689728: match=UNIQUE_DR4_MATCH lc=OK V_n=220 g_n=1267 f16=0.236 g_rich=3 joint_V=3 joint_g=0 joint_pri=3
+[ASASSN] b295 4064842914047741056: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.036 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b295 4064842261270035584: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.029 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b295 4064843223285376256: match=UNIQUE_DR4_MATCH lc=OK V_n=184 g_n=979 f16=0.160 g_rich=6 joint_V=6 joint_g=0 joint_pri=6
+[ASASSN] b295 4064841952032219648: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.033 g_rich=5 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b295 4064842913925084544: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.071 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b295 4064842196681094144: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.008 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b295 4064842265454094336: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.121 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b295 4064842093756940800: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.012 g_rich=0 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b295 4064830097742436864: match=UNIQUE_DR4_MATCH lc=OK V_n=114 g_n=468 f16=0.142 g_rich=6 joint_V=6 joint_g=0 joint_pri=6
+[ASASSN] b295 4064841848953003264: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.016 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b295 4064842089414456448: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.006 g_rich=4 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b295 4064830102100487296: match=UNIQUE_DR4_MATCH lc=OK V_n=0 g_n=2 f16=0.211 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b295 4064829999021256576: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.025 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b295 4064842673407015808: match=UNIQUE_DR4_MATCH lc=OK V_n=184 g_n=972 f16=0.143 g_rich=6 joint_V=6 joint_g=0 joint_pri=6
+[ASASSN] b295 4064842604684433536: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.047 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b295 4064842261099194496: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.011 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b295 4064841750004324352: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.036 g_rich=5 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b295 4064842368634581632: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.067 g_rich=1 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b295 4064843017028329728: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.021 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b295 4064841750058042368: match=UNIQUE_DR4_MATCH lc=OK V_n=0 g_n=18 f16=0.059 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b295 4064842643411463424: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.011 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b295 4064841883129446912: match=UNIQUE_DR4_MATCH lc=OK V_n=147 g_n=613 f16=0.120 g_rich=4 joint_V=4 joint_g=0 joint_pri=4
+[ASASSN] b295 4064842677771090304: match=UNIQUE_DR4_MATCH lc=OK V_n=184 g_n=980 f16=0.041 g_rich=6 joint_V=6 joint_g=0 joint_pri=6
+[ASASSN] b295 4064842742126565248: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.051 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065440434137041920: match=UNIQUE_DR4_MATCH lc=OK V_n=182 g_n=832 f16=0.530 g_rich=6 joint_V=6 joint_g=0 joint_pri=6
+[ASASSN] b295 4064842226913339008: match=UNIQUE_DR4_MATCH lc=OK V_n=186 g_n=961 f16=0.025 g_rich=6 joint_V=6 joint_g=0 joint_pri=6
+[ASASSN] b296 4065427544910563584: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.020 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065428442546280192: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.038 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065440434137065216: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.067 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065427922833264256: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.057 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065427583678246016: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.022 g_rich=0 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065427888474382336: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.189 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065428717463923584: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.034 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065428511266026368: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.054 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065428373866463616: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.034 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065427888473505920: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.009 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065428644422230912: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.257 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065427892830079744: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.024 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065428610028105344: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.142 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065428476905932032: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.024 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065427995869902080: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.075 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065428232073914624: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.050 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065428614384719232: match=UNIQUE_DR4_MATCH lc=OK V_n=183 g_n=939 f16=0.397 g_rich=6 joint_V=6 joint_g=0 joint_pri=6
+[ASASSN] b296 4065428236388429312: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.053 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065440395418369408: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.234 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065427961510243968: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.049 g_rich=5 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065427721031334400: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.069 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065428403869654528: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.073 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065427579236756224: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.046 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+[ASASSN] b296 4065428300791266048: match=NO_MATCH_404 lc=NOT_FETCHED V_n=0 g_n=0 f16=0.057 g_rich=6 joint_V=0 joint_g=0 joint_pri=0
+
+=== STAGE B COMPLETE ===
+{
+  "data_domain": "REAL_SKY_ASASSN_V3_TIMING_ERRORS_FLAGS_ONLY_NO_MAG_OR_FLUX_READ",
+  "asassn_release_id": "85548276addd484b",
+  "asassn_serve_id": "59a069d24cd114b7",
+  "q5_mask_hex": "0x617",
+  "cohort_stars": 75,
+  "matched_unique_dr4": 15,
+  "lc_ok_sources": 15,
+  "lc_unknown_sources": 60,
+  "total_source_windows": 1050,
+  "asassn_single_band_rich_windows": 142,
+  "gaia_rich_windows": 368,
+  "joint_rich_sources_primary": 12,
+  "joint_rich_windows_primary": 61,
+  "joint_rich_windows_v": 58,
+  "joint_rich_windows_g": 3,
+  "joint_rich_windows_combined_vg_diag": 61,
+  "crowding_strata_joint_rich_windows": {
+    "all": 61,
+    "f_frac_16as_ge_0p20": 27,
+    "f_frac_16as_ge_0p50": 14,
+    "f_frac_16as_ge_0p80": 4
+  },
+  "crowding_strata_joint_rich_sources": {
+    "all": 12,
+    "f_frac_16as_ge_0p20": 6,
+    "f_frac_16as_ge_0p50": 3,
+    "f_frac_16as_ge_0p80": 1
+  },
+  "by_tile": {
+    "b310": {
+      "enrolled": 25,
+      "matched_unique": 5,
+      "lc_ok": 5,
+      "sources_joint_rich_primary": 4,
+      "windows_total": 350,
+      "windows_asassn_single_band_rich": 48,
+      "windows_gaia_rich": 92,
+      "windows_joint_rich_v": 12,
+      "windows_joint_rich_g": 3,
+      "windows_joint_rich_primary": 15,
+      "windows_joint_rich_f16_ge_0p50": 8,
+      "windows_joint_rich_f16_ge_0p80": 4
+    },
+    "b295": {
+      "enrolled": 25,
+      "matched_unique": 8,
+      "lc_ok": 8,
+      "sources_joint_rich_primary": 6,
+      "windows_total": 350,
+      "windows_asassn_single_band_rich": 70,
+      "windows_gaia_rich": 133,
+      "windows_joint_rich_v": 34,
+      "windows_joint_rich_g": 0,
+      "windows_joint_rich_primary": 34,
+      "windows_joint_rich_f16_ge_0p50": 0,
+      "windows_joint_rich_f16_ge_0p80": 0
+    },
+    "b296": {
+      "enrolled": 25,
+      "matched_unique": 2,
+      "lc_ok": 2,
+      "sources_joint_rich_primary": 2,
+      "windows_total": 350,
+      "windows_asassn_single_band_rich": 24,
+      "windows_gaia_rich": 143,
+      "windows_joint_rich_v": 12,
+      "windows_joint_rich_g": 0,
+      "windows_joint_rich_primary": 12,
+      "windows_joint_rich_f16_ge_0p50": 6,
+      "windows_joint_rich_f16_ge_0p80": 0
+    }
+  },
+  "by_window": {
+    "2680_120": {
+      "total": 75,
+      "v_rich": 12,
+      "g_rich": 0,
+      "gaia_rich": 45,
+      "joint_primary": 8,
+      "joint_f16_ge_0p50": 1
+    },
+    "2720_120": {
+      "total": 75,
+      "v_rich": 12,
+      "g_rich": 0,
+      "gaia_rich": 71,
+      "joint_primary": 12,
+      "joint_f16_ge_0p50": 3
+    },
+    "2720_60": {
+      "total": 75,
+      "v_rich": 12,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0,
+      "joint_f16_ge_0p50": 0
+    },
+    "2760_120": {
+      "total": 75,
+      "v_rich": 12,
+      "g_rich": 0,
+      "gaia_rich": 72,
+      "joint_primary": 12,
+      "joint_f16_ge_0p50": 3
+    },
+    "2760_30": {
+      "total": 75,
+      "v_rich": 11,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0,
+      "joint_f16_ge_0p50": 0
+    },
+    "2760_60": {
+      "total": 75,
+      "v_rich": 12,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0,
+      "joint_f16_ge_0p50": 0
+    },
+    "2820_120": {
+      "total": 75,
+      "v_rich": 12,
+      "g_rich": 0,
+      "gaia_rich": 45,
+      "joint_primary": 7,
+      "joint_f16_ge_0p50": 1
+    },
+    "2820_30": {
+      "total": 75,
+      "v_rich": 11,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0,
+      "joint_f16_ge_0p50": 0
+    },
+    "2820_60": {
+      "total": 75,
+      "v_rich": 12,
+      "g_rich": 0,
+      "gaia_rich": 45,
+      "joint_primary": 7,
+      "joint_f16_ge_0p50": 1
+    },
+    "2880_30": {
+      "total": 75,
+      "v_rich": 0,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0,
+      "joint_f16_ge_0p50": 0
+    },
+    "2880_60": {
+      "total": 75,
+      "v_rich": 0,
+      "g_rich": 0,
+      "gaia_rich": 0,
+      "joint_primary": 0,
+      "joint_f16_ge_0p50": 0
+    },
+    "2900_120": {
+      "total": 75,
+      "v_rich": 12,
+      "g_rich": 0,
+      "gaia_rich": 70,
+      "joint_primary": 12,
+      "joint_f16_ge_0p50": 3
+    },
+    "3440_120": {
+      "total": 75,
+      "v_rich": 0,
+      "g_rich": 12,
+      "gaia_rich": 20,
+      "joint_primary": 3,
+      "joint_f16_ge_0p50": 2
+    },
+    "3440_60": {
+      "total": 75,
+      "v_rich": 0,
+      "g_rich": 12,
+      "gaia_rich": 0,
+      "joint_primary": 0,
+      "joint_f16_ge_0p50": 0
+    }
+  }
+}
+[BYTE-IDENTICAL] cohort_windows_lock.csv (108281 bytes)
+[BYTE-IDENTICAL] crowding_gaia_24as.csv (19510 bytes)
+[BYTE-IDENTICAL] stage_a_summary.json (1924 bytes)
+[BYTE-IDENTICAL] asassn_sources.csv (14996 bytes)
+[BYTE-IDENTICAL] asassn_times.csv (3148235 bytes)
+[BYTE-IDENTICAL] asassn_windows.csv (97195 bytes)
+[BYTE-IDENTICAL] joint_windows.csv (186732 bytes)
+[BYTE-IDENTICAL] joint_qualified_windows.csv (10731 bytes)
+[BYTE-IDENTICAL] stage_b_summary.json (4431 bytes)
+ALL 9 PHASE 29 STAGE A/B OUTPUTS REPRODUCED BYTE-IDENTICALLY OFFLINE.
