@@ -180,6 +180,120 @@ def fetch_in_cone(ra,dec,object_ids,radius_arcsec=2.):
     return result
 
 
+def objects_in_cones(stars,radius_arcsec=2.):
+    """Scan each unique HATS object Parquet file once across a batch of locked 2-arcsec cones."""
+    import pyarrow.parquet as pq,numpy as np
+    radius_arcsec=float(radius_arcsec)
+    if radius_arcsec!=2.:raise ValueError('invalid locked 2-arcsec coordinate request')
+    fs=_get_fs();base=f'{BUCKET}/ztf/enhanced/dr24/objects/hats/ztf_dr24_objects-hats'
+    bound=(radius_arcsec+0.00005)/3600
+    by_file:dict[str,list[tuple[str,float,float,float]]]={}
+    results={str(sid):[] for sid,_,_ in stars}
+    seen={str(sid):set() for sid,_,_ in stars}
+    failed:dict[str,Exception]={}
+    for sid,ra,dec in stars:
+        sid=str(sid);ra=float(ra);dec=float(dec)
+        if not (0<=ra<360 and -90<=dec<=90):
+            failed[sid]=ValueError('invalid locked coordinate');continue
+        ra_bound=bound/max(1e-12,math.cos(math.radians(min(90.,abs(dec)+bound))))
+        try:
+            for name in cone_files(fs,base,ra,dec,radius_arcsec):
+                by_file.setdefault(name,[]).append((sid,ra,dec,ra_bound))
+        except Exception as exc:
+            failed[sid]=exc
+    for name in sorted(by_file):
+        targets=[t for t in by_file[name] if t[0] not in failed]
+        if not targets:continue
+        dec_lo=min(d-bound for _,_,d,_ in targets);dec_hi=max(d+bound for _,_,d,_ in targets)
+        try:
+            info=_cached_info(fs,name)
+            with fs.open(name,'rb',block_size=1024*1024,cache_type='none') as f:
+                pf=pq.ParquetFile(f,pre_buffer=False)
+                for rg in range(pf.num_row_groups):
+                    for batch in pf.iter_batches(batch_size=65536,row_groups=[rg],columns=OBJECT_COLUMNS,use_threads=False):
+                        decs=batch.column(batch.schema.get_field_index('dec')).to_numpy(zero_copy_only=False).astype(float)
+                        dec_mask=(decs>=dec_lo)&(decs<=dec_hi)
+                        if not dec_mask.any():continue
+                        sub=batch.filter(dec_mask)
+                        sub_ras=sub.column(sub.schema.get_field_index('ra')).to_numpy(zero_copy_only=False).astype(float)
+                        sub_decs=sub.column(sub.schema.get_field_index('dec')).to_numpy(zero_copy_only=False).astype(float)
+                        for sid,ra,dec,ra_bound in targets:
+                            coarse=(np.abs(sub_decs-dec)<=bound)&(np.abs((sub_ras-ra+180)%360-180)<=ra_bound)
+                            if not coarse.any():continue
+                            for row in sub.filter(coarse).to_pylist():
+                                ora=float(row['ra']);odec=float(row['dec'])
+                                if separation_arcsec(ra,dec,ora,odec)>radius_arcsec+0.00005:continue
+                                oid=exact_id(row['oid']);band=str(row['filtercode'])
+                                if oid in seen[sid] or band not in BAND_BY_FILTER.values():
+                                    raise ValueError(f'duplicate or invalid HATS object metadata for {sid}')
+                                seen[sid].add(oid)
+                                results[sid].append(dict(oid=oid,ra=ora,dec=odec,filtercode=band,parquet_parent=dict(path=name,row_group=rg,etag=info.get('ETag'),size=info.get('size'))))
+        except Exception as exc:
+            for sid,_,_,_ in targets:failed[sid]=exc
+    out={sid:sorted(rows,key=lambda r:int(r['oid'])) for sid,rows in results.items() if sid not in failed}
+    return out,failed
+
+
+def fetch_in_cones(targets,radius_arcsec=2.):
+    """Scan each unique HATS light-curve Parquet file once across a batch of locked cones."""
+    radius_arcsec=float(radius_arcsec)
+    if radius_arcsec!=2.:raise ValueError('invalid locked 2-arcsec coordinate request')
+    import pyarrow as pa,pyarrow.compute as pc,pyarrow.parquet as pq
+    fs=_get_fs();base=f'{BUCKET}/{PREFIX}/ztf_dr24_lc-hats'
+    by_file:dict[str,list[tuple[str,list[str]]]]={}
+    results={str(sid):{} for sid,_,_,_ in targets}
+    failed:dict[str,Exception]={}
+    oid_owner:dict[str,str]={}
+    for sid,ra,dec,object_ids in targets:
+        sid=str(sid);ra=float(ra);dec=float(dec)
+        try:
+            ids,_=exact_query_ids(object_ids)
+            if not ids:continue
+            for oid in ids:
+                if oid in oid_owner and oid_owner[oid]!=sid:
+                    raise ValueError(f'ambiguous OID {oid} across sources')
+                oid_owner[oid]=sid
+            for name in cone_files(fs,base,ra,dec,radius_arcsec):
+                by_file.setdefault(name,[]).append((sid,ids))
+        except Exception as exc:
+            failed[sid]=exc
+    for name in sorted(by_file):
+        file_targets=[(sid,ids) for sid,ids in by_file[name] if sid not in failed]
+        if not file_targets:continue
+        file_oids={oid:sid for sid,ids in file_targets for oid in ids}
+        wanted=pa.array([int(oid) for oid in sorted(file_oids,key=int)],type=pa.int64())
+        try:
+            info=_cached_info(fs,name)
+            with fs.open(name,'rb',block_size=1024*1024,cache_type='none') as f:
+                pf=pq.ParquetFile(f,pre_buffer=False)
+                for rg in range(pf.num_row_groups):
+                    oid_col=pf.read_row_group(rg,columns=['objectid'],use_threads=False)['objectid']
+                    match=oid_col.filter(pc.is_in(oid_col,value_set=wanted)).to_pylist()
+                    if not match:continue
+                    if len(match)!=len(set(match)):raise ValueError('duplicate HATS OID in row group')
+                    remaining=set(match)
+                    for batch in pf.iter_batches(batch_size=1024,row_groups=[rg],columns=COLUMNS,use_threads=False):
+                        hit=batch.filter(pc.is_in(batch.column(batch.schema.get_field_index('objectid')),value_set=wanted))
+                        for row in hit.to_pylist():
+                            oid=exact_id(row['objectid'])
+                            sid=file_oids[oid]
+                            if oid in results[sid]:raise ValueError(f'duplicate HATS OID {oid}')
+                            nested=row['lightcurve']
+                            names=('hmjd','mag','magerr','catflags')
+                            if not isinstance(nested,dict) or not all(k in nested for k in names) or len({len(nested[k]) for k in names})!=1:
+                                raise ValueError(f'HATS nested schema/count mismatch {oid}')
+                            row['lightcurve']=[dict(zip(names,v)) for v in zip(*(nested[k] for k in names))]
+                            record=checked_record(row,[oid])
+                            record['parquet_parent']=dict(path=name,row_group=rg,etag=info.get('ETag'),size=info.get('size'))
+                            results[sid][oid]=record;remaining.remove(int(oid))
+                        if not remaining:break
+                    if remaining:raise ValueError('HATS metadata/lightcurve row group mismatch')
+        except Exception as exc:
+            for sid,_ in file_targets:failed[sid]=exc
+    out={sid:recs for sid,recs in results.items() if sid not in failed}
+    return out,failed
+
+
 def records_from_frame(frame,ids):
     """Check exact IDs, band and nested epoch counts before materialization."""
     result={}
@@ -222,6 +336,20 @@ def hmjd_to_mjd(hmjd,ra,dec):
     return float(hmjd-correction.to_value(u.day))
 
 
+def hmjd_to_mjd_array(hmjds,ra,dec):
+    """Vectorized Astropy HMJD->UTC MJD conversion, matching scalar hmjd_to_mjd."""
+    from astropy import units as u
+    from astropy.coordinates import EarthLocation,SkyCoord
+    from astropy.time import Time
+    import numpy as np
+    arr=np.asarray(hmjds,dtype=float)
+    pos=SkyCoord(ra=float(ra)*u.deg,dec=float(dec)*u.deg,frame='icrs')
+    geocentre=EarthLocation.from_geocentric(0*u.m,0*u.m,0*u.m)
+    t=Time(arr+2400000.5,format='jd',scale='utc',location=geocentre)
+    correction=t.light_travel_time(pos,kind='heliocentric')
+    return (arr-correction.to_value(u.day)).tolist()
+
+
 def materialize_source(records,oid_meta,converter:Callable=hmjd_to_mjd):
     """Create Stage-B compatible opaque source bytes; raw nested HATS rows stay archived separately."""
     out=io.StringIO(newline='')
@@ -241,13 +369,29 @@ def materialize_source(records,oid_meta,converter:Callable=hmjd_to_mjd):
         dra=(obj['objra']-ora)*math.cos(math.radians((obj['objdec']+odec)/2))*3600
         ddec=(obj['objdec']-odec)*3600
         if math.hypot(dra,ddec)>2.00005:raise ValueError(f'HATS/TAP position mismatch for OID {oid}')
-        for i,e in enumerate(obj['lightcurve']):
-            try:
-                hmjd=float(e['hmjd'])
-                mjd=converter(hmjd,obj['objra'],obj['objdec'])
+        lc=obj['lightcurve']
+        mjd_vec=None
+        if converter is hmjd_to_mjd and lc:
+            valid_idx=[];valid_hmjd=[]
+            for i,e in enumerate(lc):
+                try:
+                    hv=float(e['hmjd'])
+                    if math.isfinite(hv):valid_idx.append(i);valid_hmjd.append(hv)
+                except (ValueError,TypeError,KeyError):
+                    pass
+            if valid_hmjd:
+                mjd_vec={i:(h,m) for i,h,m in zip(valid_idx,valid_hmjd,hmjd_to_mjd_array(valid_hmjd,obj['objra'],obj['objdec']))}
+        for i,e in enumerate(lc):
+            if mjd_vec is not None and i in mjd_vec:
+                hmjd,mjd=mjd_vec[i]
                 hjd_text=f'{hmjd+2400000.5:.8f}';mjd_text=f'{mjd:.10f}'
-            except (ValueError,TypeError,KeyError):
-                hjd_text='';mjd_text=''
+            else:
+                try:
+                    hmjd=float(e['hmjd'])
+                    mjd=converter(hmjd,obj['objra'],obj['objdec'])
+                    hjd_text=f'{hmjd+2400000.5:.8f}';mjd_text=f'{mjd:.10f}'
+                except (ValueError,TypeError,KeyError):
+                    hjd_text='';mjd_text=''
             try:mag_text=str(float(e['mag']))
             except (ValueError,TypeError,KeyError):mag_text=''
             try:me_text=str(float(e['magerr']))

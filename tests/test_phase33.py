@@ -241,6 +241,23 @@ class Phase33Tests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,'window-band OID/band missing'):
                 R.validate_batch_eligibility(cohort,pairs,wb.assign(ztf_oid='999'),exp,gate)
 
+    def test_prefetch_hats_batch_and_vectorized_materialize(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=pathlib.Path(d)
+            selected=[dict(field='N1',gaia_source_id='42',gaia_ra='10',gaia_dec='12'),dict(field='N1',gaia_source_id='43',gaia_ra='10.1',gaia_dec='12.1')]
+            objs={'42':[dict(oid='123',ra=10.,dec=12.,filtercode='zg')]}
+            recs={'42':{'123':dict(objectid='123',objra=10.,objdec=12.,filterid=1,nepochs=2,lightcurve=[dict(hmjd=59000.5,mag=15.0,magerr=0.02,catflags=0),dict(hmjd=59001.5,mag=15.1,magerr=0.03,catflags=0)])}}
+            with patch.object(U.H,'objects_in_cones',return_value=(objs,{'43':TimeoutError('miss')})), \
+                 patch.object(U.H,'object_payload',return_value=b'object batch parent'), \
+                 patch.object(U.H,'fetch_in_cones',return_value=(recs,{})), \
+                 patch.object(U.H,'hmjd_to_mjd_array',return_value=[59000.499,59001.499]) as vec_mock:
+                mapping=U.prefetch_hats_batch(root,'rnd1',selected)
+            vec_mock.assert_called_once()
+            self.assertEqual(mapping,[dict(source_id='42',oid='123',parent='rnd1_object_42_hats_batch')])
+            self.assertTrue((root/'raw_ztf'/'N1_42_ztf.response').is_file())
+            self.assertFalse((root/'raw_ztf'/'N1_43_ztf.response').exists())
+            self.assertEqual(V.lock_raw(root),3)
+
 if __name__=='__main__':
     unittest.main()
 

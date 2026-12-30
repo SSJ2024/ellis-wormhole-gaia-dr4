@@ -181,6 +181,62 @@ def retry_ztf(root,rnd,group,hats_first=False):
     return mapping
 
 
+def prefetch_hats_batch(root,rnd,selected):
+    """Scan unique HATS Parquet files once for all pending sources, preserving per-star receipts."""
+    direct=A.RawP28(root/'raw_ztf',offline=True)
+    bulk_dir=root/'raw_ztf_bulk';bulk_dir.mkdir(exist_ok=True)
+    pending=[m for m in selected if Z.existing(direct,m) is None]
+    if not pending:return []
+    print(f'[HATS-BATCH] Scanning objects for {len(pending)} pending sources...',flush=True)
+    obj_by_sid,obj_failed=H.objects_in_cones([(m['gaia_source_id'],float(m['gaia_ra']),float(m['gaia_dec'])) for m in pending])
+    mapping=[];lc_targets=[];meta_parents={};group_objects={};mapped={}
+    for m in pending:
+        sid=m['gaia_source_id'];ra=float(m['gaia_ra']);dec=float(m['gaia_dec'])
+        if sid in obj_failed:
+            print('HATS batch object cone unavailable',sid,repr(obj_failed[sid]),flush=True)
+            continue
+        rows=obj_by_sid[sid];ids=[r['oid'] for r in rows]
+        if not ids:continue
+        key=f'{rnd}_object_{sid}_hats_batch'
+        data=H.object_payload(rows,ra,dec)
+        pp=bulk_dir/(key+'.response')
+        pp.write_bytes(data)
+        pp.with_suffix('.json').write_text(json.dumps(dict(http=200,bytes=len(data),sha256=P.hashb(data),transport='IRSA_DR24_HATS_OBJECT_CONE',url=H.OBJECT_URI,request_data=dict(ra=ra,dec=dec,radius_arcsec=2.)),indent=2)+'\n')
+        meta_parents[sid]=(key,P.hashb(data));group_objects[sid]=rows;mapped[sid]=(m,ids)
+        lc_targets.append((sid,ra,dec,ids))
+    wanted=[o for _,_,_,ids in lc_targets for o in ids]
+    if len(wanted)!=len(set(wanted)):raise ValueError('ambiguous OID across sources')
+    if not lc_targets:return []
+    print(f'[HATS-BATCH] Scanning light curves for {len(lc_targets)} sources ({len(wanted)} OIDs)...',flush=True)
+    lc_by_sid,lc_failed=H.fetch_in_cones(lc_targets)
+    ok_n=0
+    for sid,ra,dec,ids in lc_targets:
+        if sid in lc_failed:
+            print('HATS batch LC cone unavailable',sid,repr(lc_failed[sid]),flush=True)
+            continue
+        recs=lc_by_sid.get(sid,{})
+        if not all(o in recs for o in ids):
+            print('HATS batch LC incomplete',sid,f'{len(recs)}/{len(ids)}',flush=True)
+            continue
+        key=f'{rnd}_hats_batch_lc_{sid}'
+        payload=H.raw_payload(recs,ids)
+        pp=bulk_dir/(key+'.response')
+        pp.write_bytes(payload)
+        pp.with_suffix('.json').write_text(json.dumps(dict(http=200,bytes=len(payload),sha256=P.hashb(payload),transport='IRSA_DR24_HATS_CONE_LC',url=H.URI,request_data=dict(ra=ra,dec=dec,radius_arcsec=2.,object_ids=ids)),indent=2)+'\n')
+        try:
+            m,_=mapped[sid]
+            object_meta={o:next(x for x in group_objects[sid] if x['oid']==o) for o in ids}
+            b,n=H.materialize_source(recs,object_meta)
+            parent_rows=sorted([(key,P.hashb(payload)),meta_parents[sid]])
+            put_view(root,'raw_ztf',f"{m['field']}_{sid}_ztf",b,dict(derived_from_bulk=key,parents=parent_rows,source_id=sid,oid_list=ids,transport='IRSA_DR24_HATS_S3',rows=n))
+            mapping.extend(dict(source_id=sid,oid=o,parent=meta_parents[sid][0]) for o in ids)
+            ok_n+=1
+        except Exception as e:
+            print('HATS batch materialize failed',sid,repr(e),flush=True)
+    print(f'[HATS-BATCH] Completed {ok_n}/{len(pending)} sources in single Parquet pass.',flush=True)
+    return mapping
+
+
 def run(root,rnd,workers=4,limit=None,hats_first=False):
     root=pathlib.Path(root)
     B28.verify_sha_lock(root,'STAGE_A_LOCK.sha256')
@@ -194,8 +250,12 @@ def run(root,rnd,workers=4,limit=None,hats_first=False):
             jobs=[ex.submit(retry_gaia,root,rnd,selected[i:i+2],k) for i in range(0,len(selected),2) for k in T.KINDS]
             for j in jobs:j.result()
     def ztf():
+        mapping=[]
+        if hats_first:
+            mapping.extend(prefetch_hats_batch(root,rnd,selected))
         with ThreadPoolExecutor(max_workers=workers) as ex:
-            return [r for group in ex.map(lambda g:retry_ztf(root,rnd,g,hats_first=hats_first),[selected[i:i+5] for i in range(0,len(selected),5)]) for r in group]
+            mapping.extend(r for group in ex.map(lambda g:retry_ztf(root,rnd,g,hats_first=hats_first),[selected[i:i+5] for i in range(0,len(selected),5)]) for r in group)
+        return mapping
     with ThreadPoolExecutor(max_workers=2) as ex:
         g=ex.submit(gaia); z=ex.submit(ztf);g.result();mapping=z.result()
     result=V.checkpoint(root);print(json.dumps(result,indent=2),flush=True)
