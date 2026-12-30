@@ -1,10 +1,10 @@
 {
-  "request_id": "wave1_batch_003_01",
+  "request_id": "wave1_batch_004_01",
   "wave": 1,
-  "batch": "batch_003",
+  "batch": "batch_004",
   "mode": "transport_and_search",
   "workers": 4,
   "score_workers": 4,
   "resume_run_id": "",
-  "commit_full_archive": false
+  "commit_full_archive": true
 }
