@@ -1,7 +1,7 @@
 name: Phase 33 sealed commissioning acquisition and validation
 on:
   pull_request:
-    types: [opened]
+    types: [opened, synchronize]
     branches: [main]
   workflow_dispatch:
 permissions:
@@ -34,7 +34,7 @@ jobs:
           with zipfile.ZipFile('/tmp/phase33-b.zip') as z:
               z.extractall(os.environ['ROOT'])
           PY
-          (cd "$ROOT" && sha256sum -c STAGE_A_LOCK.sha256)
+          (cd "$ROOT" && sha256sum -c CHECKPOINT_SHA256.txt STAGE_A_LOCK.sha256)
           python tests/test_phase33.py
       - name: Resume every locked target, no real signal scoring
         timeout-minutes: 150

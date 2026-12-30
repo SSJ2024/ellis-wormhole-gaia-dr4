@@ -59,6 +59,8 @@ def retrieve(out,cohort,offline=False,workers=4):
         ids=[m['gaia_source_id'] for m in group];tag,allow=KINDS[kind]
         uri=bulk_url(ids,kind)
         data,info=bulk.get(key,uri,timeout=90,accept='application/zip,text/csv,*/*')
+        if info.get('http') in (None,429,502,503,504):
+            key=key+'_r1';data,info=bulk.get(key,uri,timeout=90,accept='application/zip,text/csv,*/*')
         if info.get('http')==200 and not info.get('error'):
             try:
                 parts=split_payload(data,ids,allow)
@@ -77,18 +79,21 @@ def retrieve(out,cohort,offline=False,workers=4):
         rows,st=B30.fetch_gaia_epoch(direct,m['field'],sid,kind,allow)
         # Explicit status of complete product; no measured column parsed.
         return {'source_id':sid,'kind':kind,'transport':'PER_ID_FALLBACK','status':st,'parent_key':''}
+    jobs=[];fallback=[]
     for kind in KINDS:
         start=2 if supported[kind] else 0
-        todo=[]
-        for i in range(start,len(cohort),25):
-            group=cohort[i:i+25]
-            if supported[kind]:
-                d,ok=batch(group,f'bulk_{KINDS[kind][0]}_{i:05}',kind);decisions.extend(d)
-                if ok:continue
-            todo.extend(group)
-        # If bulk is rejected, direct fallback for this immutable cohort.
-        with ThreadPoolExecutor(max_workers=workers) as ex:
-            decisions.extend(ex.map(lambda m:work(m,kind),todo))
+        for i in range(start,len(cohort),10):
+            group=cohort[i:i+10]
+            if supported[kind]:jobs.append((group,f'bulk10_{KINDS[kind][0]}_{i:05}',kind))
+            else:fallback.extend((m,kind) for m in group)
+    def run_bulk(job):
+        group,key,kind=job
+        d,ok=batch(group,key,kind)
+        return d,[] if ok else [(m,kind) for m in group]
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        for d,miss in ex.map(run_bulk,jobs):decisions.extend(d);fallback.extend(miss)
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        decisions.extend(ex.map(lambda mk:work(*mk),fallback))
     P.csv_write(out/'gaia_transport.csv',decisions,['source_id','kind','transport','status','parent_key'])
     return decisions
 

@@ -47,6 +47,6 @@ jobs:
           with zipfile.ZipFile('/tmp/phase33-b.zip') as z:
               z.extractall('/tmp/phase33-b')
           PY
-          (cd /tmp/phase33-b && sha256sum -c STAGE_A_LOCK.sha256)
+          (cd /tmp/phase33-b && sha256sum -c CHECKPOINT_SHA256.txt STAGE_A_LOCK.sha256)
           python 02_code/phase33_receipts.py --out /tmp/phase33-b
           cmp /tmp/phase33-b/partial_transport_summary.json 03_validation/phase33/checkpoint/partial_transport_summary.json

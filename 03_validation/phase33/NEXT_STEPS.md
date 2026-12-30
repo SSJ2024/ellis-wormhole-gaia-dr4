@@ -1,7 +1,7 @@
 # Phase 33 continuation — DO NOT restart Phase 32 or change the gate
 Current branch: phase33-northern-bulk. Base v0.32.0; Phase33 is NOT COMPLETE. Read PROTOCOL.md, TRANSPORT_ADDENDUM*.md, REPORT.md and checkpoint/partial_transport_summary.json. All older seals remain unchanged. No candidate discovery. Combined searched N=212, zero survivors. The N=1000 and N=2995 milestones require respectively 788 and 2783 additional unique *fully evaluated* isolated stars, not mere enrollment.
 
-1. Inspect the open Phase33 PR and Actions run "Phase 33 sealed commissioning acquisition and validation". If it produced an artifact, download it, verify CHECKPOINT_SHA256.txt, verify roots and exact cohort, ingest the newest artifact rather than replaying already completed receipt or fit jobs. A workflow run is neither a result nor a release. A failed/timeout run yields an artifact when possible; recover that before retry. If an artifact expires, restore the checked-in checkpoint below.
+1. Inspect the open Phase33 PR and Actions run "Phase 33 sealed commissioning acquisition and validation". Do not push a new PR commit while its commissioning job is still running; synchronize triggers the workflow again. If it produced an artifact, download it, verify CHECKPOINT_SHA256.txt, verify roots and exact cohort, ingest the newest artifact rather than replaying already completed receipt or fit jobs. A workflow run is neither a result nor a release. A failed/timeout run yields an artifact when possible; recover that before retry. If an artifact expires, restore the checked-in checkpoint below.
 2. Clean checkout the Phase33 branch. Restore the exact checkpoint from repo root:
 
        cd 03_validation/phase33/checkpoint
