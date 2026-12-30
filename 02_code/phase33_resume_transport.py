@@ -249,7 +249,7 @@ def run(root,rnd,workers=4,limit=None,hats_first=False):
     def gaia():
         t0=_t.monotonic()
         with ThreadPoolExecutor(max_workers=workers) as ex:
-            jobs=[ex.submit(retry_gaia,root,rnd,selected[i:i+10],k) for i in range(0,len(selected),10) for k in T.KINDS]
+            jobs=[ex.submit(retry_gaia,root,rnd,selected[i:i+2],k) for i in range(0,len(selected),2) for k in T.KINDS]
             for j in jobs:j.result()
         print(f'[TIMING] gaia bulk complete in {_t.monotonic()-t0:.1f}s',flush=True)
     def ztf():
