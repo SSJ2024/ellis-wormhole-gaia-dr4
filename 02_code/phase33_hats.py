@@ -4,6 +4,7 @@ import csv
 import io
 import json
 import math
+import threading
 from numbers import Integral
 from importlib.metadata import version
 from typing import Callable
@@ -15,6 +16,31 @@ OBJECT_URI=f's3://{BUCKET}/ztf/enhanced/dr24/objects/hats'
 OBJECT_COLUMNS=['oid','ra','dec','filtercode']
 COLUMNS=['objectid','objra','objdec','filterid','nepochs','lightcurve']
 BAND_BY_FILTER={1:'zg',2:'zr',3:'zi'}
+
+_META_LOCK=threading.Lock()
+_FS_LOCAL=threading.local()
+_PARTITIONS_CACHE:dict[str,tuple[int,list[dict]]]= {}
+_STEM_FILES_CACHE:dict[str,list[str]]={}
+_FILE_INFO_CACHE:dict[str,dict]={}
+
+
+def _get_fs():
+    import s3fs
+    fs=getattr(_FS_LOCAL,'fs',None)
+    if fs is None:
+        fs=s3fs.S3FileSystem(anon=True)
+        _FS_LOCAL.fs=fs
+    return fs
+
+
+def _cached_info(fs,name):
+    with _META_LOCK:
+        info=_FILE_INFO_CACHE.get(name)
+    if info is None:
+        info=fs.info(name)
+        with _META_LOCK:
+            _FILE_INFO_CACHE[name]=info
+    return info
 
 
 def exact_id(value):
@@ -33,15 +59,15 @@ def separation_arcsec(ra1,dec1,ra2,dec2):
 
 def objects_in_cone(ra,dec,radius_arcsec=2.):
     """Independent DR24 object-table cone. No TAP, light curves or signal summaries."""
-    import s3fs,pyarrow.parquet as pq,numpy as np
+    import pyarrow.parquet as pq,numpy as np
     radius_arcsec=float(radius_arcsec);ra=float(ra);dec=float(dec)
     if not (0<=ra<360 and -90<=dec<=90 and radius_arcsec==2.):
         raise ValueError('invalid locked 2-arcsec coordinate request')
-    fs=s3fs.S3FileSystem(anon=True);base=f'{BUCKET}/ztf/enhanced/dr24/objects/hats/ztf_dr24_objects-hats'
+    fs=_get_fs();base=f'{BUCKET}/ztf/enhanced/dr24/objects/hats/ztf_dr24_objects-hats'
     result=[];seen=set();bound=(radius_arcsec+0.00005)/3600
     ra_bound=bound/max(1e-12,math.cos(math.radians(min(90.,abs(dec)+bound))))
     for name in cone_files(fs,base,ra,dec,radius_arcsec):
-        info=fs.info(name)
+        info=_cached_info(fs,name)
         with fs.open(name,'rb',block_size=1024*1024,cache_type='none') as f:
             pf=pq.ParquetFile(f,pre_buffer=False)
             for rg in range(pf.num_row_groups):
@@ -92,16 +118,28 @@ def cone_files(fs,base,ra,dec,radius_arcsec):
     from astropy import units as u
     from astropy.coordinates import Longitude,Latitude
     import cdshealpix
-    with fs.open(base+'/partition_info.csv','rb') as f:
-        partitions=list(csv.DictReader(io.StringIO(f.read().decode())))
-    depth=max(int(p['Norder']) for p in partitions)
+    with _META_LOCK:
+        cached=_PARTITIONS_CACHE.get(base)
+    if cached is None:
+        with fs.open(base+'/partition_info.csv','rb') as f:
+            partitions=list(csv.DictReader(io.StringIO(f.read().decode())))
+        depth=max(int(p['Norder']) for p in partitions)
+        with _META_LOCK:
+            _PARTITIONS_CACHE[base]=(depth,partitions)
+    else:
+        depth,partitions=cached
     pixels,_,_=cdshealpix.cone_search(Longitude(ra*u.deg),Latitude(dec*u.deg),radius_arcsec*u.arcsec,depth,flat=True)
     selected=[p for p in partitions if any(int(pixel)>>(2*(depth-int(p['Norder'])))==int(p['Npix']) for pixel in pixels)]
     for partition in selected:
         stem=f"{base}/dataset/Norder={partition['Norder']}/Dir={partition['Dir']}/Npix={partition['Npix']}"
-        files=[name for name in fs.find(stem) if name.endswith('.parquet')]
-        if not files:raise ValueError(f'HATS partition unavailable: {stem}')
-        yield from sorted(files)
+        with _META_LOCK:
+            files=_STEM_FILES_CACHE.get(stem)
+        if files is None:
+            files=sorted(name for name in fs.find(stem) if name.endswith('.parquet'))
+            if not files:raise ValueError(f'HATS partition unavailable: {stem}')
+            with _META_LOCK:
+                _STEM_FILES_CACHE[stem]=files
+        yield from files
 
 
 def fetch_in_cone(ra,dec,object_ids,radius_arcsec=2.):
@@ -111,11 +149,11 @@ def fetch_in_cone(ra,dec,object_ids,radius_arcsec=2.):
     if not (0<=ra<360 and -90<=dec<=90 and radius_arcsec==2.):
         raise ValueError('invalid locked 2-arcsec coordinate request')
     if not ids:return {}
-    import s3fs,pyarrow as pa,pyarrow.compute as pc,pyarrow.parquet as pq
-    fs=s3fs.S3FileSystem(anon=True);base=f'{BUCKET}/{PREFIX}/ztf_dr24_lc-hats'
+    import pyarrow as pa,pyarrow.compute as pc,pyarrow.parquet as pq
+    fs=_get_fs();base=f'{BUCKET}/{PREFIX}/ztf_dr24_lc-hats'
     wanted=pa.array([int(oid) for oid in ids],type=pa.int64());result={}
     for name in cone_files(fs,base,ra,dec,radius_arcsec):
-            info=fs.info(name)
+            info=_cached_info(fs,name)
             with fs.open(name,'rb',block_size=1024*1024,cache_type='none') as f:
                 pf=pq.ParquetFile(f,pre_buffer=False)
                 for rg in range(pf.num_row_groups):
