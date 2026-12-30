@@ -245,16 +245,20 @@ def run(root,rnd,workers=4,limit=None,hats_first=False):
     cohort=list(csv.DictReader((root/'cohort_lock.csv').open()))
     selected=cohort[:limit] if limit else cohort
     # The two archives can run concurrently, each bounded to four workers.
+    import time as _t
     def gaia():
+        t0=_t.monotonic()
         with ThreadPoolExecutor(max_workers=workers) as ex:
-            jobs=[ex.submit(retry_gaia,root,rnd,selected[i:i+2],k) for i in range(0,len(selected),2) for k in T.KINDS]
+            jobs=[ex.submit(retry_gaia,root,rnd,selected[i:i+10],k) for i in range(0,len(selected),10) for k in T.KINDS]
             for j in jobs:j.result()
+        print(f'[TIMING] gaia bulk complete in {_t.monotonic()-t0:.1f}s',flush=True)
     def ztf():
-        mapping=[]
+        t0=_t.monotonic();mapping=[]
         if hats_first:
             mapping.extend(prefetch_hats_batch(root,rnd,selected))
         with ThreadPoolExecutor(max_workers=workers) as ex:
             mapping.extend(r for group in ex.map(lambda g:retry_ztf(root,rnd,g,hats_first=hats_first),[selected[i:i+5] for i in range(0,len(selected),5)]) for r in group)
+        print(f'[TIMING] ztf transport complete in {_t.monotonic()-t0:.1f}s',flush=True)
         return mapping
     with ThreadPoolExecutor(max_workers=2) as ex:
         g=ex.submit(gaia); z=ex.submit(ztf);g.result();mapping=z.result()
