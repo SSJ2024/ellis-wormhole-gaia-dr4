@@ -1,0 +1,193 @@
+[RAW] G043p14_parent_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G053p14_parent_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G043p14_parent_sync_r1: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G043p14_parent_uws_create: http=200 bytes=3317 err=
+[RAW] G043p14_parent_uws_phase00: http=200 bytes=9 err=
+[RAW] G053p14_parent_sync_r1: http=200 bytes=222303 err=
+[RAW] G043p14_parent_uws_phase01: http=200 bytes=9 err=
+[RAW] G053p14_count_sync: http=200 bytes=7 err=
+[RAW] G053p14_b000_flags_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G053p14_b000_flags_sync_r1: http=200 bytes=1552 err=
+[RAW] G043p14_parent_uws_result: http=200 bytes=205251 err=
+[RAW] G053p14_b000_neighbors_sync: http=200 bytes=35709 err=
+[RAW] G043p14_count_sync: http=200 bytes=7 err=
+[RAW] G053p14_b000_neighbors_count_sync: http=200 bytes=6 err=
+[RAW] G043p14_b000_flags_sync: http=200 bytes=1552 err=
+[RAW] G053p14_b001_flags_sync: http=200 bytes=1552 err=
+[RAW] G053p14_b001_neighbors_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G043p14_b000_neighbors_sync: http=200 bytes=44532 err=
+[RAW] G043p14_b000_neighbors_count_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G043p14_b000_neighbors_count_sync_r1: http=200 bytes=6 err=
+[RAW] G053p14_b001_neighbors_sync_r1: http=200 bytes=39174 err=
+[RAW] G043p14_b001_flags_sync: http=200 bytes=1552 err=
+[RAW] G043p14_b001_neighbors_sync: http=200 bytes=44653 err=
+[RAW] G053p14_b001_neighbors_count_sync: http=200 bytes=6 err=
+[RAW] G043p14_b001_neighbors_count_sync: http=200 bytes=6 err=
+[RAW] G053p14_b002_flags_sync: http=200 bytes=1552 err=
+[RAW] G043p14_b002_flags_sync: http=200 bytes=1552 err=
+[RAW] G053p14_b002_neighbors_sync: http=200 bytes=36748 err=
+[RAW] G043p14_b002_neighbors_sync: http=200 bytes=44601 err=
+[RAW] G053p14_b002_neighbors_count_sync: http=200 bytes=6 err=
+[RAW] G043p14_b002_neighbors_count_sync: http=200 bytes=6 err=
+[RAW] G053p14_b003_flags_sync: http=200 bytes=1552 err=
+[RAW] G043p14_b003_flags_sync: http=200 bytes=1552 err=
+[RAW] G043p14_b003_neighbors_sync: http=200 bytes=42814 err=
+[RAW] G053p14_b003_neighbors_sync: http=200 bytes=38179 err=
+[RAW] G043p14_b003_neighbors_count_sync: http=200 bytes=6 err=
+[RAW] G053p14_b003_neighbors_count_sync: http=200 bytes=6 err=
+[RAW] G043p14_b004_flags_sync: http=200 bytes=1552 err=
+[RAW] G053p14_b004_flags_sync: http=200 bytes=1552 err=
+[RAW] G053p14_b004_neighbors_sync: http=200 bytes=39884 err=
+[RAW] G043p14_b004_neighbors_sync: http=200 bytes=44993 err=
+[RAW] G053p14_b004_neighbors_count_sync: http=200 bytes=6 err=
+[RAW] G053p14_nss_q145_000_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G053p14_nss_q145_000_sync_r1: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G043p14_b004_neighbors_count_sync: http=200 bytes=6 err=
+[RAW] G043p14_b005_flags_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G053p14_nss_q145_000_uws_create: http=200 bytes=4378 err=
+[RAW] G053p14_nss_q145_000_uws_phase00: http=200 bytes=9 err=
+[RAW] G043p14_b005_flags_sync_r1: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G043p14_b005_flags_uws_create: http=200 bytes=3381 err=
+[RAW] G043p14_b005_flags_uws_phase00: http=200 bytes=9 err=
+[RAW] G053p14_nss_q145_000_uws_phase01: http=200 bytes=9 err=
+[RAW] G053p14_nss_q145_000_uws_result: http=200 bytes=206 err=
+[RAW] G053p14_nss_q145_001_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G043p14_b005_flags_uws_phase01: http=200 bytes=9 err=
+[RAW] G043p14_b005_flags_uws_result: http=200 bytes=1552 err=
+[RAW] G053p14_nss_q145_001_sync_r1: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G053p14_nss_q145_001_uws_create: http=200 bytes=3278 err=
+[RAW] G053p14_nss_q145_001_uws_phase00: http=200 bytes=9 err=
+[RAW] G043p14_b005_neighbors_sync: http=200 bytes=45455 err=
+[RAW] G043p14_b005_neighbors_count_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G053p14_nss_q145_001_uws_phase01: http=200 bytes=9 err=
+[RAW] G053p14_nss_q145_001_uws_result: http=200 bytes=96 err=
+G053p14 parent 1372 enrolled 145 quota 145
+[RAW] G063p14_parent_sync: http=200 bytes=215813 err=
+[RAW] G043p14_b005_neighbors_count_sync_r1: http=200 bytes=6 err=
+[RAW] G063p14_count_sync: http=200 bytes=7 err=
+[RAW] G063p14_b000_flags_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G043p14_nss_q145_000_sync: http=200 bytes=250 err=
+[RAW] G063p14_b000_flags_sync_r1: http=200 bytes=1552 err=
+[RAW] G043p14_nss_q145_001_sync: http=200 bytes=118 err=
+G043p14 parent 1268 enrolled 145 quota 145
+G043p14 OK
+G053p14 OK
+[RAW] G063p14_b000_neighbors_sync: http=200 bytes=29614 err=
+[RAW] G063p14_b000_neighbors_count_sync: http=200 bytes=6 err=
+[RAW] G063p14_b001_flags_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G073p14_parent_sync: http=200 bytes=196362 err=
+[RAW] G063p14_b001_flags_sync_r1: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G063p14_b001_flags_uws_create: http=200 bytes=3381 err=
+[RAW] G073p14_count_sync: http=200 bytes=7 err=
+[RAW] G063p14_b001_flags_uws_phase00: http=200 bytes=9 err=
+[RAW] G073p14_b000_flags_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G063p14_b001_flags_uws_phase01: http=200 bytes=9 err=
+[RAW] G073p14_b000_flags_sync_r1: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G063p14_b001_flags_uws_result: http=200 bytes=1552 err=
+[RAW] G063p14_b001_neighbors_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G073p14_b000_flags_uws_create: http=200 bytes=4854 err=
+[RAW] G073p14_b000_flags_uws_phase00: http=200 bytes=9 err=
+[RAW] G063p14_b001_neighbors_sync_r1: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G063p14_b001_neighbors_uws_create: http=200 bytes=7002 err=
+[RAW] G063p14_b001_neighbors_uws_phase00: http=200 bytes=9 err=
+[RAW] G073p14_b000_flags_uws_phase01: http=200 bytes=9 err=
+[RAW] G073p14_b000_flags_uws_result: http=200 bytes=1552 err=
+[RAW] G073p14_b000_neighbors_sync: http=200 bytes=27451 err=
+[RAW] G063p14_b001_neighbors_uws_phase01: http=200 bytes=9 err=
+[RAW] G063p14_b001_neighbors_uws_result: http=200 bytes=27500 err=
+[RAW] G073p14_b000_neighbors_count_sync: http=200 bytes=6 err=
+[RAW] G063p14_b001_neighbors_count_sync: http=200 bytes=6 err=
+[RAW] G063p14_b002_flags_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G073p14_b001_flags_sync: http=200 bytes=1552 err=
+[RAW] G073p14_b001_neighbors_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G063p14_b002_flags_sync_r1: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G063p14_b002_flags_uws_create: http=200 bytes=3381 err=
+[RAW] G063p14_b002_flags_uws_phase00: http=200 bytes=9 err=
+[RAW] G063p14_b002_flags_uws_phase01: http=200 bytes=9 err=
+[RAW] G063p14_b002_flags_uws_result: http=200 bytes=1552 err=
+[RAW] G073p14_b001_neighbors_sync_r1: http=200 bytes=27114 err=
+[RAW] G073p14_b001_neighbors_count_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G063p14_b002_neighbors_sync: http=200 bytes=30704 err=
+[RAW] G073p14_b001_neighbors_count_sync_r1: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G063p14_b002_neighbors_count_sync: http=200 bytes=6 err=
+[RAW] G073p14_b001_neighbors_count_uws_create: http=200 bytes=6900 err=
+[RAW] G073p14_b001_neighbors_count_uws_phase00: http=200 bytes=9 err=
+[RAW] G063p14_b003_flags_sync: http=200 bytes=1552 err=
+[RAW] G063p14_b003_neighbors_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G073p14_b001_neighbors_count_uws_phase01: http=200 bytes=9 err=
+[RAW] G073p14_b001_neighbors_count_uws_result: http=200 bytes=6 err=
+[RAW] G063p14_b003_neighbors_sync_r1: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G063p14_b003_neighbors_uws_create: http=200 bytes=6993 err=
+[RAW] G063p14_b003_neighbors_uws_phase00: http=200 bytes=9 err=
+[RAW] G073p14_b002_flags_sync: http=200 bytes=1552 err=
+[RAW] G063p14_b003_neighbors_uws_phase01: http=200 bytes=9 err=
+[RAW] G073p14_b002_neighbors_sync: http=200 bytes=27380 err=
+[RAW] G063p14_b003_neighbors_uws_result: http=200 bytes=31593 err=
+[RAW] G073p14_b002_neighbors_count_sync: http=200 bytes=6 err=
+[RAW] G073p14_b003_flags_sync: http=None bytes=0 err=RemoteDisconnected('Remote end closed connection without response')
+[RAW] G063p14_b003_neighbors_count_sync: http=200 bytes=6 err=
+[RAW] G063p14_b004_flags_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G073p14_b003_flags_sync_r1: http=200 bytes=1552 err=
+[RAW] G063p14_b004_flags_sync_r1: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G073p14_b003_neighbors_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G063p14_b004_flags_uws_create: http=200 bytes=3381 err=
+[RAW] G063p14_b004_flags_uws_phase00: http=200 bytes=9 err=
+[RAW] G073p14_b003_neighbors_sync_r1: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G073p14_b003_neighbors_uws_create: http=200 bytes=7002 err=
+[RAW] G073p14_b003_neighbors_uws_phase00: http=200 bytes=9 err=
+[RAW] G063p14_b004_flags_uws_phase01: http=200 bytes=9 err=
+[RAW] G073p14_b003_neighbors_uws_phase01: http=200 bytes=9 err=
+[RAW] G063p14_b004_flags_uws_result: http=200 bytes=1552 err=
+[RAW] G073p14_b003_neighbors_uws_result: http=200 bytes=25834 err=
+[RAW] G073p14_b003_neighbors_count_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G063p14_b004_neighbors_sync: http=200 bytes=30355 err=
+[RAW] G063p14_b004_neighbors_count_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G073p14_b003_neighbors_count_sync_r1: http=200 bytes=6 err=
+[RAW] G073p14_b004_flags_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G073p14_b004_flags_sync_r1: http=200 bytes=1552 err=
+[RAW] G063p14_b004_neighbors_count_sync_r1: http=None bytes=0 err=URLError(ConnectionResetError(104, 'Connection reset by peer'))
+[RAW] G073p14_b004_neighbors_sync: http=503 bytes=1151 err=HTTP Error 503: 503
+[RAW] G063p14_b004_neighbors_count_uws_create: http=200 bytes=6900 err=
+[RAW] G063p14_b004_neighbors_count_uws_phase00: http=200 bytes=9 err=
+[RAW] G073p14_b004_neighbors_sync_r1: http=200 bytes=24880 err=
+[RAW] G063p14_b004_neighbors_count_uws_phase01: http=200 bytes=9 err=
+[RAW] G073p14_b004_neighbors_count_sync: http=200 bytes=6 err=
+[RAW] G063p14_b004_neighbors_count_uws_result: http=200 bytes=6 err=
+[RAW] G073p14_nss_q145_000_sync: http=200 bytes=96 err=
+[RAW] G063p14_nss_q145_000_sync: http=200 bytes=118 err=
+[RAW] G073p14_nss_q145_001_sync: http=200 bytes=74 err=
+G073p14 parent 1215 enrolled 145 quota 145
+[RAW] G063p14_nss_q145_001_sync: http=200 bytes=96 err=
+G063p14 parent 1332 enrolled 145 quota 145
+G063p14 OK
+G073p14 OK
+{
+  "namespace": "phase33-northern-bulk-20261230",
+  "commissioning": false,
+  "wave": 1,
+  "quota_per_field": 145,
+  "field_status": {
+    "G043p14": "OK",
+    "G053p14": "OK",
+    "G063p14": "OK",
+    "G073p14": "OK"
+  },
+  "field_parent_counts": {
+    "G043p14": 1268,
+    "G053p14": 1372,
+    "G063p14": 1332,
+    "G073p14": 1215
+  },
+  "enrolled_total": 580,
+  "by_field": {
+    "G043p14": 145,
+    "G053p14": 145,
+    "G063p14": 145,
+    "G073p14": 145
+  },
+  "historical_exclusions": 3969,
+  "source_windows_locked": 57420,
+  "n_ruwe_gt_1p4": 16,
+  "n_nss_multiplicity": 37,
+  "ruwe_missing": 24
+}
