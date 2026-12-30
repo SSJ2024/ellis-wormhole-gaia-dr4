@@ -1,5 +1,8 @@
 name: Phase 33 northern bulk expansion
 on:
+  pull_request:
+    types: [opened, synchronize]
+    branches: [main]
   workflow_dispatch:
     inputs:
       wave:
@@ -49,55 +52,122 @@ concurrency:
   cancel-in-progress: false
 jobs:
   expand:
-    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'phase33-northern-bulk'
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref_name == 'phase33-northern-bulk') ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'phase33-northern-bulk' && github.actor != 'github-actions[bot]')
     runs-on: ubuntu-latest
     timeout-minutes: 330
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
-      WAVE: ${{ inputs.wave }}
-      BATCH: ${{ inputs.batch }}
-      MODE: ${{ inputs.mode }}
-      WORKERS: ${{ inputs.workers }}
-      SCORE_WORKERS: ${{ inputs.score_workers }}
-      RESUME_RUN_ID: ${{ inputs.resume_run_id }}
-      COMMIT_FULL_ARCHIVE: ${{ inputs.commit_full_archive }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: phase33-northern-bulk
 
+      - name: Load request parameters and enforce idempotency and stop-on-survivor guards
+        id: req
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, pathlib, re, sys
+          event = os.environ['GITHUB_EVENT_NAME']
+          exp = pathlib.Path('03_validation/phase33/expansion')
+          processed_file = exp / 'PROCESSED_REQUESTS.txt'
+          processed = set(processed_file.read_text().split()) if processed_file.is_file() else set()
+          if event == 'workflow_dispatch':
+              req = dict(
+                  request_id=f"dispatch_{os.environ['GITHUB_RUN_ID']}_{os.environ['GITHUB_RUN_ATTEMPT']}",
+                  wave=int(os.environ['IN_WAVE']),
+                  batch=os.environ['IN_BATCH'],
+                  mode=os.environ['IN_MODE'],
+                  workers=int(os.environ['IN_WORKERS']),
+                  score_workers=int(os.environ['IN_SCORE_WORKERS']),
+                  resume_run_id=os.environ['IN_RESUME_RUN_ID'],
+                  commit_full_archive=os.environ['IN_COMMIT_FULL'].lower() == 'true',
+              )
+          else:
+              req_file = exp / 'RUN_REQUEST.json'
+              if not req_file.is_file():
+                  with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+                      fh.write('should_run=false\n')
+                  print('No RUN_REQUEST.json present; skipping.')
+                  sys.exit(0)
+              req = json.loads(req_file.read_text())
+              rid = str(req['request_id']).strip()
+              if rid in processed:
+                  with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+                      fh.write('should_run=false\n')
+                  print(f'Request {rid} already processed; skipping.')
+                  sys.exit(0)
+          rid = str(req['request_id']).strip()
+          if not re.fullmatch(r'[A-Za-z0-9_.-]+', rid):
+              raise ValueError(f'Invalid request_id: {rid}')
+          wave = int(req['wave'])
+          if wave not in (0, 1, 2, 3, 4):
+              raise ValueError(f'Invalid wave: {wave}')
+          mode = str(req['mode'])
+          if mode not in ('stage_a_only', 'transport_and_search', 'transport_only', 'search_only'):
+              raise ValueError(f'Invalid mode: {mode}')
+          batch = str(req.get('batch', ''))
+          if mode != 'stage_a_only' and not re.fullmatch(r'batch_[0-9]{3}', batch):
+              raise ValueError(f'Invalid batch: {batch}')
+          workers = int(req.get('workers', 2))
+          if not (1 <= workers <= 4):
+              raise ValueError(f'Invalid workers: {workers} (PROTOCOL max 4)')
+          score_workers = int(req.get('score_workers', 4))
+          if not (1 <= score_workers <= 8):
+              raise ValueError(f'Invalid score_workers: {score_workers}')
+          resume = str(req.get('resume_run_id', '') or '')
+          if resume and not resume.isdigit():
+              raise ValueError(f'Invalid resume_run_id: {resume}')
+          commit_full = bool(req.get('commit_full_archive', True))
+          prog = exp / 'PROGRESS_SUMMARY.json'
+          if prog.is_file():
+              surv = json.loads(prog.read_text()).get('survivors_new', 0)
+              if surv != 0:
+                  raise RuntimeError(f'REFUSED: {surv} surviving candidate(s) recorded in PROGRESS_SUMMARY.json; pause expansion for review.')
+          with open(os.environ['GITHUB_ENV'], 'a') as env:
+              env.write(f"REQUEST_ID={rid}\n")
+              env.write(f"WAVE={wave}\n")
+              env.write(f"BATCH={batch}\n")
+              env.write(f"MODE={mode}\n")
+              env.write(f"WORKERS={workers}\n")
+              env.write(f"SCORE_WORKERS={score_workers}\n")
+              env.write(f"RESUME_RUN_ID={resume}\n")
+              env.write(f"COMMIT_FULL_ARCHIVE={'true' if commit_full else 'false'}\n")
+              env.write(f"WAVE_DIR=03_validation/phase33/expansion/wave_{wave:02d}\n")
+              env.write("WORK_DIR=/tmp/p33_work\n")
+              env.write("GATE_DIR=/tmp/phase33_gate\n")
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+              fh.write('should_run=true\n')
+              fh.write(f'wave={wave}\n')
+              fh.write(f'batch={batch}\n')
+              fh.write(f'mode={mode}\n')
+              fh.write(f'request_id={rid}\n')
+              fh.write(f'resume_run_id={resume}\n')
+          print('ACCEPTED REQUEST:', json.dumps(req))
+          PY
+        env:
+          IN_WAVE: ${{ inputs.wave }}
+          IN_BATCH: ${{ inputs.batch }}
+          IN_MODE: ${{ inputs.mode }}
+          IN_WORKERS: ${{ inputs.workers }}
+          IN_SCORE_WORKERS: ${{ inputs.score_workers }}
+          IN_RESUME_RUN_ID: ${{ inputs.resume_run_id }}
+          IN_COMMIT_FULL: ${{ inputs.commit_full_archive }}
+
       - uses: actions/setup-python@v5
+        if: steps.req.outputs.should_run == 'true'
         with:
           python-version: '3.12'
 
-      - run: pip install -r 02_code/requirements.txt
-
-      - name: Validate inputs and enforce stop-on-survivor guard
-        run: |
-          set -euo pipefail
-          if ! [[ "$WAVE" =~ ^[0-4]$ ]]; then
-            echo "Invalid wave: $WAVE" >&2; exit 1
-          fi
-          if [ "$MODE" != "stage_a_only" ] && ! [[ "$BATCH" =~ ^batch_[0-9]{3}$ ]]; then
-            echo "Invalid batch name: $BATCH" >&2; exit 1
-          fi
-          if [ -n "$RESUME_RUN_ID" ] && ! [[ "$RESUME_RUN_ID" =~ ^[0-9]+$ ]]; then
-            echo "Invalid resume_run_id: $RESUME_RUN_ID" >&2; exit 1
-          fi
-          if [ -f 03_validation/phase33/expansion/PROGRESS_SUMMARY.json ]; then
-            SURV=$(python -c "import json; print(json.load(open('03_validation/phase33/expansion/PROGRESS_SUMMARY.json')).get('survivors_new', 0))")
-            if [ "$SURV" != "0" ]; then
-              echo "REFUSED: $SURV surviving candidate(s) recorded in PROGRESS_SUMMARY.json; pause expansion for review." >&2
-              exit 1
-            fi
-          fi
-          WAVE_PAD=$(printf '%02d' "$WAVE")
-          echo "WAVE_DIR=03_validation/phase33/expansion/wave_${WAVE_PAD}" >> "$GITHUB_ENV"
-          echo "WORK_DIR=/tmp/p33_work" >> "$GITHUB_ENV"
-          echo "GATE_DIR=/tmp/phase33_gate" >> "$GITHUB_ENV"
+      - name: Install core dependencies
+        if: steps.req.outputs.should_run == 'true'
+        run: pip install -r 02_code/requirements.txt
 
       - name: Restore and verify immutable commissioning Stage C gate
+        if: steps.req.outputs.should_run == 'true'
         run: |
           set -euo pipefail
           (cd 03_validation/phase33/checkpoint && sha256sum -c SHA256SUMS.txt >/dev/null)
@@ -118,7 +188,7 @@ jobs:
           PY
 
       - name: Stage A — enroll and split wave (<=100 IDs per batch)
-        if: env.MODE == 'stage_a_only'
+        if: steps.req.outputs.should_run == 'true' && env.MODE == 'stage_a_only'
         run: |
           set -euo pipefail
           if [ -f "$WAVE_DIR/STAGE_A_LOCK.sha256" ]; then
@@ -152,17 +222,17 @@ jobs:
           (cd "$WAVE_DIR" && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
 
       - name: Upload Stage A wave artifact
-        if: env.MODE == 'stage_a_only' && !cancelled()
+        if: steps.req.outputs.should_run == 'true' && env.MODE == 'stage_a_only' && !cancelled()
         uses: actions/upload-artifact@v4
         with:
-          name: phase33-wave${{ inputs.wave }}-stage-a-${{ github.run_id }}-${{ github.run_attempt }}
+          name: phase33-wave${{ steps.req.outputs.wave }}-stage-a-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ env.WORK_DIR }}
           if-no-files-found: ignore
           retention-days: 90
           compression-level: 6
 
       - name: Prepare locked batch workspace
-        if: env.MODE != 'stage_a_only'
+        if: steps.req.outputs.should_run == 'true' && env.MODE != 'stage_a_only'
         run: |
           set -euo pipefail
           BATCH_LOCK_DIR="$WAVE_DIR/batches/$BATCH"
@@ -188,21 +258,21 @@ jobs:
           (cd "$WORK_DIR" && sha256sum -c STAGE_A_LOCK.sha256)
 
       - name: Resume partial artifact from specified run ID
-        if: env.MODE != 'stage_a_only' && env.RESUME_RUN_ID != ''
+        if: steps.req.outputs.should_run == 'true' && env.MODE != 'stage_a_only' && env.RESUME_RUN_ID != ''
         uses: actions/download-artifact@v4
         with:
-          name: phase33-wave${{ inputs.wave }}-${{ inputs.batch }}-sealed-${{ inputs.resume_run_id }}
-          run-id: ${{ inputs.resume_run_id }}
+          name: phase33-wave${{ steps.req.outputs.wave }}-${{ steps.req.outputs.batch }}-sealed-${{ steps.req.outputs.resume_run_id }}
+          run-id: ${{ steps.req.outputs.resume_run_id }}
           repository: ${{ github.repository }}
           github-token: ${{ github.token }}
           path: ${{ env.WORK_DIR }}
 
       - name: Install public ZTF HATS indexed transport
-        if: env.MODE == 'transport_only' || env.MODE == 'transport_and_search'
+        if: steps.req.outputs.should_run == 'true' && (env.MODE == 'transport_only' || env.MODE == 'transport_and_search')
         run: pip install "lsdb==0.10.4" s3fs astropy
 
       - name: Stage B — acquire Gaia bulk + ZTF HATS receipts and lock cadence
-        if: env.MODE == 'transport_only' || env.MODE == 'transport_and_search'
+        if: steps.req.outputs.should_run == 'true' && (env.MODE == 'transport_only' || env.MODE == 'transport_and_search')
         timeout-minutes: 150
         run: |
           set -euo pipefail
@@ -222,7 +292,7 @@ jobs:
           fi
 
       - name: Snapshot sealed acquisition checksums
-        if: env.MODE != 'stage_a_only' && always()
+        if: steps.req.outputs.should_run == 'true' && env.MODE != 'stage_a_only' && always()
         run: |
           if [ -n "${WORK_DIR:-}" ] && [ -d "$WORK_DIR" ]; then
             python 02_code/phase33_receipts.py --out "$WORK_DIR" >"$WORK_DIR/receipt_inventory.log" || true
@@ -230,17 +300,17 @@ jobs:
           fi
 
       - name: Upload sealed acquisition artifact
-        if: env.MODE != 'stage_a_only' && always()
+        if: steps.req.outputs.should_run == 'true' && env.MODE != 'stage_a_only' && always()
         uses: actions/upload-artifact@v4
         with:
-          name: phase33-wave${{ inputs.wave }}-${{ inputs.batch }}-sealed-${{ github.run_id }}
+          name: phase33-wave${{ steps.req.outputs.wave }}-${{ steps.req.outputs.batch }}-sealed-${{ github.run_id }}
           path: ${{ env.WORK_DIR }}
           if-no-files-found: ignore
           retention-days: 90
           compression-level: 6
 
       - name: Stage D — real-sky search reusing verified commissioning Stage C gate
-        if: env.MODE == 'transport_and_search' || env.MODE == 'search_only'
+        if: steps.req.outputs.should_run == 'true' && (env.MODE == 'transport_and_search' || env.MODE == 'search_only')
         timeout-minutes: 90
         run: |
           set -euo pipefail
@@ -250,7 +320,7 @@ jobs:
             --workers "$SCORE_WORKERS" 2>&1 | tee "$WORK_DIR/stage_d.log"
 
       - name: Package batch result and update cumulative progress ledger
-        if: env.MODE != 'stage_a_only' && always()
+        if: steps.req.outputs.should_run == 'true' && env.MODE != 'stage_a_only' && always()
         run: |
           set -euo pipefail
           if [ -z "${WORK_DIR:-}" ] || [ ! -d "$WORK_DIR" ]; then exit 0; fi
@@ -281,6 +351,7 @@ jobs:
           import json, os, pathlib
           res = pathlib.Path(os.environ['WAVE_DIR']) / 'results' / os.environ['BATCH']
           meta = dict(
+              request_id=os.environ['REQUEST_ID'],
               wave=int(os.environ['WAVE']),
               batch=os.environ['BATCH'],
               mode=os.environ['MODE'],
@@ -310,26 +381,31 @@ jobs:
           PY
 
       - name: Upload complete batch result artifact
-        if: env.MODE != 'stage_a_only' && always()
+        if: steps.req.outputs.should_run == 'true' && env.MODE != 'stage_a_only' && always()
         uses: actions/upload-artifact@v4
         with:
-          name: phase33-wave${{ inputs.wave }}-${{ inputs.batch }}-result-${{ github.run_id }}-${{ github.run_attempt }}
+          name: phase33-wave${{ steps.req.outputs.wave }}-${{ steps.req.outputs.batch }}-result-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ env.WORK_DIR }}
           if-no-files-found: ignore
           retention-days: 90
           compression-level: 6
 
-      - name: Commit checksummed expansion outputs to phase33-northern-bulk
-        if: always()
+      - name: Record processed request and commit checksummed expansion outputs
+        if: steps.req.outputs.should_run == 'true' && always()
         run: |
           set -euo pipefail
+          mkdir -p 03_validation/phase33/expansion
+          if [ -n "${REQUEST_ID:-}" ]; then
+            touch 03_validation/phase33/expansion/PROCESSED_REQUESTS.txt
+            if ! grep -Fxq "$REQUEST_ID" 03_validation/phase33/expansion/PROCESSED_REQUESTS.txt; then
+              echo "$REQUEST_ID" >> 03_validation/phase33/expansion/PROCESSED_REQUESTS.txt
+            fi
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -d 03_validation/phase33/expansion ]; then
-            git add 03_validation/phase33/expansion
-          fi
+          git add 03_validation/phase33/expansion
           if ! git diff --cached --quiet; then
-            git commit -m "Phase 33 expansion wave ${{ inputs.wave }} ${{ inputs.batch }} (${{ inputs.mode }}) [run ${{ github.run_id }}]"
+            git commit -m "Phase 33 expansion ${REQUEST_ID:-run} (wave ${WAVE:-?} ${BATCH:-} ${MODE:-}) [run ${{ github.run_id }}]"
             for attempt in 1 2 3; do
               if git push origin HEAD:refs/heads/phase33-northern-bulk; then break; fi
               if [ "$attempt" -eq 3 ]; then exit 1; fi
