@@ -1,9 +1,11 @@
 name: Phase 33 sealed commissioning acquisition and validation
 on:
-  pull_request:
-    types: [opened, synchronize]
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      confirm_rerun:
+        description: 'Completed commissioning run 52697801601 is archived. Type RERUN_COMMISSIONING to repeat it intentionally.'
+        required: true
+        type: string
 permissions:
   actions: read
   contents: write
@@ -12,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   commissioning:
-    if: (github.event_name == 'workflow_dispatch' && github.ref_name == 'phase33-northern-bulk') || (github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'phase33-northern-bulk')
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'phase33-northern-bulk' && inputs.confirm_rerun == 'RERUN_COMMISSIONING'
     runs-on: ubuntu-latest
     timeout-minutes: 330
     env:

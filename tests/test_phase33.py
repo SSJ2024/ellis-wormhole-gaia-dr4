@@ -218,6 +218,29 @@ class Phase33Tests(unittest.TestCase):
             self.assertEqual(sum(float(r['gaia_ruwe'] or 'nan')>1.4 for r in rows),4)
             self.assertEqual(sum(r['nss_multiplicity_flag'].lower()=='true' for r in rows),5)
 
+    def test_expansion_eligibility_and_aggregate_checks(self):
+        with tempfile.TemporaryDirectory() as d:
+            base=pathlib.Path(d);gate=base/'gate';exp=base/'exp';gate.mkdir();exp.mkdir()
+            valid=dict(field='G041p14',gaia_source_id='9000000000000000001',gaia_g_mag=14.5,gaia_l=41.0,gaia_b=14.0,gaia_dec=13.5,f_frac_16as=0.90,n_brighter_16as=0,n_nbr_2as=0)
+            pd.DataFrame([dict(gaia_source_id='9000000000000000002')]).to_csv(gate/'cohort_lock.csv',index=False)
+            cohort=pd.DataFrame([valid]).set_index('gaia_source_id')
+            cohort.index=cohort.index.astype(str)
+            pairs=pd.DataFrame([dict(gaia_source_id='9000000000000000001',ztf_oid='123',band='zg')])
+            wb=pd.DataFrame([dict(gaia_source_id='9000000000000000001',ztf_oid='123',band='zg')])
+            R.validate_batch_eligibility(cohort,pairs,wb,exp,gate)
+            with self.assertRaisesRegex(RuntimeError,'unsupported band'):
+                R.validate_batch_eligibility(cohort,pairs.assign(band='zx'),wb.assign(band='zx'),exp,gate)
+            with self.assertRaisesRegex(RuntimeError,'fails frozen Phase 33 eligibility'):
+                bad=cohort.copy();bad['f_frac_16as']=0.79
+                R.validate_batch_eligibility(bad,pairs,wb,exp,gate)
+            with self.assertRaisesRegex(RuntimeError,'overlaps commissioning cohort'):
+                ov=pd.DataFrame([dict(valid,gaia_source_id='9000000000000000002')]).set_index('gaia_source_id')
+                ov.index=ov.index.astype(str)
+                ov_p=pairs.assign(gaia_source_id='9000000000000000002')
+                R.validate_batch_eligibility(ov,ov_p,ov_p,exp,gate)
+            with self.assertRaisesRegex(RuntimeError,'window-band OID/band missing'):
+                R.validate_batch_eligibility(cohort,pairs,wb.assign(ztf_oid='999'),exp,gate)
+
 if __name__=='__main__':
     unittest.main()
 

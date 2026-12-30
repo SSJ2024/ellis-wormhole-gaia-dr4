@@ -55,6 +55,7 @@ def aggregate(roots):
         assert cs<=ids and ss<=ids and len(cs)==s['complete_searched_stars']
         # Cross-check the per-job score ledger, not the headline alone.
         rows=read_csv(d/'real_search'/'scores.csv')
+        assert len(rows)==s['full']['jobs']+s['windows']['jobs'],'scores.csv row count mismatch'
         flag_ids={r['gaia_source_id'] for r in rows if r['candidate'].lower() in ('true','1')}
         assert flag_ids==ss
         good={}

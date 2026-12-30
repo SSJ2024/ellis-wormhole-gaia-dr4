@@ -7,6 +7,7 @@ on:
       - '03_validation/phase33/**'
       - '.github/workflows/phase33-checks.yml'
       - '.github/workflows/phase33-commission.yml'
+      - '.github/workflows/phase33-expand.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,11 +31,7 @@ jobs:
         run: |
           (cd 03_validation/phase33/checkpoint && sha256sum -c SHA256SUMS.txt)
           if [ -f 03_validation/phase33/checkpoint/CURRENT_COMMISSIONING.json ]; then
-            python - <<'PY' >/tmp/phase33-current-archive.txt
-            import json
-            print(json.load(open('03_validation/phase33/checkpoint/CURRENT_COMMISSIONING.json'))['archive_path'])
-            PY
-            ARCHIVE=$(cat /tmp/phase33-current-archive.txt)
+            ARCHIVE=$(python -c "import json; print(json.load(open('03_validation/phase33/checkpoint/CURRENT_COMMISSIONING.json'))['archive_path'])")
           elif [ -f 03_validation/phase33/checkpoint/commissioning_run_52661730119_recovered.zip ]; then
             ARCHIVE=03_validation/phase33/checkpoint/commissioning_run_52661730119_recovered.zip
           else

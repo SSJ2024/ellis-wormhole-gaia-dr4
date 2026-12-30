@@ -1,0 +1,339 @@
+name: Phase 33 northern bulk expansion
+on:
+  workflow_dispatch:
+    inputs:
+      wave:
+        description: 'Wave index (0=extend G041/51/61/71 from 25 to 145; 1..4=next registered 4-field waves)'
+        required: true
+        type: choice
+        options: ['0', '1', '2', '3', '4']
+        default: '0'
+      batch:
+        description: 'Batch name (e.g. batch_000..batch_005; ignored when mode=stage_a_only)'
+        required: false
+        type: string
+        default: 'batch_000'
+      mode:
+        description: 'Execution stage'
+        required: true
+        type: choice
+        options: ['stage_a_only', 'transport_and_search', 'transport_only', 'search_only']
+        default: 'transport_and_search'
+      workers:
+        description: 'Transport workers per archive endpoint (max 4 per PROTOCOL.md)'
+        required: false
+        type: choice
+        options: ['1', '2', '4']
+        default: '2'
+      score_workers:
+        description: 'Scoring worker processes for Stage D'
+        required: false
+        type: choice
+        options: ['2', '4', '8']
+        default: '4'
+      resume_run_id:
+        description: 'Optional prior GitHub Actions run ID to resume partial transport/search artifact'
+        required: false
+        type: string
+        default: ''
+      commit_full_archive:
+        description: 'Also commit split <=40MB full raw/fits ZIP parts to the branch (always uploaded as 90d artifact)'
+        required: false
+        type: boolean
+        default: true
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: phase33-expand
+  cancel-in-progress: false
+jobs:
+  expand:
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'phase33-northern-bulk'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      WAVE: ${{ inputs.wave }}
+      BATCH: ${{ inputs.batch }}
+      MODE: ${{ inputs.mode }}
+      WORKERS: ${{ inputs.workers }}
+      SCORE_WORKERS: ${{ inputs.score_workers }}
+      RESUME_RUN_ID: ${{ inputs.resume_run_id }}
+      COMMIT_FULL_ARCHIVE: ${{ inputs.commit_full_archive }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase33-northern-bulk
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install -r 02_code/requirements.txt
+
+      - name: Validate inputs and enforce stop-on-survivor guard
+        run: |
+          set -euo pipefail
+          if ! [[ "$WAVE" =~ ^[0-4]$ ]]; then
+            echo "Invalid wave: $WAVE" >&2; exit 1
+          fi
+          if [ "$MODE" != "stage_a_only" ] && ! [[ "$BATCH" =~ ^batch_[0-9]{3}$ ]]; then
+            echo "Invalid batch name: $BATCH" >&2; exit 1
+          fi
+          if [ -n "$RESUME_RUN_ID" ] && ! [[ "$RESUME_RUN_ID" =~ ^[0-9]+$ ]]; then
+            echo "Invalid resume_run_id: $RESUME_RUN_ID" >&2; exit 1
+          fi
+          if [ -f 03_validation/phase33/expansion/PROGRESS_SUMMARY.json ]; then
+            SURV=$(python -c "import json; print(json.load(open('03_validation/phase33/expansion/PROGRESS_SUMMARY.json')).get('survivors_new', 0))")
+            if [ "$SURV" != "0" ]; then
+              echo "REFUSED: $SURV surviving candidate(s) recorded in PROGRESS_SUMMARY.json; pause expansion for review." >&2
+              exit 1
+            fi
+          fi
+          WAVE_PAD=$(printf '%02d' "$WAVE")
+          echo "WAVE_DIR=03_validation/phase33/expansion/wave_${WAVE_PAD}" >> "$GITHUB_ENV"
+          echo "WORK_DIR=/tmp/p33_work" >> "$GITHUB_ENV"
+          echo "GATE_DIR=/tmp/phase33_gate" >> "$GITHUB_ENV"
+
+      - name: Restore and verify immutable commissioning Stage C gate
+        run: |
+          set -euo pipefail
+          (cd 03_validation/phase33/checkpoint && sha256sum -c SHA256SUMS.txt >/dev/null)
+          ARCHIVE=$(python -c "import json; print(json.load(open('03_validation/phase33/checkpoint/CURRENT_COMMISSIONING.json'))['archive_path'])")
+          rm -rf "$GATE_DIR"
+          mkdir -p "$GATE_DIR"
+          unzip -q "$ARCHIVE" -d "$GATE_DIR"
+          (cd "$GATE_DIR" && sha256sum -c CHECKPOINT_SHA256.txt >/dev/null)
+          (cd "$GATE_DIR" && sha256sum -c STAGE_A_LOCK.sha256 STAGE_B_LOCK.sha256)
+          (cd "$GATE_DIR/sim_gate" && sha256sum -c SIM_LOCK.sha256 SIM_SCORES_LOCK.sha256 >/dev/null)
+          python - <<'PY'
+          import os, pathlib, sys
+          sys.path.insert(0, '02_code')
+          import phase33_real_search as R33
+          gate = pathlib.Path(os.environ['GATE_DIR'])
+          lock = R33.authorize(gate, gate)
+          print('VERIFIED COMMISSIONING GATE:', lock)
+          PY
+
+      - name: Stage A — enroll and split wave (<=100 IDs per batch)
+        if: env.MODE == 'stage_a_only'
+        run: |
+          set -euo pipefail
+          if [ -f "$WAVE_DIR/STAGE_A_LOCK.sha256" ]; then
+            echo "Wave $WAVE already locked at $WAVE_DIR; refusing to overwrite." >&2
+            exit 1
+          fi
+          rm -rf "$WORK_DIR"
+          mkdir -p "$WORK_DIR"
+          if [ "$WAVE" = "0" ]; then
+            mkdir -p /tmp/p33_stage_a_seed
+            unzip -q 03_validation/phase33/checkpoint/stage_a_raw_and_tables.zip -d /tmp/p33_stage_a_seed
+            (cd /tmp/p33_stage_a_seed && sha256sum -c STAGE_A_LOCK.sha256 >/dev/null)
+            cp -r /tmp/p33_stage_a_seed/raw_gaia_meta "$WORK_DIR/raw_gaia_meta"
+            python -u 02_code/phase33_stage_a.py \
+              --out "$WORK_DIR" --wave 0 --extension \
+              --commissioning-lock "$GATE_DIR/cohort_lock.csv" \
+              --workers 2 2>&1 | tee "$WORK_DIR/stage_a.log"
+          else
+            python -u 02_code/phase33_stage_a.py \
+              --out "$WORK_DIR" --wave "$WAVE" --extension \
+              --workers 2 2>&1 | tee "$WORK_DIR/stage_a.log"
+          fi
+          (cd "$WORK_DIR" && sha256sum -c STAGE_A_LOCK.sha256)
+          python -u 02_code/phase33_batches.py split --wave "$WORK_DIR" --dest "$WORK_DIR/batches"
+          mkdir -p "$WAVE_DIR"
+          for fn in historical_exclusions_gaia.csv cohort_lock.csv parent_dispositions.csv cohort_windows_lock.csv stage_a_summary.json STAGE_A_LOCK.sha256 stage_a.log; do
+            cp "$WORK_DIR/$fn" "$WAVE_DIR/$fn"
+          done
+          cp -r "$WORK_DIR/batches" "$WAVE_DIR/batches"
+          (cd "$WORK_DIR" && zip -qr "$GITHUB_WORKSPACE/$WAVE_DIR/raw_gaia_meta.zip" raw_gaia_meta)
+          (cd "$WAVE_DIR" && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+
+      - name: Upload Stage A wave artifact
+        if: env.MODE == 'stage_a_only' && !cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase33-wave${{ inputs.wave }}-stage-a-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.WORK_DIR }}
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 6
+
+      - name: Prepare locked batch workspace
+        if: env.MODE != 'stage_a_only'
+        run: |
+          set -euo pipefail
+          BATCH_LOCK_DIR="$WAVE_DIR/batches/$BATCH"
+          RES_DIR="$WAVE_DIR/results/$BATCH"
+          if [ ! -f "$BATCH_LOCK_DIR/STAGE_A_LOCK.sha256" ]; then
+            echo "Missing locked batch: $BATCH_LOCK_DIR" >&2; exit 1
+          fi
+          (cd "$BATCH_LOCK_DIR" && sha256sum -c STAGE_A_LOCK.sha256)
+          if [ "$MODE" = "transport_and_search" ] && [ -f "$RES_DIR/real_search/summary.json" ]; then
+            echo "Batch $WAVE/$BATCH already has real_search/summary.json; refusing duplicate run." >&2
+            exit 1
+          fi
+          rm -rf "$WORK_DIR"
+          mkdir -p "$WORK_DIR"
+          if [ -n "$RESUME_RUN_ID" ]; then
+            echo "Will restore artifact from run $RESUME_RUN_ID in next step"
+          elif ls "$RES_DIR"/full_archive.zip.part-* >/dev/null 2>&1; then
+            cat "$RES_DIR"/full_archive.zip.part-* > /tmp/p33_prev_batch.zip
+            unzip -q /tmp/p33_prev_batch.zip -d "$WORK_DIR"
+            (cd "$WORK_DIR" && sha256sum -c CHECKPOINT_SHA256.txt >/dev/null)
+          fi
+          cp -f "$BATCH_LOCK_DIR/cohort_lock.csv" "$BATCH_LOCK_DIR/cohort_windows_lock.csv" "$BATCH_LOCK_DIR/PARENT_LOCK.json" "$BATCH_LOCK_DIR/STAGE_A_LOCK.sha256" "$WORK_DIR/"
+          (cd "$WORK_DIR" && sha256sum -c STAGE_A_LOCK.sha256)
+
+      - name: Resume partial artifact from specified run ID
+        if: env.MODE != 'stage_a_only' && env.RESUME_RUN_ID != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: phase33-wave${{ inputs.wave }}-${{ inputs.batch }}-sealed-${{ inputs.resume_run_id }}
+          run-id: ${{ inputs.resume_run_id }}
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ env.WORK_DIR }}
+
+      - name: Install public ZTF HATS indexed transport
+        if: env.MODE == 'transport_only' || env.MODE == 'transport_and_search'
+        run: pip install "lsdb==0.10.4" s3fs astropy
+
+      - name: Stage B — acquire Gaia bulk + ZTF HATS receipts and lock cadence
+        if: env.MODE == 'transport_only' || env.MODE == 'transport_and_search'
+        timeout-minutes: 150
+        run: |
+          set -euo pipefail
+          (cd "$WORK_DIR" && sha256sum -c STAGE_A_LOCK.sha256)
+          if [ -f "$WORK_DIR/STAGE_B_LOCK.sha256" ]; then
+            echo "Stage B already locked; verifying without re-downloading."
+            (cd "$WORK_DIR" && sha256sum -c STAGE_B_LOCK.sha256)
+          else
+            python -u 02_code/phase33_resume_transport.py \
+              --out "$WORK_DIR" \
+              --round "gh_${{ github.run_id }}_${{ github.run_attempt }}" \
+              --workers "$WORKERS" \
+              --hats-first 2>&1 | tee -a "$WORK_DIR/resume_transport.log"
+            python -u 02_code/phase33_stage_b.py \
+              --out "$WORK_DIR" --receipts-only --offline 2>&1 | tee "$WORK_DIR/stage_b.log"
+            (cd "$WORK_DIR" && sha256sum -c STAGE_B_LOCK.sha256)
+          fi
+
+      - name: Snapshot sealed acquisition checksums
+        if: env.MODE != 'stage_a_only' && always()
+        run: |
+          if [ -n "${WORK_DIR:-}" ] && [ -d "$WORK_DIR" ]; then
+            python 02_code/phase33_receipts.py --out "$WORK_DIR" >"$WORK_DIR/receipt_inventory.log" || true
+            (cd "$WORK_DIR" && find . -type f ! -name CHECKPOINT_SHA256.txt -print0 | sort -z | xargs -0 sha256sum > CHECKPOINT_SHA256.txt)
+          fi
+
+      - name: Upload sealed acquisition artifact
+        if: env.MODE != 'stage_a_only' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase33-wave${{ inputs.wave }}-${{ inputs.batch }}-sealed-${{ github.run_id }}
+          path: ${{ env.WORK_DIR }}
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 6
+
+      - name: Stage D — real-sky search reusing verified commissioning Stage C gate
+        if: env.MODE == 'transport_and_search' || env.MODE == 'search_only'
+        timeout-minutes: 90
+        run: |
+          set -euo pipefail
+          (cd "$WORK_DIR" && sha256sum -c STAGE_A_LOCK.sha256 STAGE_B_LOCK.sha256)
+          python -u 02_code/phase33_real_search.py \
+            --out "$WORK_DIR" --gate-root "$GATE_DIR" \
+            --workers "$SCORE_WORKERS" 2>&1 | tee "$WORK_DIR/stage_d.log"
+
+      - name: Package batch result and update cumulative progress ledger
+        if: env.MODE != 'stage_a_only' && always()
+        run: |
+          set -euo pipefail
+          if [ -z "${WORK_DIR:-}" ] || [ ! -d "$WORK_DIR" ]; then exit 0; fi
+          (cd "$WORK_DIR" && find . -type f ! -name CHECKPOINT_SHA256.txt -print0 | sort -z | xargs -0 sha256sum > CHECKPOINT_SHA256.txt)
+          RES_DIR="$WAVE_DIR/results/$BATCH"
+          mkdir -p "$RES_DIR"
+          for fn in cohort_lock.csv cohort_windows_lock.csv PARENT_LOCK.json STAGE_A_LOCK.sha256 \
+                    STAGE_B_LOCK.sha256 stage_b_summary.json partial_transport_summary.json \
+                    partial_transport_status.csv ztf_sources.csv qualified_star_bands.csv \
+                    joint_qualified_windows.csv joint_qualified_window_bands.csv \
+                    TRANSPORT_COMPLETE.json RAW_RECEIPTS.sha256 CHECKPOINT_SHA256.txt \
+                    resume_transport.log stage_b.log stage_d.log receipt_inventory.log; do
+            if [ -f "$WORK_DIR/$fn" ]; then cp -f "$WORK_DIR/$fn" "$RES_DIR/$fn"; fi
+          done
+          if [ -d "$WORK_DIR/real_search" ]; then
+            mkdir -p "$RES_DIR/real_search"
+            for fn in REAL_INPUT_LOCK.json summary.json scores.csv real_full_band_scores.csv real_window_scores.csv binary_ruwe_diagnostic.csv; do
+              if [ -f "$WORK_DIR/real_search/$fn" ]; then cp -f "$WORK_DIR/real_search/$fn" "$RES_DIR/real_search/$fn"; fi
+            done
+          fi
+          rm -f "$RES_DIR"/full_archive.zip.part-* /tmp/p33_batch_full.zip
+          if [ "$COMMIT_FULL_ARCHIVE" = "true" ]; then
+            (cd "$WORK_DIR" && zip -qr -6 /tmp/p33_batch_full.zip .)
+            split -b 40m -d -a 3 /tmp/p33_batch_full.zip "$RES_DIR/full_archive.zip.part-"
+            sha256sum /tmp/p33_batch_full.zip | sed "s|/tmp/p33_batch_full.zip|full_archive.zip|" > "$RES_DIR/FULL_ARCHIVE_SHA256.txt"
+          fi
+          python - <<'PY'
+          import json, os, pathlib
+          res = pathlib.Path(os.environ['WAVE_DIR']) / 'results' / os.environ['BATCH']
+          meta = dict(
+              wave=int(os.environ['WAVE']),
+              batch=os.environ['BATCH'],
+              mode=os.environ['MODE'],
+              workflow_run_id=int(os.environ['GITHUB_RUN_ID']),
+              run_attempt=int(os.environ['GITHUB_RUN_ATTEMPT']),
+              artifact_name=f"phase33-wave{os.environ['WAVE']}-{os.environ['BATCH']}-result-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}",
+              full_archive_committed=os.environ['COMMIT_FULL_ARCHIVE'] == 'true',
+          )
+          (res / 'BATCH_META.json').write_text(json.dumps(meta, indent=2) + '\n')
+          PY
+          (cd "$RES_DIR" && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+          python - <<'PY'
+          import json, os, pathlib, sys
+          sys.path.insert(0, '02_code')
+          import phase33_batches as B33
+          roots = [os.environ['GATE_DIR']]
+          for p in sorted(pathlib.Path('03_validation/phase33/expansion').glob('wave_*/results/batch_*')):
+              if (p / 'STAGE_A_LOCK.sha256').is_file():
+                  roots.append(str(p))
+          agg = B33.aggregate(roots)
+          out = pathlib.Path('03_validation/phase33/expansion/PROGRESS_SUMMARY.json')
+          out.parent.mkdir(parents=True, exist_ok=True)
+          out.write_text(json.dumps(agg, indent=2) + '\n')
+          print(json.dumps({k: v for k, v in agg.items() if k != 'by_batch'}, indent=2))
+          if agg['survivors_new'] > 0:
+              print(f"::warning::CANDIDATE SURVIVOR(S) DETECTED: {agg['survivor_ids']} — expansion paused for targeted scientific review.")
+          PY
+
+      - name: Upload complete batch result artifact
+        if: env.MODE != 'stage_a_only' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase33-wave${{ inputs.wave }}-${{ inputs.batch }}-result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.WORK_DIR }}
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 6
+
+      - name: Commit checksummed expansion outputs to phase33-northern-bulk
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d 03_validation/phase33/expansion ]; then
+            git add 03_validation/phase33/expansion
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Phase 33 expansion wave ${{ inputs.wave }} ${{ inputs.batch }} (${{ inputs.mode }}) [run ${{ github.run_id }}]"
+            for attempt in 1 2 3; do
+              if git push origin HEAD:refs/heads/phase33-northern-bulk; then break; fi
+              if [ "$attempt" -eq 3 ]; then exit 1; fi
+              sleep 15
+              git pull --rebase origin phase33-northern-bulk
+            done
+          fi

@@ -33,23 +33,44 @@ def authorize(root,gate_root):
 def job_key(j):
     _,_,mode,field,sid,oid,band,_,_,_,_,_,_,_,t0,te=j
     return f'{field}_{sid}_{oid}_{band}_'+('FULL' if mode=='FULL_BAND_CURVE' else f't0{t0}_tE{te}')
+SUPPORTED_BANDS=('zg','zr','zi')
+
+def validate_batch_eligibility(cohort,pairs,wb,root,gate_root):
+    assert cohort.index.is_unique and not set(cohort.index)&A33.exclusions()
+    if root.resolve()!=gate_root.resolve():
+        gate_ids=set(pd.read_csv(gate_root/'cohort_lock.csv',dtype={'gaia_source_id':str})['gaia_source_id'])
+        if set(cohort.index)&gate_ids:
+            raise RuntimeError('REFUSED: expansion cohort overlaps commissioning cohort')
+    if not set(pairs.band)<=set(SUPPORTED_BANDS) or not set(wb.band)<=set(SUPPORTED_BANDS):
+        raise RuntimeError('REFUSED: unsupported band outside commissioning gate')
+    if set(pairs.gaia_source_id)!=set(wb.gaia_source_id):
+        raise RuntimeError('REFUSED: qualified star-band/window-band ID mismatch')
+    pair_keys=set(zip(pairs.gaia_source_id,pairs.ztf_oid,pairs.band))
+    if not set(zip(wb.gaia_source_id,wb.ztf_oid,wb.band))<=pair_keys:
+        raise RuntimeError('REFUSED: window-band OID/band missing from qualified_star_bands')
+    assert set(pairs.gaia_source_id)<=set(cohort.index) and set(wb.gaia_source_id)<=set(cohort.index)
+    for sid,m in cohort.iterrows():
+        if not (float(m.f_frac_16as)>=.8 and int(float(m.n_brighter_16as))==0 and int(float(m.n_nbr_2as))==0
+                and 13.5<=float(m.gaia_g_mag)<=16.0 and 40.0<=float(m.gaia_l)<=80.0
+                and 13.6<=float(m.gaia_b)<=14.4 and float(m.gaia_dec)>10.0):
+            raise RuntimeError(f'REFUSED: source {sid} fails frozen Phase 33 eligibility')
+
 def score(root,gate_root,workers=8):
     root=pathlib.Path(root);gate_root=pathlib.Path(gate_root)
     lock=authorize(root,gate_root)
+    cohort=pd.read_csv(root/'cohort_lock.csv',dtype={'gaia_source_id':str}).set_index('gaia_source_id')
+    pairs=pd.read_csv(root/'qualified_star_bands.csv',dtype={'gaia_source_id':str,'ztf_oid':str})
+    wb=pd.read_csv(root/'joint_qualified_window_bands.csv',dtype={'gaia_source_id':str,'ztf_oid':str})
+    if not len(pairs):raise RuntimeError('No qualified real stars; no scores')
+    validate_batch_eligibility(cohort,pairs,wb,root,gate_root)
     out=root/'real_search';out.mkdir(exist_ok=True);(out/'fits').mkdir(exist_ok=True);(out/'records').mkdir(exist_ok=True)
     mfile=out/'REAL_INPUT_LOCK.json'
     if mfile.exists():assert json.loads(mfile.read_text())==lock,'real inputs changed; refuse stale record replay'
     else:mfile.write_text(json.dumps(lock,indent=2)+'\n')
-    cohort=pd.read_csv(root/'cohort_lock.csv',dtype={'gaia_source_id':str}).set_index('gaia_source_id')
-    assert cohort.index.is_unique and not set(cohort.index)&A33.exclusions()
-    pairs=pd.read_csv(root/'qualified_star_bands.csv',dtype={'gaia_source_id':str,'ztf_oid':str})
-    wb=pd.read_csv(root/'joint_qualified_window_bands.csv',dtype={'gaia_source_id':str,'ztf_oid':str})
-    if not len(pairs):raise RuntimeError('No qualified real stars; no scores')
-    assert set(pairs.gaia_source_id)<=set(cohort.index) and set(wb.gaia_source_id)<=set(cohort.index)
     jobs=[]
     for df,mode in [(pairs,'FULL_BAND_CURVE'),(wb,'WINDOW_3TE')]:
         for r in df.itertuples(index=False):
-            sid=r.gaia_source_id;m=cohort.loc[sid];assert float(m.f_frac_16as)>=.8
+            sid=r.gaia_source_id;m=cohort.loc[sid];assert float(m.f_frac_16as)>=.8 and str(r.field)==str(m.field)
             nss=str(m.nss_multiplicity_flag).lower() in ('true','1')
             t0=int(r.t0_tcb) if mode=='WINDOW_3TE' else None;te=int(r.tE_days) if mode=='WINDOW_3TE' else None
             jobs.append((str(root),str(out),mode,str(r.field),sid,str(r.ztf_oid),str(r.band),float(m.f_frac_16as),float(m.gaia_ra),float(m.gaia_dec),float(m.gaia_g_mag),float(m.gaia_ruwe),float(m.gaia_aen_mas),nss,t0,te))
@@ -68,6 +89,7 @@ def score(root,gate_root,workers=8):
             except Exception as e:r=dict(mode=j[2],field=j[3],gaia_source_id=j[4],ztf_oid=j[5],band=j[6],t0_tcb=j[14],tE_days=j[15],gaia_ruwe=j[11],nss_multiplicity_flag=j[13],status='error',candidate=False,reject_stage=str(e))
             path=out/'records'/(job_key(j)+'.json');tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(r)+'\n');tmp.replace(path);records.append(r)
             if len(records)%50==0 or len(records)==len(jobs):print('REAL',len(records),'/',len(jobs),flush=True)
+    assert len(records)==len(jobs)
     df=pd.DataFrame(records).sort_values(['field','gaia_source_id','band','mode','t0_tcb','tE_days'])
     df.to_csv(out/'scores.csv',index=False)
     full=df[df['mode'].eq('FULL_BAND_CURVE')];win=df[df['mode'].eq('WINDOW_3TE')]
