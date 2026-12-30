@@ -22,9 +22,43 @@ import phase33_sim_gate as S
 import phase33_real_search as R
 import phase33_receipts as V
 import phase33_resume_transport as U
+import phase33_checkpoint as C
 
 
 class Phase33Tests(unittest.TestCase):
+    def test_checkpoint_restore_preserves_v1_and_reopens_only_working_copy(self):
+        with tempfile.TemporaryDirectory() as d:
+            base=pathlib.Path(d);checkpoint=base/'checkpoint';prior=base/'prior';root=base/'working'
+            checkpoint.mkdir();prior.mkdir()
+            lock=b'locked stage A cohort\n';(prior/'STAGE_A_LOCK.sha256').write_text(f'{hashlib.sha256(lock).hexdigest()}  stage_a.marker\n');(prior/'stage_a.marker').write_bytes(lock)
+            (prior/'stage_b_summary.json').write_text('{"version":"v1"}\n')
+            (prior/'STAGE_B_LOCK.sha256').write_text('v1 lock\n')
+            files=sorted(p for p in prior.iterdir() if p.name!='CHECKPOINT_SHA256.txt')
+            (prior/'CHECKPOINT_SHA256.txt').write_text(''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n' for p in files))
+            (checkpoint/'metadata.txt').write_text('fixture\n')
+            (checkpoint/'SHA256SUMS.txt').write_text(f'{hashlib.sha256((checkpoint/"metadata.txt").read_bytes()).hexdigest()}  metadata.txt\n')
+            C.restore(checkpoint,root,prior)
+            self.assertTrue((root/'STAGE_A_LOCK.sha256').is_file())
+            self.assertFalse((root/'stage_b_summary.json').exists())
+            self.assertFalse((root/'STAGE_B_LOCK.sha256').exists())
+            self.assertTrue((prior/'stage_b_summary.json').is_file())
+
+    def test_checkpoint_archive_and_pointer_are_checksummed(self):
+        with tempfile.TemporaryDirectory() as d:
+            base=pathlib.Path(d);checkpoint=base/'checkpoint';prior=base/'prior';root=base/'working'
+            checkpoint.mkdir();prior.mkdir();root.mkdir()
+            (prior/'payload.bin').write_bytes(b'prior artifact')
+            (prior/'CHECKPOINT_SHA256.txt').write_text(f'{hashlib.sha256(b"prior artifact").hexdigest()}  payload.bin\n')
+            (root/'stage_b_summary.json').write_text('{"band_windows":{"zi":0}}\n')
+            C.archive_run(checkpoint,root,prior,'123','1','abc123')
+            C.verify_manifest(checkpoint,'SHA256SUMS.txt')
+            pointer=json.loads((checkpoint/'CURRENT_COMMISSIONING.json').read_text())
+            self.assertEqual(pointer['run_id'],123)
+            self.assertTrue((checkpoint/'commissioning_run_123_1.zip').is_file())
+            self.assertTrue((checkpoint/C.PRIOR_ARCHIVE).is_file())
+            meta=json.loads((checkpoint/'commissioning_run_123_1.json').read_text())
+            self.assertEqual(meta['stage_summaries']['stage_b_summary.json']['band_windows']['zi'],0)
+
     def test_field_grid_and_historical_seal(self):
         self.assertEqual(len(A.FIELDS),20)
         self.assertEqual(len(A.WINDOWS),99)
