@@ -1,8 +1,8 @@
 {
-  "request_id": "wave1_stage_a_01",
+  "request_id": "wave1_batch_000_01",
   "wave": 1,
-  "batch": "",
-  "mode": "stage_a_only",
+  "batch": "batch_000",
+  "mode": "transport_and_search",
   "workers": 4,
   "score_workers": 4,
   "resume_run_id": "",
