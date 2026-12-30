@@ -1,0 +1,588 @@
+{
+  "workflow_run_id": 52697801601,
+  "run_attempt": 1,
+  "head_sha": "0f47b307633badb0c2bf573265e33330cf403e32",
+  "archive_path": "03_validation/phase33/checkpoint/commissioning_run_52697801601_1.zip",
+  "stage_summaries": {
+    "stage_b_summary.json": {
+      "enrolled_stars": 100,
+      "gaia_ok": 100,
+      "gaia_unknown_or_err": 0,
+      "ztf_ok": 99,
+      "ztf_no_match": 1,
+      "ztf_http_err": 0,
+      "source_windows_evaluated": 9900,
+      "ztf_any_single_band_rich_windows": 1752,
+      "gaia_rich_windows": 2910,
+      "unique_joint_rich_windows": 723,
+      "joint_rich_window_bands_total": 1456,
+      "window_bands_by_band": {
+        "zg": 699,
+        "zi": 88,
+        "zr": 669
+      },
+      "window_bands_with_pre_dr4_outside_ge10": 1456,
+      "unique_qualified_stars": 79,
+      "qualified_star_yield_pct": 79.0,
+      "sealed_stars_remaining": 21,
+      "unique_star_bands_total": 173,
+      "star_bands_by_band": {
+        "zg": 76,
+        "zi": 18,
+        "zr": 79
+      },
+      "by_tE_windows": {
+        "60": 36,
+        "120": 687
+      },
+      "top_t0_windows": {
+        "3050": 94,
+        "3150": 80,
+        "3450": 79,
+        "3500": 77,
+        "3100": 75,
+        "3350": 71,
+        "3400": 68,
+        "3200": 64,
+        "3300": 60,
+        "3250": 55
+      },
+      "by_field": {
+        "G041p14": {
+          "enrolled": 25,
+          "gaia_ok": 25,
+          "ztf_ok": 25,
+          "qualified_stars": 13,
+          "window_bands": {
+            "zg": 75,
+            "zr": 83
+          },
+          "star_bands": {
+            "zg": 13,
+            "zr": 13
+          }
+        },
+        "G051p14": {
+          "enrolled": 25,
+          "gaia_ok": 25,
+          "ztf_ok": 25,
+          "qualified_stars": 25,
+          "window_bands": {
+            "zg": 271,
+            "zr": 269
+          },
+          "star_bands": {
+            "zg": 25,
+            "zr": 25
+          }
+        },
+        "G061p14": {
+          "enrolled": 25,
+          "gaia_ok": 25,
+          "ztf_ok": 25,
+          "qualified_stars": 18,
+          "window_bands": {
+            "zg": 176,
+            "zr": 170,
+            "zi": 88
+          },
+          "star_bands": {
+            "zg": 18,
+            "zi": 18,
+            "zr": 18
+          }
+        },
+        "G071p14": {
+          "enrolled": 25,
+          "gaia_ok": 25,
+          "ztf_ok": 24,
+          "qualified_stars": 23,
+          "window_bands": {
+            "zr": 147,
+            "zg": 177
+          },
+          "star_bands": {
+            "zg": 20,
+            "zr": 23
+          }
+        }
+      }
+    },
+    "sim_gate/summary.json": {
+      "data_domain": "SYNTHETIC_ONLY_ON_SEALED_TIMING",
+      "shape_valid": true,
+      "trials": 260,
+      "errors": 0,
+      "negative_controls": {
+        "n": 112,
+        "found_or_flags": 0,
+        "missed_or_clean": 112,
+        "errors": 0,
+        "rate": 0.0
+      },
+      "ideal_ellis": {
+        "n": 4,
+        "found_or_flags": 4,
+        "missed_or_clean": 0,
+        "errors": 0,
+        "rate": 1.0
+      },
+      "aggregate": {
+        "bright_th4_th10": {
+          "n": 48,
+          "found_or_flags": 44,
+          "missed_or_clean": 4,
+          "errors": 0,
+          "rate": 0.9166666666666666
+        },
+        "bright_theta4": {
+          "n": 24,
+          "found_or_flags": 20,
+          "missed_or_clean": 4,
+          "errors": 0,
+          "rate": 0.8333333333333334
+        },
+        "bright_theta10": {
+          "n": 24,
+          "found_or_flags": 24,
+          "missed_or_clean": 0,
+          "errors": 0,
+          "rate": 1.0
+        },
+        "bright_theta1": {
+          "n": 24,
+          "found_or_flags": 10,
+          "missed_or_clean": 14,
+          "errors": 0,
+          "rate": 0.4166666666666667
+        },
+        "bright_theta2": {
+          "n": 24,
+          "found_or_flags": 19,
+          "missed_or_clean": 5,
+          "errors": 0,
+          "rate": 0.7916666666666666
+        },
+        "isolated": {
+          "n": 24,
+          "found_or_flags": 22,
+          "missed_or_clean": 2,
+          "errors": 0,
+          "rate": 0.9166666666666666
+        },
+        "dim_wing": {
+          "n": 24,
+          "found_or_flags": 22,
+          "missed_or_clean": 2,
+          "errors": 0,
+          "rate": 0.9166666666666666
+        },
+        "negative": {
+          "n": 108,
+          "found_or_flags": 0,
+          "missed_or_clean": 108,
+          "errors": 0,
+          "rate": 0.0
+        }
+      },
+      "by_band": {
+        "zg": {
+          "bright_th4_th10": {
+            "n": 16,
+            "found_or_flags": 16,
+            "missed_or_clean": 0,
+            "errors": 0,
+            "rate": 1.0
+          },
+          "bright_theta4": {
+            "n": 8,
+            "found_or_flags": 8,
+            "missed_or_clean": 0,
+            "errors": 0,
+            "rate": 1.0
+          },
+          "bright_theta10": {
+            "n": 8,
+            "found_or_flags": 8,
+            "missed_or_clean": 0,
+            "errors": 0,
+            "rate": 1.0
+          },
+          "bright_theta1": {
+            "n": 8,
+            "found_or_flags": 2,
+            "missed_or_clean": 6,
+            "errors": 0,
+            "rate": 0.25
+          },
+          "bright_theta2": {
+            "n": 8,
+            "found_or_flags": 6,
+            "missed_or_clean": 2,
+            "errors": 0,
+            "rate": 0.75
+          },
+          "isolated": {
+            "n": 8,
+            "found_or_flags": 8,
+            "missed_or_clean": 0,
+            "errors": 0,
+            "rate": 1.0
+          },
+          "dim_wing": {
+            "n": 8,
+            "found_or_flags": 8,
+            "missed_or_clean": 0,
+            "errors": 0,
+            "rate": 1.0
+          },
+          "negative": {
+            "n": 36,
+            "found_or_flags": 0,
+            "missed_or_clean": 36,
+            "errors": 0,
+            "rate": 0.0
+          }
+        },
+        "zr": {
+          "bright_th4_th10": {
+            "n": 16,
+            "found_or_flags": 16,
+            "missed_or_clean": 0,
+            "errors": 0,
+            "rate": 1.0
+          },
+          "bright_theta4": {
+            "n": 8,
+            "found_or_flags": 8,
+            "missed_or_clean": 0,
+            "errors": 0,
+            "rate": 1.0
+          },
+          "bright_theta10": {
+            "n": 8,
+            "found_or_flags": 8,
+            "missed_or_clean": 0,
+            "errors": 0,
+            "rate": 1.0
+          },
+          "bright_theta1": {
+            "n": 8,
+            "found_or_flags": 4,
+            "missed_or_clean": 4,
+            "errors": 0,
+            "rate": 0.5
+          },
+          "bright_theta2": {
+            "n": 8,
+            "found_or_flags": 7,
+            "missed_or_clean": 1,
+            "errors": 0,
+            "rate": 0.875
+          },
+          "isolated": {
+            "n": 8,
+            "found_or_flags": 8,
+            "missed_or_clean": 0,
+            "errors": 0,
+            "rate": 1.0
+          },
+          "dim_wing": {
+            "n": 8,
+            "found_or_flags": 8,
+            "missed_or_clean": 0,
+            "errors": 0,
+            "rate": 1.0
+          },
+          "negative": {
+            "n": 36,
+            "found_or_flags": 0,
+            "missed_or_clean": 36,
+            "errors": 0,
+            "rate": 0.0
+          }
+        },
+        "zi": {
+          "bright_th4_th10": {
+            "n": 16,
+            "found_or_flags": 12,
+            "missed_or_clean": 4,
+            "errors": 0,
+            "rate": 0.75
+          },
+          "bright_theta4": {
+            "n": 8,
+            "found_or_flags": 4,
+            "missed_or_clean": 4,
+            "errors": 0,
+            "rate": 0.5
+          },
+          "bright_theta10": {
+            "n": 8,
+            "found_or_flags": 8,
+            "missed_or_clean": 0,
+            "errors": 0,
+            "rate": 1.0
+          },
+          "bright_theta1": {
+            "n": 8,
+            "found_or_flags": 4,
+            "missed_or_clean": 4,
+            "errors": 0,
+            "rate": 0.5
+          },
+          "bright_theta2": {
+            "n": 8,
+            "found_or_flags": 6,
+            "missed_or_clean": 2,
+            "errors": 0,
+            "rate": 0.75
+          },
+          "isolated": {
+            "n": 8,
+            "found_or_flags": 6,
+            "missed_or_clean": 2,
+            "errors": 0,
+            "rate": 0.75
+          },
+          "dim_wing": {
+            "n": 8,
+            "found_or_flags": 6,
+            "missed_or_clean": 2,
+            "errors": 0,
+            "rate": 0.75
+          },
+          "negative": {
+            "n": 36,
+            "found_or_flags": 0,
+            "missed_or_clean": 36,
+            "errors": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "by_suite": {
+        "alt_compound": {
+          "n": 24,
+          "found_or_flags": 0,
+          "missed_or_clean": 24,
+          "errors": 0,
+          "rate": 0.0
+        },
+        "alt_point": {
+          "n": 24,
+          "found_or_flags": 0,
+          "missed_or_clean": 24,
+          "errors": 0,
+          "rate": 0.0
+        },
+        "alt_single_nonagis_glitch": {
+          "n": 12,
+          "found_or_flags": 0,
+          "missed_or_clean": 12,
+          "errors": 0,
+          "rate": 0.0
+        },
+        "alt_smooth_bump": {
+          "n": 24,
+          "found_or_flags": 0,
+          "missed_or_clean": 24,
+          "errors": 0,
+          "rate": 0.0
+        },
+        "null_pure": {
+          "n": 24,
+          "found_or_flags": 0,
+          "missed_or_clean": 24,
+          "errors": 0,
+          "rate": 0.0
+        },
+        "sanity_ideal_ellis": {
+          "n": 4,
+          "found_or_flags": 4,
+          "missed_or_clean": 0,
+          "errors": 0,
+          "rate": 1.0
+        },
+        "sanity_ideal_null": {
+          "n": 2,
+          "found_or_flags": 0,
+          "missed_or_clean": 2,
+          "errors": 0,
+          "rate": 0.0
+        },
+        "sanity_ideal_point": {
+          "n": 2,
+          "found_or_flags": 0,
+          "missed_or_clean": 2,
+          "errors": 0,
+          "rate": 0.0
+        },
+        "sim_ellis_bright": {
+          "n": 96,
+          "found_or_flags": 73,
+          "missed_or_clean": 23,
+          "errors": 0,
+          "rate": 0.7604166666666666
+        },
+        "sim_ellis_crowded": {
+          "n": 24,
+          "found_or_flags": 22,
+          "missed_or_clean": 2,
+          "errors": 0,
+          "rate": 0.9166666666666666
+        },
+        "sim_ellis_dim_wing": {
+          "n": 24,
+          "found_or_flags": 22,
+          "missed_or_clean": 2,
+          "errors": 0,
+          "rate": 0.9166666666666666
+        }
+      },
+      "gate": "PASS",
+      "real_data_unseal_allowed": true
+    },
+    "real_search/summary.json": {
+      "data_domain": "REAL_SKY_FROZEN_V5",
+      "enrolled": 100,
+      "qualified_stars": 79,
+      "complete_searched_stars": 79,
+      "incomplete_qualified_stars": 0,
+      "sealed_stars": 21,
+      "complete_source_ids": [
+        "2041777566481235328",
+        "2041777635200713088",
+        "2041782067606966912",
+        "2041786362574464000",
+        "2041794540192328448",
+        "2041798629001214592",
+        "2041810002074524544",
+        "2041811239025241984",
+        "2041811307744718848",
+        "2041814022164119040",
+        "2089821689128604160",
+        "2089823097877918336",
+        "2089825159463214080",
+        "2089826155894597632",
+        "2089839556192587008",
+        "2089840758783439360",
+        "2089851582101128192",
+        "2089854021642592128",
+        "2100435755906274304",
+        "2100480973321874560",
+        "2100483309784181248",
+        "2100489150940043904",
+        "2100501142488753408",
+        "2100521689612864128",
+        "2100524919427697536",
+        "2100538285366071168",
+        "2100538388445309568",
+        "2100538835121915648",
+        "2100540209511478656",
+        "2100581131960195584",
+        "2100581200679680384",
+        "2100581372478394368",
+        "2100584705373022720",
+        "2100585667445685760",
+        "2100588588023544320",
+        "2100590202931284224",
+        "2100593157868748928",
+        "2100597796433326848",
+        "2100604599661591552",
+        "2100692491870851584",
+        "2100694828333660800",
+        "4497024586499786752",
+        "4497031802045101184",
+        "4497033760549956736",
+        "4497036303170876160",
+        "4497036337530612736",
+        "4497037368322777344",
+        "4497042281765213312",
+        "4497043656154812928",
+        "4497043931032699392",
+        "4497047916762290944",
+        "4497092309545746304",
+        "4497413470019761280",
+        "4497426354921348992",
+        "4529113317960892416",
+        "4529121839175795968",
+        "4529124038199058432",
+        "4529125824905493504",
+        "4529129295239275520",
+        "4529130463470004992",
+        "4529132765572869376",
+        "4529189596582393088",
+        "4529193273074630528",
+        "4529194681823690624",
+        "4529198667553584256",
+        "4529205745659492608",
+        "4529207601085379968",
+        "4535126547052552832",
+        "4535129708148587392",
+        "4535142421251853184",
+        "4535143967440182656",
+        "4535146166463440000",
+        "4535197912233543680",
+        "4535198530708834688",
+        "4535198599426087424",
+        "4535199286620856448",
+        "4535201210766338176",
+        "4535212858717917184",
+        "4535213889510072064"
+      ],
+      "candidate_stars": 0,
+      "candidate_source_ids": [],
+      "full": {
+        "jobs": 173,
+        "evaluated": 173,
+        "errors": 0,
+        "flags": 0
+      },
+      "windows": {
+        "jobs": 1456,
+        "evaluated": 1456,
+        "errors": 0,
+        "flags": 0
+      },
+      "by_band": {
+        "zg": {
+          "jobs": 775,
+          "evaluated": 775,
+          "errors": 0,
+          "flags": 0
+        },
+        "zi": {
+          "jobs": 106,
+          "evaluated": 106,
+          "errors": 0,
+          "flags": 0
+        },
+        "zr": {
+          "jobs": 748,
+          "evaluated": 748,
+          "errors": 0,
+          "flags": 0
+        }
+      },
+      "combined_baseline": 212,
+      "combined_unique_complete": 291,
+      "one_sided_95_iid_ub_combined": 0.01024180446788181,
+      "survey_ready": false,
+      "detection_claim": false,
+      "verification": "NO_SURVIVOR_IN_EVALUATED_JOBS",
+      "diag_n_ruwe": 3,
+      "diag_ruwe_unknown": 3,
+      "diag_nss": 4,
+      "diag_binary": 5,
+      "environment": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "openblas": "1",
+        "omp": "1"
+      }
+    }
+  }
+}
