@@ -1,0 +1,27 @@
+name: Phase 31 zero-download full-mission (2015-2019) bright isolated ASAS-SN V3 + Gaia DR4 checks
+on:
+  pull_request:
+    paths:
+      - '02_code/phase31_*.py'
+      - 'tests/test_phase31.py'
+      - '03_validation/phase31/**'
+      - '.github/workflows/phase31-checks.yml'
+jobs:
+  verify-phase31:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r 02_code/requirements.txt
+      - name: Run Phase 31 unit tests, offline replay, and SHA-256 locks
+        run: |
+          python -m compileall -q 02_code/phase31_*.py tests/test_phase31.py
+          python tests/test_phase31.py
+          python -c "import zipfile; zipfile.ZipFile('archives/v0.30.0/Phase30_Tables_And_Locks.zip').extract('asassn_times.csv', '03_validation/phase30/results')"
+          (cd 03_validation/phase30/results && sha256sum -c STAGE_A_LOCK.sha256 STAGE_B_LOCK.sha256)
+          python 02_code/phase31_verify.py
+          (cd 03_validation/phase31/results && sha256sum -c STAGE_B_LOCK.sha256 SHA256SUMS.txt)
+          (cd archives/v0.31.0 && sha256sum -c SHA256SUMS_v0.31.0.txt)

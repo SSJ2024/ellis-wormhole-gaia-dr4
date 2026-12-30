@@ -18,3 +18,5 @@ __pycache__/
 03_validation/phase31/results/sim_gate/fits/
 03_validation/phase31/results/sim_gate/records/
 03_validation/phase31/results/real_search/fits/
+03_validation/phase31/results/real_search/records_full/
+03_validation/phase31/results/real_search/records_win/
