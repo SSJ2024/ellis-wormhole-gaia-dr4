@@ -1,0 +1,110 @@
+REAL jobs cached 0 remaining 2476 total 2476
+REAL 50 / 2476
+REAL 100 / 2476
+REAL 150 / 2476
+REAL 200 / 2476
+REAL 250 / 2476
+REAL 300 / 2476
+REAL 350 / 2476
+REAL 400 / 2476
+REAL 450 / 2476
+REAL 500 / 2476
+REAL 550 / 2476
+REAL 600 / 2476
+REAL 650 / 2476
+REAL 700 / 2476
+REAL 750 / 2476
+REAL 800 / 2476
+REAL 850 / 2476
+REAL 900 / 2476
+REAL 950 / 2476
+REAL 1000 / 2476
+REAL 1050 / 2476
+REAL 1100 / 2476
+REAL 1150 / 2476
+REAL 1200 / 2476
+REAL 1250 / 2476
+REAL 1300 / 2476
+REAL 1350 / 2476
+REAL 1400 / 2476
+REAL 1450 / 2476
+REAL 1500 / 2476
+REAL 1550 / 2476
+REAL 1600 / 2476
+REAL 1650 / 2476
+REAL 1700 / 2476
+REAL 1750 / 2476
+REAL 1800 / 2476
+REAL 1850 / 2476
+REAL 1900 / 2476
+REAL 1950 / 2476
+REAL 2000 / 2476
+REAL 2050 / 2476
+REAL 2100 / 2476
+REAL 2150 / 2476
+REAL 2200 / 2476
+REAL 2250 / 2476
+REAL 2300 / 2476
+REAL 2350 / 2476
+REAL 2400 / 2476
+REAL 2450 / 2476
+REAL 2476 / 2476
+{
+  "data_domain": "REAL_SKY_FROZEN_V5",
+  "enrolled": 100,
+  "qualified_stars": 96,
+  "complete_searched_stars": 96,
+  "incomplete_qualified_stars": 0,
+  "sealed_stars": 4,
+  "candidate_stars": 0,
+  "full": {
+    "jobs": 281,
+    "evaluated": 281,
+    "errors": 0,
+    "flags": 0
+  },
+  "windows": {
+    "jobs": 2195,
+    "evaluated": 2195,
+    "errors": 0,
+    "flags": 0
+  },
+  "by_band": {
+    "zg": {
+      "jobs": 1013,
+      "evaluated": 1013,
+      "errors": 0,
+      "flags": 0
+    },
+    "zi": {
+      "jobs": 537,
+      "evaluated": 537,
+      "errors": 0,
+      "flags": 0
+    },
+    "zr": {
+      "jobs": 926,
+      "evaluated": 926,
+      "errors": 0,
+      "flags": 0
+    }
+  },
+  "combined_baseline": 212,
+  "combined_unique_complete": 308,
+  "one_sided_95_iid_ub_combined": 0.009679255008705256,
+  "survey_ready": false,
+  "detection_claim": false,
+  "verification": "NO_SURVIVOR_IN_EVALUATED_JOBS",
+  "diag_n_ruwe": 2,
+  "diag_ruwe_unknown": 5,
+  "diag_nss": 3,
+  "diag_binary": 5,
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "openblas": "1",
+    "omp": "1"
+  }
+}
