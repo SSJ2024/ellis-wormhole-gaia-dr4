@@ -1,0 +1,71 @@
+{
+  "data_domain": "REAL_SKY_CACHED_P30_ASASSN_V3_AND_GAIA_DR4_WINDOWS_99_ONE_SHOT_FROZEN_V5",
+  "network_requests": 0,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "openblas_num_threads": "1",
+    "omp_num_threads": "1"
+  },
+  "detector": "phase30_detector.screen_joint_v5 (GDR4 NSS cf in {0,8192}, n_ccd>=2; frozen v4 thresholds, delta_chi2_min=25.0)",
+  "total_unique_stars_scored": 115,
+  "newly_unlocked_stars_scored": 82,
+  "p30_replayed_stars": 33,
+  "sealed_stars_remaining": 5,
+  "full_band_curves_scored_total": 180,
+  "full_band_curves_new_pairs": 147,
+  "full_band_curves_new_stars": 129,
+  "full_band_errors": 0,
+  "full_band_candidates_total": 0,
+  "window_bands_scored_total": 718,
+  "window_bands_errors": 0,
+  "window_bands_candidates_total": 0,
+  "candidate_stars_total": 0,
+  "candidate_stars_new": 0,
+  "exact_onesided_95_iid_ub_total": 0.02571,
+  "exact_onesided_95_iid_ub_total_pct": 2.57,
+  "exact_onesided_95_iid_ub_new_only": 0.03587,
+  "exact_onesided_95_iid_ub_new_only_pct": 3.59,
+  "full_band_reject_stages": {
+    "failed_joint_epoch_evidence": 157,
+    "failed_joint_point": 13,
+    "failed_point_trend_equal": 6,
+    "failed_cv_null": 2,
+    "failed_competitor_spline_null": 1,
+    "failed_abs_chi2_cal": 1
+  },
+  "window_band_reject_stages": {
+    "failed_joint_epoch_evidence": 691,
+    "failed_joint_point": 27
+  },
+  "full_band_by_band_candidates": {
+    "V": 0,
+    "g": 0
+  },
+  "full_band_by_band_counts": {
+    "V": 114,
+    "g": 66
+  },
+  "p30_33curve_repro_check": {
+    "curves_checked": 33,
+    "exact_candidate_agreement": true,
+    "max_abs_diff_dchi2_joint_point": 0.289704,
+    "max_abs_diff_null_chi2_AL": 0.0
+  },
+  "binary_excess_diagnostic": {
+    "curves_flagged_any": 6,
+    "unique_stars_flagged_any": 3,
+    "flag_high_null_red_al": 4,
+    "flag_high_e_agis": 2,
+    "flag_al_only_te_cap": 4,
+    "max_null_red_chi2_AL": 61.238
+  },
+  "v4_diagnostic_curves": 57,
+  "v4_diagnostic_candidates": 0,
+  "v4_suppressed_null_chi2_gt10x": 1,
+  "survey_ready": false,
+  "detection_claim": false
+}

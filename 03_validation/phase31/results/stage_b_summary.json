@@ -1,0 +1,281 @@
+{
+  "data_domain": "REAL_SKY_SIGNAL_BLIND_CACHED_P30_GAIA_DR4_V5_AND_ASASSN_V3_NO_FLUX_MAG_OR_CENTROID_READ",
+  "network_requests": 0,
+  "source_archive": "archives/v0.30.0/ (verified Phase 30 STAGE_A_LOCK & STAGE_B_LOCK)",
+  "cohort_stars": 120,
+  "window_grid_name": "WINDOWS_99",
+  "t0_range": [
+    1900,
+    3500
+  ],
+  "t0_step_days": 50,
+  "tE_values_days": [
+    30,
+    60,
+    120
+  ],
+  "window_grid_count": 99,
+  "total_source_windows": 11880,
+  "asassn_single_band_rich_windows": 8461,
+  "gaia_rich_windows": 720,
+  "joint_rich_unique_windows": 688,
+  "joint_rich_window_bands_total": 718,
+  "joint_rich_window_bands_v": 334,
+  "joint_rich_window_bands_g": 384,
+  "joint_rich_both_band_windows": 30,
+  "p30_previously_unsealed_stars": 33,
+  "p31_newly_unlocked_stars": 82,
+  "p31_total_unique_qualified_stars": 115,
+  "p31_still_sealed_stars": 5,
+  "total_unique_star_band_curves": 180,
+  "p30_previously_scored_star_band_curves": 33,
+  "p31_new_star_band_curves": 147,
+  "still_sealed_star_ids": [
+    {
+      "field": "G010p14",
+      "gaia_source_id": "4141282409692690176"
+    },
+    {
+      "field": "G350p14",
+      "gaia_source_id": "6044219862632188416"
+    },
+    {
+      "field": "G350p14",
+      "gaia_source_id": "6044222813265937280"
+    },
+    {
+      "field": "G350p14",
+      "gaia_source_id": "6044244459901679488"
+    },
+    {
+      "field": "G350p14",
+      "gaia_source_id": "6044225944305920128"
+    }
+  ],
+  "by_field": {
+    "G010p14": {
+      "enrolled": 30,
+      "p30_unsealed": 17,
+      "p31_qualified_total": 29,
+      "p31_newly_unlocked": 12,
+      "p31_still_sealed": 1,
+      "win_bands_v": 134,
+      "win_bands_g": 4,
+      "win_bands_total": 138,
+      "star_bands_v": 29,
+      "star_bands_g": 4
+    },
+    "G010m14": {
+      "enrolled": 30,
+      "p30_unsealed": 8,
+      "p31_qualified_total": 30,
+      "p31_newly_unlocked": 22,
+      "p31_still_sealed": 0,
+      "win_bands_v": 41,
+      "win_bands_g": 253,
+      "win_bands_total": 294,
+      "star_bands_v": 30,
+      "star_bands_g": 30
+    },
+    "G350p14": {
+      "enrolled": 30,
+      "p30_unsealed": 2,
+      "p31_qualified_total": 26,
+      "p31_newly_unlocked": 24,
+      "p31_still_sealed": 4,
+      "win_bands_v": 37,
+      "win_bands_g": 2,
+      "win_bands_total": 39,
+      "star_bands_v": 25,
+      "star_bands_g": 2
+    },
+    "G350m14": {
+      "enrolled": 30,
+      "p30_unsealed": 6,
+      "p31_qualified_total": 30,
+      "p31_newly_unlocked": 24,
+      "p31_still_sealed": 0,
+      "win_bands_v": 122,
+      "win_bands_g": 125,
+      "win_bands_total": 247,
+      "star_bands_v": 30,
+      "star_bands_g": 30
+    }
+  },
+  "by_tE": {
+    "30": {
+      "unique_joint_windows": 0,
+      "win_bands_v": 0,
+      "win_bands_g": 0,
+      "win_bands_total": 0
+    },
+    "60": {
+      "unique_joint_windows": 86,
+      "win_bands_v": 32,
+      "win_bands_g": 54,
+      "win_bands_total": 86
+    },
+    "120": {
+      "unique_joint_windows": 602,
+      "win_bands_v": 302,
+      "win_bands_g": 330,
+      "win_bands_total": 632
+    }
+  },
+  "by_t0_nonzero": {
+    "2000": {
+      "unique_joint_windows": 14,
+      "tE120": 14,
+      "tE60": 0,
+      "tE30": 0,
+      "stars_tE120": 14
+    },
+    "2300": {
+      "unique_joint_windows": 15,
+      "tE120": 15,
+      "tE60": 0,
+      "tE30": 0,
+      "stars_tE120": 15
+    },
+    "2350": {
+      "unique_joint_windows": 26,
+      "tE120": 26,
+      "tE60": 0,
+      "tE30": 0,
+      "stars_tE120": 26
+    },
+    "2400": {
+      "unique_joint_windows": 21,
+      "tE120": 21,
+      "tE60": 0,
+      "tE30": 0,
+      "stars_tE120": 21
+    },
+    "2450": {
+      "unique_joint_windows": 18,
+      "tE120": 9,
+      "tE60": 9,
+      "tE30": 0,
+      "stars_tE120": 9
+    },
+    "2500": {
+      "unique_joint_windows": 50,
+      "tE120": 50,
+      "tE60": 0,
+      "tE30": 0,
+      "stars_tE120": 50
+    },
+    "2550": {
+      "unique_joint_windows": 40,
+      "tE120": 40,
+      "tE60": 0,
+      "tE30": 0,
+      "stars_tE120": 40
+    },
+    "2600": {
+      "unique_joint_windows": 30,
+      "tE120": 30,
+      "tE60": 0,
+      "tE30": 0,
+      "stars_tE120": 30
+    },
+    "2650": {
+      "unique_joint_windows": 46,
+      "tE120": 23,
+      "tE60": 23,
+      "tE30": 0,
+      "stars_tE120": 23
+    },
+    "2700": {
+      "unique_joint_windows": 33,
+      "tE120": 33,
+      "tE60": 0,
+      "tE30": 0,
+      "stars_tE120": 33
+    },
+    "2750": {
+      "unique_joint_windows": 7,
+      "tE120": 7,
+      "tE60": 0,
+      "tE30": 0,
+      "stars_tE120": 7
+    },
+    "2800": {
+      "unique_joint_windows": 3,
+      "tE120": 3,
+      "tE60": 0,
+      "tE30": 0,
+      "stars_tE120": 3
+    },
+    "2850": {
+      "unique_joint_windows": 1,
+      "tE120": 1,
+      "tE60": 0,
+      "tE30": 0,
+      "stars_tE120": 1
+    },
+    "2950": {
+      "unique_joint_windows": 24,
+      "tE120": 24,
+      "tE60": 0,
+      "tE30": 0,
+      "stars_tE120": 24
+    },
+    "3050": {
+      "unique_joint_windows": 29,
+      "tE120": 29,
+      "tE60": 0,
+      "tE30": 0,
+      "stars_tE120": 29
+    },
+    "3100": {
+      "unique_joint_windows": 32,
+      "tE120": 30,
+      "tE60": 2,
+      "tE30": 0,
+      "stars_tE120": 30
+    },
+    "3150": {
+      "unique_joint_windows": 30,
+      "tE120": 30,
+      "tE60": 0,
+      "tE30": 0,
+      "stars_tE120": 30
+    },
+    "3200": {
+      "unique_joint_windows": 104,
+      "tE120": 52,
+      "tE60": 52,
+      "tE30": 0,
+      "stars_tE120": 52
+    },
+    "3250": {
+      "unique_joint_windows": 60,
+      "tE120": 60,
+      "tE60": 0,
+      "tE30": 0,
+      "stars_tE120": 60
+    },
+    "3300": {
+      "unique_joint_windows": 55,
+      "tE120": 55,
+      "tE60": 0,
+      "tE30": 0,
+      "stars_tE120": 55
+    },
+    "3350": {
+      "unique_joint_windows": 45,
+      "tE120": 45,
+      "tE60": 0,
+      "tE30": 0,
+      "stars_tE120": 45
+    },
+    "3450": {
+      "unique_joint_windows": 5,
+      "tE120": 5,
+      "tE60": 0,
+      "tE30": 0,
+      "stars_tE120": 5
+    }
+  }
+}
