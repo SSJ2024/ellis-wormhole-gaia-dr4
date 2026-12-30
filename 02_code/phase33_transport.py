@@ -12,7 +12,7 @@ import phase32_common as C32
 KINDS={'EPOCH_ASTROMETRY':('gaia_al',B30.AA_SAFE),'EPOCH_PHOTOMETRY':('gaia_g',B30.PP_SAFE)}
 
 def bulk_url(ids,kind):
-    return C.url(C.GAIA_DATA,ID=','.join(ids),RELEASE='Gaia DR4',FORMAT='CSV',DATA_STRUCTURE='COMBINED',RETRIEVAL_TYPE=kind)
+    return C.url(C.GAIA_DATA,ID=','.join(ids),RELEASE='Gaia DR4',FORMAT='CSV',DATA_STRUCTURE='DATAMODEL_GAIA',RETRIEVAL_TYPE=kind)
 
 def split_payload(data,ids,allow):
     """Accept combined CSV or ZIP CSV. Verify exact IDs and transit uniqueness.
@@ -71,7 +71,7 @@ def retrieve(out,cohort,offline=False,workers=4):
     # A two-ID probe for each product; if supported use <=25 ID chunks.
     supported={}
     for kind in KINDS:
-        d,ok=batch(cohort[:2],f'probe_{KINDS[kind][0]}',kind);decisions.extend(d);supported[kind]=ok
+        d,ok=batch(cohort[:2],f'probe_datamodel_{KINDS[kind][0]}',kind);decisions.extend(d);supported[kind]=ok
     def work(m,kind):
         sid=m['gaia_source_id'];tag,allow=KINDS[kind]
         rows,st=B30.fetch_gaia_epoch(direct,m['field'],sid,kind,allow)
