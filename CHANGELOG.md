@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Phase 33 northern bulk commissioning checkpoint (30 December 2026)
+
+- Preregistered frozen Detector v5, 20 fixed northern fields, max 2,900 additional isolated source enrollment; first 100/100 enrolled with 3,969 historical exclusions and 9,900 locked windows. RUWE>1.4 4/100, NSS 5/100, RUWE missing 4/100; astrometric-excess scoring not run.
+- Gaia DATAMODEL_GAIA two-ID requests verified; AL+G 4/100, ZTF valid 9/100, all products 2/100. Larger Gaia requests and repeated-ID ZTF requests timed out; IRSA multi-cone OR TAP rejected while single-cone rows and count succeeded. Partial receipts, SHA256, retry transport, conditional commissioning workflow, 56 regression tests, exact continuation archived.
+- **No Phase33 simulated or real results; survey-ready NO; previous explicit 0/212 unchanged.** No v0.33.0 tag/release.
+
 ## v0.32.0 — 2026-12-30 (Phase 32: Public ZTF DR `zg`/`zr`/`zi` + Gaia DR4 `ruwe`/`nss_multiplicity` Scaling & Release-Asset Fix — `97/160` New Stars, `212` Combined, `0/212` Explicit Null, 95% UB `1.40%`, Survey-Ready `NO`)
 
 - **Release-asset blocker fixed (`.github/workflows/release-assets.yml`):** Diagnosed `uploads.github.com` `HTTP 401: Bad credentials` (while `api.github.com` returned `HTTP 200` with `admin/push` permissions), and added a checksum-verifying GitHub Actions release uploader using native `GITHUB_TOKEN` (`permissions: contents: write`) to populate both `v0.31.0` and `v0.32.0`.

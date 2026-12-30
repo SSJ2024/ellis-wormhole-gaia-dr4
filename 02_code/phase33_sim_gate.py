@@ -10,6 +10,7 @@ import scipy
 import phase32_sim_gate as S32
 import phase28_stage_b as B28
 import phase33_stage_a as A33
+import phase33_receipts as V33
 NS='phase33-northern-bulk-sim-20261230'
 BANDS=('zg','zr','zi')
 NEG={'null_pure','alt_point','alt_smooth_bump','alt_compound','alt_single_nonagis_glitch','sanity_ideal_null','sanity_ideal_point'}
@@ -40,7 +41,7 @@ def witnesses(root):
     return out
 
 def setup(root):
-    root=pathlib.Path(root);B28.verify_sha_lock(root,'STAGE_A_LOCK.sha256');B28.verify_sha_lock(root,'STAGE_B_LOCK.sha256')
+    root=pathlib.Path(root);B28.verify_sha_lock(root,'STAGE_A_LOCK.sha256');B28.verify_sha_lock(root,'STAGE_B_LOCK.sha256');V33.verify_raw(root)
     sim=root/'sim_gate';sim.mkdir(exist_ok=True)
     if (sim/'SIM_LOCK.sha256').exists():
         B28.verify_sha_lock(sim,'SIM_LOCK.sha256');return
@@ -80,12 +81,17 @@ def gate_summary(df):
     def passes(a):return (a['bright_th4_th10']['rate'] or 0)>=.50 and (a['bright_theta4']['rate'] or 0)>=.30 and (a['isolated']['rate'] or 0)>=.50 and a['negative']['found_or_flags']==0
     ideal=count(df[df.suite.eq('sanity_ideal_ellis')])
     n=count(negative);err=int(df.status.ne('evaluated').sum())
-    passed=len(df)==260 and err==0 and n['n']==112 and n['found_or_flags']==0 and ideal['n']==ideal['found_or_flags']==4 and passes(agg) and all(passes(a) for a in by.values())
-    return dict(data_domain='SYNTHETIC_ONLY_ON_SEALED_TIMING',trials=len(df),errors=err,negative_controls=n,ideal_ellis=ideal,aggregate=agg,by_band=by,by_suite={s:count(d) for s,d in df.groupby('suite')},gate='PASS' if passed else 'FAIL',real_data_unseal_allowed=bool(passed))
+    shape = (len(df)==260 and not df.duplicated(['source_id','trial']).any()
+             and pos.source_id.nunique()==12
+             and all(pos[pos.band.eq(b)].source_id.nunique()==4 and len(pos[pos.band.eq(b)])==84
+                     and by[b]['bright_th4_th10']['n']==16 and by[b]['bright_theta4']['n']==8
+                     and by[b]['isolated']['n']==8 and by[b]['negative']['n']==36 for b in BANDS))
+    passed=shape and err==0 and n['n']==112 and n['found_or_flags']==0 and ideal['n']==ideal['found_or_flags']==4 and passes(agg) and all(passes(a) for a in by.values())
+    return dict(data_domain='SYNTHETIC_ONLY_ON_SEALED_TIMING',shape_valid=bool(shape),trials=len(df),errors=err,negative_controls=n,ideal_ellis=ideal,aggregate=agg,by_band=by,by_suite={s:count(d) for s,d in df.groupby('suite')},gate='PASS' if passed else 'FAIL',real_data_unseal_allowed=bool(passed))
 
 def score(root,workers=8):
     root=pathlib.Path(root);sim=root/'sim_gate'
-    B28.verify_sha_lock(root,'STAGE_A_LOCK.sha256');B28.verify_sha_lock(root,'STAGE_B_LOCK.sha256');B28.verify_sha_lock(sim,'SIM_LOCK.sha256')
+    B28.verify_sha_lock(root,'STAGE_A_LOCK.sha256');B28.verify_sha_lock(root,'STAGE_B_LOCK.sha256');V33.verify_raw(root);B28.verify_sha_lock(sim,'SIM_LOCK.sha256')
     manifest=json.loads((sim/'input_manifest.json').read_text())
     assert manifest['stage_a_lock_sha256']==sha(root/'STAGE_A_LOCK.sha256') and manifest['stage_b_lock_sha256']==sha(root/'STAGE_B_LOCK.sha256') and manifest['detector_config_sha256']==sha(S32.P22_CFG)
     w=json.loads((sim/'witnesses.json').read_text());draws=pd.read_csv(sim/'draws.csv',dtype={'source_id':str,'ztf_oid':str}).to_dict('records')
@@ -108,6 +114,7 @@ def score(root,workers=8):
     df=pd.DataFrame(done).sort_values(['field','band','source_id','trial'])
     df.to_csv(sim/'scores.csv',index=False)
     summary=gate_summary(df);(sim/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    (sim/'SIM_SCORES_LOCK.sha256').write_text(''.join(f'{sha(sim/n)}  {n}\n' for n in ('scores.csv','summary.json')))
     print(json.dumps(summary,indent=2),flush=True);return summary
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--out',required=True);ap.add_argument('--workers',type=int,default=8);ap.add_argument('--setup-only',action='store_true')

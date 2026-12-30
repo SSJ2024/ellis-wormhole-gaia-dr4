@@ -1,0 +1,141 @@
+"""Resume a locked Phase 33 batch using small Gaia bulk and single-cone ZTF object metadata.
+Never scores real or simulated signals. Fresh round keys preserve failures and successful receipts.
+"""
+from __future__ import annotations
+import argparse
+import csv
+import json
+import pathlib
+import re
+from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal
+
+import phase25_metadata as P
+import phase28_stage_a as A
+import phase28_stage_b as B28
+import phase33_receipts as V
+import phase33_transport as T
+import phase33_ztf_bulk as Z
+
+
+def valid_gaia(root, m, kind):
+    raw = A.RawP28(root/'raw_gaia', offline=True)
+    return T.read_source(raw, m['field'], m['gaia_source_id'],kind,T.KINDS[kind][1])[1]=='OK'
+
+
+def put_view(root, dirname, stem, data, receipt):
+    """Preserve original failed receipt; put derived view in a resolver-visible free slot."""
+    folder=root/dirname
+    folder.mkdir(exist_ok=True)
+    for suffix in ('','_r1','_r2','_r3','_r4','_r5'):
+        p=folder/(stem+suffix+'.response')
+        q=p.with_suffix('.json')
+        if not p.exists() and not q.exists():
+            p.write_bytes(data);q.write_text(json.dumps(dict(receipt,http=200,sha256=P.hashb(data),bytes=len(data)),indent=2)+'\n')
+            return
+    raise RuntimeError(f'no free resolver slot for {stem}: preserve receipts and inspect')
+
+
+def retry_gaia(root, rnd, group, kind):
+    tag, allow=T.KINDS[kind]
+    pending=[m for m in group if not valid_gaia(root,m,kind)]
+    if not pending:return
+    bulk=A.RawP28(root/'raw_gaia_bulk')
+    def attempt(targets,key):
+        ids=[m['gaia_source_id'] for m in targets]
+        b,r=bulk.get(key,T.bulk_url(ids,kind),timeout=90,accept='application/zip,text/csv,*/*')
+        if r.get('http')!=200 or r.get('error'):return False
+        try:parts=T.split_payload(b,ids,allow)
+        except ValueError:return False
+        for m in targets:
+            sid=m['gaia_source_id']
+            put_view(root,'raw_gaia',f"{m['field']}_{sid}_{tag}",parts[sid],dict(derived_from_bulk=key,parent_sha256=r['sha256'],source_id=sid,url=r['url'],request_data=r.get('request_data')))
+        return True
+    key=f'{rnd}_{tag}_{group[0]["gaia_source_id"]}'
+    if not attempt(pending,key) and len(pending)>1:
+        for m in pending:attempt([m],key+'_single_'+m['gaia_source_id'])
+
+
+def object_one(raw, key, m):
+    where=f"CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',{float(m['gaia_ra']):.8f},{float(m['gaia_dec']):.8f},{Z.B.ZTF_RADIUS_DEG:.8f}))=1"
+    rows,s=raw.tap_sync(key+'_rows',Z.TAP,'SELECT TOP 10000 '+','.join(Z.COLS)+' FROM ztf_objects_dr24 WHERE '+where,Z.COLS,maxrec=10000,retries=1)
+    counts,cs=raw.tap_sync(key+'_count',Z.TAP,'SELECT COUNT(*) AS n FROM ztf_objects_dr24 WHERE '+where,['n'],maxrec=10,retries=1)
+    if s!='OK' or cs!='OK' or len(counts)!=1 or Decimal(counts[0]['n'])!=len(rows) or len(rows)>=10000:raise ValueError(f'object count not reconciled: {s}/{cs}')
+    ids=[r['oid'] for r in rows]
+    if len(ids)!=len(set(ids)) or any(not o.isdigit() for o in ids):raise ValueError('invalid exact oid')
+    if any(P.ssep(float(m['gaia_ra']),float(m['gaia_dec']),float(r['ra']),float(r['dec']))*3600>2.00005 for r in rows):raise ValueError('foreign oid')
+    return ids
+
+
+def retry_ztf(root,rnd,group):
+    direct=A.RawP28(root/'raw_ztf',offline=True)
+    raw=A.RawP28(root/'raw_ztf_objects')
+    bulk=A.RawP28(root/'raw_ztf_bulk')
+    mapped={};failed=[];mapping=[]
+    for m in group:
+        if Z.existing(direct,m) is not None:continue
+        sid=m['gaia_source_id'];key=f'{rnd}_object_{sid}'
+        try:ids=object_one(raw,key,m)
+        except Exception as e:print('OBJECT FAILED',sid,repr(e),flush=True);failed.append(m);continue
+        if not ids:failed.append(m);continue
+        mapped[sid]=(m,ids)
+        mapping.extend(dict(source_id=sid,oid=o,parent=key) for o in ids)
+    wanted=[o for _,ids in mapped.values() for o in ids]
+    if len(wanted)!=len(set(wanted)):raise ValueError('ambiguous OID across sources')
+    parts={};heads={};parents={}
+    for i in range(0,len(wanted),25):
+        ids=wanted[i:i+25]
+        key=f'{rnd}_lc_{group[0]["gaia_source_id"]}_{i//25:03}'
+        try:
+            h,p,k,r=Z.bulk_fetch(bulk,key,ids)
+            for o in ids:parts[o]=p[o];heads[o]=h;parents[o]=(k,r['sha256'])
+        except Exception as e:print('ZTF REPEATED OID FAILED',key,repr(e),flush=True)
+    for sid,(m,ids) in mapped.items():
+        if any(o not in parts for o in ids) or len({heads[o] for o in ids})!=1:failed.append(m);continue
+        b=heads[ids[0]]+b'\n'+b'\n'.join(v for o in ids for v in parts[o])+b'\n'
+        put_view(root,'raw_ztf',f"{m['field']}_{sid}_ztf",b,dict(derived_from_bulk=True,parents=sorted(set(parents[o] for o in ids)),source_id=sid,oid_list=ids,collection='ztf_dr24'))
+    for m in failed:
+        sid=m['gaia_source_id'];key=f'{rnd}_coordinate_{sid}'
+        url=Z.B.ztf_url(float(m['gaia_ra']),float(m['gaia_dec']))
+        b,r=bulk.get(key,url,timeout=90)
+        if r.get('http')!=200 or r.get('error'):continue
+        try:
+            lines=[x for x in b.decode('utf-8-sig').splitlines() if x and not x.startswith('#')]
+            header=next(csv.reader([lines[0]]))
+            if not set(Z.B.SAFE_ZTF_COLS)<=set(header):continue
+            if any(len(v)!=len(header) for v in csv.reader(lines[1:])):continue
+        except (IndexError,UnicodeError,StopIteration):continue
+        put_view(root,'raw_ztf',f"{m['field']}_{sid}_ztf",b,dict(derived_from_bulk=True,parents=[(key,r['sha256'])],source_id=sid,url=url,request_data=None))
+    return mapping
+
+
+def run(root,rnd,workers=4,limit=None):
+    root=pathlib.Path(root)
+    B28.verify_sha_lock(root,'STAGE_A_LOCK.sha256')
+    if (root/'STAGE_B_LOCK.sha256').exists():raise RuntimeError('Stage B already locked; do not alter inputs')
+    if not re.fullmatch(r'[a-zA-Z0-9_-]+',rnd):raise ValueError('round must be a path-safe label')
+    cohort=list(csv.DictReader((root/'cohort_lock.csv').open()))
+    selected=cohort[:limit] if limit else cohort
+    # The two archives can run concurrently, each bounded to four workers.
+    def gaia():
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            jobs=[ex.submit(retry_gaia,root,rnd,selected[i:i+2],k) for i in range(0,len(selected),2) for k in T.KINDS]
+            for j in jobs:j.result()
+    def ztf():
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            return [r for group in ex.map(lambda g:retry_ztf(root,rnd,g),[selected[i:i+5] for i in range(0,len(selected),5)]) for r in group]
+    with ThreadPoolExecutor(max_workers=2) as ex:
+        g=ex.submit(gaia); z=ex.submit(ztf);g.result();mapping=z.result()
+    result=V.checkpoint(root);print(json.dumps(result,indent=2),flush=True)
+    if len(selected)!=len(cohort):return result
+    rows=list(csv.DictReader((root/'partial_transport_status.csv').open()))
+    P.csv_write(root/'gaia_transport.csv',[dict(source_id=r['source_id'],kind=k,transport='RESUME_RECEIPTS',status=r[tag],parent_key=rnd) for r in rows for k,(tag,_) in T.KINDS.items()],['source_id','kind','transport','status','parent_key'])
+    P.csv_write(root/'ztf_transport.csv',[dict(source_id=r['source_id'],transport='RESUME_RECEIPTS',status=r['ztf'],parents=rnd) for r in rows],['source_id','transport','status','parents'])
+    P.csv_write(root/'ztf_object_map.csv',mapping,['source_id','oid','parent'])
+    if not (root/'ztf_initial_coordinate_keys.json').exists():(root/'ztf_initial_coordinate_keys.json').write_text('{}\n')
+    (root/'TRANSPORT_COMPLETE.json').write_text(json.dumps(dict(round=rnd,attempted_source_ids=[m['gaia_source_id'] for m in cohort],complete=True),indent=2)+'\n')
+    return result
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--out',required=True);p.add_argument('--round',required=True);p.add_argument('--workers',type=int,default=4);p.add_argument('--limit',type=int);a=p.parse_args();run(a.out,a.round,a.workers,a.limit)

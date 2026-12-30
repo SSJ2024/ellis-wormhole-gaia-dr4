@@ -1,0 +1,85 @@
+name: Phase 33 sealed commissioning acquisition and validation
+on:
+  pull_request:
+    types: [opened]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase33-sealed-commissioning
+  cancel-in-progress: false
+jobs:
+  commissioning:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.ref == 'phase33-northern-bulk'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      ROOT: 03_validation/phase33/commissioning
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r 02_code/requirements.txt
+      - name: Restore immutable commissioning checkpoint
+        run: |
+          (cd 03_validation/phase33/checkpoint && sha256sum -c SHA256SUMS.txt)
+          mkdir -p "$ROOT"
+          cat 03_validation/phase33/checkpoint/commissioning_checkpoint.zip.part-* >/tmp/phase33-b.zip
+          python - <<'PY'
+          import os,zipfile
+          with zipfile.ZipFile('/tmp/phase33-b.zip') as z:
+              z.extractall(os.environ['ROOT'])
+          PY
+          (cd "$ROOT" && sha256sum -c STAGE_A_LOCK.sha256)
+          python tests/test_phase33.py
+      - name: Resume every locked target, no real signal scoring
+        timeout-minutes: 150
+        run: |
+          set -o pipefail
+          python -u 02_code/phase33_resume_transport.py --out "$ROOT" --round "gh_${{ github.run_id }}_${{ github.run_attempt }}" --workers 4 2>&1 | tee "$ROOT/resume_transport.log"
+          python -u 02_code/phase33_stage_b.py --out "$ROOT" --receipts-only --offline 2>&1 | tee "$ROOT/stage_b_resumed.log"
+      - name: Archive sealed acquisition even on data-access failure
+        if: always()
+        run: |
+          if [ -d "$ROOT" ]; then
+            python 02_code/phase33_receipts.py --out "$ROOT" >"$ROOT/receipt_inventory.log" || true
+            (cd "$ROOT" && find . -type f ! -name CHECKPOINT_SHA256.txt -print0 | sort -z | xargs -0 sha256sum > CHECKPOINT_SHA256.txt)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase33-sealed-acquisition-${{ github.run_id }}-${{ github.run_attempt }}
+          path: 03_validation/phase33/commissioning/
+          retention-days: 30
+          compression-level: 6
+      - name: Frozen prospective synthetic validation
+        timeout-minutes: 65
+        run: |
+          set -o pipefail
+          python -u 02_code/phase33_sim_gate.py --out "$ROOT" --workers 4 2>&1 | tee "$ROOT/stage_c.log"
+      - name: Conditional only — real search after full frozen gate PASS
+        timeout-minutes: 85
+        run: |
+          set -o pipefail
+          if python -c 'import json,os,sys; s=json.load(open(os.environ["ROOT"]+"/sim_gate/summary.json")); sys.exit(0 if s.get("gate")=="PASS" else 1)'; then
+            python -u 02_code/phase33_real_search.py --out "$ROOT" --gate-root "$ROOT" --workers 4 2>&1 | tee "$ROOT/stage_d.log"
+          else
+            echo "Stage C not PASS; real search NOT RUN" | tee "$ROOT/stage_d.log"
+          fi
+      - name: Final artifact SHA256 manifest
+        if: always()
+        run: |
+          if [ -d "$ROOT" ]; then
+            (cd "$ROOT" && find . -type f ! -name CHECKPOINT_SHA256.txt -print0 | sort -z | xargs -0 sha256sum > CHECKPOINT_SHA256.txt)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase33-commissioning-complete-or-partial-${{ github.run_id }}-${{ github.run_attempt }}
+          path: 03_validation/phase33/commissioning/
+          retention-days: 30
+          compression-level: 6

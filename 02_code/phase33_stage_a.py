@@ -105,7 +105,7 @@ def enroll_field(raw,field,geo,excl,quota):
                  nss_number_of_pairs='',nss_multiplicity_flag=False,**st))
     for i in range(0,len(selected),100):
         batch=selected[i:i+100]
-        nm=query_ids(raw,f'{field}_nss_{i//100:03}','gaiadr4.nss_multiplicity',['source_id','number_of_pairs AS nss_number_of_pairs'],[r['gaia_source_id'] for r in batch])
+        nm=query_ids(raw,(f'{field}_nss_{i//100:03}' if quota==25 else f'{field}_nss_q{quota}_{i//100:03}'),'gaiadr4.nss_multiplicity',['source_id','number_of_pairs AS nss_number_of_pairs'],[r['gaia_source_id'] for r in batch])
         for r in batch:
             v=nm.get(r['gaia_source_id'],{}).get('nss_number_of_pairs','')
             r['nss_number_of_pairs']=v;r['nss_multiplicity_flag']=bool(v!='' and Decimal(v)>0)

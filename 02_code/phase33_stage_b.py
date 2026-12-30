@@ -33,7 +33,9 @@ import phase30_detector as D30
 import phase30_stage_b as B30
 import phase32_stage_a as A32
 import phase33_transport as T33
+import phase33_ztf_bulk as Z33
 import phase33_stage_a as A33
+import phase33_receipts as V33
 
 ZTF_BASE = 'https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves'
 ZTF_RADIUS_DEG = 2.0 / 3600.0
@@ -176,6 +178,7 @@ def run(
     offline: bool = False,
     gaia_workers: int = 4,
     ztf_workers: int = 4,
+    receipts_only: bool = False,
 ) -> dict:
     out_path = pathlib.Path(out_dir)
     B28.verify_sha_lock(out_path, 'STAGE_A_LOCK.sha256')
@@ -183,7 +186,16 @@ def run(
         cohort = list(csv.DictReader(fh))
     assert len(cohort)>0 and len({r["gaia_source_id"] for r in cohort})==len(cohort)
     assert not {r["gaia_source_id"] for r in cohort} & A33.exclusions()
-    T33.retrieve(out_path,cohort,offline=offline,workers=gaia_workers)
+    if receipts_only:
+        receipt_lock = json.loads((out_path/'TRANSPORT_COMPLETE.json').read_text())
+        assert receipt_lock.get('complete') is True
+        assert receipt_lock['attempted_source_ids'] == [m['gaia_source_id'] for m in cohort]
+        V33.inventory(out_path)
+    else:
+        with ThreadPoolExecutor(max_workers=2) as io:
+            a=io.submit(T33.retrieve,out_path,cohort,offline,gaia_workers)
+            z=io.submit(Z33.retrieve,out_path,cohort,offline,ztf_workers)
+            a.result();z.result()
 
     raw_g = A28.RawP28(out_path / 'raw_gaia', offline=offline)
     raw_z = A28.RawP28(out_path / 'raw_ztf', offline=offline)
@@ -214,7 +226,7 @@ def run(
         field = meta['field']
         ra = float(meta['gaia_ra'])
         dec = float(meta['gaia_dec'])
-        rows, st = fetch_ztf_raw(raw_z, field, sid, ra, dec)
+        rows, st = Z33.read_source(raw_z, meta)
         if st != 'OK':
             return sid, st, {}, []
         sel, clean_rows = select_primary_ztf_oids(rows, ra, dec)
@@ -521,7 +533,9 @@ def run(
     }
     (out_path / 'stage_b_summary.json').write_text(json.dumps(summary, indent=2) + '\n')
 
+    V33.lock_raw(out_path)
     lock_files = [
+        'RAW_RECEIPTS.sha256',
         'gaia_transits.csv',
         'ztf_sources.csv',
         'ztf_times.csv',
@@ -531,7 +545,12 @@ def run(
         'qualified_star_bands.csv',
         'stage_b_summary.json',
         'gaia_transport.csv',
+        'ztf_transport.csv',
+        'ztf_object_map.csv',
+        'ztf_initial_coordinate_keys.json',
     ]
+    if receipts_only:
+        lock_files.append('TRANSPORT_COMPLETE.json')
     lock_lines = [f'{p.hashb((out_path / fn).read_bytes())}  {fn}' for fn in lock_files]
     (out_path / 'STAGE_B_LOCK.sha256').write_text('\n'.join(lock_lines) + '\n')
     print('\n=== PHASE 33 STAGE B COMPLETE ===')
@@ -543,7 +562,8 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', type=pathlib.Path, default=pathlib.Path('03_validation/phase33/commissioning'))
     ap.add_argument('--offline', action='store_true')
+    ap.add_argument('--receipts-only', action='store_true')
     ap.add_argument('--gaia-workers', type=int, default=4)
     ap.add_argument('--ztf-workers', type=int, default=4)
     args = ap.parse_args()
-    run(args.out, offline=args.offline, gaia_workers=args.gaia_workers, ztf_workers=args.ztf_workers)
+    run(args.out, offline=args.offline, gaia_workers=args.gaia_workers, ztf_workers=args.ztf_workers, receipts_only=args.receipts_only)
