@@ -1,0 +1,41 @@
+name: Phase 32 ZTF DR + Gaia DR4 RUWE/NSS & Detector v5 checks
+on:
+  pull_request:
+    paths:
+      - '02_code/phase32_*.py'
+      - 'tests/test_phase32.py'
+      - '03_validation/phase32/**'
+      - '.github/workflows/phase32-checks.yml'
+      - '.github/workflows/release-assets.yml'
+jobs:
+  verify-phase32:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r 02_code/requirements.txt ruff
+      - name: Run ruff, unit tests, offline replay, and SHA-256 locks
+        run: |
+          ruff check 02_code/phase32_*.py tests/test_phase32.py
+          python -m compileall -q 02_code/phase32_*.py tests/test_phase32.py
+          python tests/test_phase32.py
+          python - <<'PY'
+          import pathlib, zipfile
+          arch = pathlib.Path('archives/v0.32.0')
+          dst = pathlib.Path('03_validation/phase32/results')
+          dst.mkdir(parents=True, exist_ok=True)
+          for zname in (
+              'Phase32_Raw_StageA_Gaia_Meta_Receipts.zip',
+              'Phase32_Raw_StageB_Gaia_Receipts.zip',
+              'Phase32_Raw_StageB_ZTF_Receipts.zip',
+              'Phase32_Tables_And_Locks.zip',
+          ):
+              with zipfile.ZipFile(arch / zname) as zf:
+                  zf.extractall(dst)
+          PY
+          python 02_code/phase32_verify.py
+          (cd 03_validation/phase32/results && sha256sum -c STAGE_A_LOCK.sha256 STAGE_B_LOCK.sha256 SHA256SUMS.txt)
+          (cd archives/v0.32.0 && sha256sum -c SHA256SUMS_v0.32.0.txt)

@@ -20,3 +20,13 @@ __pycache__/
 03_validation/phase31/results/real_search/fits/
 03_validation/phase31/results/real_search/records_full/
 03_validation/phase31/results/real_search/records_win/
+03_validation/phase32/results/raw_gaia_meta/
+03_validation/phase32/results/raw_gaia/
+03_validation/phase32/results/raw_ztf/
+03_validation/phase32/results/ztf_times.csv
+03_validation/phase32/results/sim_gate/injections/
+03_validation/phase32/results/sim_gate/fits/
+03_validation/phase32/results/sim_gate/records/
+03_validation/phase32/results/real_search/fits/
+03_validation/phase32/results/real_search/records_full/
+03_validation/phase32/results/real_search/records_win/

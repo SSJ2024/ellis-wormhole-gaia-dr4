@@ -1,0 +1,79 @@
+name: Upload Release Assets
+
+on:
+  push:
+    tags:
+      - 'v0.*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag to populate with checksum-verified archive assets (e.g., v0.31.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  upload-assets:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+    steps:
+      - name: Validate release tag format
+        run: |
+          if ! [[ "${TAG}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?$ ]]; then
+            echo "Invalid release tag format: ${TAG}" >&2
+            exit 1
+          fi
+          echo "Target release tag: ${TAG}"
+
+      - name: Checkout target tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Verify archive checksums and stage release assets
+        run: |
+          set -euo pipefail
+          ARCHIVE_DIR="archives/${TAG}"
+          if [[ ! -d "${ARCHIVE_DIR}" ]]; then
+            echo "Missing archive directory: ${ARCHIVE_DIR}" >&2
+            exit 1
+          fi
+          SUM_FILE="${ARCHIVE_DIR}/SHA256SUMS_${TAG}.txt"
+          if [[ -f "${SUM_FILE}" ]]; then
+            (cd "${ARCHIVE_DIR}" && sha256sum -c "SHA256SUMS_${TAG}.txt")
+          else
+            echo "Warning: no ${SUM_FILE} found; uploading archive files without checksum verification."
+          fi
+
+          STAGE_DIR="${RUNNER_TEMP}/release_assets_${TAG}"
+          rm -rf "${STAGE_DIR}"
+          mkdir -p "${STAGE_DIR}"
+          cp -f "${ARCHIVE_DIR}/"* "${STAGE_DIR}/"
+
+          PHASE_NUM="$(echo "${TAG}" | sed -E 's/^v[0-9]+\.([0-9]+)\..*$/\1/')"
+          REPORT_PATH="03_validation/phase${PHASE_NUM}/REPORT.md"
+          if [[ -f "${REPORT_PATH}" ]]; then
+            cp -f "${REPORT_PATH}" "${STAGE_DIR}/Phase${PHASE_NUM}_REPORT.md"
+          fi
+
+          ls -lh "${STAGE_DIR}/"
+
+      - name: Upload assets to GitHub release and verify via API
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          STAGE_DIR="${RUNNER_TEMP}/release_assets_${TAG}"
+          gh release view "${TAG}" --json tagName,url >/dev/null
+          gh release upload "${TAG}" "${STAGE_DIR}/"* --clobber
+          echo "=== Verified release assets for ${TAG} ==="
+          gh release view "${TAG}" --json tagName,url,assets \
+            --jq '{tagName, url, asset_count: (.assets | length), assets: (.assets | map({name, size, state}))}'
+          ASSET_COUNT="$(gh release view "${TAG}" --json assets --jq '.assets | length')"
+          if [[ "${ASSET_COUNT}" -le 0 ]]; then
+            echo "ERROR: release ${TAG} still has zero assets!" >&2
+            exit 1
+          fi
