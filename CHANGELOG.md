@@ -2,10 +2,10 @@
 
 ## Unreleased — Phase 33 northern bulk commissioning checkpoint (30 December 2026)
 
-- Preregistered frozen Detector v5, 20 fixed northern fields, max 2,900 additional isolated source enrollment; first 100/100 enrolled with 3,969 historical exclusions and 9,900 locked windows. RUWE>1.4 4/100, NSS 5/100, RUWE missing 4/100; astrometric-excess scoring not run.
-- Gaia DATAMODEL_GAIA two-ID requests verified; AL+G 4/100, ZTF valid 9/100, all products 2/100. Larger Gaia requests and repeated-ID ZTF requests timed out; IRSA multi-cone OR TAP rejected while single-cone rows and count succeeded. Partial receipts, SHA256, retry transport, conditional commissioning workflow, 56 regression tests, exact continuation archived.
-- **No Phase33 simulated or real results; survey-ready NO; previous explicit 0/212 unchanged.** No v0.33.0 tag/release.
-
+- Locked the first 100/100 northern isolated stars (3,969 historical exclusions; 9,900 source-windows). Gaia DR4 AL and G epochs both pass for 100/100. Stage B v1 has 48/100 valid clean ZTF sources, 1/100 no clean oid, 51/100 transport errors; it produced 305 joint-rich windows and 599 band-window rows (`zg 298`, `zr 301`, `zi 0`), qualifying 30/100 stars.
+- Stage C was **BLOCKED_INSUFFICIENT_WITNESSES** (`zi 0/4`). No synthetic trial was scored, so sensitivity and false alarms are not measured. Stage D did not run; real stars searched `0`, candidate survivors not evaluated. Previous real-sky null remains `0/212`.
+- Downloaded and verified the complete hosted acquisition artifact (1,552 payload-file checksums; artifact ID and outer SHA256 recorded in `03_validation/phase33/checkpoint/commissioning_run_52661730119.json`) and reproduced Stage B v1 byte-identically offline. The next HATS recovery run will commit that immutable v1 archive plus a separate fresh Stage B archive to the PR branch. Enrollment, detector, and gate thresholds remain unchanged. Live HATS access is still pending.
+- Regression tests: `62/62` pass; clean-checkout Stage A replay passes. Survey-ready `NO`; no `v0.33.0` tag/release while the phase remains incomplete.
 ## v0.32.0 — 2026-12-30 (Phase 32: Public ZTF DR `zg`/`zr`/`zi` + Gaia DR4 `ruwe`/`nss_multiplicity` Scaling & Release-Asset Fix — `97/160` New Stars, `212` Combined, `0/212` Explicit Null, 95% UB `1.40%`, Survey-Ready `NO`)
 
 - **Release-asset blocker fixed (`.github/workflows/release-assets.yml`):** Diagnosed `uploads.github.com` `HTTP 401: Bad credentials` (while `api.github.com` returned `HTTP 200` with `admin/push` permissions), and added a checksum-verifying GitHub Actions release uploader using native `GITHUB_TOKEN` (`permissions: contents: write`) to populate both `v0.31.0` and `v0.32.0`.

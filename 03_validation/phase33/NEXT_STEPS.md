@@ -1,29 +1,15 @@
-# Phase 33 continuation — DO NOT restart Phase 32 or change the gate
-Current branch: phase33-northern-bulk. Base v0.32.0; Phase33 is NOT COMPLETE. Read PROTOCOL.md, TRANSPORT_ADDENDUM*.md, REPORT.md and checkpoint/partial_transport_summary.json. All older seals remain unchanged. No candidate discovery. Combined searched N=212, zero survivors. The N=1000 and N=2995 milestones require respectively 788 and 2783 additional unique *fully evaluated* isolated stars, not mere enrollment.
+# Phase 33 continuation — preserve Stage B v1 and keep the gate frozen
 
-1. Inspect the open Phase33 PR and Actions run "Phase 33 sealed commissioning acquisition and validation". Do not push a new PR commit while its commissioning job is still running; synchronize triggers the workflow again. If it produced an artifact, download it, verify CHECKPOINT_SHA256.txt, verify roots and exact cohort, ingest the newest artifact rather than replaying already completed receipt or fit jobs. A workflow run is neither a result nor a release. A failed/timeout run yields an artifact when possible; recover that before retry. If an artifact expires, restore the checked-in checkpoint below.
-2. Clean checkout the Phase33 branch. Restore the exact checkpoint from repo root:
+Current branch: `phase33-northern-bulk`; base `v0.32.0`. Phase 33 is NOT COMPLETE. Read `PROTOCOL.md`, `REPORT.md`, `TRANSPORT_ADDENDUM_4.md`, and `TRANSPORT_ADDENDUM_5.md`. Survey-ready NO; no discovery claim. Prior explicit real null remains 0/212. All Phase 30/31/32 sealed stars remain sealed.
 
-       cd 03_validation/phase33/checkpoint
-       sha256sum -c SHA256SUMS.txt
-       cat commissioning_checkpoint.zip.part-* > /tmp/commissioning_checkpoint.zip
-       (cd /tmp && sha256sum -c "$OLDPWD/commissioning_zip_sha256.txt")
-       mkdir -p ../commissioning
-       unzip -q /tmp/commissioning_checkpoint.zip -d ../commissioning
-       cd ../commissioning
-       sha256sum -c CHECKPOINT_SHA256.txt STAGE_A_LOCK.sha256
-       cd ../../..
+## Verified hosted Stage B v1 checkpoint
 
-3. Resume without re-enrolling. Set threads to one, unique round label per new attempt. Two-ID Gaia bulk validated; IRSA single-cone rows+count works but repeated-ID endpoint still times out in this environment; use public archived/HATS/parquet access if required, recording any transport-only changes and preserving all exact IDs and light-curve completeness. Do not convert timeout to NO_MATCH. Never select targets on signal values.
+Run `52661730119` finished. Its full artifact was downloaded and verified; artifact ID, size, and outer SHA256 are recorded in `checkpoint/commissioning_run_52661730119.json`. All 1,552 payload files pass `CHECKPOINT_SHA256.txt`. Stage B v1 reproduced offline byte-identically. The HATS-enabled workflow downloads this artifact by run ID, repackages the immutable v1 output, then creates a separate recovery workspace; it commits both archive ZIPs and their SHA256 manifest to the PR branch. Exact results are in `REPORT.md`: Gaia AL+G 100/100, ZTF `48/100` clean source statuses, `51/100` transport errors, `30/100` cadence-qualified stars, `599` band-windows (`298 zg`, `301 zr`, `0 zi`); Stage C blocked at `zi 0/4`. No trial was scored and Stage D did not run.
 
-       export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-       OUT=03_validation/phase33/commissioning
-       python -u 02_code/phase33_resume_transport.py --out "$OUT" --round resume_01 --workers 4
-       python -u 02_code/phase33_stage_b.py --out "$OUT" --receipts-only --offline
-       python -u 02_code/phase33_sim_gate.py --out "$OUT" --workers 8
-       # Check summary.json: PASS only. Script also re-verifies hashes and gate.
-       python -u 02_code/phase33_real_search.py --out "$OUT" --gate-root "$OUT" --workers 8
+## Transport-only recovery
 
-   If gate is blocked/FAIL do not run real search. If access unknowns remain before Stage B lock, preserve them and retry in a fresh round; a partial pilot (--limit) cannot form that lock. Never overwrite a Stage B/SIM/real lock after scoring. Stage D resumes cached jobs only; report errors, flags including incomplete sources, and all three separate diagnostics. Any survivor is unexplained only and needs independent follow-up.
-4. Only after Stage C PASS and commissioning real jobs evaluated, extend wave 0 to 145 per field in exact prior hash prefixes, then waves 1–4. Run Stage A with --extension --wave N --out <wave_dir> --commissioning-lock "$OUT/cohort_lock.csv" (required for wave 0); freeze all wave and chunk cohort/window locks before epoch access. Use python 02_code/phase33_batches.py split --wave <wave_dir> --dest <batch_root> to split wave rows in locked order into <=100-ID chunks, retaining parent lock hash and exact subset. Run transport, cadence, and conditional Stage D with the commissioning gate-root. No sealed prior sources, no replacement based on outcomes. Stop and investigate candidate flags; count distinct fully evaluated sources across disjoint chunks only (python 02_code/phase33_batches.py aggregate <commissioning_root> <chunk_roots...> --output aggregate.json). Report actual yield and accepted/unknown/failed denominators. If 2900 additional enrolled cannot yield combined 2995 complete searched, report shortage and propose preregistered additional fields rather than changing these fields/rules.
-5. Preserve raw/provenance, per-injection/per-source scores, fit/light-curve arrays, figures, environment/configs and logs in checksummed archives. Update README, CHANGELOG, AGENTS; run 56 regression tests and clean-checkout archive replay. Complete release only once scope is addressed and CI passes, merge PR, tag merge commit, let existing release-assets.yml attach and verify assets. Do NOT tag a partial result as v0.33.0.
+1. Do not modify the archived Stage B v1 outputs or lock. The next hosted run extracts its artifact to a working copy, verifies `CHECKPOINT_SHA256.txt` and `STAGE_A_LOCK.sha256`, preserves its raw parents, and removes only Stage B derived files/locks from the working copy.
+2. Resume all 100 original locked IDs with a unique run label. Existing valid Gaia/ZTF receipts are reused. Every incomplete ZTF source is retried by exact TAP object IDs plus independently reconciled COUNT, then repeated-OID CGI and indexed IRSA DR24 HATS (`lsdb==0.10.4`) as registered in addenda 4 and 5. The fallback must reject foreign/duplicate IDs and retain raw parents, HMJD conversion provenance, child views, and hashes. Do not use measured values or cadence outcomes to choose sources.
+3. Recompute Stage B under a fresh lock with the original thresholds. Stage C requires 12 distinct timing witnesses, four each for `zg`, `zr`, and `zi`; if unavailable, stop before arrays/trials. If eligible, verify all synthetic arrays and draws are locked before scoring. Report found/missed/false alarms for every subset only if they were actually scored. Run Stage D once only after full preregistered Stage C PASS.
+4. If Stage C passes and Stage D completes, follow `PROTOCOL.md` to extend the immutable northern enrollment in chunks toward 1,000 fully searched stars, then 2,995. Do not count enrolled or cadence-only stars as searched; preserve each chunk lock and report accepted, unknown, failed, and fully evaluated denominators. Keep all three multiplicity diagnostics separate. No south-b=-14 fields, no sealed legacy stars, no replacements after outcomes.
+5. Preserve every run artifact, raw response, score, array, fit, figure, config, log and checksum. Update README/CHANGELOG/AGENTS. Run 62 regression tests and clean-checkout reproduction. Merge/tag/release only after the full scientific scope and CI pass; otherwise leave an honest resumable checkpoint and no `v0.33.0` tag.

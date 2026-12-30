@@ -16,6 +16,7 @@ import phase28_stage_b as B28
 import phase33_receipts as V
 import phase33_transport as T
 import phase33_ztf_bulk as Z
+import phase33_hats as H
 
 
 def valid_gaia(root, m, kind):
@@ -64,21 +65,21 @@ def object_one(raw, key, m):
     ids=[r['oid'] for r in rows]
     if len(ids)!=len(set(ids)) or any(not o.isdigit() for o in ids):raise ValueError('invalid exact oid')
     if any(P.ssep(float(m['gaia_ra']),float(m['gaia_dec']),float(r['ra']),float(r['dec']))*3600>2.00005 for r in rows):raise ValueError('foreign oid')
-    return ids
+    return ids,rows
 
 
 def retry_ztf(root,rnd,group):
     direct=A.RawP28(root/'raw_ztf',offline=True)
     raw=A.RawP28(root/'raw_ztf_objects')
     bulk=A.RawP28(root/'raw_ztf_bulk')
-    mapped={};failed=[];mapping=[]
+    mapped={};failed=[];mapping=[];group_objects={}
     for m in group:
         if Z.existing(direct,m) is not None:continue
         sid=m['gaia_source_id'];key=f'{rnd}_object_{sid}'
-        try:ids=object_one(raw,key,m)
+        try:ids,objects=object_one(raw,key,m)
         except Exception as e:print('OBJECT FAILED',sid,repr(e),flush=True);failed.append(m);continue
         if not ids:failed.append(m);continue
-        mapped[sid]=(m,ids)
+        mapped[sid]=(m,ids);group_objects[sid]=objects
         mapping.extend(dict(source_id=sid,oid=o,parent=key) for o in ids)
     wanted=[o for _,ids in mapped.values() for o in ids]
     if len(wanted)!=len(set(wanted)):raise ValueError('ambiguous OID across sources')
@@ -90,10 +91,36 @@ def retry_ztf(root,rnd,group):
             h,p,k,r=Z.bulk_fetch(bulk,key,ids)
             for o in ids:parts[o]=p[o];heads[o]=h;parents[o]=(k,r['sha256'])
         except Exception as e:print('ZTF REPEATED OID FAILED',key,repr(e),flush=True)
+    incomplete_oids=[o for _,ids in mapped.values() if not all(x in parts for x in ids) for o in ids]
+    need_hats=list(dict.fromkeys(incomplete_oids))
+    hats_records={};hats_parents={}
+    for j in range(0,len(need_hats),25):
+        subset=need_hats[j:j+25]
+        try:
+            records=H.fetch_by_oid(subset)
+            payload=H.raw_payload(records,subset)
+            key=f'{rnd}_hats_{group[0]["gaia_source_id"]}_{j//25:03}'
+            pp=root/'raw_ztf_bulk'/(key+'.response');pp.write_bytes(payload)
+            pp.with_suffix('.json').write_text(json.dumps(dict(http=200,bytes=len(payload),sha256=P.hashb(payload),transport='IRSA_DR24_HATS_S3',url=H.URI,request_data=subset),indent=2)+'\n')
+            hats_records.update(records)
+            hats_parents.update({o:key for o in records})
+        except Exception as e:
+            print('HATS indexed fallback unavailable',repr(e),flush=True)
     for sid,(m,ids) in mapped.items():
-        if any(o not in parts for o in ids) or len({heads[o] for o in ids})!=1:failed.append(m);continue
-        b=heads[ids[0]]+b'\n'+b'\n'.join(v for o in ids for v in parts[o])+b'\n'
-        put_view(root,'raw_ztf',f"{m['field']}_{sid}_ztf",b,dict(derived_from_bulk=True,parents=sorted(set(parents[o] for o in ids)),source_id=sid,oid_list=ids,collection='ztf_dr24'))
+        if all(o in parts for o in ids) and len({heads[o] for o in ids})==1:
+            b=heads[ids[0]]+b'\n'+b'\n'.join(v for o in ids for v in parts[o])+b'\n'
+            put_view(root,'raw_ztf',f"{m['field']}_{sid}_ztf",b,dict(derived_from_bulk=True,parents=sorted(set(parents[o] for o in ids)),source_id=sid,oid_list=ids,collection='ztf_dr24'))
+            continue
+        if all(o in hats_records for o in ids):
+            try:
+                object_meta={o:next(x for x in group_objects[sid] if x['oid']==o) for o in ids}
+                b,n=H.materialize_source(hats_records,object_meta)
+                parent_keys=sorted(set(hats_parents[o] for o in ids))
+                parent_rows=sorted((key,P.hashb((root/'raw_ztf_bulk'/(key+'.response')).read_bytes())) for key in parent_keys)
+                put_view(root,'raw_ztf',f"{m['field']}_{sid}_ztf",b,dict(derived_from_bulk=parent_keys[0],parents=parent_rows,source_id=sid,oid_list=ids,transport='IRSA_DR24_HATS_S3',rows=n))
+                continue
+            except Exception as e:print('HATS source materialization failed',sid,repr(e),flush=True)
+        failed.append(m)
     for m in failed:
         sid=m['gaia_source_id'];key=f'{rnd}_coordinate_{sid}'
         url=Z.B.ztf_url(float(m['gaia_ra']),float(m['gaia_dec']))

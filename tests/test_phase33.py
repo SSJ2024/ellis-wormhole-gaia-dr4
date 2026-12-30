@@ -1,6 +1,7 @@
 """Stage 33 transport/gate regression tests; only synthetic and sealed metadata inputs."""
 import csv
 import hashlib
+import importlib.util
 import io
 import json
 import pathlib
@@ -8,6 +9,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from unittest.mock import patch
 
 import pandas as pd
 
@@ -15,6 +17,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / '02_code'))
 import phase33_stage_a as A
 import phase33_transport as T
 import phase33_ztf_bulk as Z
+import phase33_hats as H
 import phase33_sim_gate as S
 import phase33_real_search as R
 import phase33_receipts as V
@@ -72,6 +75,79 @@ class Phase33Tests(unittest.TestCase):
         self.assertEqual(S.gate_summary(d)['gate'],'FAIL')
         with tempfile.TemporaryDirectory() as t:
             with self.assertRaises((FileNotFoundError,ValueError,RuntimeError)):R.authorize(pathlib.Path(t),pathlib.Path(t))
+    def test_hats_oid_materialization_preserves_all_fields_and_exact_epoch(self):
+        data={'123':dict(objectid='123',objra=10.,objdec=-2.,lightcurve=[dict(hmjd=59000.25,mag=15.2,magerr=.03,catflags=0),dict(hmjd=59001.25,mag=15.3,magerr=.04,catflags=32768)])}
+        meta={'123':dict(oid='123',filtercode='zg',ra=10.,dec=-2.)}
+        raw,n=H.materialize_source(data,meta,converter=lambda hmjd,ra,dec:hmjd-.001)
+        self.assertEqual(n,2)
+        rows=list(csv.DictReader(io.StringIO(raw.decode())))
+        self.assertEqual([r['mjd'] for r in rows],['59000.2490000000','59001.2490000000'])
+        self.assertEqual([r['catflags'] for r in rows],['0','32768'])
+        self.assertEqual([r['filtercode'] for r in rows],['zg','zg'])
+        self.assertEqual(rows[0]['hjd'],'2459000.75000000')
+        self.assertEqual(rows[0]['mag'],'15.2')
+    @unittest.skipUnless(importlib.util.find_spec('astropy'), 'optional Astropy installed by Phase33 CI')
+    def test_hmjd_inverse_returns_utc_mjd(self):
+        from astropy import units as u
+        from astropy.coordinates import EarthLocation, SkyCoord
+        from astropy.time import Time
+        pos=SkyCoord(ra=154.1*u.deg,dec=13.3*u.deg,frame='icrs')
+        loc=EarthLocation.from_geocentric(0*u.m,0*u.m,0*u.m)
+        for utc in (55000.2,57000.2,59060.3415741):
+            t=Time(utc+2400000.5,format='jd',scale='utc',location=loc)
+            hmjd=utc+t.light_travel_time(pos,kind='heliocentric').to_value(u.day)
+            recovered=H.hmjd_to_mjd(hmjd,154.1,13.3)
+            self.assertLess(abs(recovered-utc)*86400,.05)
+
+    def test_hats_parent_child_hash_chain(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=pathlib.Path(d);bulk=root/'raw_ztf_bulk';child=root/'raw_ztf';bulk.mkdir();child.mkdir()
+            parent=b'raw HATS rows'
+            pp=bulk/'hats_000.response';pp.write_bytes(parent)
+            pp.with_suffix('.json').write_text(json.dumps(dict(http=200,bytes=len(parent),sha256=hashlib.sha256(parent).hexdigest())))
+            data=b'oid,mag\n123,15\n';cp=child/'F_123_ztf.response';cp.write_bytes(data)
+            cp.with_suffix('.json').write_text(json.dumps(dict(http=200,bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),derived_from_bulk='hats_000',parents=[['hats_000',hashlib.sha256(parent).hexdigest()]])))
+            self.assertEqual(V.lock_raw(root),2);V.verify_raw(root)
+            pp.write_bytes(b'corrupt')
+            with self.assertRaises(ValueError):V.verify_raw(root)
+
+    def test_hats_exact_ids_and_raw_provenance(self):
+        record={'123':dict(objectid='123',objra=10.,objdec=-2.,lightcurve=[dict(hmjd=float('nan'),mag=None,magerr=float('inf'),catflags=0)])}
+        self.assertIn(b'objectid',H.raw_payload(record,['123']))
+        self.assertIn(b'"hmjd":null',H.raw_payload(record,['123']))
+        ids,numbers=H.exact_query_ids(['4497033760549956736','4497033760549956737'])
+        self.assertEqual(ids,['4497033760549956736','4497033760549956737'])
+        self.assertEqual(numbers,[4497033760549956736,4497033760549956737])
+        self.assertGreater(numbers[0],2**53)
+        with self.assertRaises(ValueError):H.raw_payload({'999':record['123']},['123'])
+        self.assertIn(b'456',H.raw_payload({'123':record['123']},['123','456']))
+    def test_resume_uses_bulk_response_header_for_complete_oid(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=pathlib.Path(d)
+            meta=dict(field='N1',gaia_source_id='42',gaia_ra='10',gaia_dec='2')
+            objects=[dict(oid='123',ra='10',dec='2',filtercode='zg')]
+            header=b'oid,ra,dec,filtercode,mag'
+            line=b'123,10,2,zg,15.2'
+            with patch.object(U.Z,'existing',return_value=None), \
+                 patch.object(U,'object_one',return_value=(['123'],objects)), \
+                 patch.object(U.Z,'bulk_fetch',return_value=(header,{'123':[line]},'parent_0',{'sha256':'a'*64})):
+                mapping=U.retry_ztf(root,'test_round',[meta])
+            result=root/'raw_ztf'/'N1_42_ztf.response'
+            self.assertTrue(result.is_file())
+            self.assertEqual(result.read_bytes(),header+b'\n'+line+b'\n')
+            self.assertEqual(mapping,[dict(source_id='42',oid='123',parent='test_round_object_42')])
+    def test_witness_gate_refuses_missing_zi_band(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=pathlib.Path(d);wb=[];cohort=[]
+            for band in ('zg','zr'):
+                for i in range(4):
+                    sid=f'{band}_{i}'
+                    wb.append(dict(field='G041p14',gaia_source_id=sid,ztf_oid=f'oid_{sid}',band=band,f_frac_16as=.9,tE_days=120,al_outside=20,gaia_g_mag=15,t0_tcb=3200))
+                    cohort.append(dict(gaia_source_id=sid,gaia_ra=10+i*.01,gaia_dec=12,gaia_g_mag=15))
+            pd.DataFrame(wb).to_csv(root/'joint_qualified_window_bands.csv',index=False)
+            pd.DataFrame(cohort).to_csv(root/'cohort_lock.csv',index=False)
+            with self.assertRaisesRegex(ValueError,'insufficient distinct zi witnesses: 0/4'):
+                S.witnesses(root)
     def test_stage_a_checkpoint(self):
         z=pathlib.Path('03_validation/phase33/checkpoint/stage_a_raw_and_tables.zip')
         with zipfile.ZipFile(z) as f:

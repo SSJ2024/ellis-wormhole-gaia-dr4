@@ -1,0 +1,10 @@
+{
+  "artifact_id": 18207626357,
+  "artifact_name": "phase33-commissioning-complete-or-partial-52661730119-1",
+  "artifact_sha256": "db886bbca50e88a5e6b458a590559909783bed4425a62b72c14b79f81ac5bf5a",
+  "artifact_size_bytes": 37319640,
+  "workflow_run_id": 52661730119,
+  "workflow_head_sha": "4591bc502fa559de35090f88a05712d319b9323f",
+  "stage_c": "BLOCKED_INSUFFICIENT_WITNESSES",
+  "stage_d": "SKIPPED"
+}

@@ -5,13 +5,14 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  actions: read
+  contents: write
 concurrency:
   group: phase33-sealed-commissioning
   cancel-in-progress: false
 jobs:
   commissioning:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.ref == 'phase33-northern-bulk'
+    if: (github.event_name == 'workflow_dispatch' && github.ref_name == 'phase33-northern-bulk') || (github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'phase33-northern-bulk')
     runs-on: ubuntu-latest
     timeout-minutes: 330
     env:
@@ -20,22 +21,68 @@ jobs:
       ROOT: 03_validation/phase33/commissioning
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install -r 02_code/requirements.txt
+      - name: Recover prior sealed run artifact
+        if: ${{ !hashFiles('03_validation/phase33/checkpoint/CURRENT_COMMISSIONING.json') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: phase33-commissioning-complete-or-partial-52661730119-1
+          run-id: 52661730119
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: /tmp/phase33-prior
       - name: Restore immutable commissioning checkpoint
         run: |
           (cd 03_validation/phase33/checkpoint && sha256sum -c SHA256SUMS.txt)
           mkdir -p "$ROOT"
-          cat 03_validation/phase33/checkpoint/commissioning_checkpoint.zip.part-* >/tmp/phase33-b.zip
-          python - <<'PY'
-          import os,zipfile
-          with zipfile.ZipFile('/tmp/phase33-b.zip') as z:
-              z.extractall(os.environ['ROOT'])
-          PY
-          (cd "$ROOT" && sha256sum -c CHECKPOINT_SHA256.txt STAGE_A_LOCK.sha256)
+          if [ -f 03_validation/phase33/checkpoint/CURRENT_COMMISSIONING.json ]; then
+            prior_archive=$(python - <<'PY'
+            import json,pathlib
+            p=pathlib.Path('03_validation/phase33/checkpoint/CURRENT_COMMISSIONING.json')
+            name=json.loads(p.read_text())['archive_path']
+            q=pathlib.Path(name)
+            if not name.startswith('03_validation/phase33/checkpoint/') or not q.is_file():raise SystemExit('invalid current checkpoint pointer')
+            print(q)
+            PY
+            )
+            mkdir -p /tmp/phase33-prior
+            unzip -q "$prior_archive" -d /tmp/phase33-prior
+          fi
+          if [ -f /tmp/phase33-prior/CHECKPOINT_SHA256.txt ]; then
+            (cd /tmp/phase33-prior && sha256sum -c CHECKPOINT_SHA256.txt >/tmp/phase33-prior-verify.log && sha256sum -c STAGE_A_LOCK.sha256)
+            cp -a /tmp/phase33-prior/. "$ROOT"/
+            # Keep the prior Stage B v1 immutable in the checked-in ZIP. Re-open a clean
+            # output directory with its exact Stage A cohort and raw receipts for the
+            # transport-only HATS recovery, then produce a distinct Stage B lock.
+            rm -f "$ROOT/RAW_RECEIPTS.sha256" "$ROOT/STAGE_B_LOCK.sha256" \
+              "$ROOT/gaia_transits.csv" "$ROOT/gaia_transport.csv" \
+              "$ROOT/ztf_sources.csv" "$ROOT/ztf_times.csv" "$ROOT/ztf_transport.csv" \
+              "$ROOT/joint_windows.csv" "$ROOT/joint_qualified_windows.csv" \
+              "$ROOT/joint_qualified_window_bands.csv" "$ROOT/qualified_star_bands.csv" \
+              "$ROOT/stage_b_summary.json" "$ROOT/ztf_object_map.csv" \
+              "$ROOT/TRANSPORT_COMPLETE.json" "$ROOT/partial_transport_status.csv" \
+              "$ROOT/partial_transport_summary.json" "$ROOT/stage_b.log" \
+              "$ROOT/stage_b_resumed.log"
+            rm -rf "$ROOT/sim_gate" "$ROOT/real_search"
+            echo "Started a fresh transport-recovery Stage B lock from the exact Stage A cohort; Stage B v1 remains archived and unchanged."
+          else
+            cat 03_validation/phase33/checkpoint/commissioning_checkpoint.zip.part-* >/tmp/phase33-b.zip
+            python - <<'PY'
+            import os,zipfile
+            with zipfile.ZipFile('/tmp/phase33-b.zip') as z:
+                z.extractall(os.environ['ROOT'])
+            PY
+            (cd "$ROOT" && sha256sum -c CHECKPOINT_SHA256.txt)
+          fi
+          (cd "$ROOT" && sha256sum -c STAGE_A_LOCK.sha256)
           python tests/test_phase33.py
+      - name: Install public ZTF HATS indexed transport
+        run: pip install "lsdb==0.10.4" s3fs astropy
       - name: Resume every locked target, no real signal scoring
         timeout-minutes: 150
         run: |
@@ -83,3 +130,50 @@ jobs:
           path: 03_validation/phase33/commissioning/
           retention-days: 30
           compression-level: 6
+      - name: Commit checksummed run archives to the Phase 33 branch
+        if: always()
+        env:
+          TARGET_BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ -d "$ROOT" ]; then
+            python - <<'PY'
+            import hashlib,json,os,pathlib,zipfile
+            checkpoint=pathlib.Path('03_validation/phase33/checkpoint')
+            def archive(src,dst):
+                with zipfile.ZipFile(dst,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+                    for p in sorted(pathlib.Path(src).rglob('*')):
+                        if p.is_file():z.write(p,p.relative_to(src))
+            prior=pathlib.Path('/tmp/phase33-prior')
+            old=checkpoint/'commissioning_run_52661730119_recovered.zip'
+            if prior.is_dir() and (prior/'CHECKPOINT_SHA256.txt').is_file() and not old.exists():
+                archive(prior,old)
+                meta=json.loads((checkpoint/'commissioning_run_52661730119.json').read_text())
+                meta['repository_archive_path']=str(old)
+                meta['repository_archive_size_bytes']=old.stat().st_size
+                meta['repository_archive_sha256']=hashlib.sha256(old.read_bytes()).hexdigest()
+                (checkpoint/'commissioning_run_52661730119.json').write_text(json.dumps(meta,indent=2)+'\n')
+            run=os.environ['GITHUB_RUN_ID'];attempt=os.environ['GITHUB_RUN_ATTEMPT']
+            current=pathlib.Path(os.environ['ROOT'])
+            archive(current,checkpoint/f'commissioning_run_{run}_{attempt}.zip')
+            summary={}
+            for rel in ('stage_b_summary.json','sim_gate/summary.json','real_search/summary.json'):
+                p=current/rel
+                if p.is_file():summary[rel]=json.loads(p.read_text())
+            meta={'workflow_run_id':int(run),'run_attempt':int(attempt),'head_sha':os.environ['HEAD_SHA'],'stage_summaries':summary}
+            archive_path=f'03_validation/phase33/checkpoint/commissioning_run_{run}_{attempt}.zip'
+            meta['archive_path']=archive_path
+            (checkpoint/f'commissioning_run_{run}_{attempt}.json').write_text(json.dumps(meta,indent=2)+'\n')
+            (checkpoint/'CURRENT_COMMISSIONING.json').write_text(json.dumps({'archive_path':archive_path,'run_id':int(run),'run_attempt':int(attempt)},indent=2)+'\n')
+            files=sorted(p for p in checkpoint.iterdir() if p.is_file() and p.name!='SHA256SUMS.txt')
+            (checkpoint/'SHA256SUMS.txt').write_text(''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n' for p in files))
+            PY
+            (cd 03_validation/phase33/checkpoint && sha256sum -c SHA256SUMS.txt)
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add 03_validation/phase33/checkpoint
+            if ! git diff --cached --quiet; then
+              git commit -m "Archive checksummed Phase 33 run ${{ github.run_id }}"
+              git push origin "HEAD:refs/heads/$TARGET_BRANCH"
+            fi
+          fi

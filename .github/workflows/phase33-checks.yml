@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -r 02_code/requirements.txt
+      - run: pip install -r 02_code/requirements.txt astropy
       - name: Tests and syntax
         run: |
           python -m compileall -q 02_code/phase33_*.py tests/test_phase33.py
@@ -29,6 +29,23 @@ jobs:
       - name: Verify exact checkpoint and replay Stage A without network
         run: |
           (cd 03_validation/phase33/checkpoint && sha256sum -c SHA256SUMS.txt)
+          if [ -f 03_validation/phase33/checkpoint/CURRENT_COMMISSIONING.json ]; then
+            python - <<'PY' >/tmp/phase33-current-archive.txt
+            import json
+            print(json.load(open('03_validation/phase33/checkpoint/CURRENT_COMMISSIONING.json'))['archive_path'])
+            PY
+            ARCHIVE=$(cat /tmp/phase33-current-archive.txt)
+          elif [ -f 03_validation/phase33/checkpoint/commissioning_run_52661730119_recovered.zip ]; then
+            ARCHIVE=03_validation/phase33/checkpoint/commissioning_run_52661730119_recovered.zip
+          else
+            ARCHIVE=
+          fi
+          if [ -n "$ARCHIVE" ]; then
+            mkdir -p /tmp/phase33-run-archive
+            unzip -q "$ARCHIVE" -d /tmp/phase33-run-archive
+            (cd /tmp/phase33-run-archive && sha256sum -c CHECKPOINT_SHA256.txt >/tmp/phase33-run-archive-verify.log)
+            echo "Verified $(wc -l </tmp/phase33-run-archive-verify.log) files in the completed commissioning artifact"
+          fi
           mkdir -p /tmp/phase33-a
           python - <<'PY'
           import zipfile
