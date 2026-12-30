@@ -170,6 +170,31 @@ class Phase33Tests(unittest.TestCase):
             self.assertTrue(result.is_file())
             self.assertEqual(result.read_bytes(),header+b'\n'+line+b'\n')
             self.assertEqual(mapping,[dict(source_id='42',oid='123',parent='test_round_object_42')])
+
+    def test_resume_hats_cone_works_without_tap(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=pathlib.Path(d);meta=dict(field='N1',gaia_source_id='42',gaia_ra='10',gaia_dec='2')
+            objects=[dict(oid='123',ra=10.,dec=2.,filtercode='zg')]
+            records={'123':dict(objectid='123',objra=10.,objdec=2.,filterid=1,nepochs=0,lightcurve=[])}
+            with patch.object(U.Z,'existing',return_value=None), \
+                 patch.object(U,'object_one',side_effect=TimeoutError('TAP unavailable')), \
+                 patch.object(U.H,'objects_in_cone',return_value=objects), \
+                 patch.object(U.H,'object_payload',return_value=b'object parent'), \
+                 patch.object(U.H,'fetch_in_cone',return_value=records), \
+                 patch.object(U.H,'materialize_source',return_value=(b'opaque source bytes',0)):
+                mapping=U.retry_ztf(root,'test_round',[meta])
+            self.assertEqual(mapping,[dict(source_id='42',oid='123',parent='test_round_object_42_hats_cone')])
+            child=root/'raw_ztf'/'N1_42_ztf.json'
+            parents=json.loads(child.read_text())['parents']
+            self.assertEqual(len(parents),2)
+            self.assertEqual(V.lock_raw(root),3)
+
+    def test_hats_filter_and_count_mismatch_rejected(self):
+        row=dict(objectid='123',objra=10.,objdec=2.,filterid=1,nepochs=2,lightcurve=[])
+        with self.assertRaises(ValueError):H.checked_record(row,['123'])
+        row['nepochs']=0
+        rec=H.checked_record(row,['123'])
+        with self.assertRaises(ValueError):H.materialize_source({'123':rec},{'123':dict(ra=10.,dec=2.,filtercode='zi')})
     def test_witness_gate_refuses_missing_zi_band(self):
         with tempfile.TemporaryDirectory() as d:
             root=pathlib.Path(d);wb=[];cohort=[]
@@ -195,3 +220,4 @@ class Phase33Tests(unittest.TestCase):
 
 if __name__=='__main__':
     unittest.main()
+

@@ -68,32 +68,76 @@ def object_one(raw, key, m):
     return ids,rows
 
 
-def retry_ztf(root,rnd,group):
+def hats_object_one(root,key,m):
+    """Archive the independent HATS catalog response, even on failure."""
+    ra=float(m['gaia_ra']);dec=float(m['gaia_dec']);path=root/'raw_ztf_bulk'/(key+'.response')
+    request=dict(ra=ra,dec=dec,radius_arcsec=2.)
+    try:
+        rows=H.objects_in_cone(ra,dec)
+        data=H.object_payload(rows,ra,dec)
+    except Exception as e:
+        path.write_bytes(b'')
+        path.with_suffix('.json').write_text(json.dumps(dict(http=None,error=repr(e),bytes=0,sha256=P.hashb(b''),transport='IRSA_DR24_HATS_OBJECT_CONE',url=H.OBJECT_URI,request_data=request),indent=2)+'\n')
+        raise
+    path.write_bytes(data)
+    path.with_suffix('.json').write_text(json.dumps(dict(http=200,bytes=len(data),sha256=P.hashb(data),transport='IRSA_DR24_HATS_OBJECT_CONE',url=H.OBJECT_URI,request_data=request),indent=2)+'\n')
+    return [r['oid'] for r in rows],rows,(key,P.hashb(data))
+
+
+def retry_ztf(root,rnd,group,hats_first=False):
     direct=A.RawP28(root/'raw_ztf',offline=True)
     raw=A.RawP28(root/'raw_ztf_objects')
     bulk=A.RawP28(root/'raw_ztf_bulk')
-    mapped={};failed=[];mapping=[];group_objects={}
+    mapped={};failed=[];mapping=[];group_objects={};metadata_parents={};independent=set()
     for m in group:
         if Z.existing(direct,m) is not None:continue
         sid=m['gaia_source_id'];key=f'{rnd}_object_{sid}'
-        try:ids,objects=object_one(raw,key,m)
-        except Exception as e:print('OBJECT FAILED',sid,repr(e),flush=True);failed.append(m);continue
+        ids=[];objects=[];parent=key
+        if hats_first:
+            try:
+                ids,objects,metadata_parents[sid]=hats_object_one(root,key+'_hats_cone',m)
+                if ids:independent.add(sid);parent=key+'_hats_cone'
+            except Exception as e:print('HATS object cone unavailable',sid,repr(e),flush=True)
+        if not ids:
+            try:ids,objects=object_one(raw,key,m)
+            except Exception as e:
+                print('OBJECT FAILED',sid,repr(e),flush=True)
+                if not hats_first:
+                    try:
+                        ids,objects,metadata_parents[sid]=hats_object_one(root,key+'_hats_cone',m)
+                        if ids:independent.add(sid);parent=key+'_hats_cone'
+                    except Exception as h:print('HATS object cone unavailable',sid,repr(h),flush=True)
         if not ids:failed.append(m);continue
         mapped[sid]=(m,ids);group_objects[sid]=objects
-        mapping.extend(dict(source_id=sid,oid=o,parent=key) for o in ids)
+        mapping.extend(dict(source_id=sid,oid=o,parent=parent) for o in ids)
     wanted=[o for _,ids in mapped.values() for o in ids]
     if len(wanted)!=len(set(wanted)):raise ValueError('ambiguous OID across sources')
     parts={};heads={};parents={}
-    for i in range(0,len(wanted),25):
-        ids=wanted[i:i+25]
+    cgi_wanted=[o for sid,(_,ids) in mapped.items() if sid not in independent for o in ids]
+    for i in range(0,len(cgi_wanted),25):
+        ids=cgi_wanted[i:i+25]
         key=f'{rnd}_lc_{group[0]["gaia_source_id"]}_{i//25:03}'
         try:
             h,p,k,r=Z.bulk_fetch(bulk,key,ids)
             for o in ids:parts[o]=p[o];heads[o]=h;parents[o]=(k,r['sha256'])
         except Exception as e:print('ZTF REPEATED OID FAILED',key,repr(e),flush=True)
-    incomplete_oids=[o for _,ids in mapped.values() if not all(x in parts for x in ids) for o in ids]
+    incomplete_oids=[o for sid,(_,ids) in mapped.items() if sid not in independent and not all(x in parts for x in ids) for o in ids]
     need_hats=list(dict.fromkeys(incomplete_oids))
     hats_records={};hats_parents={}
+    for sid in sorted(independent):
+        m,ids=mapped[sid];key=f'{rnd}_hats_cone_lc_{sid}'
+        pp=root/'raw_ztf_bulk'/(key+'.response')
+        request=dict(ra=float(m['gaia_ra']),dec=float(m['gaia_dec']),radius_arcsec=2.,object_ids=ids)
+        try:
+            records=H.fetch_in_cone(request['ra'],request['dec'],ids)
+            payload=H.raw_payload(records,ids)
+            pp.write_bytes(payload)
+            pp.with_suffix('.json').write_text(json.dumps(dict(http=200,bytes=len(payload),sha256=P.hashb(payload),transport='IRSA_DR24_HATS_CONE_LC',url=H.URI,request_data=request),indent=2)+'\n')
+            hats_records.update(records);hats_parents.update({o:key for o in records})
+        except Exception as e:
+            pp.write_bytes(b'')
+            pp.with_suffix('.json').write_text(json.dumps(dict(http=None,error=repr(e),bytes=0,sha256=P.hashb(b''),transport='IRSA_DR24_HATS_CONE_LC',url=H.URI,request_data=request),indent=2)+'\n')
+            print('HATS independent lightcurve cone unavailable',sid,repr(e),flush=True)
     for j in range(0,len(need_hats),25):
         subset=need_hats[j:j+25]
         try:
@@ -117,6 +161,7 @@ def retry_ztf(root,rnd,group):
                 b,n=H.materialize_source(hats_records,object_meta)
                 parent_keys=sorted(set(hats_parents[o] for o in ids))
                 parent_rows=sorted((key,P.hashb((root/'raw_ztf_bulk'/(key+'.response')).read_bytes())) for key in parent_keys)
+                if sid in independent:parent_rows.append(metadata_parents[sid])
                 put_view(root,'raw_ztf',f"{m['field']}_{sid}_ztf",b,dict(derived_from_bulk=parent_keys[0],parents=parent_rows,source_id=sid,oid_list=ids,transport='IRSA_DR24_HATS_S3',rows=n))
                 continue
             except Exception as e:print('HATS source materialization failed',sid,repr(e),flush=True)
@@ -136,7 +181,7 @@ def retry_ztf(root,rnd,group):
     return mapping
 
 
-def run(root,rnd,workers=4,limit=None):
+def run(root,rnd,workers=4,limit=None,hats_first=False):
     root=pathlib.Path(root)
     B28.verify_sha_lock(root,'STAGE_A_LOCK.sha256')
     if (root/'STAGE_B_LOCK.sha256').exists():raise RuntimeError('Stage B already locked; do not alter inputs')
@@ -150,7 +195,7 @@ def run(root,rnd,workers=4,limit=None):
             for j in jobs:j.result()
     def ztf():
         with ThreadPoolExecutor(max_workers=workers) as ex:
-            return [r for group in ex.map(lambda g:retry_ztf(root,rnd,g),[selected[i:i+5] for i in range(0,len(selected),5)]) for r in group]
+            return [r for group in ex.map(lambda g:retry_ztf(root,rnd,g,hats_first=hats_first),[selected[i:i+5] for i in range(0,len(selected),5)]) for r in group]
     with ThreadPoolExecutor(max_workers=2) as ex:
         g=ex.submit(gaia); z=ex.submit(ztf);g.result();mapping=z.result()
     result=V.checkpoint(root);print(json.dumps(result,indent=2),flush=True)
@@ -165,4 +210,5 @@ def run(root,rnd,workers=4,limit=None):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--out',required=True);p.add_argument('--round',required=True);p.add_argument('--workers',type=int,default=4);p.add_argument('--limit',type=int);a=p.parse_args();run(a.out,a.round,a.workers,a.limit)
+    p=argparse.ArgumentParser();p.add_argument('--out',required=True);p.add_argument('--round',required=True);p.add_argument('--workers',type=int,default=4);p.add_argument('--limit',type=int);p.add_argument('--hats-first',action='store_true');a=p.parse_args();run(a.out,a.round,a.workers,a.limit,a.hats_first)
+

@@ -90,12 +90,14 @@ def write_archive(source: Path, destination: Path) -> None:
                 bundle.write(path, path.relative_to(source))
 
 
-def archive_run(checkpoint: Path, root: Path, prior: Path, run_id: str, attempt: str, head_sha: str) -> None:
+def archive_run(checkpoint: Path, root: Path, prior: Path, run_id: str, attempt: str, head_sha: str,
+                v1: Path | None = None, prior_run_id: str | None = None) -> None:
     checkpoint.mkdir(parents=True, exist_ok=True)
     old = checkpoint / PRIOR_ARCHIVE
-    if (prior / "CHECKPOINT_SHA256.txt").is_file() and not old.exists():
-        verify_manifest(prior, "CHECKPOINT_SHA256.txt")
-        write_archive(prior, old)
+    original = v1 if v1 is not None else prior
+    if (original / "CHECKPOINT_SHA256.txt").is_file() and not old.exists():
+        verify_manifest(original, "CHECKPOINT_SHA256.txt")
+        write_archive(original, old)
         metadata_path = checkpoint / "commissioning_run_52661730119.json"
         if metadata_path.is_file():
             metadata = json.loads(metadata_path.read_text())
@@ -105,6 +107,12 @@ def archive_run(checkpoint: Path, root: Path, prior: Path, run_id: str, attempt:
                 repository_archive_sha256=hashlib.sha256(old.read_bytes()).hexdigest(),
             )
             metadata_path.write_text(json.dumps(metadata, indent=2) + "\n")
+
+    if prior_run_id and prior_run_id.isdigit() and prior_run_id != '52661730119' and (prior / 'CHECKPOINT_SHA256.txt').is_file():
+        recovered = checkpoint / f'commissioning_run_{prior_run_id}_recovered.zip'
+        if not recovered.exists():
+            verify_manifest(prior, 'CHECKPOINT_SHA256.txt')
+            write_archive(prior, recovered)
 
     archive_name = f"commissioning_run_{run_id}_{attempt}.zip"
     write_archive(root, checkpoint / archive_name)
@@ -141,6 +149,8 @@ def main() -> None:
     archive_parser.add_argument("--checkpoint", type=Path, default=CHECKPOINT_REL)
     archive_parser.add_argument("--root", type=Path, required=True)
     archive_parser.add_argument("--prior", type=Path, default=Path("/tmp/phase33-prior"))
+    archive_parser.add_argument("--v1", type=Path)
+    archive_parser.add_argument("--prior-run-id")
     archive_parser.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID", "0"))
     archive_parser.add_argument("--attempt", default=os.environ.get("GITHUB_RUN_ATTEMPT", "1"))
     archive_parser.add_argument("--head-sha", default=os.environ.get("HEAD_SHA", "unknown"))
@@ -148,8 +158,9 @@ def main() -> None:
     if args.command == "restore":
         restore(args.checkpoint, args.root, args.prior)
     else:
-        archive_run(args.checkpoint, args.root, args.prior, args.run_id, args.attempt, args.head_sha)
+        archive_run(args.checkpoint, args.root, args.prior, args.run_id, args.attempt, args.head_sha, args.v1, args.prior_run_id)
 
 
 if __name__ == "__main__":
     main()
+

@@ -4,13 +4,66 @@ import csv
 import io
 import json
 import math
+from numbers import Integral
 from importlib.metadata import version
 from typing import Callable
 
 BUCKET='ipac-irsa-ztf'
 PREFIX='ztf/enhanced/dr24/lc/hats'
 URI=f's3://{BUCKET}/{PREFIX}'
-COLUMNS=['objectid','objra','objdec','lightcurve']
+OBJECT_URI=f's3://{BUCKET}/ztf/enhanced/dr24/objects/hats'
+OBJECT_COLUMNS=['oid','ra','dec','filtercode']
+COLUMNS=['objectid','objra','objdec','filterid','nepochs','lightcurve']
+BAND_BY_FILTER={1:'zg',2:'zr',3:'zi'}
+
+
+def exact_id(value):
+    if isinstance(value,bool) or not isinstance(value,(Integral,str)):
+        raise ValueError('non-exact HATS object ID')
+    oid=str(value)
+    exact_query_ids([oid])
+    return oid
+
+
+def separation_arcsec(ra1,dec1,ra2,dec2):
+    ra1,dec1,ra2,dec2=map(math.radians,(ra1,dec1,ra2,dec2))
+    a=math.sin((dec2-dec1)/2)**2+math.cos(dec1)*math.cos(dec2)*math.sin((ra2-ra1)/2)**2
+    return math.degrees(2*math.asin(min(1.,math.sqrt(max(0.,a)))))*3600
+
+
+def objects_in_cone(ra,dec,radius_arcsec=2.):
+    """Independent DR24 object-table cone. No TAP, light curves or signal summaries."""
+    import s3fs,pyarrow.parquet as pq,numpy as np
+    radius_arcsec=float(radius_arcsec);ra=float(ra);dec=float(dec)
+    if not (0<=ra<360 and -90<=dec<=90 and radius_arcsec==2.):
+        raise ValueError('invalid locked 2-arcsec coordinate request')
+    fs=s3fs.S3FileSystem(anon=True);base=f'{BUCKET}/ztf/enhanced/dr24/objects/hats/ztf_dr24_objects-hats'
+    result=[];seen=set();bound=(radius_arcsec+0.00005)/3600
+    ra_bound=bound/max(1e-12,math.cos(math.radians(min(90.,abs(dec)+bound))))
+    for name in cone_files(fs,base,ra,dec,radius_arcsec):
+        info=fs.info(name)
+        with fs.open(name,'rb',block_size=1024*1024,cache_type='none') as f:
+            pf=pq.ParquetFile(f,pre_buffer=False)
+            for rg in range(pf.num_row_groups):
+                for batch in pf.iter_batches(batch_size=65536,row_groups=[rg],columns=OBJECT_COLUMNS,use_threads=False):
+                    ras=batch.column(batch.schema.get_field_index('ra')).to_numpy(zero_copy_only=False).astype(float)
+                    decs=batch.column(batch.schema.get_field_index('dec')).to_numpy(zero_copy_only=False).astype(float)
+                    coarse=(np.abs(decs-dec)<=bound)&(np.abs((ras-ra+180)%360-180)<=ra_bound)
+                    if not coarse.any():continue
+                    for row in batch.filter(coarse).to_pylist():
+                        ora=float(row['ra']);odec=float(row['dec'])
+                        if separation_arcsec(ra,dec,ora,odec)>radius_arcsec+0.00005:continue
+                        oid=exact_id(row['oid']);band=str(row['filtercode'])
+                        if oid in seen or band not in BAND_BY_FILTER.values():raise ValueError('duplicate or invalid HATS object metadata')
+                        seen.add(oid);result.append(dict(oid=oid,ra=ora,dec=odec,filtercode=band,parquet_parent=dict(path=name,row_group=rg,etag=info.get('ETag'),size=info.get('size'))))
+    return sorted(result,key=lambda row:int(row['oid']))
+
+
+def object_payload(rows,ra,dec,radius_arcsec=2.):
+    return json.dumps(dict(uri=OBJECT_URI,columns=OBJECT_COLUMNS,
+        query=dict(ra=float(ra),dec=float(dec),radius_arcsec=float(radius_arcsec)),
+        row_count=len(rows),records=rows,lsdb=version('lsdb')),
+        sort_keys=True,separators=(',',':'),allow_nan=False).encode()+b'\n'
 
 
 def exact_query_ids(object_ids):
@@ -31,12 +84,77 @@ def fetch_by_oid(object_ids):
     if indexes.count('objectid')!=1:
         raise ValueError(f'unexpected HATS ID indexes: {indexes}')
     selected=catalog.id_search(values={'objectid':query_ids})
-    frame=selected.compute(progress_bar=False)
+    return records_from_frame(selected.compute(progress_bar=False),ids)
+
+
+def cone_files(fs,base,ra,dec,radius_arcsec):
+    """Enumerate all parquet files in HATS pixels intersecting the fixed cone."""
+    from astropy import units as u
+    from astropy.coordinates import Longitude,Latitude
+    import cdshealpix
+    with fs.open(base+'/partition_info.csv','rb') as f:
+        partitions=list(csv.DictReader(io.StringIO(f.read().decode())))
+    depth=max(int(p['Norder']) for p in partitions)
+    pixels,_,_=cdshealpix.cone_search(Longitude(ra*u.deg),Latitude(dec*u.deg),radius_arcsec*u.arcsec,depth,flat=True)
+    selected=[p for p in partitions if any(int(pixel)>>(2*(depth-int(p['Norder'])))==int(p['Npix']) for pixel in pixels)]
+    for partition in selected:
+        stem=f"{base}/dataset/Norder={partition['Norder']}/Dir={partition['Dir']}/Npix={partition['Npix']}"
+        files=[name for name in fs.find(stem) if name.endswith('.parquet')]
+        if not files:raise ValueError(f'HATS partition unavailable: {stem}')
+        yield from sorted(files)
+
+
+def fetch_in_cone(ra,dec,object_ids,radius_arcsec=2.):
+    """Read only matching Parquet row groups and bounded batches, never whole LC partitions."""
+    ids,_=exact_query_ids(object_ids)
+    ra=float(ra);dec=float(dec);radius_arcsec=float(radius_arcsec)
+    if not (0<=ra<360 and -90<=dec<=90 and radius_arcsec==2.):
+        raise ValueError('invalid locked 2-arcsec coordinate request')
+    if not ids:return {}
+    import s3fs,pyarrow as pa,pyarrow.compute as pc,pyarrow.parquet as pq
+    fs=s3fs.S3FileSystem(anon=True);base=f'{BUCKET}/{PREFIX}/ztf_dr24_lc-hats'
+    wanted=pa.array([int(oid) for oid in ids],type=pa.int64());result={}
+    for name in cone_files(fs,base,ra,dec,radius_arcsec):
+            info=fs.info(name)
+            with fs.open(name,'rb',block_size=1024*1024,cache_type='none') as f:
+                pf=pq.ParquetFile(f,pre_buffer=False)
+                for rg in range(pf.num_row_groups):
+                    oid_col=pf.read_row_group(rg,columns=['objectid'],use_threads=False)['objectid']
+                    match=oid_col.filter(pc.is_in(oid_col,value_set=wanted)).to_pylist()
+                    if not match:continue
+                    if len(match)!=len(set(match)):raise ValueError('duplicate HATS OID in row group')
+                    remaining=set(match)
+                    for batch in pf.iter_batches(batch_size=1024,row_groups=[rg],columns=COLUMNS,use_threads=False):
+                        hit=batch.filter(pc.is_in(batch.column(batch.schema.get_field_index('objectid')),value_set=wanted))
+                        for row in hit.to_pylist():
+                            oid=exact_id(row['objectid'])
+                            if oid in result:raise ValueError(f'duplicate HATS OID {oid}')
+                            nested=row['lightcurve']
+                            names=('hmjd','mag','magerr','catflags')
+                            if not isinstance(nested,dict) or not all(k in nested for k in names) or len({len(nested[k]) for k in names})!=1:
+                                raise ValueError(f'HATS nested schema/count mismatch {oid}')
+                            row['lightcurve']=[dict(zip(names,v)) for v in zip(*(nested[k] for k in names))]
+                            record=checked_record(row,ids)
+                            record['parquet_parent']=dict(path=name,row_group=rg,etag=info.get('ETag'),size=info.get('size'))
+                            result[oid]=record;remaining.remove(int(oid))
+                        if not remaining:break
+                    if remaining:raise ValueError('HATS metadata/lightcurve row group mismatch')
+    return result
+
+
+def records_from_frame(frame,ids):
+    """Check exact IDs, band and nested epoch counts before materialization."""
     result={}
     for _,row in frame.iterrows():
-        oid=str(row['objectid'])
-        if oid not in set(ids) or oid in result:
-            raise ValueError(f'foreign/duplicate HATS ID {oid}')
+        oid=exact_id(row['objectid'])
+        if oid in result:raise ValueError(f'duplicate HATS ID {oid}')
+        result[oid]=checked_record(row,ids)
+    return result
+
+
+def checked_record(row,ids):
+        oid=exact_id(row['objectid'])
+        if oid not in set(ids):raise ValueError(f'foreign HATS ID {oid}')
         lc=row['lightcurve']
         if hasattr(lc,'to_pandas'):lc=lc.to_pandas()
         if hasattr(lc,'to_dict'):lc=lc.to_dict(orient='records')
@@ -45,8 +163,13 @@ def fetch_by_oid(object_ids):
         for e in lc:
             if not {'hmjd','mag','magerr','catflags'}<=set(e):raise ValueError('HATS LC schema changed')
             clean.append({k:e[k].item() if hasattr(e[k],'item') else e[k] for k in ('hmjd','mag','magerr','catflags')})
-        result[oid]=dict(objectid=oid,objra=float(row['objra']),objdec=float(row['objdec']),lightcurve=clean)
-    return result
+        filterid=row['filterid'];nepochs=row['nepochs']
+        if (isinstance(filterid,bool) or not isinstance(filterid,Integral)
+                or int(filterid) not in BAND_BY_FILTER or isinstance(nepochs,bool)
+                or not isinstance(nepochs,Integral) or int(nepochs)!=len(clean)):
+            raise ValueError(f'HATS filter/epoch count not reconciled for {oid}')
+        return dict(objectid=oid,objra=float(row['objra']),objdec=float(row['objdec']),
+                         filterid=int(filterid),nepochs=int(nepochs),lightcurve=clean)
 
 
 def hmjd_to_mjd(hmjd,ra,dec):
@@ -71,6 +194,10 @@ def materialize_source(records,oid_meta,converter:Callable=hmjd_to_mjd):
         obj=records.get(oid)
         if obj is None:raise ValueError(f'HATS missing exact OID {oid}')
         if str(meta['filtercode']) not in ('zg','zr','zi'):raise ValueError('unsupported ZTF filter')
+        if 'filterid' in obj and BAND_BY_FILTER.get(obj['filterid'])!=str(meta['filtercode']):
+            raise ValueError(f'HATS light curve/object-table filter mismatch for OID {oid}')
+        if 'nepochs' in obj and obj['nepochs']!=len(obj['lightcurve']):
+            raise ValueError(f'HATS epoch count mismatch for OID {oid}')
         if not (math.isfinite(obj['objra']) and math.isfinite(obj['objdec'])):raise ValueError('invalid HATS position')
         ora=float(meta.get('ra',meta.get('objra',obj['objra'])));odec=float(meta.get('dec',meta.get('objdec',obj['objdec'])))
         dra=(obj['objra']-ora)*math.cos(math.radians((obj['objdec']+odec)/2))*3600
@@ -108,3 +235,4 @@ def raw_payload(records,requested):
         try:versions[name]=version(name)
         except Exception:versions[name]='NOT_INSTALLED_IN_TEST_ENVIRONMENT'
     return json.dumps(json_value(dict(uri=URI,catalog='DR24 HATS',index='objectid',requested=list(map(str,requested)),records=records,versions=versions)),sort_keys=True,separators=(',',':'),allow_nan=False).encode()+b'\n'
+

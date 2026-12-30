@@ -1,0 +1,38 @@
+{
+  "pilot": "TRANSPORT_ONLY",
+  "run_source": 52677164728,
+  "method": "independent HATS object and bounded Parquet lightcurve retrieval",
+  "results": [
+    {
+      "source_id": "4497031802045101184",
+      "prior_receipt": "NO_VALID_ZTF_RECEIPT",
+      "object_count": 6,
+      "curve_count": 6,
+      "object_bands": [
+        "zg",
+        "zr",
+        "zg",
+        "zr",
+        "zg",
+        "zr"
+      ],
+      "epoch_count": 2529,
+      "status": "OK"
+    },
+    {
+      "source_id": "4497092309545746304",
+      "prior_receipt": "OK",
+      "object_count": 2,
+      "curve_count": 2,
+      "object_bands": [
+        "zg",
+        "zr"
+      ],
+      "epoch_count": 1854,
+      "status": "OK"
+    }
+  ],
+  "passed": true,
+  "stage_c_scored": 0,
+  "real_searched": 0
+}
