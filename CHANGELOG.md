@@ -1,3 +1,13 @@
+## v0.34.0 — 2026-12-31 (Phase 33 closure: 2,900 Enrolled, 2,548 Fully Scored, 0/2,760 Combined, Survey-Ready NO)
+
+- Repaired Phase 33 commissioning acquisition by replacing routine per-object ZTF CGI calls with indexed IRSA HATS/parquet and bounded exact-object recovery; Gaia DR4 AL/G epochs use batched DataLink. The original CGI path returned only 48/100 clean ZTF receipts with 51 transport errors, and a separate shell heredoc error stopped a retry before acquisition. Thresholds and cadence rules were unchanged.
+- Scaled the frozen northern b=+14°, l=40°–80°, dec>+10° cohort to the 2,900 enrollment cap across 20 cones. Final Gaia receipts: AL 2,899/2,900, G 2,895/2,900, both 2,894/2,900. ZTF clean exact-object receipts: 2,860/2,900, with 40 no-match and 0 transport errors in successful bulk acquisition.
+- Locked 23,295 unique joint-rich windows and 47,466 window-band jobs (zg 22,540; zr 21,718; zi 3,208). Of 2,552 cadence-qualified stars, 2,548 completed scoring, 348 were cadence-sealed, and 4 were incomplete due to window-fit errors.
+- Blind Stage C passed before real scoring: 117/144 non-ideal Ellis-like injections found, 27 missed; 0/112 negative-control false alarms; 4/4 ideal controls found; 0/260 errors. The frozen thresholds were not changed.
+- Real search: 0/2,548 fully scored Phase 33 stars; combined with the Phase 30/31/32 baseline, 0/2,760. No candidate or discovery claim. Survey-ready: NO. The frozen cap is exhausted and actual completed N is 235 below the 2,995 target.
+- Kept Phase 32 sealed 63/160 and Phase 30/31 sealed 5/120 sealed. RUWE, NSS multiplicity, and astrometric-excess diagnostics remain distinct and non-gating; all_source_flags and nss_multiplicity queries remain split.
+- Added the final report, handover, updated summary figure and README, and release packaging for all 30 successful run artifact pairs with GitHub API non-empty asset verification.
+
 # Changelog
 
 ## v0.33.0 — 2026-12-31 (Phase 33: Northern Bulk ZTF DR + Gaia DR4 Scaling — 1,023 Phase 33 Stars Scored, 0/1,235 Combined, Survey-Ready NO)
