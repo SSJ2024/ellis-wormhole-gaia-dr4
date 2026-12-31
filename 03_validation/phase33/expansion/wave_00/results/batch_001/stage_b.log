@@ -1,0 +1,82 @@
+[STAGE-B] Fetching/loading Gaia DR4 v5 epoch receipts (100 stars, workers=4)...
+  Gaia 40/100 done
+  Gaia 80/100 done
+  Gaia 100/100 done
+[STAGE-B] Fetching/loading ZTF DR light-curve receipts (100 stars, workers=4)...
+  ZTF 40/100 done
+  ZTF 80/100 done
+  ZTF 100/100 done
+
+=== PHASE 33 STAGE B COMPLETE ===
+{
+  "enrolled_stars": 100,
+  "gaia_ok": 100,
+  "gaia_unknown_or_err": 0,
+  "ztf_ok": 100,
+  "ztf_no_match": 0,
+  "ztf_http_err": 0,
+  "source_windows_evaluated": 9900,
+  "ztf_any_single_band_rich_windows": 2276,
+  "gaia_rich_windows": 3249,
+  "unique_joint_rich_windows": 983,
+  "joint_rich_window_bands_total": 1926,
+  "window_bands_by_band": {
+    "zg": 964,
+    "zr": 962
+  },
+  "window_bands_with_pre_dr4_outside_ge10": 1923,
+  "unique_qualified_stars": 96,
+  "qualified_star_yield_pct": 96.0,
+  "sealed_stars_remaining": 4,
+  "unique_star_bands_total": 192,
+  "star_bands_by_band": {
+    "zg": 96,
+    "zr": 96
+  },
+  "by_tE_windows": {
+    "60": 134,
+    "120": 849
+  },
+  "top_t0_windows": {
+    "3050": 160,
+    "3150": 136,
+    "3450": 101,
+    "3500": 92,
+    "3100": 91,
+    "3350": 87,
+    "3400": 83,
+    "3250": 81,
+    "3200": 78,
+    "3300": 74
+  },
+  "by_field": {
+    "G041p14": {
+      "enrolled": 20,
+      "gaia_ok": 20,
+      "ztf_ok": 20,
+      "qualified_stars": 18,
+      "window_bands": {
+        "zg": 93,
+        "zr": 101
+      },
+      "star_bands": {
+        "zg": 18,
+        "zr": 18
+      }
+    },
+    "G051p14": {
+      "enrolled": 80,
+      "gaia_ok": 80,
+      "ztf_ok": 80,
+      "qualified_stars": 78,
+      "window_bands": {
+        "zg": 871,
+        "zr": 861
+      },
+      "star_bands": {
+        "zg": 78,
+        "zr": 78
+      }
+    }
+  }
+}

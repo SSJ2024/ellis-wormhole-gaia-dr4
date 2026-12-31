@@ -1,0 +1,66 @@
+name: Phase 33 northern-bulk checkpoint checks
+on:
+  pull_request:
+    paths:
+      - '02_code/phase33_*.py'
+      - 'tests/test_phase33.py'
+      - '03_validation/phase33/**'
+      - '.github/workflows/phase33-checks.yml'
+      - '.github/workflows/phase33-commission.yml'
+      - '.github/workflows/phase33-expand.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r 02_code/requirements.txt astropy
+      - name: Tests and syntax
+        run: |
+          python -m compileall -q 02_code/phase33_*.py tests/test_phase33.py
+          python -m unittest discover -s tests -p 'test_phase*.py'
+      - name: Verify exact checkpoint and replay Stage A without network
+        run: |
+          (cd 03_validation/phase33/checkpoint && sha256sum -c SHA256SUMS.txt)
+          if [ -f 03_validation/phase33/checkpoint/CURRENT_COMMISSIONING.json ]; then
+            ARCHIVE=$(python -c "import json; print(json.load(open('03_validation/phase33/checkpoint/CURRENT_COMMISSIONING.json'))['archive_path'])")
+          elif [ -f 03_validation/phase33/checkpoint/commissioning_run_52661730119_recovered.zip ]; then
+            ARCHIVE=03_validation/phase33/checkpoint/commissioning_run_52661730119_recovered.zip
+          else
+            ARCHIVE=
+          fi
+          if [ -n "$ARCHIVE" ]; then
+            mkdir -p /tmp/phase33-run-archive
+            unzip -q "$ARCHIVE" -d /tmp/phase33-run-archive
+            (cd /tmp/phase33-run-archive && sha256sum -c CHECKPOINT_SHA256.txt >/tmp/phase33-run-archive-verify.log)
+            echo "Verified $(wc -l </tmp/phase33-run-archive-verify.log) files in the completed commissioning artifact"
+          fi
+          mkdir -p /tmp/phase33-a
+          python - <<'PY'
+          import zipfile
+          with zipfile.ZipFile('03_validation/phase33/checkpoint/stage_a_raw_and_tables.zip') as z:
+              z.extractall('/tmp/phase33-a')
+          PY
+          (cd /tmp/phase33-a && sha256sum -c STAGE_A_LOCK.sha256)
+          cp /tmp/phase33-a/STAGE_A_LOCK.sha256 /tmp/phase33-a-before.sha256
+          python 02_code/phase33_stage_a.py --out /tmp/phase33-a --offline
+          cmp /tmp/phase33-a-before.sha256 /tmp/phase33-a/STAGE_A_LOCK.sha256
+          (cd /tmp/phase33-a && sha256sum -c STAGE_A_LOCK.sha256)
+          mkdir -p /tmp/phase33-b
+          cat 03_validation/phase33/checkpoint/commissioning_checkpoint.zip.part-* >/tmp/phase33-b.zip
+          python - <<'PY'
+          import zipfile
+          with zipfile.ZipFile('/tmp/phase33-b.zip') as z:
+              z.extractall('/tmp/phase33-b')
+          PY
+          (cd /tmp/phase33-b && sha256sum -c CHECKPOINT_SHA256.txt STAGE_A_LOCK.sha256)
+          python 02_code/phase33_receipts.py --out /tmp/phase33-b
+          cmp /tmp/phase33-b/partial_transport_summary.json 03_validation/phase33/checkpoint/partial_transport_summary.json

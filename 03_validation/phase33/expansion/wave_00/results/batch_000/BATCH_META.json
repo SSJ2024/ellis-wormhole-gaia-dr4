@@ -1,0 +1,10 @@
+{
+  "request_id": "wave0_batch_000_01",
+  "wave": 0,
+  "batch": "batch_000",
+  "mode": "transport_and_search",
+  "workflow_run_id": 52729226248,
+  "run_attempt": 1,
+  "artifact_name": "phase33-wave0-batch_000-result-52729226248-1",
+  "full_archive_committed": false
+}

@@ -1,0 +1,14 @@
+................./workspace/scratch/b967065bbc27/phase33_clean_verified/02_code/phase28_stage_a.py:122: ResourceWarning: unclosed file <_io.TextIOWrapper name='03_validation/phase25/results/historical_ids.csv' mode='r' encoding='UTF-8'>
+  g_p25_h = {r['source_id'] for r in csv.DictReader(open('03_validation/phase25/results/historical_ids.csv'))}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/scratch/b967065bbc27/phase33_clean_verified/02_code/phase28_stage_a.py:123: ResourceWarning: unclosed file <_io.TextIOWrapper name='03_validation/phase25/results/enrolled.csv' mode='r' encoding='UTF-8'>
+  g_p25_e = {r['source_id'] for r in csv.DictReader(open('03_validation/phase25/results/enrolled.csv'))}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/scratch/b967065bbc27/phase33_clean_verified/02_code/phase28_stage_a.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='03_validation/phase26/results/virac_parent_selection.csv' mode='r' encoding='UTF-8'>
+  p26_rows = list(csv.DictReader(open('03_validation/phase26/results/virac_parent_selection.csv')))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.............................................
+----------------------------------------------------------------------
+Ran 62 tests in 2.549s
+
+OK

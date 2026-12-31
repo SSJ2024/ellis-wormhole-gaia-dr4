@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+<title id="title">Phase 33 northern bulk search summary</title>
+<desc id="desc">Blind simulation gate passed: 117 of 144 non-ideal Ellis-like injections found, zero of 112 negative-control false alarms, zero candidates in 1,023 fully searched stars.</desc>
+<rect width="1200" height="680" fill="#f7f9fc"/>
+<text x="48" y="62" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#172b4d">Phase 33 · Northern bulk search</text>
+<text x="48" y="96" font-family="Arial,sans-serif" font-size="17" fill="#52657d">Gaia DR4 bulk epochs + ZTF DR zg / zr / zi · frozen Detector v5</text>
+<rect x="48" y="128" width="1104" height="172" rx="14" fill="#fff" stroke="#d7e0eb"/>
+<text x="76" y="166" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#172b4d">Blind synthetic gate · PASS before real scoring</text>
+<text x="76" y="211" font-family="Arial,sans-serif" font-size="16" fill="#52657d">Non-ideal Ellis-like injections</text>
+<rect x="342" y="192" width="550" height="26" rx="8" fill="#e6ebf1"/><rect x="342" y="192" width="447.1" height="26" rx="8" fill="#237a57"/>
+<text x="918" y="212" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#172b4d">117 / 144 found · 27 missed</text>
+<text x="76" y="256" font-family="Arial,sans-serif" font-size="16" fill="#52657d">Negative-control false alarms</text>
+<rect x="342" y="237" width="550" height="26" rx="8" fill="#e6ebf1"/>
+<text x="918" y="257" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#172b4d">0 / 112 · 0 errors / 260 trials</text>
+<rect x="48" y="326" width="540" height="236" rx="14" fill="#fff" stroke="#d7e0eb"/>
+<text x="76" y="366" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#172b4d">Sample accounting</text>
+<text x="76" y="412" font-family="Arial,sans-serif" font-size="18" fill="#52657d">Enrolled</text><text x="510" y="412" text-anchor="end" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#172b4d">1,160</text>
+<text x="76" y="454" font-family="Arial,sans-serif" font-size="18" fill="#52657d">Fully scored</text><text x="510" y="454" text-anchor="end" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#172b4d">1,023</text>
+<text x="76" y="496" font-family="Arial,sans-serif" font-size="18" fill="#52657d">Sealed on frozen cadence</text><text x="510" y="496" text-anchor="end" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#172b4d">137</text>
+<text x="76" y="536" font-family="Arial,sans-serif" font-size="14" fill="#73849a">All qualifying full-curve and window jobs completed with 0 errors.</text>
+<rect x="612" y="326" width="540" height="236" rx="14" fill="#fff" stroke="#d7e0eb"/>
+<text x="640" y="366" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#172b4d">Real-sky result</text>
+<text x="640" y="424" font-family="Arial,sans-serif" font-size="18" fill="#52657d">Phase 33 candidate stars</text>
+<text x="1106" y="427" text-anchor="end" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#237a57">0 / 1,023</text>
+<text x="640" y="470" font-family="Arial,sans-serif" font-size="18" fill="#52657d">Combined Phase 31/32 baseline</text>
+<text x="1106" y="473" text-anchor="end" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#172b4d">0 / 1,235</text>
+<text x="640" y="516" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#a15c00">Survey-ready: NO · no discovery claim</text>
+<rect x="48" y="584" width="1104" height="60" rx="12" fill="#fff4d6" stroke="#edce7b"/>
+<text x="76" y="621" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#745000">Frozen cap ceiling: 2,975 combined complete stars · 20 below the 2,995 target</text>
+</svg>

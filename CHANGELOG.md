@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.33.0 — 2026-12-31 (Phase 33: Northern Bulk ZTF DR + Gaia DR4 Scaling — 1,023 Phase 33 Stars Scored, 0/1,235 Combined, Survey-Ready NO)
+
+- Diagnosed commissioning under-yield: direct per-object ZTF CGI had 51/100 transport errors and no qualifying zi windows; a separate workflow heredoc error stopped one retry before transport. Replaced normal acquisition with indexed IRSA HATS/parquet and bounded exact-object recovery, and kept Gaia AL/G epoch acquisition batched. No thresholds changed.
+- Blind Stage C passed before real scoring: **117/144** non-ideal Ellis-like injections found, **27 missed**, **0/112** negative-control false alarms, **4/4** ideal Ellis controls, **0/260** errors.
+- Totals: **1,160 enrolled**, Gaia **1,160/1,160**, ZTF **1,153/1,160** clean (7 no-match, 0 HTTP errors), **9,480 joint-rich windows**, **18,942 band-window jobs**, **1,023/1,160 fully scored**, **137 sealed**.
+- Real search: **2,235/2,235** full-curve and **18,942/18,942** window jobs complete, 0 errors, 0 flags, **0/1,023** Phase 33 candidates; combined with baseline **0/1,235**. No candidate or discovery claim.
+- Kept P32 63/160 and P30/31 5/120 sealed; RUWE/NSS/astrometric-excess diagnostics remain separate and non-gating; all_source_flags/nss_multiplicity queries remain split.
+- The frozen cap plus 137 sealed limits combined complete N to 2,975, below 2,995. Added report, handover, summary SVG, restored the readable README, and extended release packaging for all 12 successful run artifact pairs.
+
 ## v0.32.0 — 2026-12-30 (Phase 32: Public ZTF DR `zg`/`zr`/`zi` + Gaia DR4 `ruwe`/`nss_multiplicity` Scaling & Release-Asset Fix — `97/160` New Stars, `212` Combined, `0/212` Explicit Null, 95% UB `1.40%`, Survey-Ready `NO`)
 
 - **Release-asset blocker fixed (`.github/workflows/release-assets.yml`):** Diagnosed `uploads.github.com` `HTTP 401: Bad credentials` (while `api.github.com` returned `HTTP 200` with `admin/push` permissions), and added a checksum-verifying GitHub Actions release uploader using native `GITHUB_TOKEN` (`permissions: contents: write`) to populate both `v0.31.0` and `v0.32.0`.

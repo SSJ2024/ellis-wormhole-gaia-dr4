@@ -7,12 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing release tag to populate with checksum-verified archive assets (e.g., v0.31.0)'
+        description: 'Existing release tag to populate with checksum-verified assets'
         required: true
         type: string
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   upload-assets:
@@ -22,46 +23,73 @@ jobs:
     steps:
       - name: Validate release tag format
         run: |
-          if ! [[ "${TAG}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?$ ]]; then
+          if ! [[ "${TAG}" =~ ^v[0-9]+\\.[0-9]+\\.[0-9]+(-[A-Za-z0-9.]+)?$ ]]; then
             echo "Invalid release tag format: ${TAG}" >&2
             exit 1
           fi
-          echo "Target release tag: ${TAG}"
 
       - name: Checkout target tag
         uses: actions/checkout@v4
         with:
           ref: ${{ env.TAG }}
 
-      - name: Verify archive checksums and stage release assets
+      - name: Stage archive and Phase 33 evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          ARCHIVE_DIR="archives/${TAG}"
-          if [[ ! -d "${ARCHIVE_DIR}" ]]; then
-            echo "Missing archive directory: ${ARCHIVE_DIR}" >&2
-            exit 1
-          fi
-          SUM_FILE="${ARCHIVE_DIR}/SHA256SUMS_${TAG}.txt"
-          if [[ -f "${SUM_FILE}" ]]; then
-            (cd "${ARCHIVE_DIR}" && sha256sum -c "SHA256SUMS_${TAG}.txt")
-          else
-            echo "Warning: no ${SUM_FILE} found; uploading archive files without checksum verification."
-          fi
-
           STAGE_DIR="${RUNNER_TEMP}/release_assets_${TAG}"
           rm -rf "${STAGE_DIR}"
           mkdir -p "${STAGE_DIR}"
-          cp -f "${ARCHIVE_DIR}/"* "${STAGE_DIR}/"
-
-          PHASE_NUM="$(echo "${TAG}" | sed -E 's/^v[0-9]+\.([0-9]+)\..*$/\1/')"
-          REPORT_PATH="03_validation/phase${PHASE_NUM}/REPORT.md"
-          if [[ -f "${REPORT_PATH}" ]]; then
-            cp -f "${REPORT_PATH}" "${STAGE_DIR}/Phase${PHASE_NUM}_REPORT.md"
+          if [[ "${TAG}" == "v0.33.0" ]]; then
+            cp 03_validation/phase33/REPORT.md "${STAGE_DIR}/Phase33_REPORT.md"
+            cp 03_validation/phase33/expansion/PROGRESS_SUMMARY.json "${STAGE_DIR}/Phase33_PROGRESS_SUMMARY.json"
+            cp 03_validation/phase33/results/phase33_summary.svg "${STAGE_DIR}/Phase33_Summary.svg"
+            tar -czf "${STAGE_DIR}/Phase33_Tracked_Protocol_Results.tar.gz" 03_validation/phase33
+            tar -czf "${STAGE_DIR}/Phase33_Source_And_Workflows.tar.gz" 02_code .github/workflows
+            RUN_LIST="${RUNNER_TEMP}/phase33_run_ids.txt"
+            python - <<'PY' > "${RUN_LIST}"
+          import json
+          from pathlib import Path
+          runs = {int(json.loads(p.read_text(encoding="utf-8"))["workflow_run_id"]) for p in Path("03_validation/phase33/expansion").glob("wave_*/results/batch_*/BATCH_META.json")}
+          runs.add(52697801601)
+          assert len(runs) == 12, f"expected 12 successful run IDs, got {len(runs)}"
+          for run_id in sorted(runs):
+              print(run_id)
+          PY
+            INVENTORY="${STAGE_DIR}/Phase33_Workflow_Artifact_Inventory.tsv"
+            printf 'run_id\tartifact\tsize_bytes\texpires_at\n' > "${INVENTORY}"
+            while read -r RUN_ID; do
+              API_URL="repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/artifacts?per_page=100"
+              COUNT="$(gh api "${API_URL}" --jq '[.artifacts[] | select(.expired == false and .size_in_bytes > 0)] | length')"
+              if [[ "${COUNT}" -lt 2 ]]; then
+                echo "Run ${RUN_ID} has fewer than two live non-empty artifacts." >&2
+                exit 1
+              fi
+              gh api "${API_URL}" --jq '.artifacts[] | select(.expired == false and .size_in_bytes > 0) | [.name, .size_in_bytes, .expires_at] | @tsv' |
+                while IFS= read -r row; do printf '%s\t%s\n' "${RUN_ID}" "${row}"; done >> "${INVENTORY}"
+              RUN_DIR="${RUNNER_TEMP}/phase33_run_${RUN_ID}"
+              mkdir -p "${RUN_DIR}"
+              gh run download "${RUN_ID}" --repo "${GITHUB_REPOSITORY}" --dir "${RUN_DIR}"
+              FILE_COUNT="$(find "${RUN_DIR}" -type f -size +0c | wc -l)"
+              if [[ "${FILE_COUNT}" -eq 0 ]]; then echo "Run ${RUN_ID} downloaded no files." >&2; exit 1; fi
+              tar -czf "${STAGE_DIR}/Phase33_Run_${RUN_ID}_Artifacts.tar.gz" -C "${RUN_DIR}" .
+            done < "${RUN_LIST}"
+          else
+            ARCHIVE_DIR="archives/${TAG}"
+            if [[ ! -d "${ARCHIVE_DIR}" ]]; then echo "Missing archive directory: ${ARCHIVE_DIR}" >&2; exit 1; fi
+            SUM_FILE="${ARCHIVE_DIR}/SHA256SUMS_${TAG}.txt"
+            if [[ -f "${SUM_FILE}" ]]; then (cd "${ARCHIVE_DIR}" && sha256sum -c "SHA256SUMS_${TAG}.txt"); fi
+            cp -f "${ARCHIVE_DIR}/"* "${STAGE_DIR}/"
+            PHASE_NUM="$(echo "${TAG}" | sed -E 's/^v[0-9]+\\.([0-9]+)\\..*$/\\1/')"
+            REPORT_PATH="03_validation/phase${PHASE_NUM}/REPORT.md"
+            if [[ -f "${REPORT_PATH}" ]]; then cp -f "${REPORT_PATH}" "${STAGE_DIR}/Phase${PHASE_NUM}_REPORT.md"; fi
           fi
-
+          (cd "${STAGE_DIR}" && find . -maxdepth 1 -type f ! -name SHA256SUMS_${TAG}.txt -printf '%f\0' | sort -z | xargs -0 sha256sum > SHA256SUMS_${TAG}.txt)
+          (cd "${STAGE_DIR}" && sha256sum -c "SHA256SUMS_${TAG}.txt")
           ls -lh "${STAGE_DIR}/"
 
-      - name: Upload assets to GitHub release and verify via API
+      - name: Upload assets and verify them via GitHub API
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -69,11 +97,11 @@ jobs:
           STAGE_DIR="${RUNNER_TEMP}/release_assets_${TAG}"
           gh release view "${TAG}" --json tagName,url >/dev/null
           gh release upload "${TAG}" "${STAGE_DIR}/"* --clobber
-          echo "=== Verified release assets for ${TAG} ==="
-          gh release view "${TAG}" --json tagName,url,assets \
-            --jq '{tagName, url, asset_count: (.assets | length), assets: (.assets | map({name, size, state}))}'
-          ASSET_COUNT="$(gh release view "${TAG}" --json assets --jq '.assets | length')"
-          if [[ "${ASSET_COUNT}" -le 0 ]]; then
-            echo "ERROR: release ${TAG} still has zero assets!" >&2
-            exit 1
-          fi
+          ZERO_ASSETS="$(gh release view "${TAG}" --json assets --jq '[.assets[] | select(.size == 0)] | length')"
+          if [[ "${ZERO_ASSETS}" -ne 0 ]]; then echo "Release contains zero-byte assets." >&2; exit 1; fi
+          EXPECTED="$(find "${STAGE_DIR}" -maxdepth 1 -type f -printf '%f\n' | sort)"
+          PUBLISHED="$(gh release view "${TAG}" --json assets --jq -r '.assets[].name' | sort)"
+          while IFS= read -r NAME; do
+            if ! grep -Fxq "${NAME}" <<< "${PUBLISHED}"; then echo "Missing release asset: ${NAME}" >&2; exit 1; fi
+          done <<< "${EXPECTED}"
+          gh release view "${TAG}" --json tagName,url,assets --jq '{tagName, url, asset_count: (.assets | length), assets: (.assets | map({name, size, state}))}'

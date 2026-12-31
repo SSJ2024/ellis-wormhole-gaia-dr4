@@ -1,0 +1,134 @@
+name: Phase 33 sealed commissioning acquisition and validation
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_rerun:
+        description: 'Completed commissioning run 52697801601 is archived. Type RERUN_COMMISSIONING to repeat it intentionally.'
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: phase33-sealed-commissioning
+  cancel-in-progress: false
+jobs:
+  commissioning:
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'phase33-northern-bulk' && inputs.confirm_rerun == 'RERUN_COMMISSIONING'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      ROOT: 03_validation/phase33/commissioning
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r 02_code/requirements.txt
+      - name: Recover immutable Stage B v1 artifact
+        if: ${{ !hashFiles('03_validation/phase33/checkpoint/CURRENT_COMMISSIONING.json') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: phase33-commissioning-complete-or-partial-52661730119-1
+          run-id: 52661730119
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: /tmp/phase33-v1
+      - name: Recover latest sealed run artifact
+        if: ${{ !hashFiles('03_validation/phase33/checkpoint/CURRENT_COMMISSIONING.json') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: phase33-commissioning-complete-or-partial-52677164728-1
+          run-id: 52677164728
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: /tmp/phase33-prior
+      - name: Restore immutable commissioning checkpoint
+        run: |
+          python 02_code/phase33_checkpoint.py restore --root "$ROOT"
+          python tests/test_phase33.py
+      - name: Install public ZTF HATS indexed transport
+        run: pip install "lsdb==0.10.4" s3fs astropy
+      - name: Require two-source independent HATS transport pilot before bulk retry
+        timeout-minutes: 30
+        run: |
+          if grep -q NO_VALID_ZTF_RECEIPT /tmp/phase33-prior/partial_transport_status.csv; then
+            python -u 02_code/phase33_hats_pilot.py --root /tmp/phase33-prior --out "$ROOT/transport_pilot"
+          fi
+      - name: Resume every locked target, no real signal scoring
+        timeout-minutes: 150
+        run: |
+          set -o pipefail
+          python -u 02_code/phase33_resume_transport.py --out "$ROOT" --round "gh_${{ github.run_id }}_${{ github.run_attempt }}" --workers 1 --hats-first 2>&1 | tee "$ROOT/resume_transport.log"
+          python -u 02_code/phase33_stage_b.py --out "$ROOT" --receipts-only --offline 2>&1 | tee "$ROOT/stage_b_resumed.log"
+      - name: Archive sealed acquisition even on data-access failure
+        if: always()
+        run: |
+          if [ -d "$ROOT" ]; then
+            python 02_code/phase33_receipts.py --out "$ROOT" >"$ROOT/receipt_inventory.log" || true
+            (cd "$ROOT" && find . -type f ! -name CHECKPOINT_SHA256.txt -print0 | sort -z | xargs -0 sha256sum > CHECKPOINT_SHA256.txt)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase33-sealed-acquisition-${{ github.run_id }}-${{ github.run_attempt }}
+          path: 03_validation/phase33/commissioning/
+          retention-days: 30
+          compression-level: 6
+      - name: Frozen prospective synthetic validation
+        timeout-minutes: 65
+        run: |
+          set -o pipefail
+          python -u 02_code/phase33_sim_gate.py --out "$ROOT" --workers 4 2>&1 | tee "$ROOT/stage_c.log"
+      - name: Conditional only — real search after full frozen gate PASS
+        timeout-minutes: 85
+        run: |
+          set -o pipefail
+          if python -c 'import json,os,sys; s=json.load(open(os.environ["ROOT"]+"/sim_gate/summary.json")); sys.exit(0 if s.get("gate")=="PASS" else 1)'; then
+            python -u 02_code/phase33_real_search.py --out "$ROOT" --gate-root "$ROOT" --workers 4 2>&1 | tee "$ROOT/stage_d.log"
+          else
+            echo "Stage C not PASS; real search NOT RUN" | tee "$ROOT/stage_d.log"
+          fi
+      - name: Final artifact SHA256 manifest
+        if: always()
+        run: |
+          if [ -d "$ROOT" ]; then
+            (cd "$ROOT" && find . -type f ! -name CHECKPOINT_SHA256.txt -print0 | sort -z | xargs -0 sha256sum > CHECKPOINT_SHA256.txt)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase33-commissioning-complete-or-partial-${{ github.run_id }}-${{ github.run_attempt }}
+          path: 03_validation/phase33/commissioning/
+          retention-days: 30
+          compression-level: 6
+      - name: Commit checksummed run archives to the Phase 33 branch
+        if: always()
+        env:
+          TARGET_BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ -d "$ROOT" ]; then
+            if [ -f /tmp/phase33-v1/CHECKPOINT_SHA256.txt ]; then
+              python 02_code/phase33_checkpoint.py archive --root "$ROOT" --prior /tmp/phase33-prior --v1 /tmp/phase33-v1 --prior-run-id 52677164728
+            else
+              python 02_code/phase33_checkpoint.py archive --root "$ROOT" --prior /tmp/phase33-prior
+            fi
+            (cd 03_validation/phase33/checkpoint && sha256sum -c SHA256SUMS.txt)
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add 03_validation/phase33/checkpoint
+            if ! git diff --cached --quiet; then
+              git commit -m "Archive checksummed Phase 33 run ${{ github.run_id }}"
+              for attempt in 1 2 3; do
+                if git push origin "HEAD:refs/heads/$TARGET_BRANCH"; then break; fi
+                if [ "$attempt" -eq 3 ]; then exit 1; fi
+                sleep 15
+              done
+            fi
+          fi
+
