@@ -1,66 +1,81 @@
 # Phase 33 — northern bulk scaling and one-shot real search
 
-**Status: complete within the frozen protocol cap. Survey-ready: NO. Detection claim: FALSE. No candidate survived.**
+**Status: closed at the frozen 2,900-enrolment cap. Survey-ready: NO. No surviving candidate. No discovery claim.**
 
 ## Scope and commissioning diagnosis
 
-The frozen domain has 20 northern cones at Galactic b=+14°, l=41°–79°; parent rows must satisfy 40°≤l≤80°, 13.6°≤b≤14.4°, and declination >+10°. Each enrolled star has 99 fixed source-windows. Gaia DR4 DataLink AL/G epoch requests are batched. ZTF DR zg/zr/zi normal acquisition uses public indexed HATS/parquet, with bounded CGI exact-object recovery. Cohort, cadence, Detector v5, Stage C gate, and Stage D thresholds stayed frozen.
+The preregistered domain is 20 northern cones at Galactic b=+14°, l=41°–79°; parent rows satisfy 40°≤l≤80°, 13.6°≤b≤14.4°, and declination >+10°. Each enrolled source has 99 fixed windows. Thresholds, cadence rules, Detector v5, and the Stage C validation gate remained unchanged.
 
-There were two commissioning failures. First, a nested workflow heredoc parsing error stopped one retry before HATS ran; it made no new measurements. Second, the original per-object ZTF CGI path was slow and unreliable: Gaia AL/G receipts were 100/100, ZTF clean receipts 48/100, 51/100 transport errors and one no-match. It yielded 305 joint-rich windows and 599 band-window rows, with 0 qualifying zi windows, so Stage C correctly stopped before scoring any trial.
+The low initial yield came from the acquisition route. Direct per-object ZTF CGI calls were slow and unreliable: the first commissioning attempt got Gaia AL/G 100/100, but only 48/100 clean ZTF receipts, with 51 transport errors and one no-match. It produced 305 joint-rich windows and 599 window-band rows, including no qualifying zi windows. Separately, one nested workflow heredoc parse error stopped a retry before HATS acquisition ran.
 
-The transport repair moved routine ZTF acquisition to indexed HATS/parquet with bounded exact-object recovery and kept Gaia retrieval batched. Successful commissioning run 52697801601 returned Gaia AL/G 100/100 and clean ZTF 99/100 with 0 HTTP errors. It yielded 723 joint-rich windows and 1,456 band-window rows (zg 699, zr 669, zi 88); 79/100 stars passed the unchanged cadence requirements. Access recovered; real cadence and no-match cases still limit qualification. No thresholds were relaxed.
+The repair moved routine ZTF acquisition to indexed IRSA HATS/parquet with bounded exact-object recovery and kept Gaia DR4 AL/G epoch acquisition batched through DataLink. The successful commissioning run 52697801601 returned Gaia AL/G 100/100, clean ZTF 99/100, and zero HTTP errors. It yielded 723 joint-rich windows and 1,456 window-band jobs (zg 699, zr 669, zi 88); 79/100 stars qualified. The acquisition change recovered access; it did not relax the scientific gates.
 
 ## Blind validation before real scoring
 
-Run 52697801601 used 12 distinct locked timing witnesses; arrays and draws were hash-locked before scoring. The 260 preregistered trials yielded:
+The hash-locked Stage C gate ran before real-star scoring and was reused unchanged. It had 260 trials and zero errors.
 
-| Synthetic subset | Found / total | Missed / clean | Errors |
+| Synthetic subset | Found / total | Missed or clean | Errors |
 | --- | ---: | ---: | ---: |
-| Non-ideal Ellis-like injections | 117 / 144 | 27 | 0 |
-| Bright theta 4 and 10 | 44 / 48 | 4 | 0 |
-| Bright theta 4 | 20 / 24 | 4 | 0 |
-| Bright theta 10 | 24 / 24 | 0 | 0 |
-| Bright theta 1 | 10 / 24 | 14 | 0 |
-| Bright theta 2 | 19 / 24 | 5 | 0 |
-| Isolated blend injections | 22 / 24 | 2 | 0 |
-| Physical dim wing (reported, not a gate) | 22 / 24 | 2 | 0 |
+| Non-ideal Ellis-like injections | 117 / 144 found | 27 missed | 0 |
+| Bright theta 4 and 10 | 44 / 48 found | 4 missed | 0 |
+| Bright theta 4 | 20 / 24 found | 4 missed | 0 |
+| Bright theta 10 | 24 / 24 found | 0 missed | 0 |
+| Bright theta 1 | 10 / 24 found | 14 missed | 0 |
+| Bright theta 2 | 19 / 24 found | 5 missed | 0 |
+| Isolated blend injections | 22 / 24 found | 2 missed | 0 |
+| Physical dim wing, reported and not a gate | 22 / 24 found | 2 missed | 0 |
 | Negative controls | 0 / 112 false alarms | 112 / 112 clean | 0 |
-| Ideal Ellis sanity controls | 4 / 4 | 0 | 0 |
+| Ideal Ellis controls | 4 / 4 found | 0 missed | 0 |
 
-The frozen gate passed with 0/260 errors. Negative controls include null, point, smooth bump, compound, and non-AGIS glitch cases. Synthetic arrays and scores are retained in the commissioning archive.
+The validation gate passed. No thresholds were changed in response to real-sky results.
 
 ## Acquisition and exact denominators
 
-All commissioning and eleven expansion batches cover the fixed domain. Gaia AL/G acquisition succeeded for **1,160/1,160** enrolled sources. ZTF clean exact-object data returned for **1,153/1,160**; **7/1,160** had no clean object match and there were **0 HTTP/transport errors** in successful bulk runs.
+The commissioning cohort and 29 expansion batches enrolled **2,900** stars, exhausting the frozen cap. The final transport ledger shows Gaia AL receipts for **2,899/2,900**, G receipts for **2,895/2,900**, both for **2,894/2,900**. Indexed ZTF DR zg/zr/zi returned clean exact-object data for **2,860/2,900**; **40/2,900** were no-match and successful bulk acquisition had **0 transport errors**.
 
-| Measure | Exact count |
+| Measure | Final count |
 | --- | ---: |
-| Enrolled Phase 33 stars | 1,160 |
-| Fixed source-windows (99 per star) | 114,840 |
-| Unique joint-rich windows | 9,480 |
-| Qualifying window-band jobs | 18,942 (zg 9,131; zr 8,686; zi 1,125) |
-| Frozen cadence-qualified stars | 1,023 |
-| Fully searched stars | 1,023 / 1,023 qualified |
-| Sealed, not scored | 137 / 1,160 enrolled |
-| Full-curve jobs evaluated | 2,235 / 2,235 |
-| Window jobs evaluated | 18,942 / 18,942 |
-| Fit errors / flags | 0 / 0 |
+| Enrolled Phase 33 stars | 2,900 |
+| Fixed source-windows, 99 per star | 287,100 |
+| Unique joint-rich windows | 23,295 |
+| Qualifying window-band jobs | 47,466: zg 22,540; zr 21,718; zi 3,208 |
+| Cadence-qualified stars | 2,552 |
+| Fully scored stars | 2,548 / 2,552 qualified |
+| Cadence-sealed, not scored | 348 / 2,900 enrolled |
+| Qualified but incomplete after window-fit errors | 4 |
+| Full-curve jobs | 5,701 / 5,701 evaluated, 0 errors |
+| Window jobs | 48,922 total; 48,918 evaluated, 4 fit errors |
+| Detector flags on completed jobs | 0 |
 
-A star counted as searched only after all its locked full-curve and window jobs completed. The 137 cadence-sealed stars were not scored. Job ledgers retain raw receipts, source-specific views, locks, scores, logs, and SHA-256 manifests.
+The wave accounting is:
 
-Separate, non-gating diagnostics across completed stars: RUWE >1.4, 20; RUWE unavailable, 56; NSS multiplicity, 59; classify_astrometric_excess binary flags, 42. These overlap and none gated selection. Gaia all_source_flags and nss_multiplicity were queried separately to avoid ESA TAP join timeouts. P32 sealed 63/160 and P30/31 sealed 5/120 remained sealed.
+| Cohort | Enrolled | Qualified | Fully scored | Cadence-sealed | Incomplete |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Commissioning | 100 | 79 | 79 | 21 | 0 |
+| Wave 0 | 480 | 415 | 415 | 65 | 0 |
+| Wave 1 | 580 | 529 | 529 | 51 | 0 |
+| Wave 2 | 580 | 516 | 515 | 64 | 1 |
+| Wave 3 | 580 | 464 | 464 | 116 | 0 |
+| Wave 4 | 580 | 549 | 546 | 31 | 3 |
+| **Total** | **2,900** | **2,552** | **2,548** | **348** | **4** |
 
-## Real result and scope ceiling
+A star counts as fully scored only after every locked job completes. The four incomplete qualified stars are not described as cadence-sealed. No score was opened for the 348 cadence-sealed stars.
 
-Frozen Detector v5 returned **0/1,023 Phase 33 candidate stars**. The disjoint Phase 31/32 baseline remains **0/212**, so combined: **0/1,235 fully searched stars**. The one-sided 95% IID upper bound is about 0.2423% for this selected combined sample; it is not a physical wormhole abundance bound.
+The non-gating diagnostics remain available per batch: RUWE, NSS multiplicity, and astrometric-excess classification were retained as separate measures. Gaia all_source_flags and nss_multiplicity were queried separately to avoid ESA TAP join timeouts. The 63/160 Phase 32 sealed stars and 5/120 Phase 30/31 sealed stars stayed sealed.
 
-The frozen Phase 33 cap is 2,900 enrollments, with no outcome-based replacement. Since 137 are sealed, at most 2,763 Phase 33 stars can complete under this protocol. With the 212 prior stars the hard combined maximum is **2,975**, 20 below 2,995. Phase 33 closes here rather than extending enrollment after observing outcomes. Reaching 2,995 requires a new prospective protocol and locked sample.
+## Real result and target
 
-**Plain result:** simulated non-ideal Ellis found 117/144, missed 27; false alarms 0/112; errors 0/260. Real: 0/1,023 Phase 33 and 0/1,235 combined. No candidate, survey-ready NO, no wormhole claim.
+The frozen search produced **0/2,548 fully scored Phase 33 candidate stars**. The Phase 30/31/32 baseline remains **0/212**, so the completed combined sample is **0/2,760**. The progress ledger’s one-sided 95% IID upper bound is 0.1085% for this selected combined sample; it is not a physical wormhole abundance bound.
 
-The repository contains all batch locks, manifests, raw receipt inventories, scores, diagnostics, logs, and progress. GitHub’s artifact API showed non-empty result and sealed artifacts for each of the 12 successful runs. The v0.33.0 release workflow packages those pairs, tracked Phase 33 data/provenance, source/workflows, report, ledger, figure, and a checksum manifest.
+The 2,900 enrollment cap is exhausted. The actual completed combined sample is **235 below the 2,995 target**. Extending or replacing this cohort after observing outcomes would change the protocol; reaching the target requires a new prospective cohort with its own scope and thresholds frozen before acquisition.
 
-- [Protocol](PROTOCOL.md)
+**Plain result:** simulated non-ideal Ellis-like injections found 117/144 and missed 27; false alarms 0/112; errors 0/260. Real search: 0/2,548 Phase 33 and 0/2,760 combined. No surviving candidate. Survey-ready NO. No wormhole claim.
+
+## Provenance and release
+
+The Phase 33 tree retains the protocol, locks, raw receipt inventories, scores, arrays, diagnostics, logs, and SHA-256 manifests. The v0.34.0 release workflow packages the tracked Phase 33 evidence and source/workflows plus non-empty result and sealed artifacts from all 30 successful runs, inventories artifact names and byte sizes, and verifies uploaded release assets through the GitHub API.
+
+- [Frozen protocol](PROTOCOL.md)
 - [Closure handover](NEXT_STEPS.md)
 - [Cumulative progress ledger](expansion/PROGRESS_SUMMARY.json)
 - [Summary figure](results/phase33_summary.svg)
