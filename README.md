@@ -1,15 +1,15 @@
 # Ellis Wormhole — Gaia DR4 Lensing Research
 
-## Phase 33 — Northern bulk ZTF DR + Gaia DR4 search (v0.33.0; 31 December 2026)
+## Phase 33 — Northern bulk ZTF DR + Gaia DR4 search (v0.34.0; 31 December 2026)
 
-Frozen northern scope: 20 cones at Galactic b=+14°, l=41° through 79°, parent rows 40°≤l≤80°, 13.6°≤b≤14.4°, declination >+10°. Gaia DR4 bulk epochs and indexed ZTF DR zg/zr/zi transport were used. **1,160 enrolled**, Gaia AL/G **1,160/1,160**, ZTF clean exact-object receipts **1,153/1,160** (7 no-match, 0 HTTP errors). The fixed 99-window grid produced **9,480 unique joint-rich windows** and **18,942 qualified window-band jobs** (zg 9,131; zr 8,686; zi 1,125). **1,023/1,160 stars were fully scored; 137 remained sealed** under frozen cadence rules.
+Frozen northern scope: 20 cones at Galactic b=+14°, l=41°–79°; parent rows 40°≤l≤80°, 13.6°≤b≤14.4°, declination >+10°. Across the commissioning cohort and 29 expansion batches, 2,900 stars were enrolled at the frozen cap. Final Gaia receipts: AL 2,899/2,900, G 2,895/2,900, both 2,894/2,900. Indexed ZTF DR zg/zr/zi returned clean exact-object data for 2,860/2,900; 40 were no-match and successful bulk acquisition had 0 transport errors. The 99-window grid yielded 23,295 unique joint-rich windows and 47,466 window-band jobs (zg 22,540; zr 21,718; zi 3,208).
 
-**Blind validation passed before real scoring:** 260 synthetic trials, 0 errors; non-ideal Ellis-like injections found **117/144** (27 missed), 0 false alarms across **112/112** negative controls, and 4/4 ideal Ellis controls found. The frozen real search evaluated **2,235 full-curve jobs and 18,942 windows**, with 0 errors, 0 flags, and **0/1,023 Phase 33 candidate stars**. Phase 31/32 remains 0/212; combined result **0/1,235**. Survey-ready: **NO**; no discovery claim.
+Blind validation passed before real scoring: 260 synthetic trials, 0 errors; non-ideal Ellis-like injections found 117/144 (27 missed), 0 false alarms across 112/112 negative controls, and 4/4 ideal Ellis controls found. Of 2,552 cadence-qualified stars, 2,548 completed scoring, 348 were cadence-sealed, and 4 remained incomplete after window-fit errors. Real search: 0/2,548 fully scored Phase 33 stars; combined with the 212-star Phase 30/31/32 baseline, 0/2,760. No candidate or discovery claim.
 
-The prospective Phase 33 cap is 2,900 enrolled. With 137 already sealed and no outcome-based replacement, the maximum combined complete sample is 2,975 (2,763 Phase 33 plus 212 baseline), below 2,995. Reaching 2,995 requires a new prospective protocol. Phase 32 sealed 63/160 and Phase 30/31 sealed 5/120 remain sealed.
+The 2,900-star enrollment cap is exhausted. The actual completed combined sample is 235 short of the 2,995 target; meeting it now requires a new prospective protocol. Phase 32 sealed 63/160 and Phase 30/31 sealed 5/120 remain sealed. RUWE, NSS multiplicity, and astrometric-excess diagnostics remain distinct and non-gating; Gaia all_source_flags and nss_multiplicity queries remain split.
 
 - [Frozen protocol](03_validation/phase33/PROTOCOL.md) · [Full report](03_validation/phase33/REPORT.md) · [Closure handover](03_validation/phase33/NEXT_STEPS.md) · [Summary figure](03_validation/phase33/results/phase33_summary.svg) · [Progress ledger](03_validation/phase33/expansion/PROGRESS_SUMMARY.json)
-- The report records commissioning failures and recovery, batch ledgers, separate Gaia all_source_flags/nss_multiplicity queries, RUWE/NSS/astrometric-excess diagnostics, exact denominators, and checksums. The release packages tracked provenance and all 12 successful run artifact pairs.
+- The release packages tracked provenance, raw scores and arrays, batch manifests, logs, figures, checksums, and non-empty artifact pairs from all 30 successful workflow runs.
 
 ## Phase 32 — Public ZTF DR (`zg`/`zr`/`zi`) + Gaia DR4 `ruwe`/`nss_multiplicity` Scaling & Release-Asset Fix (`v0.32.0`, 30 December 2026)
 
