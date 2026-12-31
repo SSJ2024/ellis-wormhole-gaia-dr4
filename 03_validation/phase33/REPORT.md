@@ -44,7 +44,7 @@ The commissioning cohort and 29 expansion batches enrolled **2,900** stars, exha
 | Cadence-sealed, not scored | 348 / 2,900 enrolled |
 | Qualified but incomplete after window-fit errors | 4 |
 | Full-curve jobs | 5,701 / 5,701 evaluated, 0 errors |
-| Window jobs | 48,922 total; 48,918 evaluated, 4 fit errors |
+| Window jobs | 47,466 total; 47,462 evaluated, 4 fit errors |
 | Detector flags on completed jobs | 0 |
 
 The wave accounting is:
