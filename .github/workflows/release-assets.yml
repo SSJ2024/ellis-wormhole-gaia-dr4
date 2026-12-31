@@ -78,6 +78,7 @@ jobs:
               FILE_COUNT="$(find "${RUN_DIR}" -type f -size +0c | wc -l)"
               if [[ "${FILE_COUNT}" -eq 0 ]]; then echo "Run ${RUN_ID} downloaded no files." >&2; exit 1; fi
               tar -czf "${STAGE_DIR}/Phase33_Run_${RUN_ID}_Artifacts.tar.gz" -C "${RUN_DIR}" .
+              rm -rf "${RUN_DIR}"
             done < "${RUN_LIST}"
           else
             ARCHIVE_DIR="archives/${TAG}"
