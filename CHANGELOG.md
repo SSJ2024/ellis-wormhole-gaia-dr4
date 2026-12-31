@@ -1,12 +1,14 @@
 # Changelog
 
-## Unreleased — Phase 33 northern bulk commissioning checkpoint (30 December 2026)
+## v0.33.0 — 2026-12-31 (Phase 33: Northern Bulk ZTF DR + Gaia DR4 Scaling — 1,023 Phase 33 Stars Scored, 0/1,235 Combined, Survey-Ready NO)
 
-- Locked the first 100/100 northern isolated stars (3,969 historical exclusions; 9,900 source-windows). Gaia DR4 AL and G epochs both pass for 100/100. Stage B v1 has 48/100 valid clean ZTF sources, 1/100 no clean oid, 51/100 transport errors; it produced 305 joint-rich windows and 599 band-window rows (`zg 298`, `zr 301`, `zi 0`), qualifying 30/100 stars.
-- Stage C was **BLOCKED_INSUFFICIENT_WITNESSES** (`zi 0/4`). No synthetic trial was scored, so sensitivity and false alarms are not measured. Stage D did not run; real stars searched `0`, candidate survivors not evaluated. Previous real-sky null remains `0/212`.
-- Downloaded and verified the complete hosted acquisition artifact (1,552 payload-file checksums; artifact ID and outer SHA256 recorded in `03_validation/phase33/checkpoint/commissioning_run_52661730119.json`) and reproduced Stage B v1 byte-identically offline. The next HATS recovery run will commit that immutable v1 archive plus a separate fresh Stage B archive to the PR branch. Enrollment, detector, and gate thresholds remain unchanged. Live HATS access is still pending.
-- The first post-v1 recovery run failed before HATS or Stage B resumed: nested shell here-doc markers in the workflow were indented incorrectly, and the always-run archive step had the same defect. Added `02_code/phase33_checkpoint.py` for verified checkpoint restore/archive and replaced embedded scripts; local restore and archive round-trips now pass. This workflow-only failure produced no new scientific measurements and did not open the real sample.
-- Regression tests: `64/64` pass; clean-checkout Stage A replay passes. Survey-ready `NO`; no `v0.33.0` tag/release while the phase remains incomplete.
+- Diagnosed commissioning under-yield: direct per-object ZTF CGI had 51/100 transport errors and no qualifying zi windows; a separate workflow heredoc error stopped one retry before transport. Replaced normal acquisition with indexed IRSA HATS/parquet and bounded exact-object recovery, and kept Gaia AL/G epoch acquisition batched. No thresholds changed.
+- Blind Stage C passed before real scoring: **117/144** non-ideal Ellis-like injections found, **27 missed**, **0/112** negative-control false alarms, **4/4** ideal Ellis controls, **0/260** errors.
+- Totals: **1,160 enrolled**, Gaia **1,160/1,160**, ZTF **1,153/1,160** clean (7 no-match, 0 HTTP errors), **9,480 joint-rich windows**, **18,942 band-window jobs**, **1,023/1,160 fully scored**, **137 sealed**.
+- Real search: **2,235/2,235** full-curve and **18,942/18,942** window jobs complete, 0 errors, 0 flags, **0/1,023** Phase 33 candidates; combined with baseline **0/1,235**. No candidate or discovery claim.
+- Kept P32 63/160 and P30/31 5/120 sealed; RUWE/NSS/astrometric-excess diagnostics remain separate and non-gating; all_source_flags/nss_multiplicity queries remain split.
+- The frozen cap plus 137 sealed limits combined complete N to 2,975, below 2,995. Added report, handover, summary SVG, restored the readable README, and extended release packaging for all 12 successful run artifact pairs.
+
 ## v0.32.0 — 2026-12-30 (Phase 32: Public ZTF DR `zg`/`zr`/`zi` + Gaia DR4 `ruwe`/`nss_multiplicity` Scaling & Release-Asset Fix — `97/160` New Stars, `212` Combined, `0/212` Explicit Null, 95% UB `1.40%`, Survey-Ready `NO`)
 
 - **Release-asset blocker fixed (`.github/workflows/release-assets.yml`):** Diagnosed `uploads.github.com` `HTTP 401: Bad credentials` (while `api.github.com` returned `HTTP 200` with `admin/push` permissions), and added a checksum-verifying GitHub Actions release uploader using native `GITHUB_TOKEN` (`permissions: contents: write`) to populate both `v0.31.0` and `v0.32.0`.
