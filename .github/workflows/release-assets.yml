@@ -41,7 +41,7 @@ jobs:
           STAGE_DIR="${RUNNER_TEMP}/release_assets_${TAG}"
           rm -rf "${STAGE_DIR}"
           mkdir -p "${STAGE_DIR}"
-          if [[ "${TAG}" == "v0.33.0" ]]; then
+          if [[ "${TAG}" == "v0.33.0" || "${TAG}" == "v0.34.0" ]]; then
             cp 03_validation/phase33/REPORT.md "${STAGE_DIR}/Phase33_REPORT.md"
             cp 03_validation/phase33/expansion/PROGRESS_SUMMARY.json "${STAGE_DIR}/Phase33_PROGRESS_SUMMARY.json"
             cp 03_validation/phase33/results/phase33_summary.svg "${STAGE_DIR}/Phase33_Summary.svg"
@@ -53,7 +53,8 @@ jobs:
           from pathlib import Path
           runs = {int(json.loads(p.read_text(encoding="utf-8"))["workflow_run_id"]) for p in Path("03_validation/phase33/expansion").glob("wave_*/results/batch_*/BATCH_META.json")}
           runs.add(52697801601)
-          assert len(runs) == 12, f"expected 12 successful run IDs, got {len(runs)}"
+          expected = 12 if "${TAG}" == "v0.33.0" else 30
+          assert len(runs) == expected, f"expected {expected} successful run IDs, got {len(runs)}"
           for run_id in sorted(runs):
               print(run_id)
           PY
