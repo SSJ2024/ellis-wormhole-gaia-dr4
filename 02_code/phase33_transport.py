@@ -10,9 +10,10 @@ import phase30_stage_b as B30
 import phase32_common as C32
 
 KINDS={'EPOCH_ASTROMETRY':('gaia_al',B30.AA_SAFE),'EPOCH_PHOTOMETRY':('gaia_g',B30.PP_SAFE)}
+GAIA_BULK_BATCH_SIZE=2
 
 def bulk_url(ids,kind):
-    return C.url(C.GAIA_DATA,ID=','.join(ids),RELEASE='Gaia DR4',FORMAT='CSV',DATA_STRUCTURE='DATAMODEL_GAIA',RETRIEVAL_TYPE=kind)
+    return C.url(C.GAIA_DATA,ID=','.join(ids),RELEASE='Gaia DR4',FORMAT='CSV',DATA_STRUCTURE='DATAMODEL_GAIA',RETRIEVAL_TYPE=kind,USE_ZIP_ALWAYS='true')
 
 def split_payload(data,ids,allow):
     """Accept combined CSV or ZIP CSV. Verify exact IDs and transit uniqueness.
@@ -82,9 +83,9 @@ def retrieve(out,cohort,offline=False,workers=4):
     jobs=[];fallback=[]
     for kind in KINDS:
         start=2 if supported[kind] else 0
-        for i in range(start,len(cohort),10):
-            group=cohort[i:i+10]
-            if supported[kind]:jobs.append((group,f'bulk10_{KINDS[kind][0]}_{i:05}',kind))
+        for i in range(start,len(cohort),GAIA_BULK_BATCH_SIZE):
+            group=cohort[i:i+GAIA_BULK_BATCH_SIZE]
+            if supported[kind]:jobs.append((group,f'bulk{GAIA_BULK_BATCH_SIZE}_{KINDS[kind][0]}_{i:05}',kind))
             else:fallback.extend((m,kind) for m in group)
     def run_bulk(job):
         group,key,kind=job
