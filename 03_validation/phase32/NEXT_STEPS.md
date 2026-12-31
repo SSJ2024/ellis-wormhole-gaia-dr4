@@ -12,3 +12,10 @@
 3. **Keep all three non-redundant multiplicity diagnostics** (`gaia_ruwe > 1.4`, `nss_multiplicity_flag`, and `phase31_binary_diag.classify_astrometric_excess`) in every future Stage A/D run — do not substitute one for the others.
 4. **Keep `phase32_common.resolve_receipt_path`**, `test_earth_parallax_matches_gaia_dr4_al`, `test_v5_eliminates_transit_117411436704600158_without_agis_cut`, and `test_resolve_receipt_prefers_http200_retry` in CI, and keep `.github/workflows/release-assets.yml` active for all future `v0.*` releases.
 5. Keep the `63/160` sealed Phase 32 stars (and `5/120` sealed Phase 30/31 stars) sealed unless future Gaia DR5 cadence unlocks them.
+
+## Phase 33 execution outcome (v0.34.0)
+
+The recommended northern bulk path was carried out under the unchanged protocol. Acquisition was repaired with indexed IRSA HATS/parquet and bounded exact-object recovery, with Gaia DR4 AL/G epoch retrieval through batched DataLink. The 2,900 enrollment cap is now exhausted. Across 2,900 enrolled stars, 2,548 completed the frozen search, 348 were cadence-sealed, and 4 qualified stars had incomplete window fits. The completed combined sample is 0/2,760, leaving the 2,995 target 235 stars away. This cannot be corrected by extending or replacing the observed cohort after outcomes; any continuation needs a new prospective protocol and new thresholds locked before acquisition.
+
+Blind Stage C passed before real scoring (117/144 non-ideal Ellis-like injections found, 27 missed; 0/112 false alarms; 4/4 ideal controls; 0/260 errors). No real candidate survived, and survey-ready remains NO. The 63/160 sealed Phase 32 stars and 5/120 sealed Phase 30/31 stars remain sealed. RUWE, NSS multiplicity, and astrometric-excess diagnostics remain separate and non-gating.
+
