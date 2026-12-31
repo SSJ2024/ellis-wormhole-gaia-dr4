@@ -1,0 +1,30 @@
+{
+  "namespace": "phase33-northern-bulk-20261230",
+  "commissioning": false,
+  "wave": 2,
+  "quota_per_field": 145,
+  "field_status": {
+    "G045p14": "OK",
+    "G055p14": "OK",
+    "G065p14": "OK",
+    "G075p14": "OK"
+  },
+  "field_parent_counts": {
+    "G045p14": 1272,
+    "G055p14": 1409,
+    "G065p14": 1247,
+    "G075p14": 1281
+  },
+  "enrolled_total": 580,
+  "by_field": {
+    "G045p14": 145,
+    "G055p14": 145,
+    "G065p14": 145,
+    "G075p14": 145
+  },
+  "historical_exclusions": 3969,
+  "source_windows_locked": 57420,
+  "n_ruwe_gt_1p4": 29,
+  "n_nss_multiplicity": 34,
+  "ruwe_missing": 34
+}
