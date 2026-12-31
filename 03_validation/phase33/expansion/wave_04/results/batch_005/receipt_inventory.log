@@ -1,0 +1,14 @@
+{
+  "enrolled": 80,
+  "valid_gaia_al": 80,
+  "valid_gaia_g": 80,
+  "valid_gaia_both": 80,
+  "valid_ztf": 80,
+  "valid_all_three": 80,
+  "raw_receipt_pairs": 480,
+  "stage_b": "NOT_LOCKED",
+  "stage_c": "NOT_RUN",
+  "stage_d": "NOT_RUN",
+  "real_searched": 0,
+  "real_survivors": null
+}
