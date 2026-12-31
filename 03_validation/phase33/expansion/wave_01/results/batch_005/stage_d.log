@@ -1,0 +1,84 @@
+REAL jobs cached 0 remaining 1499 total 1499
+REAL 50 / 1499
+REAL 100 / 1499
+REAL 150 / 1499
+REAL 200 / 1499
+REAL 250 / 1499
+REAL 300 / 1499
+REAL 350 / 1499
+REAL 400 / 1499
+REAL 450 / 1499
+REAL 500 / 1499
+REAL 550 / 1499
+REAL 600 / 1499
+REAL 650 / 1499
+REAL 700 / 1499
+REAL 750 / 1499
+REAL 800 / 1499
+REAL 850 / 1499
+REAL 900 / 1499
+REAL 950 / 1499
+REAL 1000 / 1499
+REAL 1050 / 1499
+REAL 1100 / 1499
+REAL 1150 / 1499
+REAL 1200 / 1499
+REAL 1250 / 1499
+REAL 1300 / 1499
+REAL 1350 / 1499
+REAL 1400 / 1499
+REAL 1450 / 1499
+REAL 1499 / 1499
+{
+  "data_domain": "REAL_SKY_FROZEN_V5",
+  "enrolled": 80,
+  "qualified_stars": 79,
+  "complete_searched_stars": 79,
+  "incomplete_qualified_stars": 0,
+  "sealed_stars": 1,
+  "candidate_stars": 0,
+  "full": {
+    "jobs": 156,
+    "evaluated": 156,
+    "errors": 0,
+    "flags": 0
+  },
+  "windows": {
+    "jobs": 1343,
+    "evaluated": 1343,
+    "errors": 0,
+    "flags": 0
+  },
+  "by_band": {
+    "zg": {
+      "jobs": 826,
+      "evaluated": 826,
+      "errors": 0,
+      "flags": 0
+    },
+    "zr": {
+      "jobs": 673,
+      "evaluated": 673,
+      "errors": 0,
+      "flags": 0
+    }
+  },
+  "combined_baseline": 212,
+  "combined_unique_complete": 291,
+  "one_sided_95_iid_ub_combined": 0.01024180446788181,
+  "survey_ready": false,
+  "detection_claim": false,
+  "verification": "NO_SURVIVOR_IN_EVALUATED_JOBS",
+  "diag_n_ruwe": 1,
+  "diag_ruwe_unknown": 3,
+  "diag_nss": 4,
+  "diag_binary": 3,
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "openblas": "1",
+    "omp": "1"
+  }
+}
