@@ -1,12 +1,12 @@
 {
   "data_domain": "REAL_SKY",
-  "enrolled_new": 1360,
+  "enrolled_new": 1460,
   "unprocessed_enrolled": 0,
-  "complete_new": 1179,
+  "complete_new": 1268,
   "survivor_ids": [],
   "survivors_new": 0,
-  "unique_combined_complete": 1391,
-  "upper_95_iid": 0.00215133623522501,
+  "unique_combined_complete": 1480,
+  "upper_95_iid": 0.002022096231274584,
   "first_milestone": true,
   "survey_ready": false,
   "detection_claim": false,
@@ -106,6 +106,13 @@
       "batch": "03_validation/phase33/expansion/wave_02/results/batch_001",
       "enrolled": 100,
       "complete": 82,
+      "flags": 0,
+      "status": "REAL_EVALUATED"
+    },
+    {
+      "batch": "03_validation/phase33/expansion/wave_02/results/batch_002",
+      "enrolled": 100,
+      "complete": 89,
       "flags": 0,
       "status": "REAL_EVALUATED"
     }
