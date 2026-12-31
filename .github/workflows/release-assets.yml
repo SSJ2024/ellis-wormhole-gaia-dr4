@@ -100,7 +100,7 @@ jobs:
           ZERO_ASSETS="$(gh release view "${TAG}" --json assets --jq '[.assets[] | select(.size == 0)] | length')"
           if [[ "${ZERO_ASSETS}" -ne 0 ]]; then echo "Release contains zero-byte assets." >&2; exit 1; fi
           EXPECTED="$(find "${STAGE_DIR}" -maxdepth 1 -type f -printf '%f\n' | sort)"
-          PUBLISHED="$(gh release view "${TAG}" --json assets --jq -r '.assets[].name' | sort)"
+          PUBLISHED="$(gh release view "${TAG}" --json assets --jq '.assets[].name' | sort)"
           while IFS= read -r NAME; do
             if ! grep -Fxq "${NAME}" <<< "${PUBLISHED}"; then echo "Missing release asset: ${NAME}" >&2; exit 1; fi
           done <<< "${EXPECTED}"
