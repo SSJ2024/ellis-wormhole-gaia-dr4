@@ -1,8 +1,8 @@
 {
-  "request_id": "phase33_wave4_stage_a_after_wave3_batch005",
+  "request_id": "phase33_wave4_batch000_after_stagea_52955134129",
   "wave": 4,
-  "batch": "",
-  "mode": "stage_a_only",
+  "batch": "batch_000",
+  "mode": "transport_and_search",
   "workers": 4,
   "score_workers": 8,
   "resume_run_id": "",
