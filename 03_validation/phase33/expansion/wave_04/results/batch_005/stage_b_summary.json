@@ -1,0 +1,62 @@
+{
+  "enrolled_stars": 80,
+  "gaia_ok": 80,
+  "gaia_unknown_or_err": 0,
+  "ztf_ok": 80,
+  "ztf_no_match": 0,
+  "ztf_http_err": 0,
+  "source_windows_evaluated": 7920,
+  "ztf_any_single_band_rich_windows": 1837,
+  "gaia_rich_windows": 2419,
+  "unique_joint_rich_windows": 733,
+  "joint_rich_window_bands_total": 1737,
+  "window_bands_by_band": {
+    "zg": 725,
+    "zi": 296,
+    "zr": 716
+  },
+  "window_bands_with_pre_dr4_outside_ge10": 1732,
+  "unique_qualified_stars": 79,
+  "qualified_star_yield_pct": 98.75,
+  "sealed_stars_remaining": 1,
+  "unique_star_bands_total": 226,
+  "star_bands_by_band": {
+    "zg": 76,
+    "zi": 72,
+    "zr": 78
+  },
+  "by_tE_windows": {
+    "60": 4,
+    "120": 729
+  },
+  "top_t0_windows": {
+    "3100": 81,
+    "3150": 79,
+    "3050": 78,
+    "3200": 77,
+    "3450": 75,
+    "3350": 72,
+    "3250": 70,
+    "3400": 70,
+    "3500": 68,
+    "3300": 63
+  },
+  "by_field": {
+    "G079p14": {
+      "enrolled": 80,
+      "gaia_ok": 80,
+      "ztf_ok": 80,
+      "qualified_stars": 79,
+      "window_bands": {
+        "zg": 725,
+        "zr": 716,
+        "zi": 296
+      },
+      "star_bands": {
+        "zg": 76,
+        "zi": 72,
+        "zr": 78
+      }
+    }
+  }
+}

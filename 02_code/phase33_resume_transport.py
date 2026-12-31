@@ -52,9 +52,12 @@ def retry_gaia(root, rnd, group, kind):
             sid=m['gaia_source_id']
             put_view(root,'raw_gaia',f"{m['field']}_{sid}_{tag}",parts[sid],dict(derived_from_bulk=key,parent_sha256=r['sha256'],source_id=sid,url=r['url'],request_data=r.get('request_data')))
         return True
-    key=f'{rnd}_{tag}_{group[0]["gaia_source_id"]}'
-    if not attempt(pending,key) and len(pending)>1:
-        for m in pending:attempt([m],key+'_single_'+m['gaia_source_id'])
+    for i in range(0,len(pending),T.GAIA_BULK_BATCH_SIZE):
+        targets=pending[i:i+T.GAIA_BULK_BATCH_SIZE]
+        key=f'{rnd}_{tag}_{targets[0]["gaia_source_id"]}'
+        if not attempt(targets,key) and len(targets)>1:
+            for m in targets:
+                attempt([m],key+'_single_'+m['gaia_source_id'])
 
 
 def object_one(raw, key, m):
@@ -249,7 +252,7 @@ def run(root,rnd,workers=4,limit=None,hats_first=False):
     def gaia():
         t0=_t.monotonic()
         with ThreadPoolExecutor(max_workers=workers) as ex:
-            jobs=[ex.submit(retry_gaia,root,rnd,selected[i:i+10],k) for i in range(0,len(selected),10) for k in T.KINDS]
+            jobs=[ex.submit(retry_gaia,root,rnd,selected[i:i+T.GAIA_BULK_BATCH_SIZE],k) for i in range(0,len(selected),T.GAIA_BULK_BATCH_SIZE) for k in T.KINDS]
             for j in jobs:j.result()
         print(f'[TIMING] gaia bulk complete in {_t.monotonic()-t0:.1f}s',flush=True)
     def ztf():

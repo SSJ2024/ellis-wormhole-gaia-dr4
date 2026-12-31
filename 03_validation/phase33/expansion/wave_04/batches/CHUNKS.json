@@ -1,0 +1,32 @@
+[
+  {
+    "batch": "batch_000",
+    "n": 100,
+    "stage_a_lock_sha256": "f6cb426f4c69d8db41209eb4ed90200977b11f9099131fae1bb599ce6d48d693"
+  },
+  {
+    "batch": "batch_001",
+    "n": 100,
+    "stage_a_lock_sha256": "28c443b59360ea6eb0ce39cbd3566da0ab9c65d12cc40a389dcf556437c45415"
+  },
+  {
+    "batch": "batch_002",
+    "n": 100,
+    "stage_a_lock_sha256": "00fb38aae6819e7cf2c19be3803cd2c5e76e7bc4579866e302bf2a136f343747"
+  },
+  {
+    "batch": "batch_003",
+    "n": 100,
+    "stage_a_lock_sha256": "48c3eddfcc70d52782cc5a2bb81ab8c87b6ad1521658806c7eaa11ec2e2c5b3d"
+  },
+  {
+    "batch": "batch_004",
+    "n": 100,
+    "stage_a_lock_sha256": "00168314d549633fbc05c44325ce6edbe67f16aa15e8689384f51cc030d84c65"
+  },
+  {
+    "batch": "batch_005",
+    "n": 80,
+    "stage_a_lock_sha256": "0b3d9c74a7537bddfa9364613208a7bd040ac7755a549f7618c631fb7761d070"
+  }
+]

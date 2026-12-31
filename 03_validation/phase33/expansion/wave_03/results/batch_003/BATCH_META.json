@@ -1,0 +1,10 @@
+{
+  "request_id": "phase33_wave3_batch003_followon_52929127867",
+  "wave": 3,
+  "batch": "batch_003",
+  "mode": "transport_and_search",
+  "workflow_run_id": 52930718644,
+  "run_attempt": 1,
+  "artifact_name": "phase33-wave3-batch_003-result-52930718644-1",
+  "full_archive_committed": true
+}

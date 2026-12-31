@@ -41,19 +41,23 @@ jobs:
           STAGE_DIR="${RUNNER_TEMP}/release_assets_${TAG}"
           rm -rf "${STAGE_DIR}"
           mkdir -p "${STAGE_DIR}"
-          if [[ "${TAG}" == "v0.33.0" ]]; then
+          if [[ "${TAG}" == "v0.33.0" || "${TAG}" == "v0.34.0" ]]; then
             cp 03_validation/phase33/REPORT.md "${STAGE_DIR}/Phase33_REPORT.md"
             cp 03_validation/phase33/expansion/PROGRESS_SUMMARY.json "${STAGE_DIR}/Phase33_PROGRESS_SUMMARY.json"
             cp 03_validation/phase33/results/phase33_summary.svg "${STAGE_DIR}/Phase33_Summary.svg"
             tar -czf "${STAGE_DIR}/Phase33_Tracked_Protocol_Results.tar.gz" 03_validation/phase33
             tar -czf "${STAGE_DIR}/Phase33_Source_And_Workflows.tar.gz" 02_code .github/workflows
             RUN_LIST="${RUNNER_TEMP}/phase33_run_ids.txt"
+            if [[ "${TAG}" == "v0.33.0" ]]; then EXPECTED_RUNS=12; else EXPECTED_RUNS=30; fi
+            export EXPECTED_RUNS
             python - <<'PY' > "${RUN_LIST}"
           import json
+          import os
           from pathlib import Path
           runs = {int(json.loads(p.read_text(encoding="utf-8"))["workflow_run_id"]) for p in Path("03_validation/phase33/expansion").glob("wave_*/results/batch_*/BATCH_META.json")}
           runs.add(52697801601)
-          assert len(runs) == 12, f"expected 12 successful run IDs, got {len(runs)}"
+          expected = int(os.environ["EXPECTED_RUNS"])
+          assert len(runs) == expected, f"expected {expected} successful run IDs, got {len(runs)}"
           for run_id in sorted(runs):
               print(run_id)
           PY
@@ -74,6 +78,7 @@ jobs:
               FILE_COUNT="$(find "${RUN_DIR}" -type f -size +0c | wc -l)"
               if [[ "${FILE_COUNT}" -eq 0 ]]; then echo "Run ${RUN_ID} downloaded no files." >&2; exit 1; fi
               tar -czf "${STAGE_DIR}/Phase33_Run_${RUN_ID}_Artifacts.tar.gz" -C "${RUN_DIR}" .
+              rm -rf "${RUN_DIR}"
             done < "${RUN_LIST}"
           else
             ARCHIVE_DIR="archives/${TAG}"

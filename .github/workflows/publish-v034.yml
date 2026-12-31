@@ -1,0 +1,30 @@
+name: Publish Phase 33 v0.34.0
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - CHANGELOG.md
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  publish:
+    if: contains(github.event.head_commit.message, '[publish v0.34.0]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out merged release commit
+        uses: actions/checkout@v4
+
+      - name: Create release and start checksum-verified asset upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! gh release view v0.34.0 --json tagName >/dev/null 2>&1; then
+            gh release create v0.34.0 --target "${GITHUB_SHA}" --title "v0.34.0 — Phase 33 northern bulk scaling" --notes-file 03_validation/phase33/REPORT.md
+          fi
+          gh workflow run release-assets.yml --ref main -f tag=v0.34.0
