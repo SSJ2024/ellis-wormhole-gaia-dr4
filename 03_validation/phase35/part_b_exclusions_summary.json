@@ -1,0 +1,8 @@
+{
+  "p32_historical_exclusions": 3809,
+  "p32_enrolled": 160,
+  "p33_commissioning_enrolled": 100,
+  "p33_expansion_enrolled": 2800,
+  "exact_union_excluded": 6869,
+  "sha256_sorted_exclusions": "223d1e0a495d3152201d130bfcd3b86bae7a05c382422088b9cf4f81277f3f08"
+}
