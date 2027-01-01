@@ -1,0 +1,16 @@
+{
+  "namespace": "ellis-p34-sim-v1",
+  "blind_input_lock_sha256": "b6a9773243baba457ee0359956afff57fa9c081ea28f1c26ad438c07b4f4668d",
+  "n_trials": 900,
+  "trial_counts": {
+    "bright_early_120": 100,
+    "bright_late_120": 100,
+    "bright_late_30": 100,
+    "bright_late_60": 100,
+    "bright_ref_120": 100,
+    "compound_late_120": 100,
+    "dim_wing_late_120": 100,
+    "point_late_120": 100,
+    "pure_null": 100
+  }
+}
