@@ -1,0 +1,29 @@
+name: Phase 35 Part B checks
+on:
+  pull_request:
+    paths:
+      - '02_code/phase35_part_b_*'
+      - 'tests/test_phase35_part_b.py'
+      - '03_validation/phase35/part_b/**'
+      - '.github/workflows/phase35-part-b*.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r 02_code/requirements.txt astropy
+      - name: Compile and run Phase 35 Part B and regression tests
+        run: |
+          bash -n 02_code/phase35_part_b_run_batch.sh
+          python -m compileall -q 02_code/phase35_part_b_*.py tests/test_phase35_part_b.py
+          python -m unittest discover -s tests -p 'test_phase35_part_b.py' -v
+          python -m unittest discover -s tests -p 'test_phase*.py'

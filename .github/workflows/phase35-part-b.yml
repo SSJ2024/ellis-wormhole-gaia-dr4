@@ -1,0 +1,401 @@
+name: Phase 35 Part B northern completion search
+on:
+  pull_request:
+    types: [opened, synchronize]
+    branches: [phase35-real-background-transfer, phase34-blind-recovery, main]
+    paths:
+      - '03_validation/phase35/part_b/RUN_REQUEST.json'
+  workflow_dispatch:
+    inputs:
+      transport_workers:
+        description: 'Transport workers per endpoint (max 4)'
+        required: false
+        type: choice
+        options: ['1', '2', '4']
+        default: '2'
+      score_workers:
+        description: 'Scoring worker processes per batch'
+        required: false
+        type: choice
+        options: ['2', '4']
+        default: '4'
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: phase35-part-b
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'phase35-part-b-northern-completion' && github.actor != 'github-actions[bot]')
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+      request_id: ${{ steps.check.outputs.request_id }}
+      transport_workers: ${{ steps.check.outputs.transport_workers }}
+      score_workers: ${{ steps.check.outputs.score_workers }}
+      quota_per_field: ${{ steps.check.outputs.quota_per_field }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - name: Check idempotent RUN_REQUEST and 540 cap guard
+        id: check
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          req_p = pathlib.Path('03_validation/phase35/part_b/RUN_REQUEST.json')
+          proc_p = pathlib.Path('03_validation/phase35/part_b/PROCESSED_REQUESTS.txt')
+          processed = set(proc_p.read_text().split()) if proc_p.is_file() else set()
+          out = os.environ['GITHUB_OUTPUT']
+          if os.environ['GITHUB_EVENT_NAME'] == 'workflow_dispatch':
+              rid = f"dispatch_{os.environ['GITHUB_RUN_ID']}"
+              tw = os.environ.get('IN_TW', '2')
+              sw = os.environ.get('IN_SW', '4')
+              with open(out, 'a') as fh:
+                  fh.write(f"should_run=true\nrequest_id={rid}\ntransport_workers={tw}\nscore_workers={sw}\nquota_per_field=27\n")
+              print('ACCEPTED workflow_dispatch:', rid)
+          elif req_p.is_file():
+              req = json.loads(req_p.read_text())
+              rid = str(req.get('request_id', '')).strip()
+              enabled = bool(req.get('execute_part_b', False))
+              auth = bool(req.get('user_authorized', False))
+              max_e = int(req.get('max_enrollment', 0))
+              quota = int(req.get('quota_per_field', 0))
+              tw = int(req.get('transport_workers', 2))
+              sw = int(req.get('score_workers', 4))
+              if max_e > 540 or quota > 27:
+                  raise RuntimeError(f'REFUSED: cap exceeded (max_enrollment={max_e}, quota={quota})')
+              if not (1 <= tw <= 4 and 1 <= sw <= 8):
+                  raise RuntimeError(f'REFUSED: invalid worker count tw={tw}, sw={sw}')
+              if enabled and auth and rid and rid not in processed:
+                  with open(out, 'a') as fh:
+                      fh.write(f"should_run=true\nrequest_id={rid}\ntransport_workers={tw}\nscore_workers={sw}\nquota_per_field={quota}\n")
+                  print('ACCEPTED Part B RUN_REQUEST:', rid)
+              else:
+                  with open(out, 'a') as fh:
+                      fh.write("should_run=false\nrequest_id=\ntransport_workers=2\nscore_workers=4\nquota_per_field=27\n")
+                  print(f'SKIPPED RUN_REQUEST: execute={enabled}, auth={auth}, rid={rid}, processed={rid in processed}')
+          else:
+              with open(out, 'a') as fh:
+                  fh.write("should_run=false\nrequest_id=\ntransport_workers=2\nscore_workers=4\nquota_per_field=27\n")
+          PY
+        env:
+          IN_TW: ${{ inputs.transport_workers }}
+          IN_SW: ${{ inputs.score_workers }}
+
+  stage_a:
+    needs: gate
+    if: needs.gate.outputs.should_run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r 02_code/requirements.txt
+      - name: Stage A — enroll up to 540 new stars (6,869 exclusions verified) and split <=100-ID batches
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/p35b_stage_a
+          python -u 02_code/phase35_part_b_stage_a.py \
+            --out /tmp/p35b_stage_a \
+            --workers 2 \
+            --quota "${{ needs.gate.outputs.quota_per_field }}" 2>&1 | tee /tmp/p35b_stage_a.log
+          cp /tmp/p35b_stage_a.log /tmp/p35b_stage_a/stage_a.log
+          (cd /tmp/p35b_stage_a && sha256sum -c STAGE_A_LOCK.sha256)
+      - name: Upload locked Stage A cohort and batches
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase35b-stage-a-${{ github.run_id }}
+          path: /tmp/p35b_stage_a
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 6
+
+  batch_000:
+    needs: [gate, stage_a]
+    if: needs.gate.outputs.should_run == 'true' && needs.stage_a.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    outputs:
+      stop: ${{ steps.run.outputs.stop }}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r 02_code/requirements.txt "lsdb==0.10.4" s3fs astropy
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase35b-stage-a-${{ github.run_id }}
+          path: /tmp/p35b_stage_a
+      - id: run
+        run: |
+          bash 02_code/phase35_part_b_run_batch.sh batch_000 /tmp/p35b_stage_a /tmp/p35b_work /tmp/p35b_gate \
+            "p35b_${{ github.run_id }}_b000" "${{ needs.gate.outputs.transport_workers }}" "${{ needs.gate.outputs.score_workers }}" "$GITHUB_OUTPUT"
+      - if: always() && steps.run.outputs.ran == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase35b-batch_000-${{ github.run_id }}
+          path: /tmp/p35b_work
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 6
+
+  batch_001:
+    needs: [gate, stage_a, batch_000]
+    if: needs.gate.outputs.should_run == 'true' && needs.stage_a.result == 'success' && needs.batch_000.result == 'success' && needs.batch_000.outputs.stop == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    outputs:
+      stop: ${{ steps.run.outputs.stop }}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r 02_code/requirements.txt "lsdb==0.10.4" s3fs astropy
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase35b-stage-a-${{ github.run_id }}
+          path: /tmp/p35b_stage_a
+      - id: run
+        run: |
+          bash 02_code/phase35_part_b_run_batch.sh batch_001 /tmp/p35b_stage_a /tmp/p35b_work /tmp/p35b_gate \
+            "p35b_${{ github.run_id }}_b001" "${{ needs.gate.outputs.transport_workers }}" "${{ needs.gate.outputs.score_workers }}" "$GITHUB_OUTPUT"
+      - if: always() && steps.run.outputs.ran == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase35b-batch_001-${{ github.run_id }}
+          path: /tmp/p35b_work
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 6
+
+  batch_002:
+    needs: [gate, stage_a, batch_001]
+    if: needs.gate.outputs.should_run == 'true' && needs.stage_a.result == 'success' && needs.batch_001.result == 'success' && needs.batch_001.outputs.stop == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    outputs:
+      stop: ${{ steps.run.outputs.stop }}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r 02_code/requirements.txt "lsdb==0.10.4" s3fs astropy
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase35b-stage-a-${{ github.run_id }}
+          path: /tmp/p35b_stage_a
+      - id: run
+        run: |
+          bash 02_code/phase35_part_b_run_batch.sh batch_002 /tmp/p35b_stage_a /tmp/p35b_work /tmp/p35b_gate \
+            "p35b_${{ github.run_id }}_b002" "${{ needs.gate.outputs.transport_workers }}" "${{ needs.gate.outputs.score_workers }}" "$GITHUB_OUTPUT"
+      - if: always() && steps.run.outputs.ran == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase35b-batch_002-${{ github.run_id }}
+          path: /tmp/p35b_work
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 6
+
+  batch_003:
+    needs: [gate, stage_a, batch_002]
+    if: needs.gate.outputs.should_run == 'true' && needs.stage_a.result == 'success' && needs.batch_002.result == 'success' && needs.batch_002.outputs.stop == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    outputs:
+      stop: ${{ steps.run.outputs.stop }}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r 02_code/requirements.txt "lsdb==0.10.4" s3fs astropy
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase35b-stage-a-${{ github.run_id }}
+          path: /tmp/p35b_stage_a
+      - id: run
+        run: |
+          bash 02_code/phase35_part_b_run_batch.sh batch_003 /tmp/p35b_stage_a /tmp/p35b_work /tmp/p35b_gate \
+            "p35b_${{ github.run_id }}_b003" "${{ needs.gate.outputs.transport_workers }}" "${{ needs.gate.outputs.score_workers }}" "$GITHUB_OUTPUT"
+      - if: always() && steps.run.outputs.ran == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase35b-batch_003-${{ github.run_id }}
+          path: /tmp/p35b_work
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 6
+
+  batch_004:
+    needs: [gate, stage_a, batch_003]
+    if: needs.gate.outputs.should_run == 'true' && needs.stage_a.result == 'success' && needs.batch_003.result == 'success' && needs.batch_003.outputs.stop == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    outputs:
+      stop: ${{ steps.run.outputs.stop }}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r 02_code/requirements.txt "lsdb==0.10.4" s3fs astropy
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase35b-stage-a-${{ github.run_id }}
+          path: /tmp/p35b_stage_a
+      - id: run
+        run: |
+          bash 02_code/phase35_part_b_run_batch.sh batch_004 /tmp/p35b_stage_a /tmp/p35b_work /tmp/p35b_gate \
+            "p35b_${{ github.run_id }}_b004" "${{ needs.gate.outputs.transport_workers }}" "${{ needs.gate.outputs.score_workers }}" "$GITHUB_OUTPUT"
+      - if: always() && steps.run.outputs.ran == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase35b-batch_004-${{ github.run_id }}
+          path: /tmp/p35b_work
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 6
+
+  batch_005:
+    needs: [gate, stage_a, batch_004]
+    if: needs.gate.outputs.should_run == 'true' && needs.stage_a.result == 'success' && needs.batch_004.result == 'success' && needs.batch_004.outputs.stop == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    outputs:
+      stop: ${{ steps.run.outputs.stop }}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r 02_code/requirements.txt "lsdb==0.10.4" s3fs astropy
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase35b-stage-a-${{ github.run_id }}
+          path: /tmp/p35b_stage_a
+      - id: run
+        run: |
+          bash 02_code/phase35_part_b_run_batch.sh batch_005 /tmp/p35b_stage_a /tmp/p35b_work /tmp/p35b_gate \
+            "p35b_${{ github.run_id }}_b005" "${{ needs.gate.outputs.transport_workers }}" "${{ needs.gate.outputs.score_workers }}" "$GITHUB_OUTPUT"
+      - if: always() && steps.run.outputs.ran == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase35b-batch_005-${{ github.run_id }}
+          path: /tmp/p35b_work
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 6
+
+  reduce:
+    needs: [gate, stage_a, batch_000, batch_001, batch_002, batch_003, batch_004, batch_005]
+    if: always() && needs.gate.outputs.should_run == 'true' && needs.stage_a.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r 02_code/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase35b-stage-a-${{ github.run_id }}
+          path: /tmp/p35b_stage_a
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: phase35b-batch_*-${{ github.run_id }}
+          path: /tmp/p35b_batches
+      - name: Aggregate populations, per-field coverage, shared-field sensitivity, and candidate evidence
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/p35b_batches /tmp/p35b_final/batches_compact
+          python -u 02_code/phase35_part_b_analyze.py \
+            --stage-a-dir /tmp/p35b_stage_a \
+            --batches-root /tmp/p35b_batches \
+            --out /tmp/p35b_final
+          cp /tmp/p35b_stage_a/STAGE_A_LOCK.sha256 /tmp/p35b_final/STAGE_A_LOCK.sha256
+          cp /tmp/p35b_stage_a/stage_a_summary.json /tmp/p35b_final/stage_a_summary.json
+          cp /tmp/p35b_stage_a/cohort_lock.csv /tmp/p35b_final/cohort_lock.csv
+          cp /tmp/p35b_stage_a/parent_dispositions.csv /tmp/p35b_final/parent_dispositions.csv
+          for bdir in /tmp/p35b_batches/*; do
+            [ -d "$bdir" ] || continue
+            bname=$(basename "$bdir")
+            dst="/tmp/p35b_final/batches_compact/$bname"
+            mkdir -p "$dst"
+            for fn in STAGE_A_LOCK.sha256 STAGE_B_LOCK.sha256 stage_b_summary.json partial_transport_summary.json \
+                      qualified_star_bands.csv joint_qualified_windows.csv joint_qualified_window_bands.csv \
+                      TRANSPORT_COMPLETE.json RAW_RECEIPTS.sha256 CHECKPOINT_SHA256.txt; do
+              [ -f "$bdir/$fn" ] && cp "$bdir/$fn" "$dst/$fn" || true
+            done
+            if [ -d "$bdir/real_search" ]; then
+              mkdir -p "$dst/real_search"
+              for fn in GATE_APPLICABILITY.json REAL_INPUT_LOCK.json CANDIDATE_STOP.json summary.json \
+                        scores.csv real_full_band_scores.csv real_window_scores.csv binary_ruwe_diagnostic.csv outstanding_jobs.csv; do
+                [ -f "$bdir/real_search/$fn" ] && cp "$bdir/real_search/$fn" "$dst/real_search/$fn" || true
+              done
+              if [ -f "$bdir/real_search/CANDIDATE_STOP.json" ] && [ -d "$bdir/real_search/fits" ]; then
+                cp -r "$bdir/real_search/fits" "$dst/real_search/fits"
+              fi
+            fi
+          done
+          (cd /tmp/p35b_final && find . -type f ! -name OUTPUT_MANIFEST.sha256 -print0 | sort -z | xargs -0 sha256sum > OUTPUT_MANIFEST.sha256)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase35b-final-results-${{ github.run_id }}
+          path: /tmp/p35b_final
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 6
