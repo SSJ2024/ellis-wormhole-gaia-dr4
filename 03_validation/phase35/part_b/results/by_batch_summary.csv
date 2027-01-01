@@ -1,0 +1,7 @@
+batch,enrolled,qualified,complete,sealed,incomplete,flags,outstanding_jobs,candidate_stop_triggered,status
+phase35b-batch_000-53136371237,100,82,82,18,0,0,0,False,REAL_EVALUATED
+phase35b-batch_001-53136371237,100,91,91,9,0,0,0,False,REAL_EVALUATED
+phase35b-batch_002-53136371237,100,87,87,13,0,0,0,False,REAL_EVALUATED
+phase35b-batch_003-53136371237,100,83,82,17,1,0,0,False,REAL_EVALUATED
+phase35b-batch_004-53136371237,100,93,93,7,0,0,0,False,REAL_EVALUATED
+phase35b-batch_005-53136371237,40,39,39,1,0,0,0,False,REAL_EVALUATED

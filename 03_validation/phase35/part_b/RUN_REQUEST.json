@@ -1,0 +1,9 @@
+{
+  "request_id": "p35_part_b_v1",
+  "execute_part_b": false,
+  "user_authorized": true,
+  "max_enrollment": 540,
+  "quota_per_field": 27,
+  "transport_workers": 2,
+  "score_workers": 4
+}
