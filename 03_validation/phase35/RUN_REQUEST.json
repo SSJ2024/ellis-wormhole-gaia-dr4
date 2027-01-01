@@ -1,6 +1,6 @@
 {
   "request_id": "p35_part_a_v1",
-  "execute_part_a": true,
+  "execute_part_a": false,
   "part_b_authorized": false,
   "score_workers": 4
 }

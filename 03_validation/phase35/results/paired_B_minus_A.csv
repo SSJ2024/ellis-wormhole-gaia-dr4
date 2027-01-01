@@ -1,0 +1,2 @@
+contrast,both_recovered,A_only,B_only,neither_recovered,n_paired_complete,diff_rate,ci95_lo,ci95_hi,boot_std,degenerate_ci
+B_real_ellis_minus_A_synth_ellis,39,0,1,0,40,0.025,0.0,0.075,0.024331037277518605,False
