@@ -1,0 +1,268 @@
+{
+  "experiment": "Phase 35 Part B \u2014 prospective northern Gaia DR4 + ZTF DR completion search (frozen Detector v5)",
+  "exclusions": {
+    "p32_historical_exclusions": 3809,
+    "p32_enrolled": 160,
+    "p33_commissioning_enrolled": 100,
+    "p33_expansion_batches": 29,
+    "p33_expansion_enrolled": 2800,
+    "exact_union_excluded": 6869,
+    "sha256_sorted_exclusions": "223d1e0a495d3152201d130bfcd3b86bae7a05c382422088b9cf4f81277f3f08"
+  },
+  "stage_a_enrolled_total": 540,
+  "stage_a_shortfalls": {},
+  "batches_seen": 6,
+  "enrolled_processed": 540,
+  "complete_new": 474,
+  "sealed_new": 65,
+  "incomplete_new": 1,
+  "benchmark_120d_3050_3500_complete_stars": 474,
+  "candidate_stop_triggered": false,
+  "candidate_stars": 0,
+  "candidate_source_ids": [],
+  "jobs_evaluated_plus_errored": 9825,
+  "jobs_evaluated": 9824,
+  "jobs_errors": 1,
+  "jobs_outstanding": 0,
+  "flags_total": 0,
+  "diagnostics_non_gating": {
+    "ruwe_gt_1p4": 13,
+    "ruwe_unknown": 21,
+    "nss_multiplicity": 20,
+    "phase31_binary_excess": 18
+  },
+  "populations": {
+    "p35_part_b_alone": {
+      "population": "Phase 35 Part B alone (20 cones)",
+      "complete_stars": 474,
+      "flags": 0,
+      "reached_2995": false,
+      "one_sided_95_iid_ub_selected_star": 0.006300180393240984,
+      "cone_level_95_ub": 0.13910834066826516,
+      "shared_field_sensitivity": [
+        {
+          "rho": 0.0,
+          "n_stars": 474,
+          "n_fields": 20,
+          "weighted_mean_cluster_size": 24.203,
+          "design_effect": 1.0,
+          "n_eff": 474.0,
+          "one_sided_95_ub": 0.006300180393240984
+        },
+        {
+          "rho": 0.01,
+          "n_stars": 474,
+          "n_fields": 20,
+          "weighted_mean_cluster_size": 24.203,
+          "design_effect": 1.232,
+          "n_eff": 384.732,
+          "one_sided_95_ub": 0.007756299329691574
+        },
+        {
+          "rho": 0.05,
+          "n_stars": 474,
+          "n_fields": 20,
+          "weighted_mean_cluster_size": 24.203,
+          "design_effect": 2.1601,
+          "n_eff": 219.432,
+          "one_sided_95_ub": 0.01355946906704586
+        },
+        {
+          "rho": 0.1,
+          "n_stars": 474,
+          "n_fields": 20,
+          "weighted_mean_cluster_size": 24.203,
+          "design_effect": 3.3203,
+          "n_eff": 142.76,
+          "one_sided_95_ub": 0.020765726361544945
+        },
+        {
+          "rho": 0.25,
+          "n_stars": 474,
+          "n_fields": 20,
+          "weighted_mean_cluster_size": 24.203,
+          "design_effect": 6.8006,
+          "n_eff": 69.699,
+          "one_sided_95_ub": 0.04207016994758839
+        },
+        {
+          "rho": 0.5,
+          "n_stars": 474,
+          "n_fields": 20,
+          "weighted_mean_cluster_size": 24.203,
+          "design_effect": 12.6013,
+          "n_eff": 37.615,
+          "one_sided_95_ub": 0.07655255520990267
+        },
+        {
+          "rho": 1.0,
+          "n_stars": 474,
+          "n_fields": 20,
+          "weighted_mean_cluster_size": 24.203,
+          "design_effect": 24.2025,
+          "n_eff": 19.585,
+          "one_sided_95_ub": 0.1418382428339131
+        }
+      ]
+    },
+    "primary_same_20_cones": {
+      "population": "Primary: Phase 33 + Phase 35 Part B (same 20 cones)",
+      "complete_stars": 3022,
+      "flags": 0,
+      "reached_2995": true,
+      "one_sided_95_iid_ub_selected_star": 0.000990816650444648,
+      "cone_level_95_ub": 0.13910834066826516,
+      "shared_field_sensitivity": [
+        {
+          "rho": 0.0,
+          "n_stars": 3022,
+          "n_fields": 20,
+          "weighted_mean_cluster_size": 154.196,
+          "design_effect": 1.0,
+          "n_eff": 3022.0,
+          "one_sided_95_ub": 0.000990816650444648
+        },
+        {
+          "rho": 0.01,
+          "n_stars": 3022,
+          "n_fields": 20,
+          "weighted_mean_cluster_size": 154.196,
+          "design_effect": 2.532,
+          "n_eff": 1193.542,
+          "one_sided_95_ub": 0.0025068034665814976
+        },
+        {
+          "rho": 0.05,
+          "n_stars": 3022,
+          "n_fields": 20,
+          "weighted_mean_cluster_size": 154.196,
+          "design_effect": 8.6598,
+          "n_eff": 348.969,
+          "one_sided_95_ub": 0.008547780660487003
+        },
+        {
+          "rho": 0.1,
+          "n_stars": 3022,
+          "n_fields": 20,
+          "weighted_mean_cluster_size": 154.196,
+          "design_effect": 16.3196,
+          "n_eff": 185.176,
+          "one_sided_95_ub": 0.01604758032609599
+        },
+        {
+          "rho": 0.25,
+          "n_stars": 3022,
+          "n_fields": 20,
+          "weighted_mean_cluster_size": 154.196,
+          "design_effect": 39.299,
+          "n_eff": 76.898,
+          "one_sided_95_ub": 0.038208301099448394
+        },
+        {
+          "rho": 0.5,
+          "n_stars": 3022,
+          "n_fields": 20,
+          "weighted_mean_cluster_size": 154.196,
+          "design_effect": 77.5979,
+          "n_eff": 38.944,
+          "one_sided_95_ub": 0.0740392706176608
+        },
+        {
+          "rho": 1.0,
+          "n_stars": 3022,
+          "n_fields": 20,
+          "weighted_mean_cluster_size": 154.196,
+          "design_effect": 154.1959,
+          "n_eff": 19.598,
+          "one_sided_95_ub": 0.14174635564059024
+        }
+      ]
+    },
+    "secondary_all_gaia_ztf": {
+      "population": "Secondary: Phase 32 + Phase 33 + Phase 35 Part B (all Gaia+ZTF)",
+      "complete_stars": 3119,
+      "flags": 0,
+      "reached_2995": true,
+      "one_sided_95_iid_ub_selected_star": 0.0009600173343722318,
+      "cone_level_95_ub": 0.11734615615494881,
+      "shared_field_sensitivity": [
+        {
+          "rho": 0.0,
+          "n_stars": 3119,
+          "n_fields": 24,
+          "weighted_mean_cluster_size": 150.419,
+          "design_effect": 1.0,
+          "n_eff": 3119.0,
+          "one_sided_95_ub": 0.0009600173343722318
+        },
+        {
+          "rho": 0.01,
+          "n_stars": 3119,
+          "n_fields": 24,
+          "weighted_mean_cluster_size": 150.419,
+          "design_effect": 2.4942,
+          "n_eff": 1250.506,
+          "one_sided_95_ub": 0.002392748965279412
+        },
+        {
+          "rho": 0.05,
+          "n_stars": 3119,
+          "n_fields": 24,
+          "weighted_mean_cluster_size": 150.419,
+          "design_effect": 8.471,
+          "n_eff": 368.199,
+          "one_sided_95_ub": 0.008103158009636235
+        },
+        {
+          "rho": 0.1,
+          "n_stars": 3119,
+          "n_fields": 24,
+          "weighted_mean_cluster_size": 150.419,
+          "design_effect": 15.9419,
+          "n_eff": 195.648,
+          "one_sided_95_ub": 0.015195225194757689
+        },
+        {
+          "rho": 0.25,
+          "n_stars": 3119,
+          "n_fields": 24,
+          "weighted_mean_cluster_size": 150.419,
+          "design_effect": 38.3548,
+          "n_eff": 81.32,
+          "one_sided_95_ub": 0.03616862452989478
+        },
+        {
+          "rho": 0.5,
+          "n_stars": 3119,
+          "n_fields": 24,
+          "weighted_mean_cluster_size": 150.419,
+          "design_effect": 75.7095,
+          "n_eff": 41.197,
+          "one_sided_95_ub": 0.07013639447950337
+        },
+        {
+          "rho": 1.0,
+          "n_stars": 3119,
+          "n_fields": 24,
+          "weighted_mean_cluster_size": 150.419,
+          "design_effect": 150.419,
+          "n_eff": 20.735,
+          "one_sided_95_ub": 0.13452280201585365
+        }
+      ]
+    },
+    "descriptive_all_surveys": {
+      "population": "Descriptive: P30/31 ASAS-SN + P32 + P33 + P35 Part B",
+      "complete_stars": 3234,
+      "flags": 0,
+      "reached_2995": true,
+      "one_sided_95_iid_ub_selected_star": 0.0009258952357202865,
+      "cone_level_95_ub": null,
+      "shared_field_sensitivity": []
+    }
+  },
+  "detection_claim": false,
+  "survey_ready": false,
+  "scientific_status": "EXPLICIT_NULL_MILESTONE_2995_REACHED",
+  "caveat": "For zero flags, 1 - 0.05^(1/N) is strictly the one-sided 95% bound on the selected-star flag probability under independent, equal-probability trials. An all-zero bootstrap cannot estimate shared-field dependence; see shared_field_sensitivity.csv for design-effect bounds across rho. Neither result establishes a physical wormhole abundance limit or survey readiness. A fully scored star does not imply uniform sensitivity at all peak times."
+}

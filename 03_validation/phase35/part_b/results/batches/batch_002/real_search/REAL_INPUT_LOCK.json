@@ -1,0 +1,7 @@
+{
+  "stage_a_sha": "f29ae223b57d23ca5dc00a1cf91d2ec2dbcbb1bfd64f0016ee65c04cc78b2ed8",
+  "stage_b_sha": "bb5a90d7c3610cfd5479f5332c863daccb64b59367cf2ddedf9b842e8dd2c6c6",
+  "sim_sha": "1d1ef1a1fdb74ba8e075d378756435fee980a0d2985b405c2d3c356f8684a540",
+  "sim_scores_sha": "99af0fac4d001396112d8a0dad1863b3c874dc0132506f00c1013670ea05a52b",
+  "config_sha": "90231b478a5c6ce97ff9aa8f0d8c28627b9c1276605e42f08fcc70f303546ce9"
+}

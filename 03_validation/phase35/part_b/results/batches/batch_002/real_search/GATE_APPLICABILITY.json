@@ -1,0 +1,27 @@
+{
+  "applicable": true,
+  "supported_bands": [
+    "zg",
+    "zr",
+    "zi"
+  ],
+  "observed_bands": [
+    "zg",
+    "zi",
+    "zr"
+  ],
+  "n_enrolled": 100,
+  "n_exclusions_checked": 6869,
+  "exclusions_sha256": "223d1e0a495d3152201d130bfcd3b86bae7a05c382422088b9cf4f81277f3f08",
+  "overlap_with_exclusions": 0,
+  "detector_code_sha256": "1146d1bc90b064e03044db7f39d4d3fad9687798a1dd282f20ef088615ea41eb",
+  "detector_config_sha256": "90231b478a5c6ce97ff9aa8f0d8c28627b9c1276605e42f08fcc70f303546ce9",
+  "windows_99_exact_match": true,
+  "commissioning_gate_lock": {
+    "stage_a_sha": "f29ae223b57d23ca5dc00a1cf91d2ec2dbcbb1bfd64f0016ee65c04cc78b2ed8",
+    "stage_b_sha": "bb5a90d7c3610cfd5479f5332c863daccb64b59367cf2ddedf9b842e8dd2c6c6",
+    "sim_sha": "1d1ef1a1fdb74ba8e075d378756435fee980a0d2985b405c2d3c356f8684a540",
+    "sim_scores_sha": "99af0fac4d001396112d8a0dad1863b3c874dc0132506f00c1013670ea05a52b",
+    "config_sha": "90231b478a5c6ce97ff9aa8f0d8c28627b9c1276605e42f08fcc70f303546ce9"
+  }
+}

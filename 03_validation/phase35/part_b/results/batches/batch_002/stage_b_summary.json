@@ -1,0 +1,118 @@
+{
+  "enrolled_stars": 100,
+  "gaia_ok": 100,
+  "gaia_unknown_or_err": 0,
+  "ztf_ok": 98,
+  "ztf_no_match": 2,
+  "ztf_http_err": 0,
+  "source_windows_evaluated": 9900,
+  "ztf_any_single_band_rich_windows": 2106,
+  "gaia_rich_windows": 2997,
+  "unique_joint_rich_windows": 836,
+  "joint_rich_window_bands_total": 1735,
+  "window_bands_by_band": {
+    "zg": 834,
+    "zi": 106,
+    "zr": 795
+  },
+  "window_bands_with_pre_dr4_outside_ge10": 1728,
+  "unique_qualified_stars": 87,
+  "qualified_star_yield_pct": 87.0,
+  "sealed_stars_remaining": 13,
+  "unique_star_bands_total": 201,
+  "star_bands_by_band": {
+    "zg": 87,
+    "zi": 27,
+    "zr": 87
+  },
+  "by_tE_windows": {
+    "60": 5,
+    "120": 831
+  },
+  "top_t0_windows": {
+    "3150": 87,
+    "3500": 86,
+    "3050": 84,
+    "3450": 84,
+    "3100": 83,
+    "3250": 83,
+    "3350": 83,
+    "3400": 83,
+    "3200": 82,
+    "3300": 81
+  },
+  "by_field": {
+    "G045p14": {
+      "enrolled": 27,
+      "gaia_ok": 27,
+      "ztf_ok": 25,
+      "qualified_stars": 17,
+      "window_bands": {
+        "zg": 154,
+        "zr": 154
+      },
+      "star_bands": {
+        "zg": 17,
+        "zr": 17
+      }
+    },
+    "G055p14": {
+      "enrolled": 27,
+      "gaia_ok": 27,
+      "ztf_ok": 27,
+      "qualified_stars": 25,
+      "window_bands": {
+        "zg": 239,
+        "zr": 241
+      },
+      "star_bands": {
+        "zg": 25,
+        "zr": 25
+      }
+    },
+    "G065p14": {
+      "enrolled": 27,
+      "gaia_ok": 27,
+      "ztf_ok": 27,
+      "qualified_stars": 27,
+      "window_bands": {
+        "zg": 261,
+        "zr": 261,
+        "zi": 106
+      },
+      "star_bands": {
+        "zg": 27,
+        "zi": 27,
+        "zr": 27
+      }
+    },
+    "G073p14": {
+      "enrolled": 16,
+      "gaia_ok": 16,
+      "ztf_ok": 16,
+      "qualified_stars": 15,
+      "window_bands": {
+        "zg": 150,
+        "zr": 118
+      },
+      "star_bands": {
+        "zg": 15,
+        "zr": 15
+      }
+    },
+    "G075p14": {
+      "enrolled": 3,
+      "gaia_ok": 3,
+      "ztf_ok": 3,
+      "qualified_stars": 3,
+      "window_bands": {
+        "zg": 30,
+        "zr": 21
+      },
+      "star_bands": {
+        "zg": 3,
+        "zr": 3
+      }
+    }
+  }
+}
