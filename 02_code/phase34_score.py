@@ -114,6 +114,7 @@ def build_joint_data_from_blind(
     ga = pd.DataFrame({
         'transit_id': star_data['ga_tid'].astype(str),
         't': star_data['ta'],
+        't_native': star_data['ga_t_native'],
         'w': wa,
         'sigma': star_data['ga_sigma'],
         'sin': star_data['ga_sin'],
@@ -272,6 +273,9 @@ def run_shard(
         lock_file.write_text(json.dumps(lock_meta, indent=2) + '\n')
 
     all_jobs = jobs.to_dict('records')
+    # Fail fast if blind npz loading or JointData construction fails on the first job
+    if all_jobs:
+        build_joint_data_from_blind(blind_dir, all_jobs[0])
     cached = []
     todo = []
     for j in all_jobs:

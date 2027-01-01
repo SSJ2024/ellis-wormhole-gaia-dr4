@@ -1,6 +1,7 @@
 {
-  "request_id": "p34_paired_v1",
+  "request_id": "p34_paired_v2",
   "execute": true,
   "resume_run_id": "",
-  "score_workers": 4
+  "score_workers": 4,
+  "supersedes": "p34_paired_v1 (run 53076909357: 0/18594 evaluated due to ga_tid object dtype in stars/*.npz)"
 }

@@ -189,6 +189,65 @@ class TestPhase34ParityAndSynthesis(unittest.TestCase):
         self.assertLess(np.min(s_dim['ztf_binned']['zg'][1] - s_null['ztf_binned']['zg'][1]), 0.0)
         self.assertGreater(np.max(s_b120['ztf_binned']['zg'][1] - s_null['ztf_binned']['zg'][1]), 0.0)
 
+    def test_blind_npz_loads_with_allow_pickle_false_and_builds_joint_data(self):
+        n_ga = 25
+        ta = np.linspace(1800.0, 3550.0, n_ga)
+        pe, pn = E19.earth_parallax_en(ta, 280.0, 20.0, observer_au_scale=1.01)
+        ga = pd.DataFrame({
+            'transit_id': [str(100000 + i) for i in range(n_ga)], 't': ta, 'sigma': np.full(n_ga, 0.2),
+            'sin': np.sin(np.linspace(0, 5, n_ga)), 'cos': np.cos(np.linspace(0, 5, n_ga)),
+            'parallax_factor_al': np.full(n_ga, 0.3), 'parallax_factor_ac': np.full(n_ga, 0.2),
+            'p_e': pe, 'p_n': pn,
+        })
+        gp = pd.DataFrame({
+            'transit_id': [str(100000 + i) for i in range(n_ga)], 'g_obs_time': ta,
+            'g_flux_error': np.full(n_ga, 0.01), 'p_e': pe, 'p_n': pn,
+        })
+        mjd_z = np.linspace(58200.0, 59500.0, 80)
+        pe_z, pn_z = E19.earth_parallax_en(mjd_z - 55197.0, 280.0, 20.0, observer_au_scale=1.0)
+        ztf_raw = {'zg': (mjd_z, np.full(80, 0.015), pe_z, pn_z)}
+        params, noise = P34.draw_star_spec('999', [3200], n_ga, n_ga, {'zg': 80}, {'zg': 80})
+        oid = P34.make_opaque_trial_id('999', 'pure_null')
+        trow = P34.trial_truth_row('G041p14', '999', oid, params, 'pure_null')
+        syn = P34.synthesize_coherent_trial(ga, gp, 0.1, ztf_raw, noise, trow)
+        with tempfile.TemporaryDirectory() as td:
+            bd = pathlib.Path(td)
+            (bd / 'stars').mkdir()
+            (bd / 'arrays').mkdir()
+            ga_tid_arr = np.asarray([str(x) for x in ga['transit_id']], dtype=str)
+            self.assertEqual(ga_tid_arr.dtype.kind, 'U')
+            np.savez_compressed(
+                bd / 'stars' / '999.npz',
+                ta=ga['t'].to_numpy(float), ga_t_native=ga['t'].to_numpy(float), ga_sigma=ga['sigma'].to_numpy(float),
+                ga_sin=ga['sin'].to_numpy(float), ga_cos=ga['cos'].to_numpy(float),
+                ga_pf_al=ga['parallax_factor_al'].to_numpy(float), ga_pf_ac=ga['parallax_factor_ac'].to_numpy(float),
+                ga_pe=ga['p_e'].to_numpy(float), ga_pn=ga['p_n'].to_numpy(float),
+                ga_tid=ga_tid_arr, e_agis=np.asarray([0.1], dtype=float),
+                gp_t=gp['g_obs_time'].to_numpy(float), gp_fe=gp['g_flux_error'].to_numpy(float),
+                gp_pe=gp['p_e'].to_numpy(float), gp_pn=gp['p_n'].to_numpy(float),
+            )
+            mjd_b, f_b, fe_b = syn['ztf_binned']['zg']
+            np.savez_compressed(
+                bd / 'arrays' / f'{oid}.npz',
+                wa=syn['wa'], gp_f=syn['gp_f'],
+                ztf_zg_mjd=mjd_b, ztf_zg_f=f_b, ztf_zg_fe=fe_b,
+            )
+            cfg = json.loads(P34.P22_CFG.read_text())
+            for mode, t0c, te in [('FULL_BAND_CURVE', '', ''), ('WINDOW_3TE', '3200', '120')]:
+                job = {
+                    'gaia_source_id': '999', 'opaque_trial_id': oid, 'field': 'G041p14',
+                    'ztf_oid': '1', 'band': 'zg', 'mode': mode, 't0_tcb': t0c, 'tE_days': te,
+                    'f_frac_16as': 0.95, 'gaia_ra': 280.0, 'gaia_dec': 20.0,
+                    'gaia_ruwe': 1.0, 'gaia_aen_mas': 0.0, 'nss_multiplicity_flag': False,
+                }
+                jd, info = S34.build_joint_data_from_blind(bd, job)
+                self.assertEqual(len(jd.ta), n_ga)
+                self.assertGreaterEqual(info['n_ground_used'], 20)
+                if mode == 'FULL_BAND_CURVE':
+                    res = D30.screen_joint_v5(jd, delta_chi2_min=25.0, cfg=cfg, fit_path=bd / 'fit.npz')
+                    self.assertEqual(res['status'], 'evaluated', msg=str(res))
+                    self.assertTrue((bd / 'fit.npz').is_file())
+
 
 class TestPhase34BlindingAndDecisions(unittest.TestCase):
     def _build_mock_eval_tree(self, td: pathlib.Path, bright_late_pattern, control_flag=False, incomplete=False, unmatched=False):

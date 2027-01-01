@@ -265,6 +265,7 @@ def load_gaia_timing_v5(
         al_rows.append({
             'transit_id': str(r.transit_id),
             't': tbar,
+            't_native': tbar - corr / DAY_NS,
             'sigma': math.sqrt(1.0 / wt),
             'sin': s_bar,
             'cos': c_bar,
@@ -730,9 +731,11 @@ def prepare(
 
         # Save shared star geometry (zero truth, zero measured flux/centroid)
         star_rel = f'stars/{sid}.npz'
-        np.savez_compressed(
-            blind_dir / star_rel,
+        ga_tid_arr = np.asarray([str(x) for x in ga['transit_id']], dtype=str)
+        assert ga_tid_arr.dtype.kind == 'U'
+        star_payload = dict(
             ta=ga['t'].to_numpy(float),
+            ga_t_native=ga['t_native'].to_numpy(float),
             ga_sigma=ga['sigma'].to_numpy(float),
             ga_sin=ga['sin'].to_numpy(float),
             ga_cos=ga['cos'].to_numpy(float),
@@ -740,13 +743,15 @@ def prepare(
             ga_pf_ac=ga['parallax_factor_ac'].to_numpy(float),
             ga_pe=ga['p_e'].to_numpy(float),
             ga_pn=ga['p_n'].to_numpy(float),
-            ga_tid=ga['transit_id'].astype(str).to_numpy(),
+            ga_tid=ga_tid_arr,
             e_agis=np.asarray([e_agis], dtype=float),
             gp_t=gp['g_obs_time'].to_numpy(float),
             gp_fe=gp['g_flux_error'].to_numpy(float),
             gp_pe=gp['p_e'].to_numpy(float),
             gp_pn=gp['p_n'].to_numpy(float),
         )
+        assert all(v.dtype.kind != 'O' for v in star_payload.values()), 'Object dtype forbidden in star npz!'
+        np.savez_compressed(blind_dir / star_rel, **star_payload)
         star_files.append(star_rel)
 
         params, noise = draw_star_spec(sid, qual_120_t0s, len(ga), len(gp), ztf_raw_lens, ztf_bin_lens)
@@ -767,6 +772,7 @@ def prepare(
                 arr_payload[f'ztf_{band}_f'] = f_b
                 arr_payload[f'ztf_{band}_fe'] = fe_b
             assert not (set(arr_payload) & FORBIDDEN_BLIND_KEYS)
+            assert all(np.asarray(v).dtype.kind != 'O' for v in arr_payload.values()), 'Object dtype forbidden in array npz!'
             arr_rel = f'arrays/{oid_opaque}.npz'
             np.savez_compressed(blind_dir / arr_rel, **arr_payload)
             array_files.append(arr_rel)
