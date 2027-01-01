@@ -1,0 +1,42 @@
+{
+  "fixture_source_id": "4497050012706530944",
+  "fixture_field": "G041p14",
+  "fixture_batch": "03_validation/phase33/expansion/wave_00/results/batch_000",
+  "parity_ok": true,
+  "checks": [
+    {
+      "field": "G041p14",
+      "gaia_source_id": "4497050012706530944",
+      "band": "zg",
+      "ok": true,
+      "status_match": true,
+      "n_ground_used_got": 531,
+      "n_ground_used_pub": 531,
+      "n_G_got": 88,
+      "n_G_pub": 88,
+      "n_AL_got": 88,
+      "n_AL_pub": 88,
+      "abs_diff_null_chi2_AL": 0.0,
+      "abs_diff_dchi2_joint_point": 2.0816681711721685e-17,
+      "reject_got": "failed_joint_epoch_evidence",
+      "reject_pub": "failed_joint_epoch_evidence"
+    },
+    {
+      "field": "G041p14",
+      "gaia_source_id": "4497050012706530944",
+      "band": "zr",
+      "ok": true,
+      "status_match": true,
+      "n_ground_used_got": 632,
+      "n_ground_used_pub": 632,
+      "n_G_got": 88,
+      "n_G_pub": 88,
+      "n_AL_got": 88,
+      "n_AL_pub": 88,
+      "abs_diff_null_chi2_AL": 0.0,
+      "abs_diff_dchi2_joint_point": 0.0,
+      "reject_got": "failed_joint_epoch_evidence",
+      "reject_pub": "failed_joint_epoch_evidence"
+    }
+  ]
+}

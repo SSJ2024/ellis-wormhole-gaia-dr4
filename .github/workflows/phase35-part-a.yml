@@ -1,0 +1,263 @@
+name: Phase 35 Part A real-background transfer
+on:
+  pull_request:
+    types: [opened, synchronize]
+    branches: [phase34-blind-recovery, main]
+    paths:
+      - '03_validation/phase35/RUN_REQUEST.json'
+  workflow_dispatch:
+    inputs:
+      score_workers:
+        description: 'Worker processes per shard'
+        required: false
+        type: choice
+        options: ['2', '4']
+        default: '4'
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: phase35-part-a
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'phase35-real-background-transfer' && github.actor != 'github-actions[bot]')
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+      request_id: ${{ steps.check.outputs.request_id }}
+      score_workers: ${{ steps.check.outputs.score_workers }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - name: Check idempotent RUN_REQUEST guard (Part A ONLY)
+        id: check
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          req_p = pathlib.Path('03_validation/phase35/RUN_REQUEST.json')
+          proc_p = pathlib.Path('03_validation/phase35/PROCESSED_REQUESTS.txt')
+          processed = set(proc_p.read_text().split()) if proc_p.is_file() else set()
+          out = os.environ['GITHUB_OUTPUT']
+          if os.environ['GITHUB_EVENT_NAME'] == 'workflow_dispatch':
+              rid = f"dispatch_{os.environ['GITHUB_RUN_ID']}"
+              workers = os.environ.get('IN_WORKERS', '4')
+              with open(out, 'a') as fh:
+                  fh.write(f"should_run=true\nrequest_id={rid}\nscore_workers={workers}\n")
+              print('ACCEPTED workflow_dispatch:', rid)
+          elif req_p.is_file():
+              req = json.loads(req_p.read_text())
+              rid = str(req.get('request_id', '')).strip()
+              enabled = bool(req.get('execute_part_a', False))
+              part_b = bool(req.get('part_b_authorized', False))
+              if part_b:
+                  raise RuntimeError('REFUSED: Part B is not authorized in phase35-part-a.yml')
+              workers = str(int(req.get('score_workers', 4)))
+              if enabled and rid and rid not in processed:
+                  with open(out, 'a') as fh:
+                      fh.write(f"should_run=true\nrequest_id={rid}\nscore_workers={workers}\n")
+                  print('ACCEPTED pull_request RUN_REQUEST:', rid)
+              else:
+                  with open(out, 'a') as fh:
+                      fh.write("should_run=false\nrequest_id=\nscore_workers=4\n")
+                  print(f'SKIPPED RUN_REQUEST: execute_part_a={enabled}, rid={rid}, processed={rid in processed}')
+          else:
+              with open(out, 'a') as fh:
+                  fh.write("should_run=false\nrequest_id=\nscore_workers=4\n")
+              print('No RUN_REQUEST.json; skipping.')
+          PY
+        env:
+          IN_WORKERS: ${{ inputs.score_workers }}
+
+  prepare:
+    needs: gate
+    if: needs.gate.outputs.should_run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies
+        run: pip install -r 02_code/requirements.txt
+      - name: Download 7 non-committed Phase 33 batch result artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/p35_artifacts
+          python - <<'PY'
+          import csv, json, os, pathlib, subprocess
+          batches = json.loads(pathlib.Path('03_validation/phase34/BATCH_SOURCES.json').read_text())
+          with open('03_validation/phase35/cohort_40.csv') as f:
+              needed = {r['batch'] for r in csv.DictReader(f)}
+          repo = os.environ['GITHUB_REPOSITORY']
+          for bs in batches:
+              if bs['batch'] not in needed or bs['full_archive_committed']:
+                  continue
+              dest = pathlib.Path('/tmp/p35_artifacts') / f"wave{bs['wave']}_{bs['batch_name']}"
+              dest.mkdir(parents=True, exist_ok=True)
+              cmd = [
+                  'gh', 'run', 'download', str(bs['workflow_run_id']),
+                  '-R', repo,
+                  '-n', bs['artifact_name'],
+                  '-D', str(dest),
+              ]
+              print('Downloading', bs['artifact_name'], 'from run', bs['workflow_run_id'], flush=True)
+              subprocess.run(cmd, check=True)
+          PY
+      - name: Verify archives, run unchanged parity fixture, inject B/C working copies, lock blind & truth
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/p35_prep
+          python -u 02_code/phase35_prepare.py \
+            --out /tmp/p35_prep \
+            --p35-dir 03_validation/phase35 \
+            --artifact-root /tmp/p35_artifacts
+          rm -rf /tmp/p35_artifacts
+      - name: Upload blind inputs ONLY (NO truth)
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase35-blind-inputs-${{ github.run_id }}
+          path: /tmp/p35_prep/blind_inputs
+          retention-days: 90
+          compression-level: 6
+      - name: Upload separated hidden truth (NEVER downloaded by scoring shards)
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase35-truth-hidden-${{ github.run_id }}
+          path: /tmp/p35_prep/truth
+          retention-days: 90
+          compression-level: 6
+
+  score:
+    needs: [gate, prepare]
+    if: needs.gate.outputs.should_run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {shard_id: 's01', fields: 'G041p14,G043p14'}
+          - {shard_id: 's02', fields: 'G045p14,G047p14'}
+          - {shard_id: 's03', fields: 'G049p14,G051p14'}
+          - {shard_id: 's04', fields: 'G053p14,G055p14'}
+          - {shard_id: 's05', fields: 'G057p14,G059p14'}
+          - {shard_id: 's06', fields: 'G061p14,G063p14'}
+          - {shard_id: 's07', fields: 'G065p14,G067p14'}
+          - {shard_id: 's08', fields: 'G069p14,G071p14'}
+          - {shard_id: 's09', fields: 'G073p14,G075p14'}
+          - {shard_id: 's10', fields: 'G077p14,G079p14'}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies
+        run: pip install -r 02_code/requirements.txt
+      - name: Download blind inputs ONLY
+        uses: actions/download-artifact@v4
+        with:
+          name: phase35-blind-inputs-${{ github.run_id }}
+          path: /tmp/p35_blind
+      - name: Score 2-field shard blindly with frozen Detector v5
+        run: |
+          set -euo pipefail
+          python -u 02_code/phase35_score.py \
+            --blind-dir /tmp/p35_blind \
+            --out /tmp/p35_shard_${{ matrix.shard_id }} \
+            --fields "${{ matrix.fields }}" \
+            --workers ${{ needs.gate.outputs.score_workers }}
+      - name: Upload shard checkpoint and scores
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase35-scores-${{ matrix.shard_id }}-${{ github.run_id }}
+          path: /tmp/p35_shard_${{ matrix.shard_id }}
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 6
+
+  reduce:
+    needs: [gate, prepare, score]
+    if: always() && needs.gate.outputs.should_run == 'true' && needs.prepare.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies
+        run: pip install -r 02_code/requirements.txt
+      - name: Download blind inputs ONLY
+        uses: actions/download-artifact@v4
+        with:
+          name: phase35-blind-inputs-${{ github.run_id }}
+          path: /tmp/p35_blind
+      - name: Download all shard score artifacts (NO truth yet)
+        uses: actions/download-artifact@v4
+        with:
+          pattern: phase35-scores-*-${{ github.run_id }}
+          path: /tmp/p35_shards
+      - name: Lock blind outputs BEFORE downloading or joining truth
+        run: |
+          set -euo pipefail
+          python -u 02_code/phase35_analyze.py \
+            --lock-only \
+            --blind-dir /tmp/p35_blind \
+            --shards-root /tmp/p35_shards \
+            --out /tmp/p35_final
+          rm -rf /tmp/p35_shards
+          (cd /tmp/p35_final && sha256sum -c SCORES_LOCK.sha256)
+      - name: Download separated hidden truth ONLY after SCORES_LOCK is frozen
+        uses: actions/download-artifact@v4
+        with:
+          name: phase35-truth-hidden-${{ github.run_id }}
+          path: /tmp/p35_truth
+      - name: Join truth, compute field-cluster bootstrap, apply frozen decision rule, and plot
+        run: |
+          set -euo pipefail
+          python -u 02_code/phase35_analyze.py \
+            --evaluate \
+            --blind-dir /tmp/p35_blind \
+            --truth-dir /tmp/p35_truth \
+            --out /tmp/p35_final \
+            --n-boot 10000
+          cp /tmp/p35_blind/BLIND_INPUT_LOCK.sha256 /tmp/p35_final/BLIND_INPUT_LOCK.sha256
+          cp /tmp/p35_blind/blind_manifest.json /tmp/p35_final/blind_manifest.json
+          cp /tmp/p35_blind/parity_fixture.json /tmp/p35_final/parity_fixture.json
+          cp /tmp/p35_truth/truth_hidden.csv /tmp/p35_final/truth_hidden.csv
+          cp /tmp/p35_truth/injection_stats.csv /tmp/p35_final/injection_stats.csv
+          cp /tmp/p35_truth/truth_manifest.json /tmp/p35_final/truth_manifest.json
+          cp /tmp/p35_truth/TRUTH_LOCK.sha256 /tmp/p35_final/TRUTH_LOCK.sha256
+          (cd /tmp/p35_final && sha256sum -c OUTPUT_MANIFEST.sha256)
+      - name: Upload final checksummed results bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase35-final-results-${{ github.run_id }}
+          path: /tmp/p35_final
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 6

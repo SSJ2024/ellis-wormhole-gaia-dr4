@@ -1,0 +1,4 @@
+trial_kind,n_stars,complete_trials,incomplete_trials,recovered,missed_complete,unmatched_flag_trials,rec_full_only,rec_window_only,rec_both,false_flag_trials,false_flag_jobs,clean_negative_complete,zero_flag_exact_95_iid_ub,rate,ci95_lo,ci95_hi,boot_std,degenerate_ci
+A_synth_ellis,40,40,0,39.0,1.0,0.0,0.0,3.0,36.0,,,,,0.975,0.925,1.0,0.02433103727751861,False
+B_real_ellis,40,40,0,40.0,0.0,0.0,0.0,0.0,40.0,,,,,1.0,1.0,1.0,0.0,True
+C_real_point,40,40,0,,,,,,,0.0,0.0,40.0,0.0721575245055146,0.0,0.0,0.0,0.0,True

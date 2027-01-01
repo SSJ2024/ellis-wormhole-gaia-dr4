@@ -1,0 +1,10 @@
+{
+  "namespace": "ellis-p35-transfer-sim-v1",
+  "blind_input_lock_sha256": "3502e5f0ead59fad5569ba9513a53ecc03fb9d732f5d1db759d4877d40f05e2f",
+  "n_trials": 120,
+  "trial_counts": {
+    "A_synth_ellis": 40,
+    "B_real_ellis": 40,
+    "C_real_point": 40
+  }
+}
