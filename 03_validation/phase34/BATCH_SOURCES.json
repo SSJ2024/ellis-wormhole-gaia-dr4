@@ -1,0 +1,460 @@
+[
+  {
+    "batch": "03_validation/phase33/expansion/wave_00/results/batch_000",
+    "wave": 0,
+    "batch_name": "batch_000",
+    "workflow_run_id": 52729226248,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave0-batch_000-result-52729226248-1",
+    "release_asset_name": "Phase33_Run_52729226248_Artifacts.tar.gz",
+    "full_archive_committed": false,
+    "full_archive_parts": [],
+    "full_archive_sha256": "",
+    "stage_b_lock_sha256": "713917be38025180d26b419aa53e61d1b2165a028f764a3c9ef0f61f7870d836",
+    "stage_a_lock_sha256": "faf744710a2fb74b6a3a4ca3adeba2ba41f5ad0b1f2a0b43b205886ed4905478"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_00/results/batch_001",
+    "wave": 0,
+    "batch_name": "batch_001",
+    "workflow_run_id": 52738795608,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave0-batch_001-result-52738795608-1",
+    "release_asset_name": "Phase33_Run_52738795608_Artifacts.tar.gz",
+    "full_archive_committed": false,
+    "full_archive_parts": [],
+    "full_archive_sha256": "",
+    "stage_b_lock_sha256": "0a4a71e0aad1d490e7ca957e8db52df768deca2cfddd2eab3e3a8f289c34fcf3",
+    "stage_a_lock_sha256": "e142c4ef0f762b9a36981b38b7d0f659723c4dfe2b8bcd4cd2c1b8ac9adbc6bc"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_00/results/batch_002",
+    "wave": 0,
+    "batch_name": "batch_002",
+    "workflow_run_id": 52746095266,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave0-batch_002-result-52746095266-1",
+    "release_asset_name": "Phase33_Run_52746095266_Artifacts.tar.gz",
+    "full_archive_committed": false,
+    "full_archive_parts": [],
+    "full_archive_sha256": "",
+    "stage_b_lock_sha256": "97d980c64da59dde10351ee312818ca1f9e6313f301ac0839a622e9474c9467d",
+    "stage_a_lock_sha256": "781157847206f80d95a9e3d83c7c8179ce70716a3b82563317c3d2a2bdc0c5cc"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_00/results/batch_003",
+    "wave": 0,
+    "batch_name": "batch_003",
+    "workflow_run_id": 52754726972,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave0-batch_003-result-52754726972-1",
+    "release_asset_name": "Phase33_Run_52754726972_Artifacts.tar.gz",
+    "full_archive_committed": false,
+    "full_archive_parts": [],
+    "full_archive_sha256": "",
+    "stage_b_lock_sha256": "8cbaa7968190731fe420e18e804b3445bd00b19097c3e76ee62567146582475d",
+    "stage_a_lock_sha256": "c7609bff7e536e2c443eac67bf3e7552e84a1a74aa4f7cb2ecef5af1273e4aea"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_00/results/batch_004",
+    "wave": 0,
+    "batch_name": "batch_004",
+    "workflow_run_id": 52762493872,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave0-batch_004-result-52762493872-1",
+    "release_asset_name": "Phase33_Run_52762493872_Artifacts.tar.gz",
+    "full_archive_committed": false,
+    "full_archive_parts": [],
+    "full_archive_sha256": "",
+    "stage_b_lock_sha256": "88b32abba6054fc848f041c0725b61e874faf42708bf07353022260879dd297c",
+    "stage_a_lock_sha256": "949ebd9d2984ef15c86706ecf2c7a5240505fb4bfb1b32314b167c491a262e8a"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_01/results/batch_000",
+    "wave": 1,
+    "batch_name": "batch_000",
+    "workflow_run_id": 52772083847,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave1-batch_000-result-52772083847-1",
+    "release_asset_name": "Phase33_Run_52772083847_Artifacts.tar.gz",
+    "full_archive_committed": false,
+    "full_archive_parts": [],
+    "full_archive_sha256": "",
+    "stage_b_lock_sha256": "2b8fceb3f4ce1a325a3719661b041e84a2e78ebfbc2003f2e0bc8e4743df5de9",
+    "stage_a_lock_sha256": "413dc535b32f2e80ac872c6a77c1df9d5818dfb14dd272a35eb6dc5fb338c1b1"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_01/results/batch_001",
+    "wave": 1,
+    "batch_name": "batch_001",
+    "workflow_run_id": 52780450737,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave1-batch_001-result-52780450737-1",
+    "release_asset_name": "Phase33_Run_52780450737_Artifacts.tar.gz",
+    "full_archive_committed": false,
+    "full_archive_parts": [],
+    "full_archive_sha256": "",
+    "stage_b_lock_sha256": "b0b03c64f678c7317ae3704c98e4d945b9454e21b877251bc63d37b28363cbdc",
+    "stage_a_lock_sha256": "bc8bb39e283902da9e04631e5b0511ac11ca4f9dc4e6b7de56cba10c1a0b2db0"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_01/results/batch_002",
+    "wave": 1,
+    "batch_name": "batch_002",
+    "workflow_run_id": 52788863660,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave1-batch_002-result-52788863660-1",
+    "release_asset_name": "Phase33_Run_52788863660_Artifacts.tar.gz",
+    "full_archive_committed": false,
+    "full_archive_parts": [],
+    "full_archive_sha256": "",
+    "stage_b_lock_sha256": "0fa3fe4b4e6bee8f9b898b11fc9af505a87841cd09fcab50c26c64d9368957dc",
+    "stage_a_lock_sha256": "20826eef9ce401d09c87175a4b553221ef8e643678b4db9f0c5c88cb0aae252a"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_01/results/batch_003",
+    "wave": 1,
+    "batch_name": "batch_003",
+    "workflow_run_id": 52796709929,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave1-batch_003-result-52796709929-1",
+    "release_asset_name": "Phase33_Run_52796709929_Artifacts.tar.gz",
+    "full_archive_committed": false,
+    "full_archive_parts": [],
+    "full_archive_sha256": "",
+    "stage_b_lock_sha256": "995ddc2d7d3e4e01a9ce8706c71d3b41f45346015fca6ba0d6e01c3bed0aa4e8",
+    "stage_a_lock_sha256": "b4cc25f0ea458cfab0e57d4da66823490aac70c47e7b4ac82129f90ad5979d05"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_01/results/batch_004",
+    "wave": 1,
+    "batch_name": "batch_004",
+    "workflow_run_id": 52860978510,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave1-batch_004-result-52860978510-1",
+    "release_asset_name": "Phase33_Run_52860978510_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_01/results/batch_004/full_archive.zip.part-000",
+      "03_validation/phase33/expansion/wave_01/results/batch_004/full_archive.zip.part-001"
+    ],
+    "full_archive_sha256": "29a720eb0f36f75376cdba7ac8264ea1877b1dc23bc58a45a436b7c603b1b094",
+    "stage_b_lock_sha256": "ef4fcfa02635e6a83c18f617ae9b6907a8a9435d62d20baebc4614118bdef58c",
+    "stage_a_lock_sha256": "4a3de4c8c096c03725b12ec4155e8c0e96dcff4c078fd86b728dfb34730b5fe4"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_01/results/batch_005",
+    "wave": 1,
+    "batch_name": "batch_005",
+    "workflow_run_id": 52862776228,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave1-batch_005-result-52862776228-1",
+    "release_asset_name": "Phase33_Run_52862776228_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_01/results/batch_005/full_archive.zip.part-000"
+    ],
+    "full_archive_sha256": "5efdcf8ac489c1882d2132acbc9946e794cdebdf754723a34096766d9e17fe1f",
+    "stage_b_lock_sha256": "3448ee67b1000282f0743e45fbbb4627702a59c74df23edd491e19998a63015e",
+    "stage_a_lock_sha256": "24585a9e51871dbf76925926ab790eca20f256e1d7c597ff29f9fde8175fb41b"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_02/results/batch_000",
+    "wave": 2,
+    "batch_name": "batch_000",
+    "workflow_run_id": 52879560764,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave2-batch_000-result-52879560764-1",
+    "release_asset_name": "Phase33_Run_52879560764_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_02/results/batch_000/full_archive.zip.part-000"
+    ],
+    "full_archive_sha256": "f8ec7ee6827f57fb03a7a86ecb822ed9733bb92dde60c5f16b96a5ba7701060a",
+    "stage_b_lock_sha256": "c000cadf35257f402c9758a0a9304439668ce88d49dfa203b460fedbadfa2799",
+    "stage_a_lock_sha256": "3e6101fca5734933e1dee669872c1773f31b1d36da4dbd522cec84203116e1ee"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_02/results/batch_001",
+    "wave": 2,
+    "batch_name": "batch_001",
+    "workflow_run_id": 52884777255,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave2-batch_001-result-52884777255-1",
+    "release_asset_name": "Phase33_Run_52884777255_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_02/results/batch_001/full_archive.zip.part-000",
+      "03_validation/phase33/expansion/wave_02/results/batch_001/full_archive.zip.part-001"
+    ],
+    "full_archive_sha256": "01126b043cb76fd7b1fd5a00f2bbbd12d82dda7743e0c5ab039bcf42d257686a",
+    "stage_b_lock_sha256": "840f7b3c2bd86032e19a60ba3c5df5dc2f127d05538ad491adc16685f14fbbc9",
+    "stage_a_lock_sha256": "c8b131e327aa2447271ee969e3f3fa9244f991b2d14ea4d95c40ddab5364bd30"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_02/results/batch_002",
+    "wave": 2,
+    "batch_name": "batch_002",
+    "workflow_run_id": 52891847065,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave2-batch_002-result-52891847065-1",
+    "release_asset_name": "Phase33_Run_52891847065_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_02/results/batch_002/full_archive.zip.part-000",
+      "03_validation/phase33/expansion/wave_02/results/batch_002/full_archive.zip.part-001"
+    ],
+    "full_archive_sha256": "70c7a4a3c00a789f091ac061b95dea052597476fc9860d14ca21686dfa6c4f9c",
+    "stage_b_lock_sha256": "999b3a8e24e7fa7e9b636c3ef3fc56ea6a1c242d5a8058619b5a08bdd8aaabde",
+    "stage_a_lock_sha256": "dc41dfde69d77a04a49174ac30d5ea638b680e094fbc51b54fa29b8778761deb"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_02/results/batch_003",
+    "wave": 2,
+    "batch_name": "batch_003",
+    "workflow_run_id": 52898623395,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave2-batch_003-result-52898623395-1",
+    "release_asset_name": "Phase33_Run_52898623395_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_02/results/batch_003/full_archive.zip.part-000",
+      "03_validation/phase33/expansion/wave_02/results/batch_003/full_archive.zip.part-001"
+    ],
+    "full_archive_sha256": "afe42a7831569df5b08e69deb57889e0be8208656bc0c14b2c2c0f06ddd1635a",
+    "stage_b_lock_sha256": "89f3a2c103aa07d947ee5af2d455ac85ae78dd4d763b182f5bd6e432b963dc27",
+    "stage_a_lock_sha256": "a548b1897dd988bd010df35aa373bcd9cead980864dcd3dc87ec91bc6dfc159c"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_02/results/batch_004",
+    "wave": 2,
+    "batch_name": "batch_004",
+    "workflow_run_id": 52904989404,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave2-batch_004-result-52904989404-1",
+    "release_asset_name": "Phase33_Run_52904989404_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_02/results/batch_004/full_archive.zip.part-000",
+      "03_validation/phase33/expansion/wave_02/results/batch_004/full_archive.zip.part-001"
+    ],
+    "full_archive_sha256": "1732e4f2243d2ce795290869544309884a03a1c16d8d471ed092b8ce99ef786e",
+    "stage_b_lock_sha256": "eb35e4c9c259b8a1eacdc64781220aeb91d71d24fbfa1210074fe3b0c54e5a20",
+    "stage_a_lock_sha256": "58a78a6f3d8bc6fcef14afd0510e096f274a8715b4318fa44def742e8397aef8"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_02/results/batch_005",
+    "wave": 2,
+    "batch_name": "batch_005",
+    "workflow_run_id": 52909590826,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave2-batch_005-result-52909590826-1",
+    "release_asset_name": "Phase33_Run_52909590826_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_02/results/batch_005/full_archive.zip.part-000"
+    ],
+    "full_archive_sha256": "1fc168b84406c6a3fd639db464a7169a493ffa6a02bab06d060baa973c599d85",
+    "stage_b_lock_sha256": "6e8d8af684eb483cf9004b524e6dcd28b4692605ee5a6e72ed4c389bc893dab1",
+    "stage_a_lock_sha256": "05c7bd4b76f5563b66a5553e1781394b8cd70e1f77f0a0fef630276b9b44a228"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_03/results/batch_000",
+    "wave": 3,
+    "batch_name": "batch_000",
+    "workflow_run_id": 52915174959,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave3-batch_000-result-52915174959-1",
+    "release_asset_name": "Phase33_Run_52915174959_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_03/results/batch_000/full_archive.zip.part-000"
+    ],
+    "full_archive_sha256": "2a9a7655cfb8aeb0c9d940e47ea752aa5aab87b50df8943b15efaa481c77760d",
+    "stage_b_lock_sha256": "c484ae759f4eb268c0e15d23dcb63562e4d06948d14667c3574b7d76e1402ee9",
+    "stage_a_lock_sha256": "0c009da41f9742b6a42e5aabb43858193ec3e59ca825e23565e33eb0a7f70962"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_03/results/batch_001",
+    "wave": 3,
+    "batch_name": "batch_001",
+    "workflow_run_id": 52922022294,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave3-batch_001-result-52922022294-1",
+    "release_asset_name": "Phase33_Run_52922022294_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_03/results/batch_001/full_archive.zip.part-000"
+    ],
+    "full_archive_sha256": "d2a574199b192bf61de823228a30fe78a7e8095fb7aa0eaa710ed4dbdf74ea82",
+    "stage_b_lock_sha256": "e7ce20501aaf4ff572b4a2d316b8a032cdfba339ab40d29a335217862131cd30",
+    "stage_a_lock_sha256": "d8e5c7977b1fe0fd264a2d4d0bbb56332239d7ff7e333afc68f56e4b997f338b"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_03/results/batch_002",
+    "wave": 3,
+    "batch_name": "batch_002",
+    "workflow_run_id": 52929127867,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave3-batch_002-result-52929127867-1",
+    "release_asset_name": "Phase33_Run_52929127867_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_03/results/batch_002/full_archive.zip.part-000",
+      "03_validation/phase33/expansion/wave_03/results/batch_002/full_archive.zip.part-001"
+    ],
+    "full_archive_sha256": "baa9467315070a3295fa8da9f2bc60db6dd3d097218077387ffe98d4ca1da1e2",
+    "stage_b_lock_sha256": "714ae06e073ee744bf627c9e43a61c94b9f90ea5e5240bf56057f8043becf7ce",
+    "stage_a_lock_sha256": "952984833bff51ba58bc166addd76ac836e0448896a39bdb9870ce3251cec136"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_03/results/batch_003",
+    "wave": 3,
+    "batch_name": "batch_003",
+    "workflow_run_id": 52930718644,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave3-batch_003-result-52930718644-1",
+    "release_asset_name": "Phase33_Run_52930718644_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_03/results/batch_003/full_archive.zip.part-000",
+      "03_validation/phase33/expansion/wave_03/results/batch_003/full_archive.zip.part-001"
+    ],
+    "full_archive_sha256": "8d1356b600ff8ba96db09f73010c3d7062eb242737326a52b72583115c8d42fd",
+    "stage_b_lock_sha256": "61583ae6dc46fcb43b7fe570e1316ce95efc55bbbd4f36e6c1549fce2ade1ae7",
+    "stage_a_lock_sha256": "a393268c71e228b33f707186cd2cc3e32dd72ddacdb2a110a8ce3ca945cb6fb4"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_03/results/batch_004",
+    "wave": 3,
+    "batch_name": "batch_004",
+    "workflow_run_id": 52937909381,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave3-batch_004-result-52937909381-1",
+    "release_asset_name": "Phase33_Run_52937909381_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_03/results/batch_004/full_archive.zip.part-000",
+      "03_validation/phase33/expansion/wave_03/results/batch_004/full_archive.zip.part-001"
+    ],
+    "full_archive_sha256": "4ab9dd59a4bb457ef6e077aa6f84d8c7ac745dd9c6b926ca5f8bcd4da61bbcbc",
+    "stage_b_lock_sha256": "0f7784cfe8682c816d9212620b43e17f64dac00451ed5ab7107a3d7e8c21e159",
+    "stage_a_lock_sha256": "03df92152a3502c11e2fb312d8e529e8cbaacb81f6aff4fce21e199bb691fee4"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_03/results/batch_005",
+    "wave": 3,
+    "batch_name": "batch_005",
+    "workflow_run_id": 52949736945,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave3-batch_005-result-52949736945-1",
+    "release_asset_name": "Phase33_Run_52949736945_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_03/results/batch_005/full_archive.zip.part-000"
+    ],
+    "full_archive_sha256": "31e8599d0a76a80ddea8924db3cc7a7d6a54583fc29922301627319536bf79ec",
+    "stage_b_lock_sha256": "689e60d0b36a86fad59846301568a08f34033354bac1f4feb5973fdbf3aafcff",
+    "stage_a_lock_sha256": "09af812c7ed67c6c0644b94fc8fc0cbb24a2d56d7667b0c76283f25de77fcd7f"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_04/results/batch_000",
+    "wave": 4,
+    "batch_name": "batch_000",
+    "workflow_run_id": 52962377392,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave4-batch_000-result-52962377392-1",
+    "release_asset_name": "Phase33_Run_52962377392_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_04/results/batch_000/full_archive.zip.part-000",
+      "03_validation/phase33/expansion/wave_04/results/batch_000/full_archive.zip.part-001"
+    ],
+    "full_archive_sha256": "bed4bee85e47401455be7f55a640ebe3646a8a0966a3f0a65bf95bc1be24a6f0",
+    "stage_b_lock_sha256": "59b442ac331441d91ffea61bbb1271fb57d75f6d0a2663ba8db2778ed3478c48",
+    "stage_a_lock_sha256": "f6cb426f4c69d8db41209eb4ed90200977b11f9099131fae1bb599ce6d48d693"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_04/results/batch_001",
+    "wave": 4,
+    "batch_name": "batch_001",
+    "workflow_run_id": 52962707722,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave4-batch_001-result-52962707722-1",
+    "release_asset_name": "Phase33_Run_52962707722_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_04/results/batch_001/full_archive.zip.part-000",
+      "03_validation/phase33/expansion/wave_04/results/batch_001/full_archive.zip.part-001"
+    ],
+    "full_archive_sha256": "ec0d192aa8ada7c607ca293a4a35c3e2de2f74d91e6831d3af5258ec5f53719f",
+    "stage_b_lock_sha256": "b916298f4264d680d1ca1532197dd4a4185830c38a930da5dbeea99e0e2ce34e",
+    "stage_a_lock_sha256": "28c443b59360ea6eb0ce39cbd3566da0ab9c65d12cc40a389dcf556437c45415"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_04/results/batch_002",
+    "wave": 4,
+    "batch_name": "batch_002",
+    "workflow_run_id": 52969925801,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave4-batch_002-result-52969925801-1",
+    "release_asset_name": "Phase33_Run_52969925801_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_04/results/batch_002/full_archive.zip.part-000",
+      "03_validation/phase33/expansion/wave_04/results/batch_002/full_archive.zip.part-001"
+    ],
+    "full_archive_sha256": "84bf0ff0d8e2c1900f0b37771c0cb423f63973c7e818c3b74909776774788cc3",
+    "stage_b_lock_sha256": "6420c5342d426468a28fc7c6baa7fe873a59322aac7f2ece1b75cd4f161c4e28",
+    "stage_a_lock_sha256": "00fb38aae6819e7cf2c19be3803cd2c5e76e7bc4579866e302bf2a136f343747"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_04/results/batch_003",
+    "wave": 4,
+    "batch_name": "batch_003",
+    "workflow_run_id": 52974427213,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave4-batch_003-result-52974427213-1",
+    "release_asset_name": "Phase33_Run_52974427213_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_04/results/batch_003/full_archive.zip.part-000"
+    ],
+    "full_archive_sha256": "58ab964d073977515bfb6391013cb352e8b13cd6fac5744c3ebc10c1f0d12199",
+    "stage_b_lock_sha256": "83f70f10d1af9a71dc1daab8cd03274f4d44f87966904282076286e593b13768",
+    "stage_a_lock_sha256": "48c3eddfcc70d52782cc5a2bb81ab8c87b6ad1521658806c7eaa11ec2e2c5b3d"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_04/results/batch_004",
+    "wave": 4,
+    "batch_name": "batch_004",
+    "workflow_run_id": 52979286197,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave4-batch_004-result-52979286197-1",
+    "release_asset_name": "Phase33_Run_52979286197_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_04/results/batch_004/full_archive.zip.part-000",
+      "03_validation/phase33/expansion/wave_04/results/batch_004/full_archive.zip.part-001"
+    ],
+    "full_archive_sha256": "988fb830d84cc82648ca2c1c29884d8945097c0e04d42e0d0fc314916e99f454",
+    "stage_b_lock_sha256": "f9d65a711c53ebe4134665aa975e6eb536568a295fde278a04ce4bc1bd113f7b",
+    "stage_a_lock_sha256": "00168314d549633fbc05c44325ce6edbe67f16aa15e8689384f51cc030d84c65"
+  },
+  {
+    "batch": "03_validation/phase33/expansion/wave_04/results/batch_005",
+    "wave": 4,
+    "batch_name": "batch_005",
+    "workflow_run_id": 52986317482,
+    "run_attempt": 1,
+    "artifact_name": "phase33-wave4-batch_005-result-52986317482-1",
+    "release_asset_name": "Phase33_Run_52986317482_Artifacts.tar.gz",
+    "full_archive_committed": true,
+    "full_archive_parts": [
+      "03_validation/phase33/expansion/wave_04/results/batch_005/full_archive.zip.part-000"
+    ],
+    "full_archive_sha256": "fa32825d594a55db52cb010d096e0e5906f16b4da0a3079f6411502b89cf425c",
+    "stage_b_lock_sha256": "1f0c461a60cf2fd95d8734934a62c0ce3865e4fcade1d82adc54fa12f8d8f547",
+    "stage_a_lock_sha256": "0b3d9c74a7537bddfa9364613208a7bd040ac7755a549f7618c631fb7761d070"
+  }
+]

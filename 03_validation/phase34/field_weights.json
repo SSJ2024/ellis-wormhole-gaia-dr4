@@ -1,0 +1,105 @@
+{
+  "total_eligible_expansion_stars": 2469,
+  "fields": {
+    "G041p14": {
+      "n_eligible": 96,
+      "weight": 0.038882138517618466,
+      "n_selected": 5
+    },
+    "G043p14": {
+      "n_eligible": 141,
+      "weight": 0.05710814094775213,
+      "n_selected": 5
+    },
+    "G045p14": {
+      "n_eligible": 105,
+      "weight": 0.0425273390036452,
+      "n_selected": 5
+    },
+    "G047p14": {
+      "n_eligible": 75,
+      "weight": 0.030376670716889428,
+      "n_selected": 5
+    },
+    "G049p14": {
+      "n_eligible": 130,
+      "weight": 0.05265289590927501,
+      "n_selected": 5
+    },
+    "G051p14": {
+      "n_eligible": 117,
+      "weight": 0.04738760631834751,
+      "n_selected": 5
+    },
+    "G053p14": {
+      "n_eligible": 103,
+      "weight": 0.04171729445119481,
+      "n_selected": 5
+    },
+    "G055p14": {
+      "n_eligible": 130,
+      "weight": 0.05265289590927501,
+      "n_selected": 5
+    },
+    "G057p14": {
+      "n_eligible": 114,
+      "weight": 0.046172539489671933,
+      "n_selected": 5
+    },
+    "G059p14": {
+      "n_eligible": 141,
+      "weight": 0.05710814094775213,
+      "n_selected": 5
+    },
+    "G061p14": {
+      "n_eligible": 87,
+      "weight": 0.03523693803159174,
+      "n_selected": 5
+    },
+    "G063p14": {
+      "n_eligible": 141,
+      "weight": 0.05710814094775213,
+      "n_selected": 5
+    },
+    "G065p14": {
+      "n_eligible": 142,
+      "weight": 0.05751316322397732,
+      "n_selected": 5
+    },
+    "G067p14": {
+      "n_eligible": 139,
+      "weight": 0.05629809639530174,
+      "n_selected": 5
+    },
+    "G069p14": {
+      "n_eligible": 133,
+      "weight": 0.05386796273795059,
+      "n_selected": 5
+    },
+    "G071p14": {
+      "n_eligible": 115,
+      "weight": 0.04657756176589713,
+      "n_selected": 5
+    },
+    "G073p14": {
+      "n_eligible": 144,
+      "weight": 0.0583232077764277,
+      "n_selected": 5
+    },
+    "G075p14": {
+      "n_eligible": 138,
+      "weight": 0.05589307411907655,
+      "n_selected": 5
+    },
+    "G077p14": {
+      "n_eligible": 136,
+      "weight": 0.05508302956662616,
+      "n_selected": 5
+    },
+    "G079p14": {
+      "n_eligible": 142,
+      "weight": 0.05751316322397732,
+      "n_selected": 5
+    }
+  }
+}
