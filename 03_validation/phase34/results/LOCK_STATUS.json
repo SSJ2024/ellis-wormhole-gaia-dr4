@@ -1,0 +1,14 @@
+{
+  "blind_input_lock_sha256": "b6a9773243baba457ee0359956afff57fa9c081ea28f1c26ad438c07b4f4668d",
+  "expected_jobs": 18594,
+  "received_jobs": 18594,
+  "evaluated_jobs": 18594,
+  "error_or_unevaluable_jobs": 0,
+  "missing_jobs": 0,
+  "extra_jobs": 0,
+  "duplicate_jobs": 0,
+  "shard_lock_mismatches": [],
+  "flags_any_blind": 7512,
+  "job_parity_ok": true,
+  "all_jobs_evaluated": true
+}
