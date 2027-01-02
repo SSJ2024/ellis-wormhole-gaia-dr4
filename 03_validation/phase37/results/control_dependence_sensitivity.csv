@@ -1,0 +1,5 @@
+control_family,rho_assumed,n_sources,flags,field_counts,beta_binomial_zero_flag_upper_95,interpretation
+any ordinary-point false flag across 3 radii x 3 epochs per source,0.0,40,0,"{""G010m14"": 10, ""G010p14"": 10, ""G350m14"": 10, ""G350p14"": 10}",0.0721575245055146,assumption sensitivity; rho is not estimated
+any ordinary-point false flag across 3 radii x 3 epochs per source,0.01,40,0,"{""G010m14"": 10, ""G010p14"": 10, ""G350m14"": 10, ""G350p14"": 10}",0.07537701788783166,assumption sensitivity; rho is not estimated
+any ordinary-point false flag across 3 radii x 3 epochs per source,0.05,40,0,"{""G010m14"": 10, ""G010p14"": 10, ""G350m14"": 10, ""G350p14"": 10}",0.08784546487914685,assumption sensitivity; rho is not estimated
+any ordinary-point false flag across 3 radii x 3 epochs per source,0.1,40,0,"{""G010m14"": 10, ""G010p14"": 10, ""G350m14"": 10, ""G350p14"": 10}",0.10294848667924722,assumption sensitivity; rho is not estimated
