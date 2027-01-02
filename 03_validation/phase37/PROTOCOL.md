@@ -13,7 +13,7 @@ This is one bounded, preregistered injection experiment using the existing archi
 
 ## Archived inputs and source holdout
 
-The raw observations are the exact Phase 30 Stage B Gaia DR4 and ASAS-SN V3 receipt ZIPs at `archives/v0.30.0/`. Their SHA-256 values are pinned in `phase37_prepare.py` and checked against the Phase 30 release manifest. The Phase 30 Stage A/Stage B, Phase 31 Stage B, Phase 31 simulation, and Phase 31 output SHA locks are verified before source selection or injection.
+The raw observations are the exact Phase 30 Stage B Gaia DR4 and ASAS-SN V3 receipt ZIPs at `archives/v0.30.0/`. Their SHA-256 values are pinned in `phase37_prepare.py` and checked against the Phase 30 release manifest. Phase 30's timing-only `asassn_times.csv` is materialized from its checksummed tables archive in the ephemeral runner. The Phase 30 Stage A/Stage B, Phase 31 Stage B, Phase 31 simulation, and Phase 31 output SHA locks are verified before source selection or injection. Phase 31's simulation lock payload is restored from its checksummed v0.31.0 release archive solely for this integrity check.
 
 The four Phase 31 fields are `G010m14`, `G010p14`, `G350m14`, and `G350p14`. They are disjoint from the 20 Phase 36 fields. Phase 31 already used these archival fields for its completed real-sky search; Phase 37 does not repeat that search. It injects signals into separate copies of those historical receipts to measure sensitivity under a materially different ASAS-SN + Gaia schedule.
 
