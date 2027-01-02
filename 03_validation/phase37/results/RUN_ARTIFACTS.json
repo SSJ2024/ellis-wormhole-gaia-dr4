@@ -1,0 +1,48 @@
+{
+  "workflow_run_id": 53262516895,
+  "workflow_run_url": "https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/actions/runs/53262516895",
+  "head_commit_sha": "318968ac166f304dfba46a34d738c2a8810a204d",
+  "artifacts_expire_at": "2027-04-02T06:51:00Z",
+  "artifacts": [
+    {
+      "name": "phase37-blind-inputs-53262516895",
+      "id": 18451079352,
+      "size_bytes": 251826206,
+      "sha256": "efb09dffd2a1ddb1f543522ec5873a653609ced380871f3894596bb85295eb5e",
+      "contents": "blinded injected archived receipts; source-keyed; separate Actions artifact"
+    },
+    {
+      "name": "phase37-hidden-truth-53262516895",
+      "id": 18451951942,
+      "size_bytes": 51784,
+      "sha256": "e00b682dbd4c3e0f15329f2db6bf53397db68af8851e13a33d6df96039217b62",
+      "contents": "separate hidden truth artifact"
+    },
+    {
+      "name": "phase37-preparation-audit-53262516895",
+      "id": 18452026799,
+      "size_bytes": 7836,
+      "sha256": "fe77320887f4a2ffb34469a3bd9f53ad0157d9321047e1b246f50d0a6918b760"
+    },
+    {
+      "name": "phase37-scores-53262516895",
+      "id": 18454170077,
+      "size_bytes": 3674996,
+      "sha256": "09d5cc434359ed84840143d30bbedc1c9452142df64c06bc4ef4b290fa5175de",
+      "contents": "blinded raw score rows"
+    },
+    {
+      "name": "phase37-score-lock-53262516895",
+      "id": 18453591510,
+      "size_bytes": 958438,
+      "sha256": "d639a8c91a8c8a948aaceb14c0bdd66cfdde03daacddabb244fe9828443c67f5",
+      "contents": "verified before hidden truth download"
+    },
+    {
+      "name": "phase37-final-results-53262516895",
+      "id": 18453522425,
+      "size_bytes": 1137953,
+      "sha256": "df210a92dacdf89fb851170f9a1832c536c6a8f6fc61309711fd3060a2667207"
+    }
+  ]
+}
