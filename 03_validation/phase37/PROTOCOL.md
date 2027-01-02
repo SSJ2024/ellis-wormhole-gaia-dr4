@@ -59,7 +59,7 @@ All primary intervals resample complete fields and retain every repeated outcome
 
 ## Run limits and deliverables
 
-One request ID authorizes one Actions execution. The workflow has no manual dispatch, self-dispatch, retry loop, or next-phase trigger. It uploads separate blind-input, hidden-truth, preparation-audit, score, score-lock, and final-results artifacts with 90-day retention.
+One request ID authorizes one completed science execution. A preflight failure before any score job starts may be repaired and the workflow re-triggered; once scoring starts, no score retry or follow-on science execution is allowed. The workflow has no manual dispatch, self-dispatch, automated retry loop, or next-phase trigger. The request ID is recorded as consumed after the completed run. It uploads separate blind-input, hidden-truth, preparation-audit, score, score-lock, and final-results artifacts with 90-day retention.
 
 The PR will contain the protocol, implementation, tests, aggregate recovery/control tables, reproducibility hashes, figure, report, and run-artifact ledger. It will not commit row-level source IDs or granular fitted measurements. Detailed blinded scores and hidden truth remain in the separated Actions artifacts.
 

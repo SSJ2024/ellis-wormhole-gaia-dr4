@@ -47,6 +47,7 @@ P30_RESULTS = ROOT / '03_validation/phase30/results'
 P31_RESULTS = ROOT / '03_validation/phase31/results'
 P30_ARCHIVE = ROOT / 'archives/v0.30.0'
 ARCHIVE_SHA256 = {
+    'Phase30_Tables_And_Locks.zip': '36b3547cd546f2253fb498699267899d2e042c52527f38cdac686b1317cb3b03',
     'Phase30_Raw_StageB_ASASSN_Receipts.zip': '00af9b04dd92bbbbfca609dfa2c21b79ebcbeb544810b0b49906dc5de318d973',
     'Phase30_Raw_StageB_Gaia_Receipts.zip': 'da1f4abda4d60dd3d7fee5d84ce205df892596f54ae3e880965ae015d44125ed',
 }
@@ -168,6 +169,18 @@ def inject_asassn_csv(
 
 def verify_source_locks() -> dict:
     """Verify archived Phase 30/31 tables and the exact raw archive ZIPs."""
+    table_zip = P30_ARCHIVE / 'Phase30_Tables_And_Locks.zip'
+    if not table_zip.is_file():
+        raise FileNotFoundError(table_zip)
+    table_sha = P34.sha256_file(table_zip)
+    if table_sha != ARCHIVE_SHA256['Phase30_Tables_And_Locks.zip']:
+        raise RuntimeError(f'Archived Phase 30 table ZIP hash mismatch: {table_sha}')
+    with zipfile.ZipFile(table_zip) as archive:
+        if 'asassn_times.csv' not in archive.namelist():
+            raise RuntimeError('Phase 30 table archive lacks asassn_times.csv')
+        # This timing-only Stage A input is already committed as part of the archive;
+        # materialize it in the ephemeral runner so the historical lock can be checked.
+        (P30_RESULTS / 'asassn_times.csv').write_bytes(archive.read('asassn_times.csv'))
     counts = {
         'phase30_stage_a_entries': B28.verify_sha_lock(P30_RESULTS, 'STAGE_A_LOCK.sha256'),
         'phase30_stage_b_entries': B28.verify_sha_lock(P30_RESULTS, 'STAGE_B_LOCK.sha256'),
@@ -194,6 +207,7 @@ def verify_source_locks() -> dict:
         'window_bands': 718, 'window_errors': 0,
     }
     counts['raw_archive_sha256'] = archive_hashes
+    counts['phase30_tables_archive_sha256'] = table_sha
     return counts
 
 

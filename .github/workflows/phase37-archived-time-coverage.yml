@@ -1,10 +1,14 @@
 name: Phase 37 archived time-coverage injection experiment
 on:
   pull_request:
-    types: [opened]
+    types: [opened, synchronize]
     branches: [phase36-physical-sensitivity]
     paths:
       - '03_validation/phase37/RUN_REQUEST.json'
+      - '03_validation/phase37/PROTOCOL.md'
+      - '03_validation/phase37/PROCESSED_REQUESTS.txt'
+      - '02_code/phase37_*.py'
+      - '.github/workflows/phase37-archived-time-coverage.yml'
 permissions:
   actions: read
   contents: read
