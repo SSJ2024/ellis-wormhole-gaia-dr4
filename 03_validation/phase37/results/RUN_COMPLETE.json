@@ -1,0 +1,15 @@
+{
+  "request_id": "p37_archived_timecoverage_v1",
+  "status": "COMPLETE",
+  "workflow_run_id": 53262516895,
+  "head_commit_sha": "318968ac166f304dfba46a34d738c2a8810a204d",
+  "completed_at": "2027-01-02T07:49:54Z",
+  "n_sources": 40,
+  "n_trials": 840,
+  "expected_jobs": 1281,
+  "evaluated_jobs": 1281,
+  "error_jobs": 0,
+  "blind_input_lock_sha256": "5f38dbd15afba1a74d1694e23ca95d99a171dca912c460973ad0fb959f196ef1",
+  "scores_lock_sha256": "23f29b98e80261ff9769849e355c4e2f75a34805a7d352c09cb7050094bb4a1a",
+  "truth_lock_sha256": "aa018acdff91e424d0a35ec178e5e503876a78546436e7e62bd522de09c72d67"
+}
