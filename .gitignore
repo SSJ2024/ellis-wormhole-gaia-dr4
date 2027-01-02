@@ -30,3 +30,7 @@ __pycache__/
 03_validation/phase32/results/real_search/fits/
 03_validation/phase32/results/real_search/records_full/
 03_validation/phase32/results/real_search/records_win/
+01_data/phase40_kmtnet_private/
+03_validation/phase40/raw_private/
+03_validation/phase40/results/injections_cache/
+
