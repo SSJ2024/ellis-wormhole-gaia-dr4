@@ -1,6 +1,6 @@
 {
   "request_id": "p36_physical_sensitivity_v1",
-  "execute_phase36": true,
+  "execute_phase36": false,
   "user_authorized": true,
   "source_run_id": 53136371237,
   "source_head_sha": "3a1043b554e58e5fb734576503e3f73761132ea1",
@@ -8,5 +8,11 @@
   "expected_trials": 280,
   "expected_jobs": 6062,
   "score_workers_per_shard": 4,
-  "max_parallel_shards": 10
+  "max_parallel_shards": 10,
+  "execution": {
+    "consumed_run_id": 53225771612,
+    "completion_state": "scoring_complete; results_reduced_from_preserved_artifacts",
+    "score_jobs_reexecuted": false,
+    "action_reducer_conclusion": "failed_before_truth_download; recovered_without_rescoring"
+  }
 }

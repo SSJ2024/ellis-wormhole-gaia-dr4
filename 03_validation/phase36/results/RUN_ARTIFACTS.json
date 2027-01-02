@@ -1,0 +1,84 @@
+{
+  "workflow_run_id": 53225771612,
+  "workflow_run_url": "https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/actions/runs/53225771612",
+  "run_conclusion": "failure_at_reducer; all preparation and ten scoring shards succeeded",
+  "artifacts_expire_at_utc": "2027-04-02T00:53:24Z",
+  "artifact_ids_are_github_actions_artifact_ids": true,
+  "artifacts": [
+    {
+      "id": 18436447017,
+      "name": "phase36-blind-inputs-53225771612",
+      "status": "complete"
+    },
+    {
+      "id": 18436785490,
+      "name": "phase36-hidden-truth-53225771612",
+      "status": "complete"
+    },
+    {
+      "id": 18436326539,
+      "name": "phase36-preparation-audit-53225771612",
+      "status": "complete"
+    },
+    {
+      "id": 18436682901,
+      "name": "phase36-scores-s01-53225771612",
+      "status": "complete"
+    },
+    {
+      "id": 18436307524,
+      "name": "phase36-scores-s02-53225771612",
+      "status": "complete"
+    },
+    {
+      "id": 18436968104,
+      "name": "phase36-scores-s03-53225771612",
+      "status": "complete"
+    },
+    {
+      "id": 18437176288,
+      "name": "phase36-scores-s04-53225771612",
+      "status": "complete"
+    },
+    {
+      "id": 18436882737,
+      "name": "phase36-scores-s05-53225771612",
+      "status": "complete"
+    },
+    {
+      "id": 18436933651,
+      "name": "phase36-scores-s06-53225771612",
+      "status": "complete"
+    },
+    {
+      "id": 18437700512,
+      "name": "phase36-scores-s07-53225771612",
+      "status": "complete"
+    },
+    {
+      "id": 18436147861,
+      "name": "phase36-scores-s08-53225771612",
+      "status": "complete"
+    },
+    {
+      "id": 18435978978,
+      "name": "phase36-scores-s09-53225771612",
+      "status": "complete"
+    },
+    {
+      "id": 18438715249,
+      "name": "phase36-scores-s10-53225771612",
+      "status": "complete"
+    },
+    {
+      "id": 18438262741,
+      "name": "phase36-final-results-53225771612",
+      "status": "partial_blind_scores_only"
+    }
+  ],
+  "reduction": {
+    "note": "The GitHub Actions final-results artifact is partial and contains the blind score CSV only. A local aggregate review bundle was built from the ten preserved shard artifacts, then locked and analyzed without rerunning scores. Source-keyed trial/job and individual truth/injection rows are omitted from this PR.",
+    "partial_final_results_artifact_id": 18438262741
+  },
+  "repository_bundle": "aggregate_only; no raw observations or source-keyed trial/job rows"
+}

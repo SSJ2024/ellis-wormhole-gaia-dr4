@@ -1,6 +1,8 @@
 import math
 import pathlib
 import sys
+import tempfile
+import json
 import unittest
 
 import numpy as np
@@ -11,7 +13,7 @@ import pandas as pd
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / '02_code'))
 
 from phase35_prepare import inject_gaia_al_csv, inject_gaia_g_csv, inject_ztf_csv
-from phase36_analyze import _trial_recovery
+from phase36_analyze import _paired_tables, _trial_recovery, lock_scores
 from phase36_score import validate_shard_jobs
 from phase36_physics import (
     EXPECTED_COHORT_SHA256,
@@ -149,6 +151,40 @@ class Phase36RecoveryRuleTests(unittest.TestCase):
         self.assertEqual(len(validate_shard_jobs(jobs, ['G041p14', 'G043p14'])), 28)
         with self.assertRaises(AssertionError):
             validate_shard_jobs(jobs.iloc[:-1], ['G041p14', 'G043p14'])
+
+    def test_blind_score_lock_summary_is_native_json(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            blind = root / 'blind'
+            scores = root / 'scores' / 's01' / 'records'
+            out = root / 'results'
+            blind.mkdir(parents=True)
+            scores.mkdir(parents=True)
+            pd.DataFrame([{'job_key': 'J1', 'opaque_trial_id': 'T1'}]).to_csv(blind / 'blind_jobs.csv', index=False)
+            (scores / 'J1.json').write_text(json.dumps({'job_key': 'J1', 'status': 'evaluated', 'candidate': False}))
+            summary = lock_scores(blind, root / 'scores', out)
+            self.assertTrue(summary['all_jobs_present_once'])
+            self.assertTrue(summary['all_jobs_evaluated'])
+            self.assertTrue((out / 'SCORES_LOCK.sha256').is_file())
+
+    def test_paired_tables_keep_ordinary_control_column_unambiguous(self):
+        rows = []
+        for field in ('G041p14', 'G043p14'):
+            for n, impact in enumerate(('low_u0_0p10_0p35', 'high_u0_1p15_1p85')):
+                sid = f'{field}-{n}'
+                for radius in (10000.0, 100000.0, 1000000.0):
+                    rows.append({'field': field, 'gaia_source_id': sid, 'trial_kind': f'a{int(radius)}_ellis',
+                                 'throat_radius_km': radius, 'impact_stratum': impact,
+                                 'recovered_half_tE': True, 'control_flag': False})
+                    rows.append({'field': field, 'gaia_source_id': sid, 'trial_kind': f'a{int(radius)}_ordinary_point',
+                                 'throat_radius_km': radius, 'impact_stratum': impact,
+                                 'recovered_half_tE': False, 'control_flag': False})
+                rows.append({'field': field, 'gaia_source_id': sid, 'trial_kind': 'positive_reference',
+                             'throat_radius_km': float('nan'), 'impact_stratum': 'bright_reference',
+                             'recovered_half_tE': True, 'control_flag': False})
+        paired = _paired_tables(pd.DataFrame(rows))
+        self.assertIn('contrast', paired.columns)
+        self.assertEqual(len(paired), 27)
 
 
 if __name__ == '__main__':

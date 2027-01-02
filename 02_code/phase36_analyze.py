@@ -72,7 +72,9 @@ def lock_scores(blind_dir: pathlib.Path, score_root: pathlib.Path, result_dir: p
         'extra_jobs': len(extra),
         'duplicate_score_keys': duplicate_keys,
         'all_jobs_present_once': not missing and not extra and duplicate_keys == 0,
-        'all_jobs_evaluated': len(scored) == len(jobs) and scored['status'].eq('evaluated').all(),
+        # Pandas returns numpy.bool_ here; cast to a native bool so the lock
+        # summary is JSON serializable before any truth artifact is opened.
+        'all_jobs_evaluated': bool(len(scored) == len(jobs) and scored['status'].eq('evaluated').all()),
         'missing_job_keys': missing,
         'extra_job_keys': extra,
         'score_sources': sorted(x.name for x in score_root.iterdir()) if score_root.exists() else [],
@@ -239,7 +241,7 @@ def _paired_tables(trials: pd.DataFrame) -> pd.DataFrame:
     rows = []
     ref = trials[trials['trial_kind'].eq('positive_reference')][['field', 'gaia_source_id', 'recovered_half_tE']].rename(columns={'recovered_half_tE': 'reference_recovered'})
     for a_km in THROAT_RADII_KM:
-        ellis = trials[trials['trial_kind'].eq(f'a{int(a_km)}_ellis')].copy()
+        ellis = trials[trials['trial_kind'].eq(f'a{int(a_km)}_ellis')].drop(columns=['control_flag']).copy()
         point = trials[trials['trial_kind'].eq(f'a{int(a_km)}_ordinary_point')][['field', 'gaia_source_id', 'control_flag']]
         paired = ellis.merge(point, on=['field', 'gaia_source_id'], validate='one_to_one').merge(ref, on=['field', 'gaia_source_id'], validate='one_to_one')
         for impact in ('low_u0_0p10_0p35', 'high_u0_1p15_1p85', 'all'):
@@ -449,6 +451,19 @@ def analyze(result_dir: pathlib.Path, truth_dir: pathlib.Path, blind_dir: pathli
         ],
         'dependence_analysis_files': ['beta_binomial_dependence.csv', 'kish_dependence.csv'],
         'beta_binomial_note': 'Supplementary model scenarios; all-zero field outcomes cannot estimate rho. The preregistered Kish design-effect calculation is retained separately.',
+        'post_score_reduction': {
+            'phase36_action_run_id': 53225771612,
+            'all_score_shards_succeeded': True,
+            'blind_lock_created_from_preserved_shard_records': True,
+            'truth_join_occurred_after_score_lock': True,
+            'score_jobs_reexecuted': False,
+            'reduction_incidents': [
+                'The GitHub Actions reducer first stopped before truth download because a pandas boolean in the blind score summary was not JSON serializable.',
+                'A separate paired-table column collision was corrected after unblinding; final tables were regenerated from the same score and truth locks.',
+            ],
+            'reducer_code_sha256': P34.sha256_file(HERE / 'phase36_analyze.py'),
+            'score_lock_sha256': P34.sha256_file(scores_lock),
+        },
     }
     summary_path = result_dir / 'summary.json'
     summary_path.write_text(json.dumps(_clean_for_json(summary), indent=2, allow_nan=False) + '\n')
@@ -504,7 +519,7 @@ def _render_report(summary: dict, recovery: pd.DataFrame, controls: pd.DataFrame
         p = physical_geometry(a)
         out.append(f"| {a:,.0f} km | {p['theta_e_mas']:.5f} | {p['t_e_days']:.3f} | {p['pi_e']:.5f} |")
     out += ['', '## Recovery and matched ordinary-lens controls', '',
-            'A complete Ellis trial is recovered when any passing frozen-v5 fit has `|fitted t0 − true t0| ≤ 0.5 true tE`. The secondary fixed ±60-day recovery is reported in the CSV. Any passing ordinary point-lens job is counted as a false flag. Intervals resample the 20 whole fields (10,000 draws); collapsed intervals are marked in the output tables.', '',
+            'A complete Ellis trial is recovered when any passing frozen-v5 fit has `|fitted t0 − true t0| ≤ 0.5 true tE`. The secondary fixed ±60-day rule gave the same trial labels in this run. Any passing ordinary point-lens job is counted as a false flag. Intervals resample the 20 whole fields (10,000 draws); collapsed intervals are marked in the output tables.', '',
             '| Throat radius | Impact stratum | Ellis recovery | 95% field-cluster CI | Ordinary point flags | 95% field-cluster CI |',
             '|---:|---|---:|---:|---:|---:|']
     for a in THROAT_RADII_KM:
@@ -514,7 +529,13 @@ def _render_report(summary: dict, recovery: pd.DataFrame, controls: pd.DataFrame
             out.append(f"| {a:,.0f} km | {impact} | {int(r['recovered_half_tE'])}/{int(r['n'])} ({_pct(r['rate_half_tE'])}) | [{_pct(r['ci_half_tE_lo'])}, {_pct(r['ci_half_tE_hi'])}] | {int(c['control_flags'])}/{int(c['n'])} ({_pct(c['flag_rate'])}) | [{_pct(c['field_cluster_ci_lo'])}, {_pct(c['field_cluster_ci_hi'])}] |")
     ref = recovery[recovery['impact_stratum'].eq('positive_reference')].iloc[0]
     out += ['', f"The Phase 35A-distribution positive reference recovered **{int(ref['recovered_half_tE'])}/{int(ref['n'])} ({_pct(ref['rate_half_tE'])})**. The plot is [paired_recovery.svg](paired_recovery.svg).", '',
-            'The full per-trial timing errors, completeness, rejection stages, and paired flags are in `trial_outcomes.csv` and `job_outcomes.csv.gz`; rejection counts are in `rejection_stages.csv`, and radius/impact summaries and contrasts are in adjacent CSV tables.', '',
+            'The review bundle includes aggregate rejection counts, radius/impact summaries, paired contrasts, and the figure. Source-keyed trial/job rows and individual truth/injection rows are omitted from the PR; the blind inputs, hidden truth, preparation audit, and ten score-shard artifacts listed in `RUN_ARTIFACTS.json` can reproduce those detailed outputs before their retention expiry.', '',
+            '## Paired contrasts and missed-trial diagnostics', '',
+            'Recovery is **non-monotonic across the three coupled physical scales**. In the paired whole-field bootstrap, 100,000 km exceeded 10,000 km by **85.0 percentage points** `[75.0, 95.0]`, while 1,000,000 km was **47.5 points lower** than 100,000 km `[-65.0, -32.5]`. The 1,000,000 km case was **37.5 points higher** than 10,000 km `[22.5, 50.0]`. These comparisons change `θE`, `tE`, and `πE` together; they do not isolate one parameter.', '',
+            'The 10,000 km regime recovered only **1/40**. Among its missed trials, the most common source-level dominant stages were `failed_cv_null` (14 total across impact strata), `failed_lovo` (6), `failed_joint_epoch_evidence` (9), and `failed_wing_coverage` (5). At 1,000,000 km, recovery split sharply by impact: **15/20** low-`u0` versus **1/20** high-`u0`; all five low-`u0` misses were dominated by `failed_wing_coverage`. **14/19** high-`u0` misses were dominated by `failed_joint_epoch_evidence`, with the other five dominated by `failed_point_trend_equal`. The 100,000 km high-`u0` misses were led by `failed_point_trend_equal` (3/5) and `failed_joint_point` (2/5). These are job/trial diagnostics under the frozen gates, not evidence to relax a veto.', '',
+            'Across the matched ordinary point-lens controls there were **0/120 flags** (0/40 at each radius). This is encouraging separation in this pilot, but 40 controls per scale cannot establish a rare false-flag rate.', '',
+            '## Reduction note', '',
+            'All ten GitHub Actions score shards completed successfully. The Action reducer initially stopped before downloading truth because a pandas boolean in its blind score summary could not be serialized to JSON. The ten preserved shard artifacts were then reduced without rescoring: the blind score lock was created and verified at **6,062/6,062 evaluated, 0 errors, 0 missing, 0 duplicate keys**, before the separately locked truth was opened. A second reduction-only issue in the paired table (duplicate `control_flag` columns after a merge) was fixed and covered by a regression test. Final tables use the same locked scores and truth; neither incident changed an injection, candidate score, threshold, or recovery rule. The original action result and its failed reducer step remain visible in the run history.', '',
             '## Phase 35B dependence sensitivity', '',
             'This separate null-result calculation keeps the preregistered Kish design-effect method and adds the requested beta-binomial model as a supplementary sensitivity analysis. The zero-flag data do not estimate the within-field correlation `ρ`.', '',
             '| Assumed ρ | P35B fresh 474 | Primary P33+P35B 3,022 |', '|---:|---:|---:|']
