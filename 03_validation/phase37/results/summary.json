@@ -1,0 +1,85 @@
+{
+  "status": "COMPLETE",
+  "n_sources": 40,
+  "n_fields": 4,
+  "n_trials": 840,
+  "expected_jobs": 1281,
+  "evaluated_jobs": 1281,
+  "error_jobs": 0,
+  "ordinary_point_control_flags": 0,
+  "ordinary_point_control_trials": 360,
+  "primary_pooled_late_minus_early_mean_over_three_radii": 0.049999999999999996,
+  "primary_pooled_late_minus_early_field_cluster_ci_lo": -0.08333333333333333,
+  "primary_pooled_late_minus_early_field_cluster_ci_hi": 0.19166666666666665,
+  "primary_pooled_late_minus_early_cluster_ci_collapsed": false,
+  "primary_ellis_late_early_nominal_mcnemar_p_by_radius": {
+    "a10000_ellis": 1.0,
+    "a100000_ellis": 1.0,
+    "a1000000_ellis": 0.015625
+  },
+  "cohort_key_sha256": "9fd17f9e01df43ccd318d1d43abf7fa71fb9b05c88d7bd193cb1b547c40d5265",
+  "blind_input_lock_sha256": "5f38dbd15afba1a74d1694e23ca95d99a171dca912c460973ad0fb959f196ef1",
+  "scores_lock_sha256": "23f29b98e80261ff9769849e355c4e2f75a34805a7d352c09cb7050094bb4a1a",
+  "truth_lock_sha256": "aa018acdff91e424d0a35ec178e5e503876a78546436e7e62bd522de09c72d67",
+  "physical_parameters": [
+    {
+      "throat_radius_km": 10000.0,
+      "theta_e_mas": 0.7126529134149338,
+      "t_e_days": 24.678555184033694,
+      "pi_e": 0.7016038110390505,
+      "source_distance_kpc": 2.0,
+      "lens_distance_kpc": 1.0,
+      "transverse_speed_km_s": 50.0
+    },
+    {
+      "throat_radius_km": 100000.0,
+      "theta_e_mas": 3.3078418051483705,
+      "t_e_days": 114.54770617190752,
+      "pi_e": 0.15115595891611053,
+      "source_distance_kpc": 2.0,
+      "lens_distance_kpc": 1.0,
+      "transverse_speed_km_s": 50.0
+    },
+    {
+      "throat_radius_km": 1000000.0,
+      "theta_e_mas": 15.35364158613421,
+      "t_e_days": 531.6833538834834,
+      "pi_e": 0.03256556414939028,
+      "source_distance_kpc": 2.0,
+      "lens_distance_kpc": 1.0,
+      "transverse_speed_km_s": 50.0
+    }
+  ],
+  "field_counts": {
+    "G010m14": 10,
+    "G010p14": 10,
+    "G350m14": 10,
+    "G350p14": 10
+  },
+  "historical_results_preserved": {
+    "phase31_real_sky_stars": 115,
+    "phase31_real_sky_flags": 0,
+    "phase31_full_band_curves": 180,
+    "phase31_window_bands": 718,
+    "phase35b_real_sky_result_changed": false
+  },
+  "dependence_analysis": {
+    "resampling_unit": "whole field; all repeated within-source epoch and radius outcomes retained together",
+    "n_independent_field_clusters": 4,
+    "ordinary_controls_by_source_collapsed": true,
+    "rho_scenarios": [
+      0.0,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "rho_estimated_from_data": false
+  },
+  "limitations": [
+    "four held-out fields make cluster intervals coarse and prevent reliable estimation of field correlation",
+    "40 selected schedules are a bounded simulation cohort, not a population sample",
+    "only the historical full-band detector jobs were scored; locked window jobs were not replayed",
+    "long-timescale injected events can span more than one named epoch bin"
+  ],
+  "recommended_next_action": "Review the radius-by-epoch recovery table and nominate a specific physical scale and mission epoch for a separately authorized follow-up; the four-field intervals do not resolve a general time effect."
+}
