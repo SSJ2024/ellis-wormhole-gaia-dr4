@@ -1,0 +1,33 @@
+name: Phase 39 Bulge Feasibility Checks
+
+on:
+  pull_request:
+    paths:
+      - '02_code/phase39_*.py'
+      - '03_validation/phase39/**'
+      - 'tests/test_phase39.py'
+      - '.github/workflows/phase39-checks.yml'
+  workflow_dispatch:
+
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  NPY_DISABLE_CPU_FEATURES: "AVX512F,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR"
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned scientific stack
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r 02_code/requirements.txt
+      - name: Verify Phase 39 checksums and unit tests
+        run: |
+          (cd 03_validation/phase39/results && sha256sum -c RESULTS_SHA256SUMS.txt)
+          python -m unittest tests/test_phase38.py tests/test_phase39.py -v

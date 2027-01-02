@@ -1,0 +1,29 @@
+population_model,throat_radius_km,architecture,label,overlap_yr,exposure_per_usable_star_pc3,gain_vs_current_north_usable,ratio_vs_p38_idealized_bulge,survival_preselected_gcut,survival_unselected_ogle,usable_stars_for_n0_0p1,enrolled_preselected_for_n0_0p1,enrolled_unselected_for_n0_0p1,usable_stars_for_n0_0p01,n0_95_at_10k_usable_pc3,n0_95_at_100k_usable_pc3
+halo_isothermal,100000.0,northern_ztf_current_gapclosed,"Northern |b|=14 ZTF (1.23 yr, gap-closed)",1.232,9.213764090492776e-06,1.0,0.0354,0.88,0.88,3251366,3694735,3694735,32513664,32.51366,3.25137
+halo_isothermal,100000.0,northern_full_5p5yr_gapclosed,Northern |b|=14 full 5.5 yr (gap-closed),5.5,4.190052594532656e-05,4.55,0.1611,0.88,0.88,714963,812458,812458,7149629,7.14963,0.71496
+halo_isothermal,100000.0,bulge_idealized_p38_upper_bound,"Bulge idealized isolated transfer (P38, 5.5 yr)",5.5,0.0002601100784762,28.23,1.0,1.0,1.0,115172,115172,115172,1151717,1.15172,0.11517
+halo_isothermal,100000.0,bulge_bwsb_g18_ews_2p2yr,Bulge BWSB G<=18 (archived EWS 2.23 yr),2.23,3.6760304101482515e-06,0.4,0.0141,0.3526,0.3526,8149367,23112216,23112216,81493675,81.49367,8.14937
+halo_isothermal,100000.0,bulge_bwsb_g18_full_5p0yr,Bulge BWSB G<=18 (full archival 5.0 yr),5.0,8.606299462301692e-06,0.93,0.0331,0.3526,0.3526,3480860,9871979,9871979,34808599,34.8086,3.48086
+halo_isothermal,100000.0,bulge_bright_g165_ews_2p1yr,Bulge bright giants G<=16.5 (archived EWS 2.11 yr),2.11,1.2776074997170073e-05,1.39,0.0491,0.8511,0.0715,2344799,2755021,32794386,23447986,23.44799,2.3448
+halo_isothermal,100000.0,bulge_bright_g165_full_5p0yr,Bulge bright giants G<=16.5 (full archival 5.0 yr),5.0,3.0360793160164576e-05,3.3,0.1167,0.8511,0.0715,986711,1159336,13800151,9867108,9.86711,0.98671
+halo_isothermal,1000000.0,northern_ztf_current_gapclosed,"Northern |b|=14 ZTF (1.23 yr, gap-closed)",1.232,0.00014894214353475976,1.0,0.0165,0.88,0.88,201134,228561,228561,2011340,2.01134,0.20113
+halo_isothermal,1000000.0,northern_full_5p5yr_gapclosed,Northern |b|=14 full 5.5 yr (gap-closed),5.5,0.0007300209633860755,4.9,0.0808,0.88,0.88,41036,46632,46632,410362,0.41036,0.04104
+halo_isothermal,1000000.0,bulge_idealized_p38_upper_bound,"Bulge idealized isolated transfer (P38, 5.5 yr)",5.5,0.0090295839245463,60.62,1.0,1.0,1.0,3318,3318,3318,33177,0.03318,0.00332
+halo_isothermal,1000000.0,bulge_bwsb_g18_ews_2p2yr,Bulge BWSB G<=18 (archived EWS 2.23 yr),2.23,0.0004323944147933747,2.9,0.0479,0.3526,0.3526,69282,196490,196490,692824,0.69282,0.06928
+halo_isothermal,1000000.0,bulge_bwsb_g18_full_5p0yr,Bulge BWSB G<=18 (full archival 5.0 yr),5.0,0.0010744449122827354,7.21,0.119,0.3526,0.3526,27882,79075,79075,278817,0.27882,0.02788
+halo_isothermal,1000000.0,bulge_bright_g165_ews_2p1yr,Bulge bright giants G<=16.5 (archived EWS 2.11 yr),2.11,0.0010504753728586061,7.05,0.1163,0.8511,0.0715,28518,33507,398851,285179,0.28518,0.02852
+halo_isothermal,1000000.0,bulge_bright_g165_full_5p0yr,Bulge bright giants G<=16.5 (full archival 5.0 yr),5.0,0.0026062211453445603,17.5,0.2886,0.8511,0.0715,11495,13506,160763,114945,0.11495,0.01149
+galactic_disk,100000.0,northern_ztf_current_gapclosed,"Northern |b|=14 ZTF (1.23 yr, gap-closed)",1.232,2.3848422330820205e-06,1.0,0.0161,0.88,0.88,12561553,14274492,14274492,125615533,125.61553,12.56155
+galactic_disk,100000.0,northern_full_5p5yr_gapclosed,Northern |b|=14 full 5.5 yr (gap-closed),5.5,1.2115114548992674e-05,5.08,0.0818,0.88,0.88,2472723,2809913,2809913,24727230,24.72723,2.47272
+galactic_disk,100000.0,bulge_idealized_p38_upper_bound,"Bulge idealized isolated transfer (P38, 5.5 yr)",5.5,0.0001480619409538,62.08,1.0,1.0,1.0,202330,202330,202330,2023297,2.0233,0.20233
+galactic_disk,100000.0,bulge_bwsb_g18_ews_2p2yr,Bulge BWSB G<=18 (archived EWS 2.23 yr),2.23,1.954854021648976e-06,0.82,0.0132,0.3526,0.3526,15324583,43461665,43461665,153245830,153.24583,15.32458
+galactic_disk,100000.0,bulge_bwsb_g18_full_5p0yr,Bulge BWSB G<=18 (full archival 5.0 yr),5.0,5.037627167074043e-06,2.11,0.034,0.3526,0.3526,5946713,16865323,16865323,59467130,59.46713,5.94671
+galactic_disk,100000.0,bulge_bright_g165_ews_2p1yr,Bulge bright giants G<=16.5 (archived EWS 2.11 yr),2.11,5.297125645015313e-06,2.22,0.0358,0.8511,0.0715,5655392,6644803,79096394,56553921,56.55392,5.65539
+galactic_disk,100000.0,bulge_bright_g165_full_5p0yr,Bulge bright giants G<=16.5 (full archival 5.0 yr),5.0,1.3525304653788159e-05,5.67,0.0913,0.8511,0.0715,2214909,2602408,30977752,22149093,22.14909,2.21491
+galactic_disk,1000000.0,northern_ztf_current_gapclosed,"Northern |b|=14 ZTF (1.23 yr, gap-closed)",1.232,8.764695711511981e-06,1.0,0.0045,0.88,0.88,3417954,3884038,3884038,34179535,34.17954,3.41795
+galactic_disk,1000000.0,northern_full_5p5yr_gapclosed,Northern |b|=14 full 5.5 yr (gap-closed),5.5,8.378720324150169e-05,9.56,0.043,0.88,0.88,357541,406296,406296,3575406,3.57541,0.35754
+galactic_disk,1000000.0,bulge_idealized_p38_upper_bound,"Bulge idealized isolated transfer (P38, 5.5 yr)",5.5,0.0019476317254096,222.21,1.0,1.0,1.0,15381,15381,15381,153814,0.15381,0.01538
+galactic_disk,1000000.0,bulge_bwsb_g18_ews_2p2yr,Bulge BWSB G<=18 (archived EWS 2.23 yr),2.23,1.8185327989028308e-05,2.07,0.0093,0.3526,0.3526,1647335,4671965,4671965,16473347,16.47335,1.64733
+galactic_disk,1000000.0,bulge_bwsb_g18_full_5p0yr,Bulge BWSB G<=18 (full archival 5.0 yr),5.0,0.00014142327479733143,16.14,0.0726,0.3526,0.3526,211827,600758,600758,2118274,2.11827,0.21183
+galactic_disk,1000000.0,bulge_bright_g165_ews_2p1yr,Bulge bright giants G<=16.5 (archived EWS 2.11 yr),2.11,5.171827066073295e-05,5.9,0.0266,0.8511,0.0715,579241,680579,8101267,5792406,5.79241,0.57924
+galactic_disk,1000000.0,bulge_bright_g165_full_5p0yr,Bulge bright giants G<=16.5 (full archival 5.0 yr),5.0,0.0003714534755165031,42.38,0.1907,0.8511,0.0715,80649,94758,1127957,806489,0.80649,0.08065

@@ -1,0 +1,402 @@
+{
+  "objective": "Phase 39 Objective 4 \u2014 Gap-closed Phase 38 exposure & genuine Galactic bulge discovery potential",
+  "ztf_gapclosed_params": {
+    "eps_max": 1.0,
+    "theta50_0_mas": 1.3159251964345795,
+    "theta_u_quad": 0.30260952962422005,
+    "p_theta": 3.3448389825429667,
+    "t_short_d": 25.9985937609511,
+    "p_short": 3.0,
+    "alpha_long_low": 1.742404190732604,
+    "alpha_long_high": 0.5586926352608871,
+    "u_trans": 1.0510639933819854,
+    "u_trans_width": 0.06,
+    "p_long": 3.8,
+    "u50_dim": 4.0,
+    "p_u": 4.0,
+    "baseline_days": 450.0,
+    "u_max": 2.0
+  },
+  "ztf_11anchor_calibration": [
+    {
+      "source": "P36",
+      "anchor": "a10000_low",
+      "theta_e_mas": 0.713,
+      "t_e_days": 24.68,
+      "u0_lo": 0.1,
+      "u0_hi": 0.35,
+      "observed_rate": 0.05,
+      "model_rate": 0.05,
+      "residual": -0.0
+    },
+    {
+      "source": "P36",
+      "anchor": "a10000_high",
+      "theta_e_mas": 0.713,
+      "t_e_days": 24.68,
+      "u0_lo": 1.15,
+      "u0_hi": 1.85,
+      "observed_rate": 0.0,
+      "model_rate": 0.0106,
+      "residual": 0.0106
+    },
+    {
+      "source": "P36",
+      "anchor": "a100000_low",
+      "theta_e_mas": 3.308,
+      "t_e_days": 114.55,
+      "u0_lo": 0.1,
+      "u0_hi": 0.35,
+      "observed_rate": 1.0,
+      "model_rate": 0.9421,
+      "residual": -0.0579
+    },
+    {
+      "source": "P36",
+      "anchor": "a100000_high",
+      "theta_e_mas": 3.308,
+      "t_e_days": 114.55,
+      "u0_lo": 1.15,
+      "u0_hi": 1.85,
+      "observed_rate": 0.75,
+      "model_rate": 0.7282,
+      "residual": -0.0218
+    },
+    {
+      "source": "P36",
+      "anchor": "a1000000_low",
+      "theta_e_mas": 15.354,
+      "t_e_days": 531.68,
+      "u0_lo": 0.1,
+      "u0_hi": 0.35,
+      "observed_rate": 0.75,
+      "model_rate": 0.8137,
+      "residual": 0.0637
+    },
+    {
+      "source": "P36",
+      "anchor": "a1000000_high",
+      "theta_e_mas": 15.354,
+      "t_e_days": 531.68,
+      "u0_lo": 1.15,
+      "u0_hi": 1.85,
+      "observed_rate": 0.05,
+      "model_rate": 0.0619,
+      "residual": 0.0119
+    },
+    {
+      "source": "P36",
+      "anchor": "pos_ref",
+      "theta_e_mas": 4.0,
+      "t_e_days": 120.0,
+      "u0_lo": 0.1,
+      "u0_hi": 0.35,
+      "observed_rate": 0.975,
+      "model_rate": 0.9644,
+      "residual": -0.0106
+    },
+    {
+      "source": "P39_O2",
+      "anchor": "a100k_u0_035_075",
+      "theta_e_mas": 3.308,
+      "t_e_days": 114.55,
+      "u0_lo": 0.35,
+      "u0_hi": 0.75,
+      "observed_rate": 0.9375,
+      "model_rate": 0.9293,
+      "residual": -0.0082
+    },
+    {
+      "source": "P39_O2",
+      "anchor": "a100k_u0_075_115",
+      "theta_e_mas": 3.308,
+      "t_e_days": 114.55,
+      "u0_lo": 0.75,
+      "u0_hi": 1.15,
+      "observed_rate": 0.8125,
+      "model_rate": 0.8891,
+      "residual": 0.0766
+    },
+    {
+      "source": "P39_O2",
+      "anchor": "a1M_u0_035_075",
+      "theta_e_mas": 15.354,
+      "t_e_days": 531.68,
+      "u0_lo": 0.35,
+      "u0_hi": 0.75,
+      "observed_rate": 0.875,
+      "model_rate": 0.8128,
+      "residual": -0.0622
+    },
+    {
+      "source": "P39_O2",
+      "anchor": "a1M_u0_075_115",
+      "theta_e_mas": 15.354,
+      "t_e_days": 531.68,
+      "u0_lo": 0.75,
+      "u0_hi": 1.15,
+      "observed_rate": 0.625,
+      "model_rate": 0.6238,
+      "residual": -0.0012
+    }
+  ],
+  "ztf_11anchor_max_abs_resid": 0.0766,
+  "part4a_gapclosed_3234": {
+    "arm2b_out_of_sample_validation": {
+      "pop_halo_a1M": {
+        "n": 16,
+        "observed_rate": 0.875,
+        "p38_pred_rate": 0.8343,
+        "p39_gapclosed_pred_rate": 0.8697
+      },
+      "pop_halo_a100k": {
+        "n": 16,
+        "observed_rate": 0.4375,
+        "p38_pred_rate": 0.2438,
+        "p39_gapclosed_pred_rate": 0.3071
+      },
+      "pop_disk_a100k": {
+        "n": 16,
+        "observed_rate": 0.5,
+        "p38_pred_rate": 0.7118,
+        "p39_gapclosed_pred_rate": 0.7123
+      }
+    },
+    "exposure_3234_comparison": {
+      "halo_isothermal": {
+        "a_10000km": {
+          "p38_total_exposure_pc3": 2.1e-05,
+          "p39_gapclosed_total_exposure_pc3": 4e-05,
+          "ztf_exposure_ratio_p39_over_p38": 1.7491,
+          "ztf_continuously_tested_box_fraction": 0.0716,
+          "p38_n0_95_pc3": 141649.823,
+          "p39_gapclosed_n0_95_pc3": 74319.892,
+          "p0_at_n0_0p1_p39": 1.0,
+          "ztf_per_star_exposure_p39": 1.2923571547556353e-08
+        },
+        "a_100000km": {
+          "p38_total_exposure_pc3": 0.028168,
+          "p39_gapclosed_total_exposure_pc3": 0.031452,
+          "ztf_exposure_ratio_p39_over_p38": 1.129,
+          "ztf_continuously_tested_box_fraction": 0.591,
+          "p38_n0_95_pc3": 106.353,
+          "p39_gapclosed_n0_95_pc3": 95.248,
+          "p0_at_n0_0p1_p39": 0.99686,
+          "ztf_per_star_exposure_p39": 9.213764090492776e-06
+        },
+        "a_1000000km": {
+          "p38_total_exposure_pc3": 0.537363,
+          "p39_gapclosed_total_exposure_pc3": 0.547096,
+          "ztf_exposure_ratio_p39_over_p38": 1.0214,
+          "ztf_continuously_tested_box_fraction": 0.5778,
+          "p38_n0_95_pc3": 5.575,
+          "p39_gapclosed_n0_95_pc3": 5.476,
+          "p0_at_n0_0p1_p39": 0.94676,
+          "ztf_per_star_exposure_p39": 0.00014894214353475976
+        }
+      },
+      "galactic_disk": {
+        "a_10000km": {
+          "p38_total_exposure_pc3": 0.000124,
+          "p39_gapclosed_total_exposure_pc3": 0.000145,
+          "ztf_exposure_ratio_p39_over_p38": 1.1742,
+          "ztf_continuously_tested_box_fraction": 0.422,
+          "p38_n0_95_pc3": 24114.831,
+          "p39_gapclosed_n0_95_pc3": 20720.224,
+          "p0_at_n0_0p1_p39": 0.99999,
+          "ztf_per_star_exposure_p39": 4.397393667664198e-08
+        },
+        "a_100000km": {
+          "p38_total_exposure_pc3": 0.008617,
+          "p39_gapclosed_total_exposure_pc3": 0.008486,
+          "ztf_exposure_ratio_p39_over_p38": 0.9827,
+          "ztf_continuously_tested_box_fraction": 0.8205,
+          "p38_n0_95_pc3": 347.644,
+          "p39_gapclosed_n0_95_pc3": 353.018,
+          "p0_at_n0_0p1_p39": 0.99915,
+          "ztf_per_star_exposure_p39": 2.3848422330820205e-06
+        },
+        "a_1000000km": {
+          "p38_total_exposure_pc3": 0.029278,
+          "p39_gapclosed_total_exposure_pc3": 0.033141,
+          "ztf_exposure_ratio_p39_over_p38": 1.1646,
+          "ztf_continuously_tested_box_fraction": 0.3298,
+          "p38_n0_95_pc3": 102.32,
+          "p39_gapclosed_n0_95_pc3": 90.393,
+          "p0_at_n0_0p1_p39": 0.99669,
+          "ztf_per_star_exposure_p39": 8.764695711511981e-06
+        }
+      }
+    }
+  },
+  "bulge_empirical_params": {
+    "bright_le16p5": {
+      "g_stratum": "bright_le16p5",
+      "eps_max": 0.9466417626912761,
+      "theta50_0_mas": 4.690332869400242,
+      "theta_u_quad": 0.25,
+      "p_theta": 2.6,
+      "t_short_d": 23.578050995281536,
+      "p_short": 3.0,
+      "alpha_long": 0.4821851631519013,
+      "p_long": 3.2,
+      "u50": 1.2271552305671052,
+      "p_u": 4.5,
+      "baseline_days": 813.4,
+      "u_max": 2.0
+    },
+    "mid_16p5_17p5": {
+      "g_stratum": "mid_16p5_17p5",
+      "eps_max": 0.41467965893391967,
+      "theta50_0_mas": 6.92533585528121,
+      "theta_u_quad": 0.25,
+      "p_theta": 2.6,
+      "t_short_d": 24.098094987539547,
+      "p_short": 3.0,
+      "alpha_long": 0.4910282360791041,
+      "p_long": 3.2,
+      "u50": 0.6858192585275641,
+      "p_u": 4.5,
+      "baseline_days": 813.4,
+      "u_max": 2.0
+    },
+    "faint_17p5_18p0": {
+      "g_stratum": "faint_17p5_18p0",
+      "eps_max": 0.5380317020269624,
+      "theta50_0_mas": 5.85231384580264,
+      "theta_u_quad": 0.25,
+      "p_theta": 2.6,
+      "t_short_d": 64.41749413369665,
+      "p_short": 3.0,
+      "alpha_long": 0.3039223973634728,
+      "p_long": 3.2,
+      "u50": 1.25,
+      "p_u": 4.5,
+      "baseline_days": 813.4,
+      "u_max": 2.0
+    }
+  },
+  "bulge_calibration_audit": [
+    {
+      "g_stratum": "bright_le16p5",
+      "dataset": "P39_v5_a1M",
+      "n": 12,
+      "observed_rate": 0.5,
+      "model_mean_rate": 0.3964,
+      "residual": -0.1036
+    },
+    {
+      "g_stratum": "bright_le16p5",
+      "dataset": "P39_v5_a100k",
+      "n": 12,
+      "observed_rate": 0.0,
+      "model_mean_rate": 0.0698,
+      "residual": 0.0698
+    },
+    {
+      "g_stratum": "bright_le16p5",
+      "dataset": "P22_fresh_benchmark_th4",
+      "n": 10,
+      "observed_rate": 0.3,
+      "model_mean_rate": 0.3473,
+      "residual": 0.0473
+    },
+    {
+      "g_stratum": "bright_le16p5",
+      "dataset": "P22_fresh_benchmark_th10",
+      "n": 10,
+      "observed_rate": 0.7,
+      "model_mean_rate": 0.7954,
+      "residual": 0.0954
+    },
+    {
+      "g_stratum": "bright_le16p5",
+      "dataset": "P22_fresh_signal_in_overlap",
+      "n": 20,
+      "observed_rate": 0.15,
+      "model_mean_rate": 0.1371,
+      "residual": -0.0129
+    },
+    {
+      "g_stratum": "mid_16p5_17p5",
+      "dataset": "P39_v5_a1M",
+      "n": 12,
+      "observed_rate": 0.0833,
+      "model_mean_rate": 0.0825,
+      "residual": -0.0008
+    },
+    {
+      "g_stratum": "mid_16p5_17p5",
+      "dataset": "P39_v5_a100k",
+      "n": 12,
+      "observed_rate": 0.0,
+      "model_mean_rate": 0.0048,
+      "residual": 0.0048
+    },
+    {
+      "g_stratum": "mid_16p5_17p5",
+      "dataset": "P22_fresh_benchmark_th4",
+      "n": 25,
+      "observed_rate": 0.08,
+      "model_mean_rate": 0.0698,
+      "residual": -0.0102
+    },
+    {
+      "g_stratum": "mid_16p5_17p5",
+      "dataset": "P22_fresh_benchmark_th10",
+      "n": 25,
+      "observed_rate": 0.24,
+      "model_mean_rate": 0.2713,
+      "residual": 0.0313
+    },
+    {
+      "g_stratum": "mid_16p5_17p5",
+      "dataset": "P22_fresh_signal_in_overlap",
+      "n": 50,
+      "observed_rate": 0.04,
+      "model_mean_rate": 0.0289,
+      "residual": -0.0111
+    },
+    {
+      "g_stratum": "faint_17p5_18p0",
+      "dataset": "P39_v5_a1M",
+      "n": 12,
+      "observed_rate": 0.0833,
+      "model_mean_rate": 0.1283,
+      "residual": 0.0449
+    },
+    {
+      "g_stratum": "faint_17p5_18p0",
+      "dataset": "P39_v5_a100k",
+      "n": 12,
+      "observed_rate": 0.0,
+      "model_mean_rate": 0.0006,
+      "residual": 0.0006
+    },
+    {
+      "g_stratum": "faint_17p5_18p0",
+      "dataset": "P22_fresh_benchmark_th4",
+      "n": 13,
+      "observed_rate": 0.0,
+      "model_mean_rate": 0.1081,
+      "residual": 0.1081
+    },
+    {
+      "g_stratum": "faint_17p5_18p0",
+      "dataset": "P22_fresh_benchmark_th10",
+      "n": 13,
+      "observed_rate": 0.4615,
+      "model_mean_rate": 0.3331,
+      "residual": -0.1284
+    },
+    {
+      "g_stratum": "faint_17p5_18p0",
+      "dataset": "P22_fresh_signal_in_overlap",
+      "n": 26,
+      "observed_rate": 0.0,
+      "model_mean_rate": 0.0186,
+      "residual": 0.0186
+    }
+  ],
+  "runtime_seconds": 7.9
+}

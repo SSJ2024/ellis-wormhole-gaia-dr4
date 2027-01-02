@@ -1,0 +1,215 @@
+{
+  "objective": "Phase 39 Objective 2 \u2014 Missing u0 in [0.35, 1.15] & realistic kinematics",
+  "n_stars": 16,
+  "n_trials_total": 224,
+  "n_errors": 0,
+  "ordinary_point_total": 112,
+  "ordinary_point_false_alarms": 0,
+  "arms": {
+    "a100k_u0_035_075": {
+      "group": "arm2a_u0_gap",
+      "pop_model": "p36_benchmark",
+      "throat_radius_km": 100000.0,
+      "u0_range": [
+        0.35,
+        0.75
+      ],
+      "ellis_n": 16,
+      "ellis_recovered": 15,
+      "ellis_rate": 0.9375,
+      "ellis_ci95": [
+        0.6977,
+        0.9984
+      ],
+      "ellis_recovered_t0_within_half_tE": 15,
+      "p38_model_mean_pred_rate": 0.9733,
+      "point_n": 16,
+      "point_false_alarms": 0,
+      "median_thetaE_mas": 3.308,
+      "median_tE_days": 114.55,
+      "median_v_perp_km_s": 50.0,
+      "ellis_reject_stages": {
+        "PASS_ALL_GATES": 15,
+        "failed_abs_chi2_cal": 1
+      }
+    },
+    "a100k_u0_075_115": {
+      "group": "arm2a_u0_gap",
+      "pop_model": "p36_benchmark",
+      "throat_radius_km": 100000.0,
+      "u0_range": [
+        0.75,
+        1.15
+      ],
+      "ellis_n": 16,
+      "ellis_recovered": 13,
+      "ellis_rate": 0.8125,
+      "ellis_ci95": [
+        0.5435,
+        0.9595
+      ],
+      "ellis_recovered_t0_within_half_tE": 13,
+      "p38_model_mean_pred_rate": 0.9386,
+      "point_n": 16,
+      "point_false_alarms": 0,
+      "median_thetaE_mas": 3.308,
+      "median_tE_days": 114.55,
+      "median_v_perp_km_s": 50.0,
+      "ellis_reject_stages": {
+        "PASS_ALL_GATES": 13,
+        "failed_joint_epoch_evidence": 1,
+        "failed_cv_null": 1,
+        "failed_cv_point": 1
+      }
+    },
+    "a1M_u0_035_075": {
+      "group": "arm2a_u0_gap",
+      "pop_model": "p36_benchmark",
+      "throat_radius_km": 1000000.0,
+      "u0_range": [
+        0.35,
+        0.75
+      ],
+      "ellis_n": 16,
+      "ellis_recovered": 14,
+      "ellis_rate": 0.875,
+      "ellis_ci95": [
+        0.6165,
+        0.9845
+      ],
+      "ellis_recovered_t0_within_half_tE": 14,
+      "p38_model_mean_pred_rate": 0.6902,
+      "point_n": 16,
+      "point_false_alarms": 0,
+      "median_thetaE_mas": 15.354,
+      "median_tE_days": 531.68,
+      "median_v_perp_km_s": 50.0,
+      "ellis_reject_stages": {
+        "PASS_ALL_GATES": 14,
+        "failed_point_trend_equal": 1,
+        "failed_cv_point_trend": 1
+      }
+    },
+    "a1M_u0_075_115": {
+      "group": "arm2a_u0_gap",
+      "pop_model": "p36_benchmark",
+      "throat_radius_km": 1000000.0,
+      "u0_range": [
+        0.75,
+        1.15
+      ],
+      "ellis_n": 16,
+      "ellis_recovered": 10,
+      "ellis_rate": 0.625,
+      "ellis_ci95": [
+        0.3543,
+        0.848
+      ],
+      "ellis_recovered_t0_within_half_tE": 10,
+      "p38_model_mean_pred_rate": 0.2527,
+      "point_n": 16,
+      "point_false_alarms": 0,
+      "median_thetaE_mas": 15.354,
+      "median_tE_days": 531.68,
+      "median_v_perp_km_s": 50.0,
+      "ellis_reject_stages": {
+        "PASS_ALL_GATES": 10,
+        "failed_point_trend_equal": 3,
+        "failed_joint_point": 1,
+        "failed_channel_noncontradiction": 1,
+        "failed_ground_single_night": 1
+      }
+    },
+    "pop_halo_a1M": {
+      "group": "arm2b_realistic_pop",
+      "pop_model": "halo_isothermal",
+      "throat_radius_km": 1000000.0,
+      "u0_range": [
+        0.1,
+        1.85
+      ],
+      "ellis_n": 16,
+      "ellis_recovered": 14,
+      "ellis_rate": 0.875,
+      "ellis_ci95": [
+        0.6165,
+        0.9845
+      ],
+      "ellis_recovered_t0_within_half_tE": 14,
+      "p38_model_mean_pred_rate": 0.8343,
+      "point_n": 16,
+      "point_false_alarms": 0,
+      "median_thetaE_mas": 22.176,
+      "median_tE_days": 63.02,
+      "median_v_perp_km_s": 371.1,
+      "ellis_reject_stages": {
+        "PASS_ALL_GATES": 14,
+        "failed_abs_chi2_cal": 2
+      }
+    },
+    "pop_halo_a100k": {
+      "group": "arm2b_realistic_pop",
+      "pop_model": "halo_isothermal",
+      "throat_radius_km": 100000.0,
+      "u0_range": [
+        0.1,
+        1.85
+      ],
+      "ellis_n": 16,
+      "ellis_recovered": 7,
+      "ellis_rate": 0.4375,
+      "ellis_ci95": [
+        0.1975,
+        0.7012
+      ],
+      "ellis_recovered_t0_within_half_tE": 7,
+      "p38_model_mean_pred_rate": 0.2438,
+      "point_n": 16,
+      "point_false_alarms": 0,
+      "median_thetaE_mas": 5.194,
+      "median_tE_days": 21.1,
+      "median_v_perp_km_s": 254.2,
+      "ellis_reject_stages": {
+        "PASS_ALL_GATES": 7,
+        "failed_cv_null": 3,
+        "failed_joint_point": 2,
+        "failed_joint_epoch_evidence": 2,
+        "failed_lovo": 1,
+        "failed_competitor_smooth_bump_dip_tied": 1
+      }
+    },
+    "pop_disk_a100k": {
+      "group": "arm2b_realistic_pop",
+      "pop_model": "galactic_disk",
+      "throat_radius_km": 100000.0,
+      "u0_range": [
+        0.1,
+        1.85
+      ],
+      "ellis_n": 16,
+      "ellis_recovered": 8,
+      "ellis_rate": 0.5,
+      "ellis_ci95": [
+        0.2465,
+        0.7535
+      ],
+      "ellis_recovered_t0_within_half_tE": 8,
+      "p38_model_mean_pred_rate": 0.7118,
+      "point_n": 16,
+      "point_false_alarms": 0,
+      "median_thetaE_mas": 3.357,
+      "median_tE_days": 74.74,
+      "median_v_perp_km_s": 62.7,
+      "ellis_reject_stages": {
+        "PASS_ALL_GATES": 8,
+        "failed_point_trend_equal": 2,
+        "failed_cv_null": 2,
+        "failed_cv_point": 1,
+        "failed_joint_epoch_evidence": 1,
+        "failed_cv_point_trend": 1,
+        "failed_channel_noncontradiction": 1
+      }
+    }
+  },
+  "runtime_seconds": 429.25
+}
