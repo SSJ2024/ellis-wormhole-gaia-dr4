@@ -1,0 +1,13 @@
+{
+  "request_id": "p37_archived_timecoverage_v1",
+  "execute_phase37": true,
+  "user_authorized": true,
+  "source_head_sha": "2d70c63ae0eb4b005b7020947db6a420929e9130",
+  "expected_cohort_key_sha256": "9fd17f9e01df43ccd318d1d43abf7fa71fb9b05c88d7bd193cb1b547c40d5265",
+  "expected_sources": 40,
+  "expected_trials": 840,
+  "expected_jobs": 1281,
+  "score_workers": 4,
+  "source_archive": "archives/v0.30.0/ Phase 30 raw Stage B receipts",
+  "execution_mode": "one pull_request-opened event"
+}
