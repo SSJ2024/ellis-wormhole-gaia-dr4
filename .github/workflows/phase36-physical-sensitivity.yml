@@ -1,0 +1,269 @@
+name: Phase 36 archived physical sensitivity
+on:
+  pull_request:
+    types: [opened]
+    branches: [phase35-part-b-northern-completion]
+    paths:
+      - '03_validation/phase36/RUN_REQUEST.json'
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: phase36-physical-sensitivity-v1
+  cancel-in-progress: false
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.request.outputs.should_run }}
+      request_id: ${{ steps.request.outputs.request_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Validate one-shot authorization and stacked PR base
+        id: request
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          request_path = pathlib.Path('03_validation/phase36/RUN_REQUEST.json')
+          processed_path = pathlib.Path('03_validation/phase36/PROCESSED_REQUESTS.txt')
+          request = json.loads(request_path.read_text())
+          processed = set(processed_path.read_text().split()) if processed_path.is_file() else set()
+          if os.environ['HEAD_REF'] != 'phase36-physical-sensitivity':
+              raise RuntimeError('Refusing unexpected Phase 36 head branch')
+          if os.environ['BASE_REF'] != 'phase35-part-b-northern-completion':
+              raise RuntimeError('Refusing unexpected Phase 36 base branch')
+          expected = {
+              'execute_phase36': True,
+              'user_authorized': True,
+              'source_run_id': 53136371237,
+              'source_head_sha': '3a1043b554e58e5fb734576503e3f73761132ea1',
+              'expected_cohort_key_sha256': '8611c87d933d67bb4de211cb53f349697f260b38c8d3c9b90cd5d3fc8f2ca056',
+              'expected_trials': 280,
+              'expected_jobs': 6062,
+              'score_workers_per_shard': 4,
+              'max_parallel_shards': 10,
+          }
+          for key, value in expected.items():
+              if request.get(key) != value:
+                  raise RuntimeError(f'Refusing changed preregistered request field: {key}')
+          rid = str(request.get('request_id', '')).strip()
+          if not rid or rid in processed:
+              raise RuntimeError('Refusing empty or previously processed request ID')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write(f'should_run=true\nrequest_id={rid}\n')
+          print('Accepted one-shot authorized request:', rid)
+          PY
+
+  prepare:
+    needs: gate
+    if: needs.gate.outputs.should_run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: 02_code/requirements.txt
+      - name: Install pinned dependencies
+        run: pip install -r 02_code/requirements.txt
+      - name: Download only the seven verified Phase 35B archives
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/p36_archives
+          for name in \
+            phase35b-batch_000-53136371237 \
+            phase35b-batch_001-53136371237 \
+            phase35b-batch_002-53136371237 \
+            phase35b-batch_003-53136371237 \
+            phase35b-batch_004-53136371237 \
+            phase35b-batch_005-53136371237 \
+            phase35b-final-results-53136371237; do
+            mkdir -p "/tmp/p36_archives/$name"
+            gh run download 53136371237 --repo "$GITHUB_REPOSITORY" --name "$name" --dir "/tmp/p36_archives/$name"
+          done
+      - name: Verify archived locks, freeze cohort, inject paired signals, and lock blind input and truth separately
+        run: |
+          set -euo pipefail
+          python -u 02_code/phase36_prepare.py --archive-root /tmp/p36_archives --out /tmp/p36_prepared
+          (cd /tmp/p36_prepared/blind_inputs && sha256sum -c BLIND_INPUT_LOCK.sha256)
+          (cd /tmp/p36_prepared/truth_hidden && sha256sum -c TRUTH_LOCK.sha256)
+          test "$(python -c 'import json;print(json.load(open("/tmp/p36_prepared/preparation_audit/selection_audit.json"))["cohort_key_sha256"])')" = '8611c87d933d67bb4de211cb53f349697f260b38c8d3c9b90cd5d3fc8f2ca056'
+      - name: Upload locked blind inputs only
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase36-blind-inputs-${{ github.run_id }}
+          path: /tmp/p36_prepared/blind_inputs
+          retention-days: 90
+          compression-level: 6
+      - name: Upload hidden truth separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase36-hidden-truth-${{ github.run_id }}
+          path: /tmp/p36_prepared/truth_hidden
+          retention-days: 90
+          compression-level: 6
+      - name: Upload preparation and source-archive audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase36-preparation-audit-${{ github.run_id }}
+          path: /tmp/p36_prepared/preparation_audit
+          retention-days: 90
+          compression-level: 6
+
+  score:
+    needs: [gate, prepare]
+    if: needs.gate.outputs.should_run == 'true' && needs.prepare.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 125
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {shard: s01, fields: 'G041p14,G043p14'}
+          - {shard: s02, fields: 'G045p14,G047p14'}
+          - {shard: s03, fields: 'G049p14,G051p14'}
+          - {shard: s04, fields: 'G053p14,G055p14'}
+          - {shard: s05, fields: 'G057p14,G059p14'}
+          - {shard: s06, fields: 'G061p14,G063p14'}
+          - {shard: s07, fields: 'G065p14,G067p14'}
+          - {shard: s08, fields: 'G069p14,G071p14'}
+          - {shard: s09, fields: 'G073p14,G075p14'}
+          - {shard: s10, fields: 'G077p14,G079p14'}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: 02_code/requirements.txt
+      - name: Install pinned dependencies
+        run: pip install -r 02_code/requirements.txt
+      - name: Download blind inputs only
+        uses: actions/download-artifact@v4
+        with:
+          name: phase36-blind-inputs-${{ github.run_id }}
+          path: /tmp/p36_blind
+      - name: Score immutable two-field shard with frozen Detector v5
+        run: |
+          set -euo pipefail
+          python -u 02_code/phase36_score.py \
+            --blind-dir /tmp/p36_blind \
+            --out "/tmp/p36_scores_${{ matrix.shard }}" \
+            --fields '${{ matrix.fields }}' \
+            --workers 4
+      - name: Upload completed job checkpoints for this shard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase36-scores-${{ matrix.shard }}-${{ github.run_id }}
+          path: /tmp/p36_scores_${{ matrix.shard }}
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 6
+
+  reduce:
+    needs: [gate, prepare, score]
+    if: always() && needs.gate.outputs.should_run == 'true' && needs.prepare.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: 02_code/requirements.txt
+      - name: Install pinned dependencies
+        run: pip install -r 02_code/requirements.txt
+      - name: Download blind inputs and all available shard checkpoints
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: phase36-scores-*-${{ github.run_id }}
+          path: /tmp/p36_score_shards
+          merge-multiple: false
+      - name: Download blind inputs for expected job keys
+        uses: actions/download-artifact@v4
+        with:
+          name: phase36-blind-inputs-${{ github.run_id }}
+          path: /tmp/p36_blind
+      - name: Lock blind scores before downloading any hidden truth
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/p36_score_shards
+          python -u 02_code/phase36_analyze.py lock \
+            --blind-dir /tmp/p36_blind \
+            --score-root /tmp/p36_score_shards \
+            --out /tmp/p36_results
+          (cd /tmp/p36_results && sha256sum -c SCORES_LOCK.sha256)
+      - name: Download hidden truth after score lock
+        uses: actions/download-artifact@v4
+        with:
+          name: phase36-hidden-truth-${{ github.run_id }}
+          path: /tmp/p36_truth
+      - name: Download preparation audit after score lock
+        uses: actions/download-artifact@v4
+        with:
+          name: phase36-preparation-audit-${{ github.run_id }}
+          path: /tmp/p36_audit
+      - name: Analyze recoveries, matched controls, dependence and interpretation gates
+        run: |
+          set -euo pipefail
+          truth_dir="/tmp/p36_truth"
+          audit_dir="/tmp/p36_audit"
+          python -u 02_code/phase36_analyze.py analyze \
+            --result-dir /tmp/p36_results \
+            --truth-dir "$truth_dir" \
+            --blind-dir /tmp/p36_blind \
+            --preparation-audit "$audit_dir"
+          cp /tmp/p36_blind/BLIND_INPUT_LOCK.sha256 /tmp/p36_results/
+          cp /tmp/p36_blind/blind_manifest.json /tmp/p36_results/
+          cp /tmp/p36_blind/software_manifest.json /tmp/p36_results/
+          cp "$truth_dir"/{TRUTH_LOCK.sha256,truth_hidden.csv,injection_stats.csv,truth_manifest.json} /tmp/p36_results/
+          mkdir -p /tmp/p36_results/preparation_audit
+          cp "$audit_dir"/* /tmp/p36_results/preparation_audit/
+          python - <<'PY'
+          import hashlib, pathlib
+          root = pathlib.Path('/tmp/p36_results')
+          lock = root / 'OUTPUT_MANIFEST.sha256'
+          lines = []
+          for path in sorted(root.rglob('*')):
+              if path.is_file() and path != lock:
+                  digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                  lines.append(f'{digest}  {path.relative_to(root).as_posix()}\n')
+          lock.write_text(''.join(lines))
+          PY
+          (cd /tmp/p36_results && sha256sum -c OUTPUT_MANIFEST.sha256)
+      - name: Upload checksummed final result bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase36-final-results-${{ github.run_id }}
+          path: /tmp/p36_results
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 6
