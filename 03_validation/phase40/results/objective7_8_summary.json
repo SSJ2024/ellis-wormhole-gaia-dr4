@@ -1,0 +1,649 @@
+{
+  "n_bootstrap": 2000,
+  "seed": 20270102,
+  "eff_5yr_note": "unscaled_actual_eff_applied_to_5yr_linear_overlap",
+  "benchmark_northern_full_5p5yr": {
+    "usable_stars": 41036.0,
+    "enrolled_stars": 46632.0
+  },
+  "astra_conditional_breakeven_thresholds": {
+    "at_2p11yr_overlap": 0.612,
+    "at_5p0yr_overlap": 0.247
+  },
+  "measured_usable_yield_primary": 0.37,
+  "measured_usable_yield_no_ruwe": 0.53,
+  "measured_median_overlap_yr_primary": 3.638,
+  "verdict": "NO_GO_BULGE_UNDERPERFORMS_NORTHERN",
+  "scenarios": {
+    "halo_1M_primary_actual_ov_fproxy": {
+      "use_col": "usable_giant_primary",
+      "overlap_mode": "actual_DR4_KMT",
+      "n_usable": 37,
+      "n_enrolled": 100,
+      "usable_yield_point": 0.37,
+      "usable_yield_boot": {
+        "p025": 0.23,
+        "p16": 0.29,
+        "p50": 0.37,
+        "p84": 0.45,
+        "p975": 0.52
+      },
+      "mean_eff_point": 0.1081,
+      "mean_eff_boot": {
+        "p025": 0.0,
+        "p16": 0.02564,
+        "p50": 0.09615,
+        "p84": 0.18376,
+        "p975": 0.30304
+      },
+      "exp_per_usable_pc3_point": 0.000488,
+      "exp_per_usable_pc3_boot": {
+        "p025": 0.0,
+        "p16": 0.00014,
+        "p50": 0.00043,
+        "p84": 0.0008,
+        "p975": 0.00123
+      },
+      "exp_per_enrolled_pc3_point": 0.00018,
+      "exp_per_enrolled_pc3_boot": {
+        "p025": 0.0,
+        "p16": 5e-05,
+        "p50": 0.00016,
+        "p84": 0.00032,
+        "p975": 0.00049
+      },
+      "usable_req_n0_0p1_point": 61441.0,
+      "usable_req_n0_0p1_boot": {
+        "p025": 23960.09415,
+        "p16": 36500.90508,
+        "p50": 63128.28012,
+        "p84": 137544.4088,
+        "p975": 359859.03713
+      },
+      "enrolled_req_n0_0p1_point": 166057.0,
+      "enrolled_req_n0_0p1_boot": {
+        "p025": 60832.62629,
+        "p16": 91999.31537,
+        "p50": 170879.53493,
+        "p84": 404382.07328,
+        "p975": 1193781.56438
+      },
+      "n0_95_at_10k_enrolled_boot": {
+        "p025": 0.60833,
+        "p16": 0.91999,
+        "p50": 1.7088,
+        "p84": 4.04382,
+        "p975": 11.93782
+      },
+      "n0_95_at_100k_enrolled_boot": {
+        "p025": 0.06083,
+        "p16": 0.092,
+        "p50": 0.17088,
+        "p84": 0.40438,
+        "p975": 1.19378
+      },
+      "empirical_breakeven_yield_vs_north": 1.3176,
+      "prob_beats_north_enrolled": 0.003
+    },
+    "halo_1M_noruwe_actual_ov_fproxy": {
+      "use_col": "usable_giant_no_ruwe",
+      "overlap_mode": "actual_DR4_KMT",
+      "n_usable": 53,
+      "n_enrolled": 100,
+      "usable_yield_point": 0.53,
+      "usable_yield_boot": {
+        "p025": 0.38,
+        "p16": 0.45,
+        "p50": 0.53,
+        "p84": 0.6,
+        "p975": 0.67
+      },
+      "mean_eff_point": 0.0849,
+      "mean_eff_boot": {
+        "p025": 0.0,
+        "p16": 0.02941,
+        "p50": 0.07547,
+        "p84": 0.13725,
+        "p975": 0.19493
+      },
+      "exp_per_usable_pc3_point": 0.000359,
+      "exp_per_usable_pc3_boot": {
+        "p025": 0.0,
+        "p16": 0.00012,
+        "p50": 0.00033,
+        "p84": 0.00057,
+        "p975": 0.00081
+      },
+      "exp_per_enrolled_pc3_point": 0.00019,
+      "exp_per_enrolled_pc3_boot": {
+        "p025": 0.0,
+        "p16": 6e-05,
+        "p50": 0.00018,
+        "p84": 0.00032,
+        "p975": 0.00047
+      },
+      "usable_req_n0_0p1_point": 83532.0,
+      "usable_req_n0_0p1_boot": {
+        "p025": 36714.88098,
+        "p16": 52448.39996,
+        "p50": 88086.39684,
+        "p84": 218800.5782,
+        "p975": 915637.71976
+      },
+      "enrolled_req_n0_0p1_point": 157607.0,
+      "enrolled_req_n0_0p1_boot": {
+        "p025": 63403.32056,
+        "p16": 93788.57737,
+        "p50": 166331.25527,
+        "p84": 435425.34412,
+        "p975": 2129390.04595
+      },
+      "n0_95_at_10k_enrolled_boot": {
+        "p025": 0.63403,
+        "p16": 0.93789,
+        "p50": 1.66331,
+        "p84": 4.35425,
+        "p975": 21.2939
+      },
+      "n0_95_at_100k_enrolled_boot": {
+        "p025": 0.0634,
+        "p16": 0.09379,
+        "p50": 0.16633,
+        "p84": 0.43543,
+        "p975": 2.12939
+      },
+      "empirical_breakeven_yield_vs_north": 1.7913,
+      "prob_beats_north_enrolled": 0.0015
+    },
+    "halo_1M_primary_actual_ov_unblended": {
+      "use_col": "usable_giant_primary",
+      "overlap_mode": "actual_DR4_KMT",
+      "n_usable": 37,
+      "n_enrolled": 100,
+      "usable_yield_point": 0.37,
+      "usable_yield_boot": {
+        "p025": 0.22975,
+        "p16": 0.29,
+        "p50": 0.37,
+        "p84": 0.45,
+        "p975": 0.53
+      },
+      "mean_eff_point": 0.0811,
+      "mean_eff_boot": {
+        "p025": 0.0,
+        "p16": 0.0,
+        "p50": 0.07143,
+        "p84": 0.14634,
+        "p975": 0.21877
+      },
+      "exp_per_usable_pc3_point": 0.000617,
+      "exp_per_usable_pc3_boot": {
+        "p025": 0.0,
+        "p16": 0.0,
+        "p50": 0.0005,
+        "p84": 0.00106,
+        "p975": 0.00177
+      },
+      "exp_per_enrolled_pc3_point": 0.000228,
+      "exp_per_enrolled_pc3_boot": {
+        "p025": 0.0,
+        "p16": 0.0,
+        "p50": 0.00017,
+        "p84": 0.00045,
+        "p975": 0.00077
+      },
+      "usable_req_n0_0p1_point": 48590.0,
+      "usable_req_n0_0p1_boot": {
+        "p025": 16443.22742,
+        "p16": 26255.31998,
+        "p50": 50523.78483,
+        "p84": 112183.08909,
+        "p975": 389249.27174
+      },
+      "enrolled_req_n0_0p1_point": 131325.0,
+      "enrolled_req_n0_0p1_boot": {
+        "p025": 38864.28495,
+        "p16": 64827.95057,
+        "p50": 134794.02443,
+        "p84": 303489.75535,
+        "p975": 1216403.97419
+      },
+      "n0_95_at_10k_enrolled_boot": {
+        "p025": 0.38864,
+        "p16": 0.64828,
+        "p50": 1.34794,
+        "p84": 3.0349,
+        "p975": 12.16404
+      },
+      "n0_95_at_100k_enrolled_boot": {
+        "p025": 0.03886,
+        "p16": 0.06483,
+        "p50": 0.13479,
+        "p84": 0.30349,
+        "p975": 1.2164
+      },
+      "empirical_breakeven_yield_vs_north": 1.042,
+      "prob_beats_north_enrolled": 0.0455
+    },
+    "halo_1M_primary_5yr_extrap_fproxy": {
+      "use_col": "usable_giant_primary",
+      "overlap_mode": "extrap_5p0yr",
+      "n_usable": 37,
+      "n_enrolled": 100,
+      "usable_yield_point": 0.37,
+      "usable_yield_boot": {
+        "p025": 0.22,
+        "p16": 0.29,
+        "p50": 0.37,
+        "p84": 0.45,
+        "p975": 0.53
+      },
+      "mean_eff_point": 0.1081,
+      "mean_eff_boot": {
+        "p025": 0.0,
+        "p16": 0.025,
+        "p50": 0.09471,
+        "p84": 0.18421,
+        "p975": 0.28417
+      },
+      "exp_per_usable_pc3_point": 0.000671,
+      "exp_per_usable_pc3_boot": {
+        "p025": 0.0,
+        "p16": 0.00018,
+        "p50": 0.00061,
+        "p84": 0.00112,
+        "p975": 0.00163
+      },
+      "exp_per_enrolled_pc3_point": 0.000248,
+      "exp_per_enrolled_pc3_boot": {
+        "p025": 0.0,
+        "p16": 7e-05,
+        "p50": 0.00023,
+        "p84": 0.00042,
+        "p975": 0.00063
+      },
+      "usable_req_n0_0p1_point": 44678.0,
+      "usable_req_n0_0p1_boot": {
+        "p025": 18223.00881,
+        "p16": 26133.81057,
+        "p50": 45674.21836,
+        "p84": 100599.30996,
+        "p975": 277006.58607
+      },
+      "enrolled_req_n0_0p1_point": 120751.0,
+      "enrolled_req_n0_0p1_boot": {
+        "p025": 46469.78753,
+        "p16": 68254.93555,
+        "p50": 122865.58661,
+        "p84": 293985.76727,
+        "p975": 868356.70993
+      },
+      "n0_95_at_10k_enrolled_boot": {
+        "p025": 0.4647,
+        "p16": 0.68255,
+        "p50": 1.22866,
+        "p84": 2.93986,
+        "p975": 8.68357
+      },
+      "n0_95_at_100k_enrolled_boot": {
+        "p025": 0.04647,
+        "p16": 0.06825,
+        "p50": 0.12287,
+        "p84": 0.29399,
+        "p975": 0.86836
+      },
+      "empirical_breakeven_yield_vs_north": 0.9581,
+      "prob_beats_north_enrolled": 0.0235
+    },
+    "halo_1M_primary_fixed75_actual_ov": {
+      "use_col": "usable_giant_primary",
+      "overlap_mode": "actual_DR4_KMT_fixed75",
+      "n_usable": 37,
+      "n_enrolled": 100,
+      "usable_yield_point": 0.37,
+      "usable_yield_boot": {
+        "p025": 0.22975,
+        "p16": 0.29,
+        "p50": 0.37,
+        "p84": 0.45,
+        "p975": 0.53
+      },
+      "mean_eff_point": 0.1081,
+      "mean_eff_boot": {
+        "p025": 0.0,
+        "p16": 0.025,
+        "p50": 0.09722,
+        "p84": 0.18056,
+        "p975": 0.28049
+      },
+      "exp_per_usable_pc3_point": 0.000573,
+      "exp_per_usable_pc3_boot": {
+        "p025": 0.0,
+        "p16": 0.00013,
+        "p50": 0.00051,
+        "p84": 0.00095,
+        "p975": 0.00152
+      },
+      "exp_per_enrolled_pc3_point": 0.000212,
+      "exp_per_enrolled_pc3_boot": {
+        "p025": 0.0,
+        "p16": 5e-05,
+        "p50": 0.00019,
+        "p84": 0.00036,
+        "p975": 0.00057
+      },
+      "usable_req_n0_0p1_point": 52274.0,
+      "usable_req_n0_0p1_boot": {
+        "p025": 19525.84979,
+        "p16": 30565.04816,
+        "p50": 53926.09702,
+        "p84": 148144.78227,
+        "p975": 425426.36657
+      },
+      "enrolled_req_n0_0p1_point": 141281.0,
+      "enrolled_req_n0_0p1_boot": {
+        "p025": 50921.6192,
+        "p16": 79853.52732,
+        "p50": 147092.44793,
+        "p84": 395794.71005,
+        "p975": 1215503.90449
+      },
+      "n0_95_at_10k_enrolled_boot": {
+        "p025": 0.50922,
+        "p16": 0.79854,
+        "p50": 1.47092,
+        "p84": 3.95795,
+        "p975": 12.15504
+      },
+      "n0_95_at_100k_enrolled_boot": {
+        "p025": 0.05092,
+        "p16": 0.07985,
+        "p50": 0.14709,
+        "p84": 0.39579,
+        "p975": 1.2155
+      },
+      "empirical_breakeven_yield_vs_north": 1.121,
+      "prob_beats_north_enrolled": 0.0105
+    },
+    "halo_1M_primary_L135_actual_ov": {
+      "use_col": "usable_giant_primary",
+      "overlap_mode": "actual_DR4_KMT_L135",
+      "n_usable": 37,
+      "n_enrolled": 100,
+      "usable_yield_point": 0.37,
+      "usable_yield_boot": {
+        "p025": 0.22,
+        "p16": 0.3,
+        "p50": 0.37,
+        "p84": 0.45,
+        "p975": 0.54
+      },
+      "mean_eff_point": 0.1081,
+      "mean_eff_boot": {
+        "p025": 0.0,
+        "p16": 0.02632,
+        "p50": 0.097,
+        "p84": 0.18571,
+        "p975": 0.28186
+      },
+      "exp_per_usable_pc3_point": 0.000374,
+      "exp_per_usable_pc3_boot": {
+        "p025": 0.0,
+        "p16": 0.0001,
+        "p50": 0.00034,
+        "p84": 0.00063,
+        "p975": 0.00092
+      },
+      "exp_per_enrolled_pc3_point": 0.000138,
+      "exp_per_enrolled_pc3_boot": {
+        "p025": 0.0,
+        "p16": 4e-05,
+        "p50": 0.00013,
+        "p84": 0.00024,
+        "p975": 0.00036
+      },
+      "usable_req_n0_0p1_point": 80174.0,
+      "usable_req_n0_0p1_boot": {
+        "p025": 31508.68312,
+        "p16": 45805.95321,
+        "p50": 80578.83184,
+        "p84": 176729.64567,
+        "p975": 515180.00891
+      },
+      "enrolled_req_n0_0p1_point": 216686.0,
+      "enrolled_req_n0_0p1_boot": {
+        "p025": 80329.11468,
+        "p16": 119077.16614,
+        "p50": 212862.3017,
+        "p84": 503318.46855,
+        "p975": 1505935.315
+      },
+      "n0_95_at_10k_enrolled_boot": {
+        "p025": 0.80329,
+        "p16": 1.19077,
+        "p50": 2.12862,
+        "p84": 5.03318,
+        "p975": 15.05935
+      },
+      "n0_95_at_100k_enrolled_boot": {
+        "p025": 0.08033,
+        "p16": 0.11908,
+        "p50": 0.21286,
+        "p84": 0.50332,
+        "p975": 1.50594
+      },
+      "empirical_breakeven_yield_vs_north": 1.7193,
+      "prob_beats_north_enrolled": 0.0
+    },
+    "halo_1M_primary_L400_actual_ov": {
+      "use_col": "usable_giant_primary",
+      "overlap_mode": "actual_DR4_KMT_L400",
+      "n_usable": 37,
+      "n_enrolled": 100,
+      "usable_yield_point": 0.37,
+      "usable_yield_boot": {
+        "p025": 0.22975,
+        "p16": 0.3,
+        "p50": 0.37,
+        "p84": 0.45,
+        "p975": 0.53
+      },
+      "mean_eff_point": 0.1081,
+      "mean_eff_boot": {
+        "p025": 0.0,
+        "p16": 0.02439,
+        "p50": 0.09471,
+        "p84": 0.18182,
+        "p975": 0.29167
+      },
+      "exp_per_usable_pc3_point": 0.000565,
+      "exp_per_usable_pc3_boot": {
+        "p025": 0.0,
+        "p16": 0.00017,
+        "p50": 0.00052,
+        "p84": 0.00091,
+        "p975": 0.00139
+      },
+      "exp_per_enrolled_pc3_point": 0.000209,
+      "exp_per_enrolled_pc3_boot": {
+        "p025": 0.0,
+        "p16": 6e-05,
+        "p50": 0.00019,
+        "p84": 0.00035,
+        "p975": 0.00054
+      },
+      "usable_req_n0_0p1_point": 53022.0,
+      "usable_req_n0_0p1_boot": {
+        "p025": 21184.2717,
+        "p16": 31887.63922,
+        "p50": 53138.79658,
+        "p84": 112468.53242,
+        "p975": 286546.49519
+      },
+      "enrolled_req_n0_0p1_point": 143302.0,
+      "enrolled_req_n0_0p1_boot": {
+        "p025": 54421.69081,
+        "p16": 82291.00672,
+        "p50": 144065.7962,
+        "p84": 327219.06535,
+        "p975": 843513.99318
+      },
+      "n0_95_at_10k_enrolled_boot": {
+        "p025": 0.54422,
+        "p16": 0.82291,
+        "p50": 1.44066,
+        "p84": 3.27219,
+        "p975": 8.43514
+      },
+      "n0_95_at_100k_enrolled_boot": {
+        "p025": 0.05442,
+        "p16": 0.08229,
+        "p50": 0.14407,
+        "p84": 0.32722,
+        "p975": 0.84351
+      },
+      "empirical_breakeven_yield_vs_north": 1.137,
+      "prob_beats_north_enrolled": 0.0075
+    },
+    "halo_100k_primary_actual_ov": {
+      "use_col": "usable_giant_primary",
+      "overlap_mode": "actual_DR4_KMT",
+      "n_usable": 37,
+      "n_enrolled": 100,
+      "usable_yield_point": 0.37,
+      "usable_yield_boot": {
+        "p025": 0.23,
+        "p16": 0.29,
+        "p50": 0.37,
+        "p84": 0.45,
+        "p975": 0.52025
+      },
+      "mean_eff_point": 0.0,
+      "mean_eff_boot": {
+        "p025": 0.0,
+        "p16": 0.0,
+        "p50": 0.0,
+        "p84": 0.0,
+        "p975": 0.0
+      },
+      "exp_per_usable_pc3_point": 0.0,
+      "exp_per_usable_pc3_boot": {
+        "p025": 0.0,
+        "p16": 0.0,
+        "p50": 0.0,
+        "p84": 0.0,
+        "p975": 0.0
+      },
+      "exp_per_enrolled_pc3_point": 0.0,
+      "exp_per_enrolled_pc3_boot": {
+        "p025": 0.0,
+        "p16": 0.0,
+        "p50": 0.0,
+        "p84": 0.0,
+        "p975": 0.0
+      },
+      "usable_req_n0_0p1_point": null,
+      "usable_req_n0_0p1_boot": {
+        "p025": null,
+        "p16": null,
+        "p50": null,
+        "p84": null,
+        "p975": null
+      },
+      "enrolled_req_n0_0p1_point": null,
+      "enrolled_req_n0_0p1_boot": {
+        "p025": null,
+        "p16": null,
+        "p50": null,
+        "p84": null,
+        "p975": null
+      },
+      "n0_95_at_10k_enrolled_boot": {
+        "p025": null,
+        "p16": null,
+        "p50": null,
+        "p84": null,
+        "p975": null
+      },
+      "n0_95_at_100k_enrolled_boot": {
+        "p025": null,
+        "p16": null,
+        "p50": null,
+        "p84": null,
+        "p975": null
+      },
+      "empirical_breakeven_yield_vs_north": null,
+      "prob_beats_north_enrolled": 0.0
+    },
+    "disk_1M_primary_actual_ov": {
+      "use_col": "usable_giant_primary",
+      "overlap_mode": "actual_DR4_KMT",
+      "n_usable": 37,
+      "n_enrolled": 100,
+      "usable_yield_point": 0.37,
+      "usable_yield_boot": {
+        "p025": 0.23,
+        "p16": 0.3,
+        "p50": 0.37,
+        "p84": 0.45,
+        "p975": 0.53
+      },
+      "mean_eff_point": 0.0,
+      "mean_eff_boot": {
+        "p025": 0.0,
+        "p16": 0.0,
+        "p50": 0.0,
+        "p84": 0.0,
+        "p975": 0.0
+      },
+      "exp_per_usable_pc3_point": 0.0,
+      "exp_per_usable_pc3_boot": {
+        "p025": 0.0,
+        "p16": 0.0,
+        "p50": 0.0,
+        "p84": 0.0,
+        "p975": 0.0
+      },
+      "exp_per_enrolled_pc3_point": 0.0,
+      "exp_per_enrolled_pc3_boot": {
+        "p025": 0.0,
+        "p16": 0.0,
+        "p50": 0.0,
+        "p84": 0.0,
+        "p975": 0.0
+      },
+      "usable_req_n0_0p1_point": null,
+      "usable_req_n0_0p1_boot": {
+        "p025": null,
+        "p16": null,
+        "p50": null,
+        "p84": null,
+        "p975": null
+      },
+      "enrolled_req_n0_0p1_point": null,
+      "enrolled_req_n0_0p1_boot": {
+        "p025": null,
+        "p16": null,
+        "p50": null,
+        "p84": null,
+        "p975": null
+      },
+      "n0_95_at_10k_enrolled_boot": {
+        "p025": null,
+        "p16": null,
+        "p50": null,
+        "p84": null,
+        "p975": null
+      },
+      "n0_95_at_100k_enrolled_boot": {
+        "p025": null,
+        "p16": null,
+        "p50": null,
+        "p84": null,
+        "p975": null
+      },
+      "empirical_breakeven_yield_vs_north": null,
+      "prob_beats_north_enrolled": 0.0
+    }
+  }
+}

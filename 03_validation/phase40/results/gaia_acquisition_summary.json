@@ -1,0 +1,14 @@
+{
+  "EPOCH_ASTROMETRY": {
+    "requested": 100,
+    "ok": 100,
+    "failed": 0,
+    "failed_ids": []
+  },
+  "EPOCH_PHOTOMETRY": {
+    "requested": 100,
+    "ok": 100,
+    "failed": 0,
+    "failed_ids": []
+  }
+}

@@ -1,0 +1,10 @@
+scenario,use_col,overlap_mode,n_usable,usable_yield,yield_ci_lo,yield_ci_hi,mean_eff,exp_usable_pc3,exp_enrolled_pc3,usable_req_95_pt,usable_req_95_p50,usable_req_95_p975,enrolled_req_95_pt,enrolled_req_95_p025,enrolled_req_95_p50,enrolled_req_95_p975,empirical_breakeven_yield,prob_beats_north_46632
+halo_1M_primary_actual_ov_fproxy,usable_giant_primary,actual_DR4_KMT,37,0.37,0.23,0.52,0.1081,0.000488,0.00018,61441.0,63128.28012,359859.03713,166057.0,60832.62629,170879.53493,1193781.56438,1.3176,0.003
+halo_1M_noruwe_actual_ov_fproxy,usable_giant_no_ruwe,actual_DR4_KMT,53,0.53,0.38,0.67,0.0849,0.000359,0.00019,83532.0,88086.39684,915637.71976,157607.0,63403.32056,166331.25527,2129390.04595,1.7913,0.0015
+halo_1M_primary_actual_ov_unblended,usable_giant_primary,actual_DR4_KMT,37,0.37,0.22975,0.53,0.0811,0.000617,0.000228,48590.0,50523.78483,389249.27174,131325.0,38864.28495,134794.02443,1216403.97419,1.042,0.0455
+halo_1M_primary_5yr_extrap_fproxy,usable_giant_primary,extrap_5p0yr,37,0.37,0.22,0.53,0.1081,0.000671,0.000248,44678.0,45674.21836,277006.58607,120751.0,46469.78753,122865.58661,868356.70993,0.9581,0.0235
+halo_1M_primary_fixed75_actual_ov,usable_giant_primary,actual_DR4_KMT_fixed75,37,0.37,0.22975,0.53,0.1081,0.000573,0.000212,52274.0,53926.09702,425426.36657,141281.0,50921.6192,147092.44793,1215503.90449,1.121,0.0105
+halo_1M_primary_L135_actual_ov,usable_giant_primary,actual_DR4_KMT_L135,37,0.37,0.22,0.54,0.1081,0.000374,0.000138,80174.0,80578.83184,515180.00891,216686.0,80329.11468,212862.3017,1505935.315,1.7193,0.0
+halo_1M_primary_L400_actual_ov,usable_giant_primary,actual_DR4_KMT_L400,37,0.37,0.22975,0.53,0.1081,0.000565,0.000209,53022.0,53138.79658,286546.49519,143302.0,54421.69081,144065.7962,843513.99318,1.137,0.0075
+halo_100k_primary_actual_ov,usable_giant_primary,actual_DR4_KMT,37,0.37,0.23,0.52025,0.0,0.0,0.0,,,,,,,,,0.0
+disk_1M_primary_actual_ov,usable_giant_primary,actual_DR4_KMT,37,0.37,0.23,0.53,0.0,0.0,0.0,,,,,,,,,0.0
