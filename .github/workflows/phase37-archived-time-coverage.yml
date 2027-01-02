@@ -32,7 +32,7 @@ jobs:
           BASE_REF: ${{ github.event.pull_request.base.ref }}
         run: |
           python - <<'PY'
-          import json, os, pathlib
+          import json, os, pathlib, sys
           request = json.loads(pathlib.Path('03_validation/phase37/RUN_REQUEST.json').read_text())
           processed_path = pathlib.Path('03_validation/phase37/PROCESSED_REQUESTS.txt')
           processed = set(processed_path.read_text().split()) if processed_path.is_file() else set()
@@ -40,6 +40,23 @@ jobs:
               raise RuntimeError('Refusing unexpected Phase 37 head branch')
           if os.environ['BASE_REF'] != 'phase36-physical-sensitivity':
               raise RuntimeError('Refusing unexpected Phase 37 base branch')
+          rid = str(request.get('request_id', '')).strip()
+          if not rid:
+              raise RuntimeError('Refusing empty request ID')
+          completion_path = pathlib.Path('03_validation/phase37/results/RUN_COMPLETE.json')
+          completion = json.loads(completion_path.read_text()) if completion_path.is_file() else {}
+          already_complete = (
+              completion.get('request_id') == rid
+              and completion.get('status') == 'COMPLETE'
+              and completion.get('expected_jobs') == 1281
+              and completion.get('evaluated_jobs') == 1281
+              and completion.get('error_jobs') == 0
+          )
+          if rid in processed or already_complete:
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+                  output.write(f'should_run=false\nrequest_id={rid}\n')
+              print('Phase 37 request already completed or consumed; skipping science execution.')
+              sys.exit(0)
           expected = {
               'execute_phase37': True,
               'user_authorized': True,
@@ -53,9 +70,6 @@ jobs:
           for key, value in expected.items():
               if request.get(key) != value:
                   raise RuntimeError(f'Refusing changed preregistered request field: {key}')
-          rid = str(request.get('request_id', '')).strip()
-          if not rid or rid in processed:
-              raise RuntimeError('Refusing empty or previously processed request ID')
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
               output.write(f'should_run=true\nrequest_id={rid}\n')
           print('Accepted one-shot authorized request:', rid)
