@@ -1,0 +1,39 @@
+{
+  "total_stars": 3234,
+  "by_phase": {
+    "P31_ASASSN": 115,
+    "P32_ZTF": 97,
+    "P33_ZTF": 2548,
+    "P35B_ZTF": 474
+  },
+  "by_survey": {
+    "ASAS-SN": 115,
+    "ZTF": 3119
+  },
+  "n_fields": 28,
+  "n_flags_total": 0,
+  "n_finite_parallax": 3234,
+  "n_positive_parallax": 3229,
+  "n_snr_gt_5": 3117,
+  "n_snr_gt_10": 2918,
+  "n_finite_distance_gspphot": 3234,
+  "edsd_median_kpc_quantiles": {
+    "p05": 0.5619215945284448,
+    "p16": 0.8677318785008127,
+    "p50": 1.5970376139509295,
+    "p84": 3.6508033602383225,
+    "p95": 6.533109071670649,
+    "mean": 2.273442324144441
+  },
+  "gspphot_kpc_quantiles": {
+    "p16": 0.881182868,
+    "p50": 1.6172772499999999,
+    "p84": 3.672770768
+  },
+  "by_survey_median_distance_kpc": {
+    "ASAS-SN": 2.0657258252875543,
+    "ZTF": 1.5859485644518603
+  },
+  "sha256_gaia_dr4_distances_3234": "6c71edf098a9bad3f4b239cc8c22cad3108a626919f2899d585ca26f0ed0348c",
+  "sha256_searched_stars_3234": "95091fc505d8021e65bb94997fa4a3540c3050d8cd6155b0d1637a121622bfcc"
+}

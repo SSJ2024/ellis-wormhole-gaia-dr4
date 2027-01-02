@@ -1,0 +1,296 @@
+{
+  "phase36_ztf_fit": [
+    {
+      "scenario": "a10000_low",
+      "theta_e_mas": 0.712653,
+      "t_e_days": 24.6786,
+      "observed_rate": 0.05,
+      "ci_lo": 0.0,
+      "ci_hi": 0.15,
+      "model_rate": 0.0528,
+      "residual": 0.0028
+    },
+    {
+      "scenario": "a10000_high",
+      "theta_e_mas": 0.712653,
+      "t_e_days": 24.6786,
+      "observed_rate": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "model_rate": 0.0035,
+      "residual": 0.0035
+    },
+    {
+      "scenario": "a100000_low",
+      "theta_e_mas": 3.307842,
+      "t_e_days": 114.5477,
+      "observed_rate": 1.0,
+      "ci_lo": 1.0,
+      "ci_hi": 1.0,
+      "model_rate": 0.9802,
+      "residual": -0.0198
+    },
+    {
+      "scenario": "a100000_high",
+      "theta_e_mas": 3.307842,
+      "t_e_days": 114.5477,
+      "observed_rate": 0.75,
+      "ci_lo": 0.55,
+      "ci_hi": 0.9,
+      "model_rate": 0.7499,
+      "residual": -0.0001
+    },
+    {
+      "scenario": "a1000000_low",
+      "theta_e_mas": 15.353642,
+      "t_e_days": 531.6834,
+      "observed_rate": 0.75,
+      "ci_lo": 0.55,
+      "ci_hi": 0.9,
+      "model_rate": 0.75,
+      "residual": 0.0
+    },
+    {
+      "scenario": "a1000000_high",
+      "theta_e_mas": 15.353642,
+      "t_e_days": 531.6834,
+      "observed_rate": 0.05,
+      "ci_lo": 0.0,
+      "ci_hi": 0.15,
+      "model_rate": 0.0501,
+      "residual": 0.0001
+    },
+    {
+      "scenario": "pos_ref",
+      "theta_e_mas": 4.0,
+      "t_e_days": 120.0,
+      "observed_rate": 0.975,
+      "ci_lo": 0.925,
+      "ci_hi": 1.0,
+      "model_rate": 0.9862,
+      "residual": 0.0112
+    }
+  ],
+  "phase36_max_abs_residual": 0.0198,
+  "phase37_asassn_fit": [
+    {
+      "band_class": "Vg",
+      "epoch": "early",
+      "scenario": "a10k",
+      "observed_rate": 0.0,
+      "model_rate": 0.0057,
+      "residual": 0.0057
+    },
+    {
+      "band_class": "Vg",
+      "epoch": "early",
+      "scenario": "a100k",
+      "observed_rate": 0.5,
+      "model_rate": 0.5,
+      "residual": -0.0
+    },
+    {
+      "band_class": "Vg",
+      "epoch": "early",
+      "scenario": "a1M",
+      "observed_rate": 0.2,
+      "model_rate": 0.2,
+      "residual": -0.0
+    },
+    {
+      "band_class": "Vg",
+      "epoch": "early",
+      "scenario": "ref",
+      "observed_rate": 0.95,
+      "model_rate": 0.9499,
+      "residual": -0.0001
+    },
+    {
+      "band_class": "Vg",
+      "epoch": "middle",
+      "scenario": "a10k",
+      "observed_rate": 0.0,
+      "model_rate": 0.0061,
+      "residual": 0.0061
+    },
+    {
+      "band_class": "Vg",
+      "epoch": "middle",
+      "scenario": "a100k",
+      "observed_rate": 0.65,
+      "model_rate": 0.65,
+      "residual": -0.0
+    },
+    {
+      "band_class": "Vg",
+      "epoch": "middle",
+      "scenario": "a1M",
+      "observed_rate": 0.3,
+      "model_rate": 0.3,
+      "residual": -0.0
+    },
+    {
+      "band_class": "Vg",
+      "epoch": "middle",
+      "scenario": "ref",
+      "observed_rate": 0.95,
+      "model_rate": 0.95,
+      "residual": -0.0
+    },
+    {
+      "band_class": "Vg",
+      "epoch": "late",
+      "scenario": "a10k",
+      "observed_rate": 0.0,
+      "model_rate": 0.006,
+      "residual": 0.006
+    },
+    {
+      "band_class": "Vg",
+      "epoch": "late",
+      "scenario": "a100k",
+      "observed_rate": 0.7,
+      "model_rate": 0.7,
+      "residual": -0.0
+    },
+    {
+      "band_class": "Vg",
+      "epoch": "late",
+      "scenario": "a1M",
+      "observed_rate": 0.55,
+      "model_rate": 0.55,
+      "residual": -0.0
+    },
+    {
+      "band_class": "Vg",
+      "epoch": "late",
+      "scenario": "ref",
+      "observed_rate": 0.9,
+      "model_rate": 0.9,
+      "residual": -0.0
+    },
+    {
+      "band_class": "V",
+      "epoch": "early",
+      "scenario": "a10k",
+      "observed_rate": 0.0,
+      "model_rate": 0.0052,
+      "residual": 0.0052
+    },
+    {
+      "band_class": "V",
+      "epoch": "early",
+      "scenario": "a100k",
+      "observed_rate": 0.35,
+      "model_rate": 0.3549,
+      "residual": 0.0049
+    },
+    {
+      "band_class": "V",
+      "epoch": "early",
+      "scenario": "a1M",
+      "observed_rate": 0.0,
+      "model_rate": 0.0081,
+      "residual": 0.0081
+    },
+    {
+      "band_class": "V",
+      "epoch": "early",
+      "scenario": "ref",
+      "observed_rate": 0.7,
+      "model_rate": 0.6974,
+      "residual": -0.0026
+    },
+    {
+      "band_class": "V",
+      "epoch": "middle",
+      "scenario": "a10k",
+      "observed_rate": 0.0,
+      "model_rate": 0.0055,
+      "residual": 0.0055
+    },
+    {
+      "band_class": "V",
+      "epoch": "middle",
+      "scenario": "a100k",
+      "observed_rate": 0.35,
+      "model_rate": 0.3499,
+      "residual": -0.0001
+    },
+    {
+      "band_class": "V",
+      "epoch": "middle",
+      "scenario": "a1M",
+      "observed_rate": 0.0,
+      "model_rate": 0.0042,
+      "residual": 0.0042
+    },
+    {
+      "band_class": "V",
+      "epoch": "middle",
+      "scenario": "ref",
+      "observed_rate": 0.55,
+      "model_rate": 0.5499,
+      "residual": -0.0001
+    },
+    {
+      "band_class": "V",
+      "epoch": "late",
+      "scenario": "a10k",
+      "observed_rate": 0.0,
+      "model_rate": 0.0018,
+      "residual": 0.0018
+    },
+    {
+      "band_class": "V",
+      "epoch": "late",
+      "scenario": "a100k",
+      "observed_rate": 0.1,
+      "model_rate": 0.1396,
+      "residual": 0.0396
+    },
+    {
+      "band_class": "V",
+      "epoch": "late",
+      "scenario": "a1M",
+      "observed_rate": 0.0,
+      "model_rate": 0.0083,
+      "residual": 0.0083
+    },
+    {
+      "band_class": "V",
+      "epoch": "late",
+      "scenario": "ref",
+      "observed_rate": 0.3,
+      "model_rate": 0.2799,
+      "residual": -0.0201
+    }
+  ],
+  "phase37_max_abs_residual": 0.0396,
+  "phase36_u0_gap_decomposition": {
+    "a10000_km": {
+      "u_emp_0_2p0": 0.04127,
+      "u_tested_union": 0.01558,
+      "u_untested_gap_0p35_1p15": 0.01979,
+      "tested_fraction_of_u_emp": 0.3776,
+      "untested_gap_fraction_of_u_emp": 0.4796,
+      "u_cons_tested_only": 0.00038
+    },
+    "a100000_km": {
+      "u_emp_0_2p0": 1.71061,
+      "u_tested_union": 0.77058,
+      "u_untested_gap_0p35_1p15": 0.76438,
+      "tested_fraction_of_u_emp": 0.4505,
+      "untested_gap_fraction_of_u_emp": 0.4468,
+      "u_cons_tested_only": 0.63004
+    },
+    "a1000000_km": {
+      "u_emp_0_2p0": 0.67938,
+      "u_tested_union": 0.22202,
+      "u_untested_gap_0p35_1p15": 0.37642,
+      "tested_fraction_of_u_emp": 0.3268,
+      "untested_gap_fraction_of_u_emp": 0.5541,
+      "u_cons_tested_only": 0.13763
+    }
+  }
+}
