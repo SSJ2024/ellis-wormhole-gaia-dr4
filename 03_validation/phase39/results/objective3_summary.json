@@ -1,0 +1,591 @@
+{
+  "objective": "Phase 39 Objective 3 \u2014 Archival Gaia DR4 + OGLE-IV/KMTNet Bulge Feasibility Audit & Detector v5 Transfer",
+  "part3a_archival_funnel": {
+    "total_phase19_ledger_stars": 2385,
+    "cohort_counts": {
+      "DISCOVERY_EWS": 1679,
+      "VAL_SKY_GD": 232,
+      "DISCOVERY_GD_BLG": 177,
+      "VAL_SKY_OCVS_LPV": 57,
+      "VAL_SKY_OCVS_ECL": 55,
+      "OCVS_GD_CEP_FRESH": 40,
+      "OCVS_GD_LPV_FRESH": 39,
+      "OCVS_BLG_RRLYR_FRESH": 36,
+      "OCVS_GD_ECL_FRESH": 35,
+      "OCVS_BLG_CEP_FRESH": 35
+    },
+    "ews_bulge_total": 1679,
+    "ews_bulge_pass_bwsb_g175": 386,
+    "ews_bulge_pass_bwsb_g18": 592,
+    "ews_bulge_pass_bwsb_g185": 857,
+    "ews_bulge_survival_g18": 0.3526,
+    "ews_bulge_survival_g185": 0.5104,
+    "ews_bulge_bright_g165_enrolled": 141,
+    "ews_bulge_bright_g165_usable": 120,
+    "ews_bulge_bright_g165_quality_survival": 0.8511,
+    "ews_bulge_bright_g165_yield_of_all_ews": 0.0715,
+    "ews_bulge_kmtnet_total": 448,
+    "ews_bulge_kmtnet_in_g18": 312,
+    "ews_fail_reason_bwsb": {
+      "fainter_than_G18": 803,
+      "PASS_BWSB": 592,
+      "failed_base_coverage": 157,
+      "gaia_too_few_transits": 98,
+      "gaia_insufficient_clean_ccds": 21,
+      "gaia_sparse_lt30_or_lt6v": 4,
+      "ground_sparse_or_short_span": 4
+    },
+    "inner_disk_gd_total": 409,
+    "inner_disk_gd_pass_bwsb_g18": 21,
+    "quality_comparison": {
+      "ews_bulge_all_1679": {
+        "abs_glat_deg": {
+          "n": 1679,
+          "p16": 1.704,
+          "p50": 2.6073,
+          "p84": 3.9799,
+          "mean": 2.8043
+        },
+        "gaia_g_mag": {
+          "n": 1679,
+          "p16": 17.0512,
+          "p50": 18.2867,
+          "p84": 19.0591,
+          "mean": 18.0663
+        },
+        "gaia_n": {
+          "n": 1679,
+          "p16": 37.0,
+          "p50": 54.0,
+          "p84": 69.0,
+          "mean": 52.5896
+        },
+        "gaia_med_al_err_mas": {
+          "n": 1560,
+          "p16": 0.2522,
+          "p50": 0.449,
+          "p84": 0.7302,
+          "mean": 0.4849
+        },
+        "gaia_excess_noise_mas": {
+          "n": 1402,
+          "p16": 0.0,
+          "p50": 0.311,
+          "p84": 0.9145,
+          "mean": 0.5201
+        },
+        "gaia_ruwe": {
+          "n": 1675,
+          "p16": 1.009,
+          "p50": 1.0842,
+          "p84": 1.3143,
+          "mean": 1.216
+        },
+        "joint_overlap_d": {
+          "n": 1560,
+          "p16": 417.5101,
+          "p50": 960.7261,
+          "p84": 1300.5471,
+          "mean": 819.7048
+        },
+        "ogle_span_d": {
+          "n": 1560,
+          "p16": 985.6214,
+          "p50": 1362.644,
+          "p84": 2394.7187,
+          "mean": 1590.8667
+        },
+        "n_neighbors_2arcsec": {
+          "n": 1402,
+          "p16": 0.0,
+          "p50": 1.0,
+          "p84": 2.0,
+          "mean": 1.01
+        },
+        "fbl_clipped": {
+          "n": 1402,
+          "p16": 0.3623,
+          "p50": 1.0,
+          "p84": 1.0,
+          "mean": 0.8211
+        }
+      },
+      "ews_bulge_bwsb_g18_592": {
+        "abs_glat_deg": {
+          "n": 592,
+          "p16": 1.911,
+          "p50": 2.8809,
+          "p84": 4.1844,
+          "mean": 3.0122
+        },
+        "gaia_g_mag": {
+          "n": 592,
+          "p16": 16.2831,
+          "p50": 17.2479,
+          "p84": 17.7764,
+          "mean": 17.0413
+        },
+        "gaia_n": {
+          "n": 592,
+          "p16": 44.0,
+          "p50": 61.0,
+          "p84": 74.0,
+          "mean": 60.4392
+        },
+        "gaia_med_al_err_mas": {
+          "n": 592,
+          "p16": 0.2055,
+          "p50": 0.2806,
+          "p84": 0.3454,
+          "mean": 0.2762
+        },
+        "gaia_excess_noise_mas": {
+          "n": 592,
+          "p16": 0.0,
+          "p50": 0.2027,
+          "p84": 0.5414,
+          "mean": 0.3104
+        },
+        "gaia_ruwe": {
+          "n": 592,
+          "p16": 1.0069,
+          "p50": 1.0782,
+          "p84": 1.261,
+          "mean": 1.1919
+        },
+        "joint_overlap_d": {
+          "n": 592,
+          "p16": 418.7044,
+          "p50": 956.089,
+          "p84": 998.6651,
+          "mean": 813.3938
+        },
+        "n_neighbors_2arcsec": {
+          "n": 592,
+          "p16": 0.0,
+          "p50": 1.0,
+          "p84": 2.0,
+          "mean": 1.1774
+        },
+        "fbl_clipped": {
+          "n": 592,
+          "p16": 0.294,
+          "p50": 1.0,
+          "p84": 1.0,
+          "mean": 0.8067
+        }
+      },
+      "ews_bulge_bright_g165_120": {
+        "abs_glat_deg": {
+          "n": 120,
+          "p16": 2.1982,
+          "p50": 3.2579,
+          "p84": 4.486,
+          "mean": 3.3658
+        },
+        "gaia_g_mag": {
+          "n": 120,
+          "p16": 15.1752,
+          "p50": 15.912,
+          "p84": 16.3422,
+          "mean": 15.7501
+        },
+        "gaia_n": {
+          "n": 120,
+          "p16": 48.04,
+          "p50": 64.0,
+          "p84": 75.96,
+          "mean": 62.4667
+        },
+        "gaia_med_al_err_mas": {
+          "n": 120,
+          "p16": 0.171,
+          "p50": 0.1901,
+          "p84": 0.2068,
+          "mean": 0.1887
+        },
+        "gaia_excess_noise_mas": {
+          "n": 120,
+          "p16": 0.0,
+          "p50": 0.0906,
+          "p84": 0.2767,
+          "mean": 0.1739
+        },
+        "gaia_ruwe": {
+          "n": 120,
+          "p16": 0.994,
+          "p50": 1.0552,
+          "p84": 1.2409,
+          "mean": 1.2498
+        },
+        "joint_overlap_d": {
+          "n": 120,
+          "p16": 408.6839,
+          "p50": 779.8767,
+          "p84": 992.6456,
+          "mean": 769.4541
+        },
+        "n_neighbors_2arcsec": {
+          "n": 120,
+          "p16": 0.0,
+          "p50": 1.0,
+          "p84": 2.0,
+          "mean": 1.0667
+        },
+        "fbl_clipped": {
+          "n": 120,
+          "p16": 0.4831,
+          "p50": 1.0,
+          "p84": 1.0,
+          "mean": 0.8362
+        }
+      },
+      "northern_ztf_b14_3119": {
+        "abs_glat_deg": {
+          "n": 3119,
+          "p16": 13.7546,
+          "p50": 13.992,
+          "p84": 14.2207,
+          "mean": 13.9901
+        },
+        "gaia_g_mag": {
+          "n": 3119,
+          "p16": 14.157,
+          "p50": 15.0714,
+          "p84": 15.7076,
+          "mean": 14.974
+        },
+        "gaia_n": {
+          "n": 3119,
+          "p16": 85.0,
+          "p50": 97.0,
+          "p84": 134.0,
+          "mean": 107.2706
+        },
+        "gaia_ruwe": {
+          "n": 2956,
+          "p16": 0.9741,
+          "p50": 0.9982,
+          "p84": 1.0296,
+          "mean": 1.0436
+        },
+        "f_frac_16as": {
+          "n": 3119,
+          "p16": 0.8716,
+          "p50": 0.9519,
+          "p84": 0.9915,
+          "mean": 0.9367
+        },
+        "d_edsd_median_kpc": {
+          "n": 3119,
+          "p16": 0.879,
+          "p50": 1.5859,
+          "p84": 3.5671,
+          "mean": 2.2495
+        }
+      }
+    },
+    "selection_caveat": "DISCOVERY_EWS (1,679 stars) is an OGLE-IV Early Warning System microlensing-alert sample (selected because a microlensing alert occurred in OGLE-IV), whereas DISCOVERY_GD/VAL_SKY_GD (409 stars) are inner-disk fields. Unbiased bulge field stars will have at least as much blending/crowding and faint-end attrition unless bright giants (G <= 16.5) are explicitly pre-selected via Gaia DR4."
+  },
+  "part3b_phase22_reaudit": {
+    "total_ellis_trials": 448,
+    "total_ellis_detected": 67,
+    "total_control_trials": 891,
+    "total_control_false_alarms": 0,
+    "by_suite": {
+      "fresh_benchmark": {
+        "n": 96,
+        "detected": 24,
+        "rate": 0.25,
+        "top_reject_stages": {
+          "PASS_ALL_GATES": 24,
+          "failed_cv_null": 21,
+          "failed_lovo": 11,
+          "failed_joint_epoch_evidence": 10,
+          "failed_in_event_chi2": 8
+        },
+        "ogle_only_rate": 0.375,
+        "ogle_kmt_rate": 0.125
+      },
+      "fresh_sensitivity_grid": {
+        "n": 192,
+        "detected": 13,
+        "rate": 0.0677,
+        "top_reject_stages": {
+          "failed_joint_epoch_evidence": 47,
+          "failed_cv_null": 43,
+          "failed_point_trend_equal": 18,
+          "failed_joint_point": 16,
+          "PASS_ALL_GATES": 13
+        },
+        "ogle_only_rate": 0.0938,
+        "ogle_kmt_rate": 0.0417
+      },
+      "fresh_signal_in_overlap": {
+        "n": 96,
+        "detected": 5,
+        "rate": 0.0521,
+        "top_reject_stages": {
+          "failed_point_trend_equal": 25,
+          "failed_joint_epoch_evidence": 23,
+          "failed_joint_point": 17,
+          "PASS_ALL_GATES": 5,
+          "failed_point_trend_bic": 5
+        },
+        "ogle_only_rate": 0.0833,
+        "ogle_kmt_rate": 0.0208
+      },
+      "orig_p19_benchmark_64": {
+        "n": 64,
+        "detected": 25,
+        "rate": 0.3906,
+        "top_reject_stages": {
+          "PASS_ALL_GATES": 25,
+          "failed_cv_null": 11,
+          "failed_joint_epoch_evidence": 8,
+          "failed_point_trend_equal": 5,
+          "failed_lovo": 4
+        },
+        "ogle_only_rate": 0.375,
+        "ogle_kmt_rate": 0.4062
+      }
+    },
+    "fresh_benchmark_by_thetaE_and_G": {
+      "thetaE_4mas": {
+        "total_n": 48,
+        "total_detected": 5,
+        "total_rate": 0.1042,
+        "by_g_bin": {
+          "<=16.5": {
+            "n": 10,
+            "detected": 3,
+            "rate": 0.3
+          },
+          "16.5-17.5": {
+            "n": 25,
+            "detected": 2,
+            "rate": 0.08
+          },
+          "17.5-18.0": {
+            "n": 13,
+            "detected": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "thetaE_10mas": {
+        "total_n": 48,
+        "total_detected": 19,
+        "total_rate": 0.3958,
+        "by_g_bin": {
+          "<=16.5": {
+            "n": 10,
+            "detected": 7,
+            "rate": 0.7
+          },
+          "16.5-17.5": {
+            "n": 25,
+            "detected": 6,
+            "rate": 0.24
+          },
+          "17.5-18.0": {
+            "n": 13,
+            "detected": 6,
+            "rate": 0.4615
+          }
+        }
+      }
+    },
+    "all_ellis_by_u0_bin": {
+      "0-0.35": {
+        "n": 235,
+        "detected": 56,
+        "rate": 0.2383
+      },
+      "0.35-0.75": {
+        "n": 69,
+        "detected": 8,
+        "rate": 0.1159
+      },
+      "0.75-1.15": {
+        "n": 59,
+        "detected": 3,
+        "rate": 0.0508
+      },
+      "1.15-2.0": {
+        "n": 85,
+        "detected": 0,
+        "rate": 0.0
+      }
+    }
+  },
+  "part3c_bulge_v5_transfer": {
+    "n_stars": 18,
+    "n_trials_total": 144,
+    "n_errors": 0,
+    "ellis_total": 72,
+    "ellis_recovered_total": 8,
+    "point_total": 72,
+    "point_false_alarms": 0,
+    "by_arm": {
+      "bulge_a1M_u_low": {
+        "throat_radius_km": 1000000.0,
+        "u0_range": [
+          0.1,
+          0.35
+        ],
+        "ellis_n": 18,
+        "ellis_recovered": 4,
+        "ellis_rate": 0.2222,
+        "ellis_ci95": [
+          0.0641,
+          0.4764
+        ],
+        "point_n": 18,
+        "point_false_alarms": 0,
+        "med_thetaE_mas": 5.06,
+        "med_tE_days": 90.8,
+        "reject_stages": {
+          "PASS_ALL_GATES": 4,
+          "failed_lovo": 3,
+          "failed_cv_point": 3,
+          "failed_cv_null": 3,
+          "failed_joint_epoch_evidence": 2,
+          "failed_point_trend_bic": 1,
+          "failed_cv_point_trend": 1,
+          "failed_channel_noncontradiction": 1
+        }
+      },
+      "bulge_a1M_u_mid": {
+        "throat_radius_km": 1000000.0,
+        "u0_range": [
+          0.35,
+          1.15
+        ],
+        "ellis_n": 18,
+        "ellis_recovered": 4,
+        "ellis_rate": 0.2222,
+        "ellis_ci95": [
+          0.0641,
+          0.4764
+        ],
+        "point_n": 18,
+        "point_false_alarms": 0,
+        "med_thetaE_mas": 4.38,
+        "med_tE_days": 127.5,
+        "reject_stages": {
+          "PASS_ALL_GATES": 4,
+          "failed_point_trend_equal": 4,
+          "failed_joint_epoch_evidence": 3,
+          "failed_cv_null": 3,
+          "failed_wing_coverage": 1,
+          "failed_point_trend_bic": 1,
+          "failed_cv_smooth": 1,
+          "failed_cv_point": 1
+        }
+      },
+      "bulge_a100k_u_low": {
+        "throat_radius_km": 100000.0,
+        "u0_range": [
+          0.1,
+          0.35
+        ],
+        "ellis_n": 18,
+        "ellis_recovered": 0,
+        "ellis_rate": 0.0,
+        "ellis_ci95": [
+          0.0,
+          0.1853
+        ],
+        "point_n": 18,
+        "point_false_alarms": 0,
+        "med_thetaE_mas": 1.29,
+        "med_tE_days": 24.9,
+        "reject_stages": {
+          "failed_cv_null": 6,
+          "failed_joint_epoch_evidence": 6,
+          "failed_wing_coverage": 3,
+          "failed_lovo": 1,
+          "failed_channel_noncontradiction": 1,
+          "failed_competitor_double_point_proxy": 1
+        }
+      },
+      "bulge_a100k_u_mid": {
+        "throat_radius_km": 100000.0,
+        "u0_range": [
+          0.35,
+          1.15
+        ],
+        "ellis_n": 18,
+        "ellis_recovered": 0,
+        "ellis_rate": 0.0,
+        "ellis_ci95": [
+          0.0,
+          0.1853
+        ],
+        "point_n": 18,
+        "point_false_alarms": 0,
+        "med_thetaE_mas": 0.99,
+        "med_tE_days": 29.7,
+        "reject_stages": {
+          "failed_cv_null": 7,
+          "failed_joint_epoch_evidence": 6,
+          "failed_wing_coverage": 3,
+          "failed_point_trend_bic": 1,
+          "failed_competitor_double_point_proxy": 1
+        }
+      }
+    },
+    "by_g_stratum": {
+      "bright_le16p5": {
+        "n_stars": 6,
+        "all_ellis_n": 24,
+        "all_ellis_recovered": 6,
+        "all_ellis_rate": 0.25,
+        "a1M_n": 12,
+        "a1M_recovered": 6,
+        "a1M_rate": 0.5,
+        "a100k_n": 12,
+        "a100k_recovered": 0,
+        "a100k_rate": 0.0,
+        "med_al_err_mas": 0.1753,
+        "med_fbl": 0.967,
+        "med_n_gaia_al_v5": 64.0,
+        "med_n_tr_dropped_v5": 0.5
+      },
+      "mid_16p5_17p5": {
+        "n_stars": 6,
+        "all_ellis_n": 24,
+        "all_ellis_recovered": 1,
+        "all_ellis_rate": 0.0417,
+        "a1M_n": 12,
+        "a1M_recovered": 1,
+        "a1M_rate": 0.0833,
+        "a100k_n": 12,
+        "a100k_recovered": 0,
+        "a100k_rate": 0.0,
+        "med_al_err_mas": 0.266,
+        "med_fbl": 1.0,
+        "med_n_gaia_al_v5": 55.0,
+        "med_n_tr_dropped_v5": 0.5
+      },
+      "faint_17p5_18p0": {
+        "n_stars": 6,
+        "all_ellis_n": 24,
+        "all_ellis_recovered": 1,
+        "all_ellis_rate": 0.0417,
+        "a1M_n": 12,
+        "a1M_recovered": 1,
+        "a1M_rate": 0.0833,
+        "a100k_n": 12,
+        "a100k_recovered": 0,
+        "a100k_rate": 0.0,
+        "med_al_err_mas": 0.3403,
+        "med_fbl": 1.0,
+        "med_n_gaia_al_v5": 50.5,
+        "med_n_tr_dropped_v5": 0.0
+      }
+    }
+  },
+  "runtime_seconds": 405.79
+}
