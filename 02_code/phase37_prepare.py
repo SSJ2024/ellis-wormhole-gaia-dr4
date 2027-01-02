@@ -51,6 +51,8 @@ ARCHIVE_SHA256 = {
     'Phase30_Raw_StageB_ASASSN_Receipts.zip': '00af9b04dd92bbbbfca609dfa2c21b79ebcbeb544810b0b49906dc5de318d973',
     'Phase30_Raw_StageB_Gaia_Receipts.zip': 'da1f4abda4d60dd3d7fee5d84ce205df892596f54ae3e880965ae015d44125ed',
 }
+P31_SIM_ARCHIVE = ROOT / 'archives/v0.31.0/Phase31_SimGate_Arrays_And_Fits.zip'
+P31_SIM_ARCHIVE_SHA256 = '4d221d7053921057a92afeb7a69f1001cd93901f7e5f8991d060b1e4d769a780'
 
 
 def _write_receipt(path: pathlib.Path, data: bytes) -> None:
@@ -181,6 +183,12 @@ def verify_source_locks() -> dict:
         # This timing-only Stage A input is already committed as part of the archive;
         # materialize it in the ephemeral runner so the historical lock can be checked.
         (P30_RESULTS / 'asassn_times.csv').write_bytes(archive.read('asassn_times.csv'))
+    if not P31_SIM_ARCHIVE.is_file():
+        raise FileNotFoundError(P31_SIM_ARCHIVE)
+    p31_sim_sha = P34.sha256_file(P31_SIM_ARCHIVE)
+    if p31_sim_sha != P31_SIM_ARCHIVE_SHA256:
+        raise RuntimeError(f'Archived Phase 31 simulation ZIP hash mismatch: {p31_sim_sha}')
+    _extract_phase31_sim_archive(P31_SIM_ARCHIVE)
     counts = {
         'phase30_stage_a_entries': B28.verify_sha_lock(P30_RESULTS, 'STAGE_A_LOCK.sha256'),
         'phase30_stage_b_entries': B28.verify_sha_lock(P30_RESULTS, 'STAGE_B_LOCK.sha256'),
@@ -206,8 +214,9 @@ def verify_source_locks() -> dict:
         'stars': 115, 'candidates': 0, 'full_bands': 180, 'full_errors': 0,
         'window_bands': 718, 'window_errors': 0,
     }
-    counts['raw_archive_sha256'] = archive_hashes
+    counts['phase30_archive_sha256'] = archive_hashes
     counts['phase30_tables_archive_sha256'] = table_sha
+    counts['phase31_sim_archive_sha256'] = p31_sim_sha
     return counts
 
 
@@ -267,6 +276,26 @@ def _safe_extract(zip_path: pathlib.Path, destination: pathlib.Path) -> None:
             if destination.resolve() not in target.parents and target != destination.resolve():
                 raise RuntimeError(f'Refusing unsafe archive member: {info.filename}')
         archive.extractall(destination)
+
+
+def _extract_phase31_sim_archive(zip_path: pathlib.Path) -> None:
+    """Materialize archived Stage C arrays in the ephemeral workspace for its lock check."""
+    with zipfile.ZipFile(zip_path) as archive:
+        for info in archive.infolist():
+            if info.is_dir():
+                continue
+            parts = pathlib.PurePosixPath(info.filename).parts
+            if '..' in parts:
+                raise RuntimeError(f'Refusing unsafe Phase 31 simulation archive member: {info.filename}')
+            if 'sim_gate' in parts:
+                relative = pathlib.Path(*parts[parts.index('sim_gate'):])
+            else:
+                relative = pathlib.Path('sim_gate', *parts)
+            target = (P31_RESULTS / relative).resolve()
+            if P31_RESULTS.resolve() not in target.parents:
+                raise RuntimeError(f'Refusing unsafe Phase 31 simulation archive member: {info.filename}')
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(archive.read(info))
 
 
 def _trial_id(source_id: str, epoch: str, label: str) -> str:
@@ -344,7 +373,7 @@ def prepare(out_root: pathlib.Path) -> dict:
         directory.mkdir(parents=True, exist_ok=True)
 
     archive_audit = verify_source_locks()
-    for name in ARCHIVE_SHA256:
+    for name in ('Phase30_Raw_StageB_ASASSN_Receipts.zip', 'Phase30_Raw_StageB_Gaia_Receipts.zip'):
         _safe_extract(P30_ARCHIVE / name, raw_root)
     selected, full_bands, selection_audit = select_cohort()
     field_ids = {field: selected.loc[selected['field'].eq(field), 'gaia_source_id'].astype(str).tolist() for field in FIELDS}
