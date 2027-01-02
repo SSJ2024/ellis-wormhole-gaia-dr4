@@ -78,15 +78,20 @@ class Phase38PhysicsAndExposureTests(unittest.TestCase):
         self.assertLess(cal['phase36_max_abs_residual'], 0.025)
         self.assertLess(cal['phase37_max_abs_residual'], 0.045)
 
-    def test_efficiency_mode_ordering_conservative_le_empirical_le_ceiling(self) -> None:
-        th = np.array([0.7, 3.3, 15.3])
-        te = np.array([25.0, 115.0, 532.0])
-        u_cons, _ = E38.u_eff_width(th, te, mode='conservative_anchor_ci_lo', survey='ZTF')
-        u_emp, u_anch = E38.u_eff_width(th, te, mode='empirical_anchored', survey='ZTF')
-        u_ceil, _ = E38.u_eff_width(th, te, mode='idealized_ceiling', survey='ZTF')
-        self.assertTrue(bool(np.all(u_cons <= u_emp + 1e-12)))
-        self.assertTrue(bool(np.all(u_anch <= u_emp + 1e-12)))
-        self.assertTrue(bool(np.all(u_emp <= u_ceil + 0.16)))
+    def test_efficiency_mode_ordering_and_matched_domain(self) -> None:
+        th = np.array([0.713, 3.308, 15.354])
+        te = np.array([24.68, 114.55, 531.68])
+        dec = E38.u_eff_decomposed(th, te, survey='ZTF')
+        # Strict ordering on shared [0, 2.0] and [0, 1.85] domains (zero domain mismatch!)
+        self.assertTrue(bool(np.all(dec['u_cons_tested'] <= dec['u_tested_box'] + 1e-12)))
+        self.assertTrue(bool(np.all(dec['u_tested_box'] + dec['u_untested_gap'] <= dec['u_emp'] + 1e-12)))
+        self.assertTrue(bool(np.all(dec['u_emp'] <= dec['u_ceiling_2p0'] + 1e-12)))
+        self.assertTrue(bool(np.all(dec['u_emp_1p85'] <= dec['u_ceiling_1p85'] + 1e-12)))
+        # Untested u0 in (0.35, 1.15) contributes ~45% at 100k km and ~55% at 1M km
+        gap_frac_100k = float(dec['u_untested_gap'][1] / dec['u_emp'][1])
+        gap_frac_1M = float(dec['u_untested_gap'][2] / dec['u_emp'][2])
+        self.assertGreater(gap_frac_100k, 0.40)
+        self.assertGreater(gap_frac_1M, 0.50)
 
     def test_kish_deff_monotonic_in_rho(self) -> None:
         counts = {'G041p14': 128, 'G043p14': 166, 'G045p14': 122}
@@ -98,12 +103,12 @@ class Phase38PhysicsAndExposureTests(unittest.TestCase):
         grid = E38._get_ueff_grid('ZTF', 'ZTF', 'late')
         th = np.array([1.2, 3.308, 15.354])
         te = np.array([40.0, 114.55, 531.68])
-        u_e_g, u_a_g, u_c_g = grid.evaluate(th, te)
-        u_e_ex, u_a_ex = E38.u_eff_width(th, te, mode='empirical_anchored', survey='ZTF')
-        u_c_ex, _ = E38.u_eff_width(th, te, mode='conservative_anchor_ci_lo', survey='ZTF')
-        np.testing.assert_allclose(u_e_g, u_e_ex, rtol=0.015, atol=1e-3)
-        np.testing.assert_allclose(u_a_g, u_a_ex, rtol=0.015, atol=1e-3)
-        np.testing.assert_allclose(u_c_g, u_c_ex, rtol=0.025, atol=1e-3)
+        ev = grid.evaluate(th, te)
+        dec = E38.u_eff_decomposed(th, te, survey='ZTF')
+        np.testing.assert_allclose(ev['u_emp'], dec['u_emp'], rtol=0.015, atol=1e-3)
+        np.testing.assert_allclose(ev['u_tested_box'], dec['u_tested_box'], rtol=0.02, atol=1e-3)
+        np.testing.assert_allclose(ev['u_untested_gap'], dec['u_untested_gap'], rtol=0.02, atol=1e-3)
+        np.testing.assert_allclose(ev['u_cons_tested'], dec['u_cons_tested'], rtol=0.03, atol=1e-3)
 
     def test_objective1_simd_probe_point_and_mul_invariant(self) -> None:
         probe = R38.probe_numpy_simd_dispatch()

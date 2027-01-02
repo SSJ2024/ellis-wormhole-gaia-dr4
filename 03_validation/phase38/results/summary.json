@@ -1,5 +1,5 @@
 {
-  "phase": "Phase 38 \u2014 Physical population modelling, effective exposure, and discovery feasibility",
+  "phase": "Phase 38 (corrected) \u2014 Physical population modelling, effective exposure, and discovery feasibility",
   "n_stars_all_surveys": 3234,
   "n_stars_primary_20cones": 3022,
   "n_stars_all_gaia_ztf": 3119,
@@ -7,126 +7,206 @@
   "real_sky_flags": 0,
   "detection_claim": false,
   "survey_ready": false,
+  "integration_u0_max_shared": 2.0,
   "efficiency_calibration_max_abs_resid_p36": 0.0198,
   "efficiency_calibration_max_abs_resid_p37": 0.0396,
+  "phase36_u0_gap_decomposition": {
+    "a10000_km": {
+      "u_emp_0_2p0": 0.04127,
+      "u_tested_union": 0.01558,
+      "u_untested_gap_0p35_1p15": 0.01979,
+      "tested_fraction_of_u_emp": 0.3776,
+      "untested_gap_fraction_of_u_emp": 0.4796,
+      "u_cons_tested_only": 0.00038
+    },
+    "a100000_km": {
+      "u_emp_0_2p0": 1.71061,
+      "u_tested_union": 0.77058,
+      "u_untested_gap_0p35_1p15": 0.76438,
+      "tested_fraction_of_u_emp": 0.4505,
+      "untested_gap_fraction_of_u_emp": 0.4468,
+      "u_cons_tested_only": 0.63004
+    },
+    "a1000000_km": {
+      "u_emp_0_2p0": 0.67938,
+      "u_tested_union": 0.22202,
+      "u_untested_gap_0p35_1p15": 0.37642,
+      "tested_fraction_of_u_emp": 0.3268,
+      "untested_gap_fraction_of_u_emp": 0.5541,
+      "u_cons_tested_only": 0.13763
+    }
+  },
+  "statistical_caveat": "All n0_95 values are model-conditional Poisson sensitivity bounds (2.996 / E_eff) conditional on the assumed Galactic density/velocity model and interpolated efficiency surface; they are not formal frequentist abundance confidence intervals. The untested impact-parameter interval u0 in (0.35, 1.15) contributes ~45-55% of modeled ZTF efficiency and is explicitly separated from the directly tested u0 union [0.10, 0.35] U [1.15, 1.85]. Deep bulge projections assume isolated-star transfer pending Phase 39 empirical validation.",
   "headline_by_population_model": {
     "halo_isothermal": {
       "peak_sensitivity_throat_km": 6812920.690579608,
-      "peak_effective_exposure_pc3": 1.1074761341140265,
-      "peak_anchor_fraction": 0.2010558809707266,
-      "best_n0_95_empirical_pc3": 2.7050084252610613,
-      "best_n0_95_over_n_star": 27.050084252610613,
+      "peak_effective_exposure_pc3": 1.1074761340082657,
+      "peak_tested_box_fraction": 0.04799208502565881,
+      "peak_untested_u0_gap_fraction": 0.06501288966907975,
+      "best_n0_95_empirical_pc3": 2.705008425519382,
+      "best_n0_95_over_n_star": 27.050084255193816,
       "anchors": {
         "a_10000km": {
-          "effective_exposure_pc3": 2.114886001596086e-05,
-          "anchor_fraction": 0.13455684605716423,
-          "n0_95_empirical_pc3": 141649.82279390653,
-          "n0_95_conservative_pc3": 60278721741336.65,
-          "n0_95_idealized_ceiling_pc3": 92.1335672338887
+          "effective_exposure_pc3": 2.114886001611575e-05,
+          "tested_box_fraction": 0.0005517766516375147,
+          "untested_u0_gap_fraction": 0.0007091824606447385,
+          "n0_95_empirical_pc3": 141649.8227928691,
+          "n0_95_conservative_tested_only_pc3": 1177962378.4470038,
+          "n0_95_idealized_ceiling_u2p0_pc3": 85.22354969134682,
+          "n0_95_idealized_ceiling_u1p85_pc3": 92.1335672338887,
+          "empirical_over_ceiling_ratio_u2p0": 1662.097,
+          "empirical_over_ceiling_ratio_u1p85": 1554.679
         },
         "a_100000km": {
-          "effective_exposure_pc3": 0.028167825608769292,
-          "anchor_fraction": 0.8161886458041329,
-          "n0_95_empirical_pc3": 106.35298283802746,
-          "n0_95_conservative_pc3": 304.7150934320704,
-          "n0_95_idealized_ceiling_pc3": 19.849575336507453
+          "effective_exposure_pc3": 0.028167825609425674,
+          "tested_box_fraction": 0.32366162746528726,
+          "untested_u0_gap_fraction": 0.3681605672843177,
+          "n0_95_empirical_pc3": 106.35298283554917,
+          "n0_95_conservative_tested_only_pc3": 735.4554490056585,
+          "n0_95_idealized_ceiling_u2p0_pc3": 18.360857186269435,
+          "n0_95_idealized_ceiling_u1p85_pc3": 19.849575336507453,
+          "empirical_over_ceiling_ratio_u2p0": 5.792,
+          "empirical_over_ceiling_ratio_u1p85": 5.548
         },
         "a_1000000km": {
-          "effective_exposure_pc3": 0.5373631204562905,
-          "anchor_fraction": 0.7126924162456573,
-          "n0_95_empirical_pc3": 5.574875088208934,
-          "n0_95_conservative_pc3": 10.62628012481533,
-          "n0_95_idealized_ceiling_pc3": 4.276461368737305
+          "effective_exposure_pc3": 0.537363120503134,
+          "tested_box_fraction": 0.29789871443152777,
+          "untested_u0_gap_fraction": 0.3068882691082465,
+          "n0_95_empirical_pc3": 5.574875087722957,
+          "n0_95_conservative_tested_only_pc3": 42.12623316949487,
+          "n0_95_idealized_ceiling_u2p0_pc3": 3.955726766082003,
+          "n0_95_idealized_ceiling_u1p85_pc3": 4.276461368737305,
+          "empirical_over_ceiling_ratio_u2p0": 1.409,
+          "empirical_over_ceiling_ratio_u1p85": 1.376
         }
       }
     },
     "galactic_disk": {
       "peak_sensitivity_throat_km": 1467799.2676220676,
-      "peak_effective_exposure_pc3": 0.02961795329776145,
-      "peak_anchor_fraction": 0.4388069934762704,
-      "best_n0_95_empirical_pc3": 101.145823394232,
-      "best_n0_95_over_n_star": 1011.4582339423199,
+      "peak_effective_exposure_pc3": 0.02961795329517632,
+      "peak_tested_box_fraction": 0.13463058095314326,
+      "peak_untested_u0_gap_fraction": 0.18462236931566497,
+      "best_n0_95_empirical_pc3": 101.14582340306026,
+      "best_n0_95_over_n_star": 1011.4582340306026,
       "anchors": {
         "a_10000km": {
-          "effective_exposure_pc3": 0.00012422779294013668,
-          "anchor_fraction": 0.7156078863339436,
-          "n0_95_empirical_pc3": 24114.83133245058,
-          "n0_95_conservative_pc3": 111733.7070793744,
-          "n0_95_idealized_ceiling_pc3": 950.7304805232469
+          "effective_exposure_pc3": 0.00012422779294201023,
+          "tested_box_fraction": 0.23661592525358474,
+          "untested_u0_gap_fraction": 0.3052966037687303,
+          "n0_95_empirical_pc3": 24114.83133208689,
+          "n0_95_conservative_tested_only_pc3": 198928.1549216532,
+          "n0_95_idealized_ceiling_u2p0_pc3": 879.4256944840034,
+          "n0_95_idealized_ceiling_u1p85_pc3": 950.7304805232469,
+          "empirical_over_ceiling_ratio_u2p0": 27.421,
+          "empirical_over_ceiling_ratio_u1p85": 25.826
         },
         "a_100000km": {
-          "effective_exposure_pc3": 0.008617253196080856,
-          "anchor_fraction": 0.8754609848702473,
-          "n0_95_empirical_pc3": 347.64352461135246,
-          "n0_95_conservative_pc3": 537.0770254418891,
-          "n0_95_idealized_ceiling_pc3": 204.82867281099755
+          "effective_exposure_pc3": 0.008617253195974747,
+          "tested_box_fraction": 0.40622361133541085,
+          "untested_u0_gap_fraction": 0.43207996459965203,
+          "n0_95_empirical_pc3": 347.6435246156332,
+          "n0_95_conservative_tested_only_pc3": 1505.7986065236607,
+          "n0_95_idealized_ceiling_u2p0_pc3": 189.46652235017186,
+          "n0_95_idealized_ceiling_u1p85_pc3": 204.82867281099755,
+          "empirical_over_ceiling_ratio_u2p0": 1.835,
+          "empirical_over_ceiling_ratio_u1p85": 1.774
         },
         "a_1000000km": {
-          "effective_exposure_pc3": 0.029278137860661746,
-          "anchor_fraction": 0.5422819310030756,
-          "n0_95_empirical_pc3": 102.31976800611599,
-          "n0_95_conservative_pc3": 257.16040006737387,
-          "n0_95_idealized_ceiling_pc3": 44.12899982172023
+          "effective_exposure_pc3": 0.02927813785741224,
+          "tested_box_fraction": 0.17558423522740857,
+          "untested_u0_gap_fraction": 0.23681580977195582,
+          "n0_95_empirical_pc3": 102.3197680174722,
+          "n0_95_conservative_tested_only_pc3": 1165.4557170749863,
+          "n0_95_idealized_ceiling_u2p0_pc3": 40.8193248350912,
+          "n0_95_idealized_ceiling_u1p85_pc3": 44.12899982172023,
+          "empirical_over_ceiling_ratio_u2p0": 2.507,
+          "empirical_over_ceiling_ratio_u1p85": 2.378
         }
       }
     },
     "uniform_local_v50": {
       "peak_sensitivity_throat_km": 1000000.0,
-      "peak_effective_exposure_pc3": 0.038818643694182454,
-      "peak_anchor_fraction": 0.5151687929933556,
-      "best_n0_95_empirical_pc3": 77.17251270174968,
-      "best_n0_95_over_n_star": 771.7251270174968,
+      "peak_effective_exposure_pc3": 0.03881864369146317,
+      "peak_tested_box_fraction": 0.1410593588075069,
+      "peak_untested_u0_gap_fraction": 0.21544416773122238,
+      "best_n0_95_empirical_pc3": 77.17251270715569,
+      "best_n0_95_over_n_star": 771.7251270715568,
       "anchors": {
         "a_10000km": {
-          "effective_exposure_pc3": 0.0001638717155430571,
-          "anchor_fraction": 0.7157219400679493,
-          "n0_95_empirical_pc3": 18280.95997912993,
-          "n0_95_conservative_pc3": 86198.02029598842,
-          "n0_95_idealized_ceiling_pc3": 558.4135734525244
+          "effective_exposure_pc3": 0.00016387171554535035,
+          "tested_box_fraction": 0.23294957233399285,
+          "untested_u0_gap_fraction": 0.30509473199350357,
+          "n0_95_empirical_pc3": 18280.959978874103,
+          "n0_95_conservative_tested_only_pc3": 148449.74592294733,
+          "n0_95_idealized_ceiling_u2p0_pc3": 516.5325554435856,
+          "n0_95_idealized_ceiling_u1p85_pc3": 558.4135734525244,
+          "empirical_over_ceiling_ratio_u2p0": 35.392,
+          "empirical_over_ceiling_ratio_u1p85": 33.252
         },
         "a_100000km": {
-          "effective_exposure_pc3": 0.013404735907094062,
-          "anchor_fraction": 0.8847862420678215,
-          "n0_95_empirical_pc3": 223.48312524147437,
-          "n0_95_conservative_pc3": 338.18374758045593,
-          "n0_95_idealized_ceiling_pc3": 120.30655740307832
+          "effective_exposure_pc3": 0.01340473590719792,
+          "tested_box_fraction": 0.4013023749736102,
+          "untested_u0_gap_fraction": 0.4508279531965183,
+          "n0_95_empirical_pc3": 223.48312523974286,
+          "n0_95_conservative_tested_only_pc3": 900.3539960289295,
+          "n0_95_idealized_ceiling_u2p0_pc3": 111.28356559784727,
+          "n0_95_idealized_ceiling_u1p85_pc3": 120.30655740307832,
+          "empirical_over_ceiling_ratio_u2p0": 2.008,
+          "empirical_over_ceiling_ratio_u1p85": 1.93
         },
         "a_1000000km": {
-          "effective_exposure_pc3": 0.038818643694182454,
-          "anchor_fraction": 0.5151687929933556,
-          "n0_95_empirical_pc3": 77.17251270174968,
-          "n0_95_conservative_pc3": 190.66170303316989,
-          "n0_95_idealized_ceiling_pc3": 25.919262070750413
+          "effective_exposure_pc3": 0.03881864369146317,
+          "tested_box_fraction": 0.1410593588075069,
+          "untested_u0_gap_fraction": 0.21544416773122238,
+          "n0_95_empirical_pc3": 77.17251270715569,
+          "n0_95_conservative_tested_only_pc3": 920.7931654828808,
+          "n0_95_idealized_ceiling_u2p0_pc3": 23.975317415444174,
+          "n0_95_idealized_ceiling_u1p85_pc3": 25.919262070750413,
+          "empirical_over_ceiling_ratio_u2p0": 3.219,
+          "empirical_over_ceiling_ratio_u1p85": 3.035
         }
       }
     },
     "uniform_local_v220": {
       "peak_sensitivity_throat_km": 6812920.690579608,
-      "peak_effective_exposure_pc3": 0.778650349432251,
-      "peak_anchor_fraction": 0.17488652977021144,
-      "best_n0_95_empirical_pc3": 3.8473395353104434,
-      "best_n0_95_over_n_star": 38.47339535310443,
+      "peak_effective_exposure_pc3": 0.7786503493452878,
+      "peak_tested_box_fraction": 0.03972364396347042,
+      "peak_untested_u0_gap_fraction": 0.05548755955807032,
+      "best_n0_95_empirical_pc3": 3.8473395357401317,
+      "best_n0_95_over_n_star": 38.473395357401316,
       "anchors": {
         "a_10000km": {
-          "effective_exposure_pc3": 2.5271897840565962e-05,
-          "anchor_fraction": 0.22009739980730555,
-          "n0_95_empirical_pc3": 118540.05949427745,
-          "n0_95_conservative_pc3": 50022603118949.94,
-          "n0_95_idealized_ceiling_pc3": 126.64046587349783
+          "effective_exposure_pc3": 2.5271897840852977e-05,
+          "tested_box_fraction": 0.011220315105070515,
+          "untested_u0_gap_fraction": 0.014713108605425487,
+          "n0_95_empirical_pc3": 118540.05949293118,
+          "n0_95_conservative_tested_only_pc3": 28828485.856968053,
+          "n0_95_idealized_ceiling_u2p0_pc3": 117.14243093298585,
+          "n0_95_idealized_ceiling_u1p85_pc3": 126.64046587349783,
+          "empirical_over_ceiling_ratio_u2p0": 1011.931,
+          "empirical_over_ceiling_ratio_u1p85": 947.069
         },
         "a_100000km": {
-          "effective_exposure_pc3": 0.025853999889429227,
-          "anchor_fraction": 0.8328670504805966,
-          "n0_95_empirical_pc3": 115.87113353314581,
-          "n0_95_conservative_pc3": 310.6753229260213,
-          "n0_95_idealized_ceiling_pc3": 27.28386128396632
+          "effective_exposure_pc3": 0.025853999889922503,
+          "tested_box_fraction": 0.3386873316626351,
+          "untested_u0_gap_fraction": 0.37832789906426867,
+          "n0_95_empirical_pc3": 115.87113353093507,
+          "n0_95_conservative_tested_only_pc3": 780.5155383587407,
+          "n0_95_idealized_ceiling_u2p0_pc3": 25.237571687668886,
+          "n0_95_idealized_ceiling_u1p85_pc3": 27.28386128396632,
+          "empirical_over_ceiling_ratio_u2p0": 4.591,
+          "empirical_over_ceiling_ratio_u1p85": 4.407
         },
         "a_1000000km": {
-          "effective_exposure_pc3": 0.41271593726665284,
-          "anchor_fraction": 0.6901844157259468,
-          "n0_95_empirical_pc3": 7.258581515882847,
-          "n0_95_conservative_pc3": 13.979619059118198,
-          "n0_95_idealized_ceiling_pc3": 5.878129722819498
+          "effective_exposure_pc3": 0.41271593726131145,
+          "tested_box_fraction": 0.28470001951176155,
+          "untested_u0_gap_fraction": 0.2931420563626196,
+          "n0_95_empirical_pc3": 7.258581515976788,
+          "n0_95_conservative_tested_only_pc3": 56.269689633416455,
+          "n0_95_idealized_ceiling_u2p0_pc3": 5.437269993608029,
+          "n0_95_idealized_ceiling_u1p85_pc3": 5.878129722819498,
+          "empirical_over_ceiling_ratio_u2p0": 1.335,
+          "empirical_over_ceiling_ratio_u1p85": 1.305
         }
       }
     }

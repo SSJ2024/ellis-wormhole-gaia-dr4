@@ -266,5 +266,31 @@
       "residual": -0.0201
     }
   ],
-  "phase37_max_abs_residual": 0.0396
+  "phase37_max_abs_residual": 0.0396,
+  "phase36_u0_gap_decomposition": {
+    "a10000_km": {
+      "u_emp_0_2p0": 0.04127,
+      "u_tested_union": 0.01558,
+      "u_untested_gap_0p35_1p15": 0.01979,
+      "tested_fraction_of_u_emp": 0.3776,
+      "untested_gap_fraction_of_u_emp": 0.4796,
+      "u_cons_tested_only": 0.00038
+    },
+    "a100000_km": {
+      "u_emp_0_2p0": 1.71061,
+      "u_tested_union": 0.77058,
+      "u_untested_gap_0p35_1p15": 0.76438,
+      "tested_fraction_of_u_emp": 0.4505,
+      "untested_gap_fraction_of_u_emp": 0.4468,
+      "u_cons_tested_only": 0.63004
+    },
+    "a1000000_km": {
+      "u_emp_0_2p0": 0.67938,
+      "u_tested_union": 0.22202,
+      "u_untested_gap_0p35_1p15": 0.37642,
+      "tested_fraction_of_u_emp": 0.3268,
+      "untested_gap_fraction_of_u_emp": 0.5541,
+      "u_cons_tested_only": 0.13763
+    }
+  }
 }

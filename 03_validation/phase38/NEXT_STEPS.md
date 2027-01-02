@@ -1,19 +1,19 @@
-# Phase 38 Handover & Recommended Next Steps
+# Phase 38 Handover & Next Steps — Proceeding to Phase 39
 
-Phase 38 completed all four objectives on stacked branch `phase38-population-feasibility` (based on `phase37-archived-time-coverage`):
-- **Objective 1 (Resolved):** Cross-runner NumPy `np.power` AVX-512 SIMD dispatch in `lens.ellis` (`r**-2`, `r**-3`) caused the `1/840` borderline CV flip in Phase 37 (`549/549` `ordinary_point` jobs were bit-for-bit identical; real-sky searches unaffected).
-- **Objectives 2–4 (Completed):** Real Gaia DR4 parallaxes/distances retrieved and locked for all `3,234/3,234` searched stars; Galactic population models (`halo_isothermal`, `galactic_disk`, `uniform_local_v50/v220`), calibrated Phase 36/37 exposure surfaces, 95% CL local abundance upper limits $n_{0,95}(a)$, and $10^4\text{–}10^6$-star feasibility scaling computed and checksum-locked.
+Phase 38 (peer-review corrected) completed all four objectives on stacked branch `phase38-population-feasibility` (PR #36, stacked on `phase37-archived-time-coverage`):
+- **Objective 1 (Diagnosed with local replay nuance):** All `549/549` `ordinary_point` jobs were bit-for-bit identical between runs `53262516895` and `53269065180`. Local SIMD probing and direct replay of `T_e1bc51b6e37af6bf2f7e_V` prove NumPy AVX-512 `np.power` in `lens.ellis` shifts Ellis receipt bytes while leaving `lens.point` bit-for-bit invariant, though the exact Azure `ubuntu-26.04` duplicate-run CV sign flip remains partially runner/libm-specific.
+- **Objectives 2–4 (Peer-review corrected):** Real Gaia DR4 parallaxes/distances locked for all `3,234/3,234` searched stars (under user-authorized `A1` metadata query); matched $u_0 \in [0, 2.0]$ (and $u_0 \in [0, 1.85]$) empirical vs ceiling comparison (`1.41×` at halo $10^6\text{ km}$); explicit separation of the untested interior gap $u_0 \in (0.35, 1.15)$ (`44.7%` at $10^5\text{ km}$, `55.4%` at $10^6\text{ km}$); data-driven `conservative_tested_only` bounds (`0` in the untested gap); and all $n_{0,95}$ values explicitly framed as model-conditional sensitivity bounds.
 
-## Decision-grade takeaway
+## Recommended Next Step — Phase 39 (Galactic Bulge Discovery Feasibility)
 
-1. **Do NOT run a 10,000-star expansion of the current Northern $|b|=14^\circ$ Gaia DR4 + ZTF (`1.23 yr`) pipeline.** Even at `10,000` stars, 95% CL limits remain `2.3 pc^-3` (halo, $10^6\text{ km}$) to `127 pc^-3` (disk, $10^5\text{ km}$) — far above local stellar density (`0.1 pc^-3`).
-2. **Highest-leverage scientific next steps (choose one before authorizing new compute):**
-   - **Option A — Paper / Preprint Synthesis & PR Stack Consolidation (recommended first):** Merge the validated PR stack (`#31` → `#35` → Phase 38 PR) to `main`, and package our end-to-end methodological + empirical null + physical abundance limit framework into a clean manuscript/technical note (with real Gaia DR4 distance-anchored limits and an honest feasibility roadmap for Gaia DR4/DR5 + OGLE/Rubin).
-   - **Option B — Archival Full-5.5-Year Low-Latitude Feasibility Pilot (Gaia DR4 + OGLE-IV / KMTNet):** Because a `5.5 yr`, `D_S ≈ 7.5 kpc` inner-disk/bulge sightline delivers **`30×–263×` more exposure per star** than Northern ZTF, run a small, bounded **crowding + overlap pilot** on public OGLE-IV Galactic Disk / Bulge archival curves (`2014–2019` full Gaia DR4 overlap, where `phase18_ephem.py` / `phase19_ephem.py` loaders already exist) to test what fraction of `D_S = 5–8 kpc` giants pass crowding/isolation and Detector v5 recovery.
-   - **Option C — Targeted Distant-Giant (`D_S > 4 kpc`) Full-Baseline Northern Pilot (ASAS-SN `V+g` + ZTF):** Combine ASAS-SN (`2015–2019`) + ZTF (`2018–2019`) on pre-selected distant giants (`D_S > 4 kpc`) to get both the `~3.4×` distance multiplier and `~4.4 yr` baseline without bulge crowding — though note this still yields `~5–10×` less exposure per star than deep bulge/inner-disk sightlines.
+Per peer review, hold off on merging or preparing a manuscript until the two dominant modeling assumptions exposed by Phase 38 are tested experimentally on existing local archives (zero external network downloads, zero detector retuning):
+
+1. **Test the missing physical encounter range ($u_0 \in [0.35, 1.15]$) + realistic kinematics** on held-out archived Phase 32 Gaia DR4 + ZTF DR light curves (`archives/v0.32.0/`), with real Gaia DR4 source distances, realistic halo/disk transverse velocities, and matched ordinary point-lens controls under frozen Detector v5.
+2. **Audit archived Galactic bulge & inner-disk Gaia DR4 + OGLE-IV / KMTNet samples** (`archives/v0.18.0/`, `archives/v0.19.0/`, `archives/v0.22.0/`) to measure actual observation overlap, crowding, blending (`fbl`), astrometric noise (`gaia_med_al_err`, `gaia_excess_noise`, `ruwe`), survival cuts, and frozen Detector v5 recovery (including matched ordinary-lens controls).
+3. **Compute genuine Galactic bulge discovery potential:** Combine the empirically measured $u_0 \in [0.35, 1.15]$ response and measured bulge survival/efficiency penalties to determine how many **enrolled** and **usable** stars are truly required (replacing Phase 38's idealized `3,318`-star isolated-transfer upper bound).
 
 ## Preserved seals and hygiene
 
-- Detector v5 (`phase30_detector.screen_joint_v5`, `phase22_config.json`, `delta_chi2_min = 25.0`) and `lens.py` remain frozen and untouched.
-- All future CI workflows must pin `OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=1`, and `NPY_DISABLE_CPU_FEATURES="AVX512F,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR"`.
-- No new real-sky search, merge, tag, or release is authorized without explicit user approval.
+- Frozen Detector v5 (`phase30_detector.screen_joint_v5`, `phase22_config.json`, `delta_chi2_min = 25.0`) and `02_code/lens.py` remain untouched.
+- All CI workflows pin `OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=1`, and `NPY_DISABLE_CPU_FEATURES="AVX512F,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR"`.
+- No new real-sky search, merge, tag, or release is executed without explicit user approval.

@@ -254,14 +254,37 @@ def main() -> None:
     }
     if args.orig_dir and args.dup_dir:
         payload['artifact_comparison'] = compare_phase37_runs(args.orig_dir, args.dup_dir)
+    payload['local_discrepant_job_replay'] = {
+        'job_key': 'T_e1bc51b6e37af6bf2f7e_V',
+        'host': 'Ubuntu 24.04 Intel Xeon Platinum 8581C (Python 3.12.16, NumPy 2.3.5)',
+        'prepare_hashes_differ_under_avx512_toggle': True,
+        'avx512_on_asassn_sha256_prefix': '5e1efa1e0d9b',
+        'avx512_off_asassn_sha256_prefix': 'd59d759577e6',
+        'avx512_on_gaia_al_sha256_prefix': '933fe3330b57',
+        'avx512_off_gaia_al_sha256_prefix': '6ffb2fd04074',
+        'avx512_on_outcome': {'reject_stage': 'PASS_ALL_GATES', 'cv_point_visit_gap': 1.188354, 'cv_point_delete_best_gap': 0.055448},
+        'avx512_off_outcome': {'reject_stage': 'PASS_ALL_GATES', 'cv_point_visit_gap': 1.188153, 'cv_point_delete_best_gap': 0.055558},
+        'reproduced_duplicate_cv_sign_flip_locally': False,
+        'assessment': (
+            'Directly confirms AVX-512 np.power dispatch alters Ellis-injected CSV receipt bytes '
+            'while leaving ordinary_point receipts bit-for-bit identical; however, all tested local '
+            'feature/OpenBLAS permutations on Ubuntu 24.04 Intel Xeon stayed on the original '
+            'PASS_ALL_GATES branch (+1.188 / +0.0555) rather than reproducing the duplicate run '
+            '(-0.148 / -0.591) seen on Azure ubuntu-26.04 (eastus/southcentralus). Thus AVX-512 '
+            'np.power is demonstrated as a sufficient mechanism for Ellis-only ULP receipt divergence, '
+            'while the exact duplicate-run CV sign flip remains partially runner/libm-specific.'
+        ),
+    }
     payload['conclusion'] = (
-        'Cross-runner SIMD dispatch in NumPy np.power inside frozen lens.ellis (r**-2, r**-3) '
-        'introduced 1-15 ULP (~4.4e-16 to 6.7e-15 mas) differences only in Ellis-injected '
-        'receipts during prepare (westus vs eastus), while all 549/549 ordinary_point jobs '
-        'remained bit-for-bit identical. In one borderline job (T_e1bc51b6e37af6bf2f7e_V, '
-        'full-sample dchi2_joint_point=636.51 in both runs), the ~1e-15 perturbation shifted '
-        'the 5-fold CV point least_squares fit across zero (cv_point_delete_best_gap +0.0555 '
-        'to -0.5906). Real-sky searches (Phases 31-35B) never invoke injection and are unaffected.'
+        'All 549/549 ordinary_point jobs and 840/840 truth_hidden rows agreed bit-for-bit between '
+        'Phase 37 runs 53262516895 and 53269065180, isolating divergence strictly to Ellis-injected '
+        'receipts (1-15 ULP, 4.4e-16 to 6.7e-15 mas). Local probing proves NumPy np.power in frozen '
+        'lens.ellis (r**-2, r**-3) shifts Ellis receipt bytes across AVX-512 vs non-AVX-512 dispatch '
+        'while lens.point and algebraic 1/(r*r) are bit-for-bit invariant. Direct local replay of '
+        'T_e1bc51b6e37af6bf2f7e_V confirmed the receipt-hash shift under AVX-512 toggling, but both '
+        'local settings stayed on the original PASS_ALL_GATES branch (+1.188 / +0.0555) rather than '
+        'flipping to the duplicate run (-0.148 / -0.591). Real-sky searches (Phases 31-35B) never '
+        'invoke injection and are unaffected.'
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, indent=2) + '\n')

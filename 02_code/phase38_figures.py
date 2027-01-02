@@ -113,24 +113,24 @@ def plot_abundance_limits(out_dir: pathlib.Path) -> pathlib.Path:
     ax.set_title('95% CL abundance upper limits (3,234 stars, 0 detections)')
     ax.legend(loc='upper right', frameon=True, facecolor='white', framealpha=0.92, fontsize=8.0)
 
-    # Right: Efficiency-model envelope (conservative CI-lo vs empirical vs idealized ceiling) for Halo & Disk
+    # Right: Efficiency-model envelope (conservative tested-only vs empirical vs matched u_max=2.0 ceiling)
     ax = axes[1]
     ax.axvspan(1.0e4, 1.0e6, color='#e0f2fe', alpha=0.55)
     for mname, color, name_short in (('halo_isothermal', '#1d4ed8', 'Halo'), ('galactic_disk', '#059669', 'Disk')):
         emp = sub[(sub['population_model'] == mname) & (sub['efficiency_mode'] == 'empirical_anchored')]
-        cons = sub[(sub['population_model'] == mname) & (sub['efficiency_mode'] == 'conservative_anchor_ci_lo')]
+        cons = sub[(sub['population_model'] == mname) & (sub['efficiency_mode'] == 'conservative_tested_only')]
         ceil = sub[(sub['population_model'] == mname) & (sub['efficiency_mode'] == 'idealized_ceiling')]
-        ax.loglog(emp['throat_radius_km'], emp['n0_95_pc3'], color=color, linewidth=2.2, label=f'{name_short}: empirical-anchored')
+        ax.loglog(emp['throat_radius_km'], emp['n0_95_pc3'], color=color, linewidth=2.2, label=f'{name_short}: empirical (u0 in [0,2])')
         cons_fin = cons[np.isfinite(cons['n0_95_pc3'])]
-        ax.loglog(cons_fin['throat_radius_km'], cons_fin['n0_95_pc3'], color=color, linestyle='--', linewidth=1.4, label=f'{name_short}: conservative anchor CI-lo')
-        ax.loglog(ceil['throat_radius_km'], ceil['n0_95_pc3'], color=color, linestyle=':', linewidth=1.5, label=f'{name_short}: idealized $\\varepsilon=1$ ceiling')
+        ax.loglog(cons_fin['throat_radius_km'], cons_fin['n0_95_pc3'], color=color, linestyle='--', linewidth=1.4, label=f'{name_short}: tested u0 strata CI-lo only')
+        ax.loglog(ceil['throat_radius_km'], ceil['n0_95_pc3'], color=color, linestyle=':', linewidth=1.5, label=f'{name_short}: idealized $\\varepsilon=1$ (u0 in [0,2])')
     ax.axhline(E38.LOCAL_STELLAR_DENSITY_PC3, color='#dc2626', linestyle=':', linewidth=1.4)
     ax.set_xlim(1.0e3, 1.0e7)
     ax.set_ylim(1.0e-2, 1.0e7)
     ax.set_xlabel('Ellis wormhole throat radius $a$ (km)')
-    ax.set_ylabel('95% CL upper limit $n_{0,95}$ ($\\mathrm{pc}^{-3}$)')
-    ax.set_title('Sensitivity envelope: conservative box vs empirical vs $\\varepsilon=1$ ceiling')
-    ax.legend(loc='upper right', frameon=True, facecolor='white', framealpha=0.92, fontsize=7.8)
+    ax.set_ylabel('Model-conditional bound $n_{0,95}$ ($\\mathrm{pc}^{-3}$)')
+    ax.set_title('Sensitivity bracket: tested-$u_0$ CI-lo vs empirical vs $\\varepsilon=1$ ($u_0\\leq 2$)')
+    ax.legend(loc='upper right', frameon=True, facecolor='white', framealpha=0.92, fontsize=7.6)
 
     fig.tight_layout()
     dest = out_dir / 'abundance_limits.svg'
@@ -140,14 +140,14 @@ def plot_abundance_limits(out_dir: pathlib.Path) -> pathlib.Path:
 
 
 def plot_feasibility_scaling(out_dir: pathlib.Path) -> pathlib.Path:
-    """Plot 95% CL reach vs survey star count (3,234 to 10^6) across 3 survey architectures."""
+    """Plot model-conditional 95% sensitivity reach vs star count (3,234 to 10^6) across 3 architectures."""
     feas = pd.read_csv(out_dir / 'feasibility_scaling.csv')
 
     fig, axes = plt.subplots(1, 2, figsize=(12.0, 4.6))
     arch_styles = {
         'current_ztf_b14_1p23yr': ('#dc2626', '--', 'o', 'Current Northern $|b|=14^\\circ$ Gaia+ZTF (1.23 yr)'),
         'full_dr4_b14_5p5yr': ('#d97706', '-.', 's', 'Full 5.5 yr overlap at $|b|=14^\\circ$'),
-        'deep_bulge_5p5yr': ('#1d4ed8', '-', '^', 'Deep bulge/disk ($D_S=7.5$ kpc, 5.5 yr)'),
+        'deep_bulge_5p5yr': ('#1d4ed8', '-', '^', 'Deep bulge ($D_S=7.5$ kpc, 5.5 yr; idealized transfer*)'),
     }
 
     for ax, (mname, title) in zip(axes, (
@@ -164,10 +164,10 @@ def plot_feasibility_scaling(out_dir: pathlib.Path) -> pathlib.Path:
         ax.axhline(1.0e-4, color='#6b7280', linestyle=':', linewidth=1.1, label='$10^{-4}\\,{\\rm pc}^{-3}$ benchmark')
         ax.axvline(3234, color='#9ca3af', linestyle='--', linewidth=1.0)
         ax.set_xlabel('Number of searched stars $N$')
-        ax.set_ylabel('Projected 95% CL upper limit $n_{0,95}$ ($\\mathrm{pc}^{-3}$)')
+        ax.set_ylabel('Projected model-conditional $n_{0,95}$ ($\\mathrm{pc}^{-3}$)')
         ax.set_title(title)
         ax.set_xlim(2.5e3, 1.5e6)
-        ax.legend(loc='lower left', frameon=True, facecolor='white', framealpha=0.92, fontsize=7.8)
+        ax.legend(loc='lower left', frameon=True, facecolor='white', framealpha=0.92, fontsize=7.6)
 
     fig.tight_layout()
     dest = out_dir / 'feasibility_scaling.svg'
