@@ -1,0 +1,13 @@
+scenario,contrast,n_pairs,earlier_rate,later_rate,paired_rate_difference,field_cluster_ci_lo,field_cluster_ci_hi,field_cluster_ci_collapsed,early_only,later_only,both,neither,mcnemar_p_iid,holm_p_iid_across_radius_primary_epoch_contrasts
+a10000_ellis,middle_minus_early,40,0.0,0.0,0.0,0.0,0.0,True,0,0,0,40,1.0,
+a10000_ellis,late_minus_early,40,0.0,0.0,0.0,0.0,0.0,True,0,0,0,40,1.0,1.0
+a10000_ellis,late_minus_middle,40,0.0,0.0,0.0,0.0,0.0,True,0,0,0,40,1.0,
+a100000_ellis,middle_minus_early,40,0.425,0.5,0.075,-0.175,0.25,False,4,7,13,16,0.548828125,
+a100000_ellis,late_minus_early,40,0.425,0.4,-0.025,-0.3,0.275,False,7,6,10,17,1.0,1.0
+a100000_ellis,late_minus_middle,40,0.5,0.4,-0.1,-0.325,0.125,False,7,3,13,17,0.34375,
+a1000000_ellis,middle_minus_early,40,0.1,0.15,0.05,0.0,0.15,False,0,2,4,34,0.5,
+a1000000_ellis,late_minus_early,40,0.1,0.275,0.175,0.0,0.35,False,0,7,4,29,0.015625,0.046875
+a1000000_ellis,late_minus_middle,40,0.15,0.275,0.125,0.0,0.3,False,1,6,5,28,0.125,
+positive_reference,middle_minus_early,40,0.825,0.75,-0.075,-0.275,0.1,False,6,3,27,4,0.5078125,
+positive_reference,late_minus_early,40,0.825,0.6,-0.225,-0.6,0.0,False,13,4,20,3,0.049041748046875,
+positive_reference,late_minus_middle,40,0.75,0.6,-0.15,-0.325,-0.025,False,9,3,21,7,0.14599609375,
