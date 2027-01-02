@@ -1,0 +1,10 @@
+scenario,epoch,n_trials,flags,flag_rate,field_cluster_ci_lo,field_cluster_ci_hi,field_cluster_ci_collapsed,iid_one_sided_95_upper_if_zero
+a10000_ordinary_point,early,40,0,0.0,0.0,0.0,True,0.0721575245055146
+a10000_ordinary_point,middle,40,0,0.0,0.0,0.0,True,0.0721575245055146
+a10000_ordinary_point,late,40,0,0.0,0.0,0.0,True,0.0721575245055146
+a100000_ordinary_point,early,40,0,0.0,0.0,0.0,True,0.0721575245055146
+a100000_ordinary_point,middle,40,0,0.0,0.0,0.0,True,0.0721575245055146
+a100000_ordinary_point,late,40,0,0.0,0.0,0.0,True,0.0721575245055146
+a1000000_ordinary_point,early,40,0,0.0,0.0,0.0,True,0.0721575245055146
+a1000000_ordinary_point,middle,40,0,0.0,0.0,0.0,True,0.0721575245055146
+a1000000_ordinary_point,late,40,0,0.0,0.0,0.0,True,0.0721575245055146

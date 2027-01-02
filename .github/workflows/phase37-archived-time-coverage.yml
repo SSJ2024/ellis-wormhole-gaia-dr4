@@ -1,0 +1,268 @@
+name: Phase 37 archived time-coverage injection experiment
+on:
+  pull_request:
+    types: [opened, synchronize]
+    branches: [phase36-physical-sensitivity]
+    paths:
+      - '03_validation/phase37/RUN_REQUEST.json'
+      - '03_validation/phase37/PROTOCOL.md'
+      - '03_validation/phase37/PROCESSED_REQUESTS.txt'
+      - '02_code/phase37_*.py'
+      - '.github/workflows/phase37-archived-time-coverage.yml'
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: phase37-archived-time-coverage-v1
+  cancel-in-progress: false
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.request.outputs.should_run }}
+      request_id: ${{ steps.request.outputs.request_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Validate one-shot authorization and stacked PR base
+        id: request
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, sys
+          request = json.loads(pathlib.Path('03_validation/phase37/RUN_REQUEST.json').read_text())
+          processed_path = pathlib.Path('03_validation/phase37/PROCESSED_REQUESTS.txt')
+          processed = set(processed_path.read_text().split()) if processed_path.is_file() else set()
+          if os.environ['HEAD_REF'] != 'phase37-archived-time-coverage':
+              raise RuntimeError('Refusing unexpected Phase 37 head branch')
+          if os.environ['BASE_REF'] != 'phase36-physical-sensitivity':
+              raise RuntimeError('Refusing unexpected Phase 37 base branch')
+          rid = str(request.get('request_id', '')).strip()
+          if not rid:
+              raise RuntimeError('Refusing empty request ID')
+          completion_path = pathlib.Path('03_validation/phase37/results/RUN_COMPLETE.json')
+          completion = json.loads(completion_path.read_text()) if completion_path.is_file() else {}
+          already_complete = (
+              completion.get('request_id') == rid
+              and completion.get('status') == 'COMPLETE'
+              and completion.get('expected_jobs') == 1281
+              and completion.get('evaluated_jobs') == 1281
+              and completion.get('error_jobs') == 0
+          )
+          if rid in processed or already_complete:
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+                  output.write(f'should_run=false\nrequest_id={rid}\n')
+              print('Phase 37 request already completed or consumed; skipping science execution.')
+              sys.exit(0)
+          expected = {
+              'execute_phase37': True,
+              'user_authorized': True,
+              'source_head_sha': '2d70c63ae0eb4b005b7020947db6a420929e9130',
+              'expected_cohort_key_sha256': '9fd17f9e01df43ccd318d1d43abf7fa71fb9b05c88d7bd193cb1b547c40d5265',
+              'expected_sources': 40,
+              'expected_trials': 840,
+              'expected_jobs': 1281,
+              'score_workers': 4,
+          }
+          for key, value in expected.items():
+              if request.get(key) != value:
+                  raise RuntimeError(f'Refusing changed preregistered request field: {key}')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write(f'should_run=true\nrequest_id={rid}\n')
+          print('Accepted one-shot authorized request:', rid)
+          PY
+
+  prepare:
+    needs: gate
+    if: needs.gate.outputs.should_run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: 02_code/requirements.txt
+      - name: Install pinned dependencies
+        run: pip install -r 02_code/requirements.txt
+      - name: Verify historic locks and prepare paired blind injections
+        run: |
+          set -euo pipefail
+          python -u 02_code/phase37_prepare.py --out /tmp/p37_prepared
+          (cd /tmp/p37_prepared/blind_inputs && sha256sum -c BLIND_INPUT_LOCK.sha256)
+          (cd /tmp/p37_prepared/truth_hidden && sha256sum -c TRUTH_LOCK.sha256)
+          test "$(python -c 'import json;print(json.load(open("/tmp/p37_prepared/preparation_audit/selection_audit.json"))["cohort_key_sha256"])')" = '9fd17f9e01df43ccd318d1d43abf7fa71fb9b05c88d7bd193cb1b547c40d5265'
+          test "$(python -c 'import json;print(json.load(open("/tmp/p37_prepared/blind_inputs/blind_manifest.json"))["n_jobs"])')" = '1281'
+      - name: Upload locked blind inputs only
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase37-blind-inputs-${{ github.run_id }}
+          path: /tmp/p37_prepared/blind_inputs
+          retention-days: 90
+          compression-level: 6
+      - name: Upload hidden truth separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase37-hidden-truth-${{ github.run_id }}
+          path: /tmp/p37_prepared/truth_hidden
+          retention-days: 90
+          compression-level: 6
+      - name: Upload preparation and archive audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase37-preparation-audit-${{ github.run_id }}
+          path: /tmp/p37_prepared/preparation_audit
+          retention-days: 90
+          compression-level: 6
+
+  score:
+    needs: [gate, prepare]
+    if: needs.gate.outputs.should_run == 'true' && needs.prepare.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: 02_code/requirements.txt
+      - name: Install pinned dependencies
+        run: pip install -r 02_code/requirements.txt
+      - name: Download blinded inputs only
+        uses: actions/download-artifact@v4
+        with:
+          name: phase37-blind-inputs-${{ github.run_id }}
+          path: /tmp/p37_blind
+      - name: Score frozen full-band jobs with Detector v5
+        run: python -u 02_code/phase37_score.py --blind-dir /tmp/p37_blind --out /tmp/p37_scores --workers 4
+      - name: Upload blinded score checkpoints
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase37-scores-${{ github.run_id }}
+          path: /tmp/p37_scores
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 6
+
+  lock:
+    needs: [gate, prepare, score]
+    if: always() && needs.gate.outputs.should_run == 'true' && needs.prepare.result == 'success' && needs.score.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: 02_code/requirements.txt
+      - name: Install pinned dependencies
+        run: pip install -r 02_code/requirements.txt
+      - name: Download blinded inputs and scores only
+        uses: actions/download-artifact@v4
+        with:
+          name: phase37-blind-inputs-${{ github.run_id }}
+          path: /tmp/p37_blind
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase37-scores-${{ github.run_id }}
+          path: /tmp/p37_scores
+      - name: Lock all blind scores before truth download
+        run: |
+          set -euo pipefail
+          python -u 02_code/phase37_analyze.py lock --blind-dir /tmp/p37_blind --score-dir /tmp/p37_scores --out /tmp/p37_score_lock
+          (cd /tmp/p37_score_lock && sha256sum -c SCORES_LOCK.sha256)
+      - name: Upload immutable score lock
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase37-score-lock-${{ github.run_id }}
+          path: /tmp/p37_score_lock
+          retention-days: 90
+          compression-level: 6
+
+  reduce:
+    needs: [gate, prepare, score, lock]
+    if: needs.gate.outputs.should_run == 'true' && needs.prepare.result == 'success' && needs.score.result == 'success' && needs.lock.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: 02_code/requirements.txt
+      - name: Install pinned dependencies
+        run: pip install -r 02_code/requirements.txt
+      - name: Download locked inputs, scores, and lock
+        uses: actions/download-artifact@v4
+        with:
+          name: phase37-blind-inputs-${{ github.run_id }}
+          path: /tmp/p37_blind
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase37-scores-${{ github.run_id }}
+          path: /tmp/p37_scores
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase37-score-lock-${{ github.run_id }}
+          path: /tmp/p37_score_lock
+      - name: Require complete evaluated score set before unblinding
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          summary = json.loads(pathlib.Path('/tmp/p37_score_lock/scores_summary_blind.json').read_text())
+          if not summary.get('all_jobs_present_once') or not summary.get('all_jobs_evaluated'):
+              raise RuntimeError('Refusing to download hidden truth before every expected score is evaluated')
+          print('All blinded jobs are present once and evaluated.')
+          PY
+      - name: Download hidden truth only after score lock exists
+        uses: actions/download-artifact@v4
+        with:
+          name: phase37-hidden-truth-${{ github.run_id }}
+          path: /tmp/p37_truth
+      - name: Analyze paired recovery, controls, and field dependence
+        run: |
+          set -euo pipefail
+          python -u 02_code/phase37_analyze.py reduce \
+            --blind-dir /tmp/p37_blind \
+            --score-dir /tmp/p37_scores \
+            --truth-dir /tmp/p37_truth \
+            --lock-dir /tmp/p37_score_lock \
+            --out /tmp/p37_results
+          (cd /tmp/p37_results && sha256sum -c OUTPUT_MANIFEST.sha256)
+      - name: Upload final locked results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase37-final-results-${{ github.run_id }}
+          path: /tmp/p37_results
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 6
