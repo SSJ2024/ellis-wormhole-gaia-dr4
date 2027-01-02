@@ -1,0 +1,13 @@
+# Phase 36 reduction note
+
+The single Phase 36 Actions run is [53225771612](https://github.com/SSJ2024/ellis-wormhole-gaia-dr4/actions/runs/53225771612). Its preparation and all ten score shards succeeded. The first reducer attempt stopped while serializing the blinded score summary because pandas returned a NumPy boolean; the failure occurred before the reducer downloaded hidden truth. The run's uploaded `phase36-final-results-53225771612` artifact therefore contains only the partial blinded score file.
+
+The ten successful shard artifacts were retained and reduced without rerunning any job. Their job records were joined to the locked blind job list, yielding **6,062/6,062 unique evaluated jobs, zero errors, zero missing keys, and zero duplicates**. `SCORES_LOCK.sha256` was then written and verified. Only after this lock passed were the separately locked truth and preparation audit artifacts downloaded and opened.
+
+A second reduction-only bug appeared in the paired table: a merge retained two `control_flag` columns. The Ellis input column was removed before merging the matched point-lens control, and a regression test now covers the merge. Final analysis, tables and plots were regenerated from the same locked score and truth files. These two code fixes changed no inputs, injected signals, score records, detector settings, recovery criteria, or scientific thresholds.
+
+The pre-score `software_manifest.json` records the code/configuration hashes used by the scoring shards. The final reducer hash is recorded in `summary.json` and is `c744e81e710c6697a236eb6f0ec70c3d8f851130a8f60c7be81b8984a5a2751c`. The final score-lock file SHA-256 is `801b4d80afb45df9c1dd385f8d8112d011e545e1cb813016a1d371b2bd8db680`.
+
+The local preflight was used only to test selection, expected job counts and parity; it did not score any trial. Its generated input bytes are not used in the results. All final score and truth files came from the GitHub Action's actual locked artifacts. The action's blind inputs, hidden truth, preparation audit, and ten score-shard artifacts remain available through GitHub Actions retention until **2027-04-02 00:53 UTC**. Raw archived astronomical observations and generated raw injection copies are not added to this PR.
+
+The PR carries the aggregate recovery, control, paired-contrast, and dependence outputs with checksums. Source-keyed trial/job tables and individual truth/injection rows are not included in the PR. The blind-input, hidden-truth, preparation-audit, and ten score-shard Actions artifacts are listed in `results/RUN_ARTIFACTS.json` and remain available until the recorded expiry; the committed reducer can regenerate the detailed tables from those artifacts without rerunning scores.
