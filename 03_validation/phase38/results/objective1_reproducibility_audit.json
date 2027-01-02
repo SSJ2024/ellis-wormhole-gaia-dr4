@@ -1,0 +1,173 @@
+{
+  "objective": "Phase 38 Objective 1 \u2014 Phase 37 reproducibility discrepancy resolution",
+  "simd_probe": {
+    "python_version": "3.12.16",
+    "numpy_version": "2.3.5",
+    "machine": "x86_64",
+    "disabled_features_probe": "AVX512F,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR",
+    "point_exact_match": true,
+    "point_max_abs_diff": 0.0,
+    "ellis_pow_exact_match": false,
+    "ellis_pow_max_abs_diff": 4.996003610813204e-16,
+    "ellis_mul_exact_match": true,
+    "ellis_mul_max_abs_diff": 0.0,
+    "sample_u0p35_shift_default": 0.30502631521957047,
+    "sample_u0p35_shift_no_avx512": 0.30502631521956997
+  },
+  "artifact_comparison": {
+    "original_run_id": "53262516895",
+    "duplicate_run_id": "53269065180",
+    "preparation_audit_byte_equal": {
+      "PHASE37_SOFTWARE_LOCK.sha256": true,
+      "archive_audit.json": true,
+      "epoch_design.json": true,
+      "physical_parameters.json": true,
+      "selection_audit.json": true,
+      "source_receipt_hashes.json": true
+    },
+    "all_preparation_audit_equal": true,
+    "truth_hidden_rows": 840,
+    "truth_hidden_exact_equal": true,
+    "injection_stats_diff_by_kind": {
+      "a1000000_ellis": {
+        "total": 120,
+        "differ": 6
+      },
+      "a1000000_ordinary_point": {
+        "total": 120,
+        "differ": 0
+      },
+      "a100000_ellis": {
+        "total": 120,
+        "differ": 2
+      },
+      "a100000_ordinary_point": {
+        "total": 120,
+        "differ": 0
+      },
+      "a10000_ellis": {
+        "total": 120,
+        "differ": 0
+      },
+      "a10000_ordinary_point": {
+        "total": 120,
+        "differ": 0
+      },
+      "positive_reference": {
+        "total": 120,
+        "differ": 11
+      }
+    },
+    "gaia_al_max_abs_shift_mas_diff_range": {
+      "min_nonzero": 4.440892098500626e-16,
+      "max": 6.661338147750939e-15
+    },
+    "job_outcomes_total": 1281,
+    "job_outcomes_diff_by_kind": {
+      "a1000000_ellis": {
+        "total": 183,
+        "differ_any_nontiming": 183
+      },
+      "a1000000_ordinary_point": {
+        "total": 183,
+        "differ_any_nontiming": 0
+      },
+      "a100000_ellis": {
+        "total": 183,
+        "differ_any_nontiming": 154
+      },
+      "a100000_ordinary_point": {
+        "total": 183,
+        "differ_any_nontiming": 0
+      },
+      "a10000_ellis": {
+        "total": 183,
+        "differ_any_nontiming": 74
+      },
+      "a10000_ordinary_point": {
+        "total": 183,
+        "differ_any_nontiming": 0
+      },
+      "positive_reference": {
+        "total": 183,
+        "differ_any_nontiming": 174
+      }
+    },
+    "ordinary_point_total_jobs": 549,
+    "ordinary_point_differing_jobs": 0,
+    "column_drift_summary": {
+      "null_chi2": {
+        "n_differ": 150,
+        "n_both_finite": 1281,
+        "max_abs_diff": 9.89530235528946e-09
+      },
+      "ellis_chi2": {
+        "n_differ": 576,
+        "n_both_finite": 1281,
+        "max_abs_diff": 0.7735338985253861
+      },
+      "point_chi2": {
+        "n_differ": 575,
+        "n_both_finite": 1281,
+        "max_abs_diff": 39.63491758320447
+      },
+      "dchi2_joint_point": {
+        "n_differ": 578,
+        "n_both_finite": 1281,
+        "max_abs_diff": 39.6349194874071
+      },
+      "cv_null_visit_gap": {
+        "n_differ": 220,
+        "n_both_finite": 241,
+        "max_abs_diff": 0.3550272452224632
+      },
+      "cv_point_visit_gap": {
+        "n_differ": 221,
+        "n_both_finite": 241,
+        "max_abs_diff": 9.79769487673423
+      },
+      "cv_point_delete_best_gap": {
+        "n_differ": 221,
+        "n_both_finite": 241,
+        "max_abs_diff": 4.9706880940490965
+      },
+      "cv_point_trend_visit_gap": {
+        "n_differ": 221,
+        "n_both_finite": 241,
+        "max_abs_diff": 6.925551275908539
+      }
+    },
+    "discrepant_gate_jobs": [
+      {
+        "job_key": "T_e1bc51b6e37af6bf2f7e_V",
+        "opaque_trial_id": "T_e1bc51b6e37af6bf2f7e",
+        "field": "G010m14",
+        "gaia_source_id": "6763733159387785472",
+        "band": "V",
+        "trial_kind": "a100000_ellis",
+        "epoch": "early",
+        "orig_reject_stage": "PASS_ALL_GATES",
+        "dup_reject_stage": "failed_cv_point",
+        "orig_pass": "True",
+        "dup_pass": "False",
+        "null_chi2_orig": 225635.9602818498,
+        "null_chi2_dup": 225635.96028184984,
+        "ellis_chi2_orig": 173.98710748934508,
+        "ellis_chi2_dup": 173.98710749241792,
+        "point_chi2_orig": 810.4973031964178,
+        "point_chi2_dup": 810.4973031856189,
+        "dchi2_joint_point_orig": 636.5101957070726,
+        "dchi2_joint_point_dup": 636.510195693201,
+        "cv_null_visit_gap_orig": 38.71102642679346,
+        "cv_null_visit_gap_dup": 38.71102363384978,
+        "cv_point_visit_gap_orig": 1.188419117817471,
+        "cv_point_visit_gap_dup": -0.1482567110954352,
+        "cv_point_delete_best_gap_orig": 0.0555110471217203,
+        "cv_point_delete_best_gap_dup": -0.5905527356134852,
+        "cv_point_trend_visit_gap_orig": 2.0439618138843985,
+        "cv_point_trend_visit_gap_dup": 2.043958693671278
+      }
+    ]
+  },
+  "conclusion": "Cross-runner SIMD dispatch in NumPy np.power inside frozen lens.ellis (r**-2, r**-3) introduced 1-15 ULP (~4.4e-16 to 6.7e-15 mas) differences only in Ellis-injected receipts during prepare (westus vs eastus), while all 549/549 ordinary_point jobs remained bit-for-bit identical. In one borderline job (T_e1bc51b6e37af6bf2f7e_V, full-sample dchi2_joint_point=636.51 in both runs), the ~1e-15 perturbation shifted the 5-fold CV point least_squares fit across zero (cv_point_delete_best_gap +0.0555 to -0.5906). Real-sky searches (Phases 31-35B) never invoke injection and are unaffected."
+}

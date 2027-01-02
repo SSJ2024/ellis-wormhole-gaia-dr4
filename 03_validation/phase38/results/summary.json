@@ -1,0 +1,134 @@
+{
+  "phase": "Phase 38 \u2014 Physical population modelling, effective exposure, and discovery feasibility",
+  "n_stars_all_surveys": 3234,
+  "n_stars_primary_20cones": 3022,
+  "n_stars_all_gaia_ztf": 3119,
+  "n_stars_asassn": 115,
+  "real_sky_flags": 0,
+  "detection_claim": false,
+  "survey_ready": false,
+  "efficiency_calibration_max_abs_resid_p36": 0.0198,
+  "efficiency_calibration_max_abs_resid_p37": 0.0396,
+  "headline_by_population_model": {
+    "halo_isothermal": {
+      "peak_sensitivity_throat_km": 6812920.690579608,
+      "peak_effective_exposure_pc3": 1.1074761341140265,
+      "peak_anchor_fraction": 0.2010558809707266,
+      "best_n0_95_empirical_pc3": 2.7050084252610613,
+      "best_n0_95_over_n_star": 27.050084252610613,
+      "anchors": {
+        "a_10000km": {
+          "effective_exposure_pc3": 2.114886001596086e-05,
+          "anchor_fraction": 0.13455684605716423,
+          "n0_95_empirical_pc3": 141649.82279390653,
+          "n0_95_conservative_pc3": 60278721741336.65,
+          "n0_95_idealized_ceiling_pc3": 92.1335672338887
+        },
+        "a_100000km": {
+          "effective_exposure_pc3": 0.028167825608769292,
+          "anchor_fraction": 0.8161886458041329,
+          "n0_95_empirical_pc3": 106.35298283802746,
+          "n0_95_conservative_pc3": 304.7150934320704,
+          "n0_95_idealized_ceiling_pc3": 19.849575336507453
+        },
+        "a_1000000km": {
+          "effective_exposure_pc3": 0.5373631204562905,
+          "anchor_fraction": 0.7126924162456573,
+          "n0_95_empirical_pc3": 5.574875088208934,
+          "n0_95_conservative_pc3": 10.62628012481533,
+          "n0_95_idealized_ceiling_pc3": 4.276461368737305
+        }
+      }
+    },
+    "galactic_disk": {
+      "peak_sensitivity_throat_km": 1467799.2676220676,
+      "peak_effective_exposure_pc3": 0.02961795329776145,
+      "peak_anchor_fraction": 0.4388069934762704,
+      "best_n0_95_empirical_pc3": 101.145823394232,
+      "best_n0_95_over_n_star": 1011.4582339423199,
+      "anchors": {
+        "a_10000km": {
+          "effective_exposure_pc3": 0.00012422779294013668,
+          "anchor_fraction": 0.7156078863339436,
+          "n0_95_empirical_pc3": 24114.83133245058,
+          "n0_95_conservative_pc3": 111733.7070793744,
+          "n0_95_idealized_ceiling_pc3": 950.7304805232469
+        },
+        "a_100000km": {
+          "effective_exposure_pc3": 0.008617253196080856,
+          "anchor_fraction": 0.8754609848702473,
+          "n0_95_empirical_pc3": 347.64352461135246,
+          "n0_95_conservative_pc3": 537.0770254418891,
+          "n0_95_idealized_ceiling_pc3": 204.82867281099755
+        },
+        "a_1000000km": {
+          "effective_exposure_pc3": 0.029278137860661746,
+          "anchor_fraction": 0.5422819310030756,
+          "n0_95_empirical_pc3": 102.31976800611599,
+          "n0_95_conservative_pc3": 257.16040006737387,
+          "n0_95_idealized_ceiling_pc3": 44.12899982172023
+        }
+      }
+    },
+    "uniform_local_v50": {
+      "peak_sensitivity_throat_km": 1000000.0,
+      "peak_effective_exposure_pc3": 0.038818643694182454,
+      "peak_anchor_fraction": 0.5151687929933556,
+      "best_n0_95_empirical_pc3": 77.17251270174968,
+      "best_n0_95_over_n_star": 771.7251270174968,
+      "anchors": {
+        "a_10000km": {
+          "effective_exposure_pc3": 0.0001638717155430571,
+          "anchor_fraction": 0.7157219400679493,
+          "n0_95_empirical_pc3": 18280.95997912993,
+          "n0_95_conservative_pc3": 86198.02029598842,
+          "n0_95_idealized_ceiling_pc3": 558.4135734525244
+        },
+        "a_100000km": {
+          "effective_exposure_pc3": 0.013404735907094062,
+          "anchor_fraction": 0.8847862420678215,
+          "n0_95_empirical_pc3": 223.48312524147437,
+          "n0_95_conservative_pc3": 338.18374758045593,
+          "n0_95_idealized_ceiling_pc3": 120.30655740307832
+        },
+        "a_1000000km": {
+          "effective_exposure_pc3": 0.038818643694182454,
+          "anchor_fraction": 0.5151687929933556,
+          "n0_95_empirical_pc3": 77.17251270174968,
+          "n0_95_conservative_pc3": 190.66170303316989,
+          "n0_95_idealized_ceiling_pc3": 25.919262070750413
+        }
+      }
+    },
+    "uniform_local_v220": {
+      "peak_sensitivity_throat_km": 6812920.690579608,
+      "peak_effective_exposure_pc3": 0.778650349432251,
+      "peak_anchor_fraction": 0.17488652977021144,
+      "best_n0_95_empirical_pc3": 3.8473395353104434,
+      "best_n0_95_over_n_star": 38.47339535310443,
+      "anchors": {
+        "a_10000km": {
+          "effective_exposure_pc3": 2.5271897840565962e-05,
+          "anchor_fraction": 0.22009739980730555,
+          "n0_95_empirical_pc3": 118540.05949427745,
+          "n0_95_conservative_pc3": 50022603118949.94,
+          "n0_95_idealized_ceiling_pc3": 126.64046587349783
+        },
+        "a_100000km": {
+          "effective_exposure_pc3": 0.025853999889429227,
+          "anchor_fraction": 0.8328670504805966,
+          "n0_95_empirical_pc3": 115.87113353314581,
+          "n0_95_conservative_pc3": 310.6753229260213,
+          "n0_95_idealized_ceiling_pc3": 27.28386128396632
+        },
+        "a_1000000km": {
+          "effective_exposure_pc3": 0.41271593726665284,
+          "anchor_fraction": 0.6901844157259468,
+          "n0_95_empirical_pc3": 7.258581515882847,
+          "n0_95_conservative_pc3": 13.979619059118198,
+          "n0_95_idealized_ceiling_pc3": 5.878129722819498
+        }
+      }
+    }
+  }
+}
